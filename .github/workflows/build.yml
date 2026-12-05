@@ -264,13 +264,13 @@ jobs:
             machine: '0x8664'
             decoder_target: windows-x86_64
             zig_target: x86_64-windows-gnu
-            wine: wine64
+            wine_pkg: wine64
           - arch: x86
             toolchain: cmake/zig-windows-x86.cmake
             machine: '0x14c'
             decoder_target: windows-x86
             zig_target: x86-windows-gnu
-            wine: wine
+            wine_pkg: 'wine32:i386'
     env:
       VERSION: ${{ needs.version.outputs.version }}
       PKG: ADBuddy-${{ needs.version.outputs.version }}-windows-${{ matrix.arch }}
@@ -285,8 +285,8 @@ jobs:
         run: |
           if [ "${{ matrix.arch }}" = x86 ]; then sudo dpkg --add-architecture i386; fi
           sudo apt-get update -q
-          if [ "${{ matrix.arch }}" = x86 ]; then wine="wine32:i386"; else wine="wine64"; fi
-          sudo apt-get install -y --no-install-recommends nasm $wine
+          sudo apt-get install -y --no-install-recommends nasm wine ${{ matrix.wine_pkg }}
+          wine --version
 
       - name: Cache the H.264 decoder
         id: h264
@@ -352,10 +352,10 @@ jobs:
           python3 -m ziglang cc -target ${{ matrix.zig_target }} -O2 -Isrc -o build/test_h264dec.exe \
             tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/yuv.c -lole32 -luuid
           export WINEPREFIX="$RUNNER_TEMP/wine" WINEDEBUG=-all ADBUDDY_MIRROR_DECODER=ffmpeg
-          ${{ matrix.wine }} wineboot --init >/dev/null 2>&1 || true
+          wine wineboot --init >/dev/null 2>&1 || true
           {
           for f in tests/fixtures/*.h264pk; do
-            out=$(${{ matrix.wine }} build/test_h264dec.exe "$f" | tr -d '\r'); echo "$out"
+            out=$(wine build/test_h264dec.exe "$f" 2>&1 | tr -d '\r'); echo "$out"
             [[ "$out" == *"(built in)"* && "$out" == *" 0 failures"* ]]
           done
           } 2>&1 | tee test.log

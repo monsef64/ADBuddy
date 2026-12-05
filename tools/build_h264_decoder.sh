@@ -13,7 +13,8 @@
 # Environment:
 #   CC      Linux compiler (default: cc; linux-i386 adds -m32)
 #   ZIG     zig command used for Windows (default: "python3 -m ziglang")
-#   ASM=0   build without x86 assembly (no nasm needed; decoding is ~2x slower)
+#   ASM=0   build without x86 assembly (no nasm needed; decoding is ~2x slower).
+#           Default: with assembly, except linux-i386 (see below)
 #   JOBS    parallel jobs (default: nproc)
 set -euo pipefail
 
@@ -30,7 +31,12 @@ common=(
     --disable-network --disable-debug --disable-shared --enable-static
     --enable-decoder=h264
 )
-[ "${ASM:-1}" = 0 ] && common+=(--disable-x86asm)
+# 32-bit x86 Linux: FFmpeg's nasm code is not position independent there, and a
+# library with text relocations is refused by SELinux systems - so no nasm code
+# by default (the C decoder is fast enough for a phone screen).
+asm=${ASM:-}
+[ -z "$asm" ] && { [ "$TARGET" = linux-i386 ] && asm=0 || asm=1; }
+[ "$asm" = 0 ] && common+=(--disable-x86asm)
 
 case "$TARGET" in
   linux-x86_64|linux-i386)
