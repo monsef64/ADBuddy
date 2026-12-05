@@ -353,6 +353,53 @@ bool plat_remove_tree(const char *path) {
     return ok != 0;
 }
 
+// Recycle Bin. SHFileOperation with FOF_ALLOWUNDO silently deletes permanently on
+// drives without a Recycle Bin (USB sticks, network shares), so those are refused
+// first: only fixed drives whose Recycle Bin answers SHQueryRecycleBin are used.
+bool plat_trash(const char *path, char *err, size_t cap) {
+    char tmp[64];
+    if (!err) { err = tmp; cap = sizeof(tmp); }
+    err[0] = 0;
+    wchar_t *w = to_wide(path);
+    wchar_t full[32768];
+    DWORD n = GetFullPathNameW(w, 32767, full, NULL);
+    free(w);
+    if (n == 0 || n >= 32767) { snprintf(err, cap, "invalid path"); return false; }
+    while (n > 3 && (full[n - 1] == L'\\' || full[n - 1] == L'/')) full[--n] = 0;
+    if (GetFileAttributesW(full) == INVALID_FILE_ATTRIBUTES) { snprintf(err, cap, "the file does not exist"); return false; }
+    wchar_t root[MAX_PATH];
+    if (!GetVolumePathNameW(full, root, MAX_PATH)) { snprintf(err, cap, "cannot find the drive of this file"); return false; }
+    if (!wcscmp(full, root) || (n <= 3 && full[1] == L':')) { snprintf(err, cap, "cannot move a whole drive to the %s", PLAT_TRASH_NAME); return false; }
+    UINT type = GetDriveTypeW(root);
+    SHQUERYRBINFO q;
+    memset(&q, 0, sizeof(q));
+    q.cbSize = sizeof(q);
+    if (type != DRIVE_FIXED || FAILED(SHQueryRecycleBinW(root, &q))) {
+        snprintf(err, cap, "this drive has no %s", PLAT_TRASH_NAME);
+        return false;
+    }
+    // pFrom is a double-NUL-terminated list
+    size_t len = wcslen(full);
+    wchar_t *from = (wchar_t *)calloc(len + 2, sizeof(wchar_t));
+    if (!from) { snprintf(err, cap, "out of memory"); return false; }
+    memcpy(from, full, len * sizeof(wchar_t));
+    SHFILEOPSTRUCTW op;
+    memset(&op, 0, sizeof(op));
+    op.wFunc = FO_DELETE;
+    op.pFrom = from;
+    op.fFlags = FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_SILENT | FOF_NOERRORUI | FOF_NOCONFIRMMKDIR;
+    int r = SHFileOperationW(&op);
+    free(from);
+    if (r != 0 || op.fAnyOperationsAborted) {
+        if (r == 0x78 /* DE_ACCESSDENIEDSRC */ || r == ERROR_ACCESS_DENIED) snprintf(err, cap, "access denied");
+        else if (r == ERROR_SHARING_VIOLATION || r == 0x20) snprintf(err, cap, "it is open in another program");
+        else snprintf(err, cap, "the %s refused it (error 0x%x)", PLAT_TRASH_NAME, (unsigned)r);
+        return false;
+    }
+    if (GetFileAttributesW(full) != INVALID_FILE_ATTRIBUTES) { snprintf(err, cap, "it is still there (in use?)"); return false; }
+    return true;
+}
+
 bool plat_set_mtime(const char *path, int64_t mtime) {
     wchar_t *w = to_wide(path);
     HANDLE h = CreateFileW(w, FILE_WRITE_ATTRIBUTES, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
@@ -527,6 +574,12 @@ void plat_process_free(PlatProcess *p) {
 }
 
 void plat_open_path(const char *path) {
+    const char *log = getenv("ADBUDDY_OPEN_LOG");   // tests: record instead of launching
+    if (log && log[0]) {
+        FILE *f = plat_fopen(log, "a");
+        if (f) { fprintf(f, "%s\n", path); fclose(f); }
+        return;
+    }
     wchar_t *w = to_wide(path);
     ShellExecuteW(NULL, L"open", w, NULL, NULL, SW_SHOWNORMAL);
     free(w);

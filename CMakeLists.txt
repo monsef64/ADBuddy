@@ -24,7 +24,6 @@ set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 set(USE_AUDIO OFF CACHE BOOL "" FORCE)
 set(CUSTOMIZE_BUILD ON CACHE BOOL "" FORCE)
-set(SUPPORT_FILEFORMAT_JPG ON CACHE BOOL "" FORCE)  # photo viewer (stb_image, ~30 KB)
 set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)   # X11 (also works under XWayland, needed for drag-out)
 set(GLFW_BUILD_X11 ON CACHE BOOL "" FORCE)
 if(ADBUDDY_HEADLESS)
@@ -147,8 +146,6 @@ set(ADBUDDY_SOURCES
     src/util.c
     src/theme.c
     src/settings.c
-    src/media.c
-    src/media_parse.c
     src/mirror.c
     src/yuv.c
     src/clay_impl.c)
@@ -167,13 +164,13 @@ endif()
 message(STATUS "ADBuddy version: ${ADBUDDY_VERSION_STRING}")
 
 if(WIN32)
-    list(APPEND ADBUDDY_SOURCES src/platform_win32.c src/dragout_win32.c src/video_mf.c src/h264dec_mf.c)
+    list(APPEND ADBUDDY_SOURCES src/platform_win32.c src/dragout_win32.c src/h264dec_mf.c)
     enable_language(RC)
     set(ADBUDDY_ICON_FILE "${CMAKE_CURRENT_SOURCE_DIR}/assets/adbuddy.ico")
     configure_file(assets/adbuddy.rc.in ${ADBUDDY_GEN_DIR}/adbuddy.rc @ONLY)
     list(APPEND ADBUDDY_SOURCES ${ADBUDDY_GEN_DIR}/adbuddy.rc)
 else()
-    list(APPEND ADBUDDY_SOURCES src/platform_posix.c src/dragout_x11.c src/video_gst.c src/h264dec_av.c)
+    list(APPEND ADBUDDY_SOURCES src/platform_posix.c src/dragout_x11.c src/h264dec_av.c)
 endif()
 
 add_executable(adbuddy ${ADBUDDY_SOURCES})
@@ -246,7 +243,7 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
     else()
         set(ADBUDDY_TEST_PLATFORM src/platform_posix.c)
     endif()
-    add_executable(test_util tests/test_util.c src/util.c src/media_parse.c src/settings.c src/yuv.c ${ADBUDDY_TEST_PLATFORM})
+    add_executable(test_util tests/test_util.c src/util.c src/settings.c src/yuv.c ${ADBUDDY_TEST_PLATFORM})
     target_include_directories(test_util PRIVATE src vendor/clay)
     if(WIN32)
         target_link_libraries(test_util PRIVATE shell32 ole32 uuid advapi32)

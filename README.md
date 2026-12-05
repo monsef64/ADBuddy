@@ -28,6 +28,11 @@ Runs on **Linux** (X11) and **Windows**.
 - Smooth, frame-rate independent wheel scrolling.
 - Multi-select (Ctrl/Shift+click, Ctrl+A), new folder, rename, delete (with
   confirmation), Upload/Download buttons and a context menu.
+- Delete computer files too: **Del** moves them to the **Recycle Bin** (Windows)
+  or the **Trash** (Linux, restorable from your file manager); **Shift+Del**
+  deletes permanently. Both ask first. Drives without a Recycle Bin/Trash (USB
+  sticks on Windows, network shares) are never emptied silently: ADBuddy
+  reports it, and Shift+Del is then the way to delete.
 - Transfer queue with per-file progress, speed and cancel.
 
 **Phone screen (mirroring and control)**
@@ -62,23 +67,14 @@ Runs on **Linux** (X11) and **Windows**.
 - Shows clear pass/fail results with the `pm` error text (e.g.
   `INSTALL_PARSE_FAILED_NOT_APK`). Temporary files on the phone are always removed.
 
-**Photo viewer and media player**
-- Double-click a photo, video or song (on the computer *or* the phone) to open it
-  in the built-in viewer. Phone files are copied to a temporary folder first.
-- Photos: PNG, JPEG (EXIF rotation honoured), animated GIF, BMP, TGA, QOI, PSD,
-  HDR, PNM. Decoding runs on a worker thread. Images larger than 4096 px are
-  downscaled for display.
-- Controls: zoom with the wheel (around the cursor), drag to pan, double-click
-  for 100% / fit, rotate, previous/next through the folder, download (phone files)
-  and *Open with the default app*.
-- Videos and audio use the operating system's codecs, so nothing extra is
-  bundled: **Media Foundation** on Windows (sound through waveOut) and
-  **GStreamer 1.x** on Linux (`gstreamer1.0-plugins-good`, plus `gstreamer1.0-libav`
-  for more formats). Both are loaded at run time. If they are missing, ADBuddy
-  still starts, and the player offers to open the file in another app instead.
-  Controls: play/pause, seek bar, volume and mute (remembered).
-- Can be turned off in Settings. Files then open as before: computer files in
-  their default app, phone files are downloaded.
+**Opening files**
+- Double-click a file to open it with the system's **default app**: photos in
+  your photo viewer, videos and music in your player, PDFs in your PDF reader,
+  text in your editor, and so on (`ShellExecute` on Windows, `xdg-open` on
+  Linux). Phone files are copied first, then opened the same way. The copies go
+  to `%TEMP%\ADBuddy-opened` (Windows) or `~/.cache/adbuddy/opened` (Linux), stay
+  available after ADBuddy closes, and are cleared after a week. APK/XAPK files
+  on the computer are installed on the phone instead.
 
 **Appearance and settings**
 - Light and dark themes. By default ADBuddy **follows the system theme** and
@@ -88,7 +84,7 @@ Runs on **Linux** (X11) and **Windows**.
 - Theme changes animate: a circular **reveal** from the button you clicked, a
   **fade**, or off. The Windows title bar follows the theme.
 - The **Settings** page (header tab or Ctrl+3) has theme, transition,
-  interface size, hidden files, viewer/autoplay, default install options and the
+  interface size, hidden files, phone screen, default install options and the
   adb path, plus version and settings-file information.
 - Settings are saved automatically to `%APPDATA%\ADBuddy\settings.ini` on Windows
   and `~/.config/adbuddy/settings.ini` on Linux (or `$XDG_CONFIG_HOME`).
@@ -109,7 +105,7 @@ Runs on **Linux** (X11) and **Windows**.
 | Ctrl+A | Select all |
 | Ctrl+L | Edit the path |
 | F2 | Rename |
-| Del | Delete |
+| Del / Shift+Del | Delete (computer: to the Trash / Recycle Bin, or permanently) |
 | F5 | Refresh |
 | Ctrl+H | Show hidden files |
 | Ctrl + / Ctrl − / Ctrl 0 | Zoom in / out / reset |
@@ -119,14 +115,6 @@ symbols, Enter, Backspace, Delete, Tab, arrows, Home/End, PgUp/PgDn, Esc = Back,
 Ctrl+C / Ctrl+X / Ctrl+V = copy / cut / paste through the computer's clipboard.
 Click outside the screen to give the keyboard back to ADBuddy.
 
-In the viewer:
-
-| Key | Action |
-| --- | --- |
-| Esc | Close |
-| ← → / PgUp PgDn / Space | Previous / next photo (PgUp/PgDn for videos) |
-| + − 0 / R (Shift+R) | Zoom in / out / fit, rotate right (left) |
-| Space or Enter, ← →, ↑ ↓, M | Videos: play/pause, seek 5 s, volume, mute |
 
 ## Building
 
@@ -227,7 +215,7 @@ AppImage. CI then tests each package: it installs the .deb on the runner, runs
 the AppImage, and on x86_64 installs the .rpm in a Fedora container and the
 pacman package in an Arch Linux container. Each install must run and report
 the right version. The packages declare their X11/OpenGL libraries as
-dependencies, and recommend adb (`adb` / `android-tools`) and GStreamer.
+dependencies, and recommend adb (`adb` / `android-tools`), xdg-utils and FFmpeg.
 
 **Only if every job succeeds** does the *Publish release* job upload all
 packages plus `SHA256SUMS.txt` to **Releases**:
@@ -239,8 +227,9 @@ packages plus `SHA256SUMS.txt` to **Releases**:
   ```sh
   git tag v1.0.0 && git push origin v1.0.0
   ```
-- **Push to `main`** to update the *continuous* pre-release (version
-  `X.Y.Z-dev.<run>`), which is replaced on every push.
+- **Every merge / push to `main`** publishes its own release, *ADBuddy
+  X.Y.Z-dev.&lt;run&gt;* (tag `vX.Y.Z-dev.<run>`), marked as the latest release, with
+  the merged pull requests in its notes. Older releases are kept.
 - Other branches and pull requests keep the packages as workflow artifacts only.
 
 ## Installing on Linux
@@ -307,9 +296,9 @@ ctest --test-dir build-headless --output-on-failure
   5. small window, zoom and hidden files;
   6. theme: light when the system theme is unknown, switch to dark in Settings and
      with the header button, persisted across restarts, `ADBUDDY_THEME` override;
-  7. viewer: open local photos, step through a folder (including an undecodable
-     file and a video), close, and open a photo straight from the phone. These
-     checks read pixels from the screenshots;
+  7. double-click opens a photo, a PDF and a text file with the default app
+     (recorded through `ADBUDDY_OPEN_LOG`), and a phone photo is copied to a
+     temporary folder and opened;
   8. breadcrumbs (computer and phone), typing a path in the empty bar area, and
      wheel scrolling a long folder;
   9. phone screen docked in the main window: picture shown (portrait, then
@@ -318,7 +307,9 @@ ctest --test-dir build-headless --output-on-failure
   10. separate phone window: started from the setting, fills its window, and
      *attach* exits with code 3;
   11. drive picker with a test mount table (`ADBUDDY_MOUNTS`): open a drive and
-     upload from it.
+     upload from it;
+  12. deleting computer files: Del moves a file and a folder to the Trash (with
+     the `.trashinfo` restore data), Shift+Del deletes permanently.
 - **`h264dec`, `h264dec_landscape`** (`tests/test_h264dec.c`) decode the H.264
   fixtures in `tests/fixtures/` (made by `tools/make_mirror_fixture.py`) and check
   the colours and the bar position. They are skipped (code 77) when no decoder is
@@ -380,9 +371,9 @@ src/
   util.c             strings, paths, formatting
   theme.c            light/dark palettes, system theme watcher
   settings.c         settings.ini load/save
-  media*.c           media types, async image decoding, EXIF/GIF parsing
-  video_mf.c         video/audio playback via Media Foundation (Windows)
-  video_gst.c        video/audio playback via GStreamer (Linux, dlopen)
+  mirror.c           phone screen mirroring (scrcpy protocol client)
+  h264dec_*.c        H.264 decoding: Media Foundation (Windows), libavcodec (Linux, dlopen)
+  yuv.c              YUV to RGBA conversion
 vendor/              clay.h (v0.14), miniz 3.0.2
 assets/              Roboto (Apache-2.0), icon, .rc, .desktop
 cmake/               asset embedding, zig toolchain

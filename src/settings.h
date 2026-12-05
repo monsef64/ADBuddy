@@ -15,10 +15,6 @@ typedef struct Settings {
     float zoom;            // UI zoom 0.7 .. 2.0
     bool  showHidden;      // show dot files
     int   installFlags;    // default INSTALL_* flags
-    bool  builtinViewer;   // open photos / videos in the built-in viewer
-    bool  autoplay;        // start videos immediately
-    float volume;          // 0 .. 1
-    bool  muted;
     char  adbPath[PLAT_PATH_MAX];   // "" = auto-detect
     int   mirrorAttach;    // MirrorAttach: phone screen in the main window (default) or its own
     int   mirrorQuality;   // MirrorQuality: resolution / bit rate of the phone screen

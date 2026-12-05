@@ -286,6 +286,153 @@ bool plat_remove_tree(const char *path) {
     return unlink(path) == 0;
 }
 
+static bool path_under(const char *path, const char *dir);
+
+// ---------------------------------------------------------------------------
+// Trash (https://specifications.freedesktop.org/trash-spec/latest/)
+// ---------------------------------------------------------------------------
+static bool trash_mkdir(const char *path) {
+    return mkdir(path, 0700) == 0 || errno == EEXIST;
+}
+
+// <trash>/files and <trash>/info exist (created with mode 0700 when missing).
+static bool trash_prepare(const char *trash) {
+    char sub[PLAT_PATH_MAX];
+    if (!trash_mkdir(trash)) return false;
+    snprintf(sub, sizeof(sub), "%s/files", trash);
+    if (!trash_mkdir(sub)) return false;
+    snprintf(sub, sizeof(sub), "%s/info", trash);
+    return trash_mkdir(sub);
+}
+
+// Percent-encodes everything except unreserved characters and '/' (the spec
+// stores paths like URIs).
+static void trash_encode(const char *in, char *out, size_t cap) {
+    static const char hex[] = "0123456789ABCDEF";
+    size_t o = 0;
+    for (const unsigned char *p = (const unsigned char *)in; *p && o + 4 < cap; p++) {
+        if ((*p >= 'A' && *p <= 'Z') || (*p >= 'a' && *p <= 'z') || (*p >= '0' && *p <= '9') ||
+            *p == '/' || *p == '-' || *p == '_' || *p == '.' || *p == '~') {
+            out[o++] = (char)*p;
+        } else {
+            out[o++] = '%';
+            out[o++] = hex[*p >> 4];
+            out[o++] = hex[*p & 15];
+        }
+    }
+    out[o] = 0;
+}
+
+// The mount point holding `path` (walks up while the device stays the same).
+static void trash_topdir(const char *path, dev_t dev, char *out, size_t cap) {
+    snprintf(out, cap, "%s", path);
+    for (;;) {
+        char *slash = strrchr(out, '/');
+        if (!slash) { snprintf(out, cap, "/"); return; }
+        char parent[PLAT_PATH_MAX];
+        if (slash == out) snprintf(parent, sizeof(parent), "/");
+        else snprintf(parent, sizeof(parent), "%.*s", (int)(slash - out), out);
+        struct stat st;
+        if (stat(parent, &st) != 0 || st.st_dev != dev) return;
+        if (!strcmp(parent, "/")) { snprintf(out, cap, "/"); return; }
+        snprintf(out, cap, "%s", parent);
+    }
+}
+
+// Moves `abs` into `trash`; `stored` is the path written to the .trashinfo file.
+static bool trash_move(const char *abs, const char *trash, const char *stored, char *err, size_t cap) {
+    if (!trash_prepare(trash)) { snprintf(err, cap, "cannot create %s: %s", trash, strerror(errno)); return false; }
+    const char *base = strrchr(abs, '/');
+    base = base ? base + 1 : abs;
+    char name[512], info[PLAT_PATH_MAX], dest[PLAT_PATH_MAX];
+    int fd = -1;
+    for (int i = 1; i < 10000 && fd < 0; i++) {
+        if (i == 1) snprintf(name, sizeof(name), "%s", base);
+        else {
+            // "photo.jpg" -> "photo.2.jpg"; folders and dot files get the number at the end
+            const char *dot = strrchr(base, '.');
+            if (dot && dot != base) snprintf(name, sizeof(name), "%.*s.%d%s", (int)(dot - base), base, i, dot);
+            else snprintf(name, sizeof(name), "%s.%d", base, i);
+        }
+        snprintf(info, sizeof(info), "%s/info/%s.trashinfo", trash, name);
+        snprintf(dest, sizeof(dest), "%s/files/%s", trash, name);
+        struct stat st;
+        if (lstat(dest, &st) == 0) continue;
+        fd = open(info, O_WRONLY | O_CREAT | O_EXCL, 0600);   // reserves the name atomically
+        if (fd < 0 && errno != EEXIST) { snprintf(err, cap, "cannot write to %s: %s", trash, strerror(errno)); return false; }
+    }
+    if (fd < 0) { snprintf(err, cap, "too many items with this name in the %s", PLAT_TRASH_NAME); return false; }
+    char enc[PLAT_PATH_MAX * 3], when[32], body[PLAT_PATH_MAX * 3 + 96];
+    trash_encode(stored, enc, sizeof(enc));
+    time_t now = time(NULL);
+    struct tm tmv;
+    localtime_r(&now, &tmv);
+    strftime(when, sizeof(when), "%Y-%m-%dT%H:%M:%S", &tmv);
+    int n = snprintf(body, sizeof(body), "[Trash Info]\nPath=%s\nDeletionDate=%s\n", enc, when);
+    bool wrote = n > 0 && write(fd, body, (size_t)n) == (ssize_t)n;
+    close(fd);
+    if (!wrote) { unlink(info); snprintf(err, cap, "cannot write to %s", trash); return false; }
+    if (rename(abs, dest) != 0) {
+        int e = errno;
+        unlink(info);
+        snprintf(err, cap, "%s", e == EXDEV ? "it is on another drive" : strerror(e));
+        errno = e;
+        return false;
+    }
+    return true;
+}
+
+bool plat_trash(const char *path, char *err, size_t cap) {
+    char tmp[64];
+    if (!err) { err = tmp; cap = sizeof(tmp); }
+    err[0] = 0;
+    char abs[PLAT_PATH_MAX];
+    if (path[0] == '/') snprintf(abs, sizeof(abs), "%s", path);
+    else {
+        char cwd[PLAT_PATH_MAX];
+        if (!getcwd(cwd, sizeof(cwd))) { snprintf(err, cap, "%s", strerror(errno)); return false; }
+        snprintf(abs, sizeof(abs), "%s/%s", cwd, path);
+    }
+    size_t len = strlen(abs);
+    while (len > 1 && abs[len - 1] == '/') abs[--len] = 0;
+    struct stat st;
+    if (lstat(abs, &st) != 0) { snprintf(err, cap, "%s", strerror(errno)); return false; }
+    if (!strcmp(abs, "/")) { snprintf(err, cap, "cannot move the root folder to the %s", PLAT_TRASH_NAME); return false; }
+
+    // 1. the home trash, when the file is on the same drive
+    char home[PLAT_PATH_MAX], trash[PLAT_PATH_MAX];
+    const char *xdg = getenv("XDG_DATA_HOME");
+    if (xdg && xdg[0] == '/') snprintf(home, sizeof(home), "%s", xdg);
+    else snprintf(home, sizeof(home), "%s/.local/share", plat_home_dir());
+    plat_mkdirs(home);
+    snprintf(trash, sizeof(trash), "%s/Trash", home);
+    if (path_under(trash, abs)) { snprintf(err, cap, "it contains the %s", PLAT_TRASH_NAME); return false; }
+    if (path_under(abs, trash)) { snprintf(err, cap, "it is already in the %s", PLAT_TRASH_NAME); return false; }
+    struct stat hs;
+    if (stat(home, &hs) == 0 && hs.st_dev == st.st_dev) return trash_move(abs, trash, abs, err, cap);
+
+    // 2. a trash at the top of the file's drive: $top/.Trash/$uid (if the admin made
+    //    a sticky .Trash), else $top/.Trash-$uid. Paths in it are relative to $top.
+    char top[PLAT_PATH_MAX];
+    trash_topdir(abs, st.st_dev, top, sizeof(top));
+    const char *rel = abs + strlen(top);
+    while (*rel == '/') rel++;
+    unsigned uid = (unsigned)getuid();
+    char shared[PLAT_PATH_MAX];
+    snprintf(shared, sizeof(shared), "%s/.Trash", strcmp(top, "/") ? top : "");
+    struct stat ss;
+    if (lstat(shared, &ss) == 0 && S_ISDIR(ss.st_mode) && (ss.st_mode & S_ISVTX)) {
+        snprintf(trash, sizeof(trash), "%s/%u", shared, uid);
+        char e2[256];
+        if (trash_move(abs, trash, rel, e2, sizeof(e2))) return true;
+    }
+    snprintf(trash, sizeof(trash), "%s/.Trash-%u", strcmp(top, "/") ? top : "", uid);
+    char e3[256];
+    if (trash_move(abs, trash, rel, e3, sizeof(e3))) return true;
+    snprintf(err, cap, "this drive has no %s (%s)", PLAT_TRASH_NAME, e3);
+    return false;
+}
+
 bool plat_set_mtime(const char *path, int64_t mtime) {
     struct timespec times[2];
     times[0].tv_sec = (time_t)mtime; times[0].tv_nsec = 0;
@@ -543,16 +690,29 @@ void plat_process_kill(PlatProcess *p) {
 
 void plat_process_free(PlatProcess *p) { free(p); }
 
+// Tests: ADBUDDY_OPEN_LOG=FILE records the paths instead of launching apps.
+static bool open_log(const char *path) {
+    const char *log = getenv("ADBUDDY_OPEN_LOG");
+    if (!log || !log[0]) return false;
+    FILE *f = fopen(log, "a");
+    if (f) { fprintf(f, "%s\n", path); fclose(f); }
+    return true;
+}
+
 void plat_open_path(const char *path) {
-    const char *args[] = { path, NULL };
+    if (open_log(path)) return;
+    // double fork: the default app is re-parented to init, so no zombie is left
     pid_t pid = fork();
     if (pid == 0) {
         setsid();
+        if (fork() != 0) _exit(0);
         int devnull = open("/dev/null", O_RDWR);
         if (devnull >= 0) { dup2(devnull, 0); dup2(devnull, 1); dup2(devnull, 2); }
-        execlp("xdg-open", "xdg-open", args[0], (char *)NULL);
+        for (int fd = 3; fd < 1024; fd++) close(fd);
+        execlp("xdg-open", "xdg-open", path, (char *)NULL);
         _exit(127);
     }
+    if (pid > 0) waitpid(pid, NULL, 0);
 }
 
 const char *plat_config_dir(void) {

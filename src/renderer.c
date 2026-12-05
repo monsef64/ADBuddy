@@ -710,8 +710,6 @@ static Rectangle rect_intersect(Rectangle a, Rectangle b) {
 }
 
 // Checkerboard texture (2x2, repeated) shown behind transparent images.
-static Texture2D g_checker;
-
 static void draw_image(const ImageData *im, Rectangle box) {
     if (!im->texId || im->texW <= 0 || im->texH <= 0) return;
     Rectangle clip = box;
@@ -719,32 +717,10 @@ static void draw_image(const ImageData *im, Rectangle box) {
     if (clip.width <= 0 || clip.height <= 0) return;
     if (g_scissorDepth < SCISSOR_STACK_MAX) g_scissor[g_scissorDepth++] = clip;
     apply_scissor();
-
-    int frameH = im->texH;
     Texture2D tex = { im->texId, im->texW, im->texH, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 };
-    float w = (float)im->texW * im->scale, h = (float)frameH * im->scale;
-    int rot = ((im->rotation % 4) + 4) % 4;
-    float cx = box.x + box.width * 0.5f + im->offX, cy = box.y + box.height * 0.5f + im->offY;
-    if (im->checker) {
-        if (g_checker.id == 0) {
-            Color px[4] = { { 204, 204, 204, 255 }, { 255, 255, 255, 255 }, { 255, 255, 255, 255 }, { 204, 204, 204, 255 } };
-            Image ci = { px, 2, 2, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 };
-            g_checker = LoadTextureFromImage(ci);
-            SetTextureWrap(g_checker, TEXTURE_WRAP_REPEAT);
-            SetTextureFilter(g_checker, TEXTURE_FILTER_POINT);
-        }
-        float bw = (rot & 1) ? h : w, bh = (rot & 1) ? w : h;
-        Rectangle area = rect_intersect((Rectangle){ cx - bw * 0.5f, cy - bh * 0.5f, bw, bh }, clip);
-        if (area.width > 0 && area.height > 0 && g_checker.id) {
-            float cell = 10.0f;
-            Rectangle src = { area.x / cell, area.y / cell, area.width / cell, area.height / cell };
-            DrawTexturePro(g_checker, src, area, (Vector2){ 0, 0 }, 0, WHITE);
-        }
-    }
-    Rectangle src = { 0, (float)im->srcY, (float)im->texW, (float)frameH };
-    Rectangle dst = { cx, cy, w, h };
-    DrawTexturePro(tex, src, dst, (Vector2){ w * 0.5f, h * 0.5f }, (float)rot * 90.0f, WHITE);
-
+    float w = (float)im->texW * im->scale, h = (float)im->texH * im->scale;
+    Rectangle dst = { box.x + (box.width - w) * 0.5f, box.y + (box.height - h) * 0.5f, w, h };
+    DrawTexturePro(tex, (Rectangle){ 0, 0, (float)im->texW, (float)im->texH }, dst, (Vector2){ 0, 0 }, 0, WHITE);
     g_scissorDepth--;
     apply_scissor();
 }

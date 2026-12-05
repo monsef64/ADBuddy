@@ -390,30 +390,30 @@ def main():
         check("theme=light" in saved and "theme_transition=fade" in saved, "toggle and transition choice saved")
 
         # 7 -------------------------------------------------------------------
-        print("[7] built-in photo viewer: local photos, broken file, phone photo")
+        print("[7] double-click opens files with the default app (computer and phone)")
         pics = os.path.join(home, "Pictures")
         write_png(os.path.join(pics, "red.png"), 300, 200, (220, 30, 30, 255))
-        write_png(os.path.join(pics, "blue.png"), 300, 200, (30, 60, 220, 255))
-        with open(os.path.join(pics, "clip.mp4"), "wb") as f:
-            f.write(os.urandom(4000))
+        with open(os.path.join(pics, "report.pdf"), "wb") as f:
+            f.write(b"%PDF-1.4 test")
+        with open(os.path.join(pics, "notes.txt"), "w") as f:
+            f.write("notes")
         write_png(os.path.join(sd, "Pictures", "green.png"), 300, 200, (30, 200, 60, 255))
-        # local Pictures: beach.jpg (garbage), blue.png, clip.mp4, red.png
+        open_log = os.path.join(out, "open.log")
+        # local Pictures: beach.jpg, notes.txt, red.png, report.pdf
         run_app(binary, home, """
 10 key l ctrl
 +2 text $HOME/Pictures
 +1 key enter
++20 moveto Row 2
++1 click
++3 click
 +20 moveto Row 3
 +1 click
 +3 click
-+40 shot $OUT/7-viewer-red.png
-+1 key pagedown
-+20 shot $OUT/7-viewer-broken.png
-+1 key pagedown
-+30 shot $OUT/7-viewer-blue.png
-+1 key pagedown
-+30 shot $OUT/7-viewer-video.png
-+1 key escape
-+5 shot $OUT/7-viewer-closed.png
++20 moveto Row 1
++1 click
++3 click
++20 shot $OUT/7-opened-local.png
 +1 moveto Row 1000000
 +1 click
 +3 key l ctrl
@@ -422,21 +422,19 @@ def main():
 +40 moveto Row 1000002
 +1 click
 +3 click
-+120 shot $OUT/7-viewer-phone.png
-+1 key escape
++120 shot $OUT/7-opened-phone.png
 +3 quit
-""", out, "7-viewer")
-        cx, cy = 640, 427
-        red = pixel(os.path.join(out, "7-viewer-red.png"), cx, cy)
-        check(near(red, (220, 30, 30)), f"double-click opens the photo in the viewer (centre {red})")
-        broken = pixel(os.path.join(out, "7-viewer-broken.png"), 60, 400)
-        check(0 <= sum(broken) < 120, f"undecodable file shows an error inside the viewer (bg {broken})")
-        blue = pixel(os.path.join(out, "7-viewer-blue.png"), cx, cy)
-        check(near(blue, (30, 60, 220)), f"Page Down moves to the next photo (centre {blue})")
-        closed = pixel(os.path.join(out, "7-viewer-closed.png"), 60, 400)
-        check(sum(closed) > 600, f"Escape closes the viewer (bg {closed})")
-        green = pixel(os.path.join(out, "7-viewer-phone.png"), cx, cy)
-        check(near(green, (30, 200, 60)), f"phone photo is copied and shown (centre {green})")
+""", out, "7-open", env_extra={"ADBUDDY_OPEN_LOG": open_log})
+        opened = open(open_log).read().splitlines() if os.path.exists(open_log) else []
+        for n in ("red.png", "report.pdf", "notes.txt"):
+            check(os.path.join(pics, n) in opened, f"{n} on the computer opens with the default app")
+        phone_open = [l for l in opened if os.path.basename(l) == "green.png"]
+        check(bool(phone_open) and not phone_open[0].startswith(sd), f"a phone photo is copied to a temp folder and opened ({phone_open})")
+        check(bool(phone_open) and os.path.isfile(phone_open[0]) and
+              open(phone_open[0], "rb").read() == open(os.path.join(sd, "Pictures", "green.png"), "rb").read(),
+              "the opened copy is still there after ADBuddy exits, byte-identical")
+        shot = pixel(os.path.join(out, "7-opened-phone.png"), 640, 427)
+        check(not near(shot, (30, 200, 60)), "no built-in viewer is shown")
 
         # 8 -------------------------------------------------------------------
         print("[8] breadcrumbs, typing a path, smooth wheel scrolling")
@@ -598,6 +596,46 @@ def main():
         check(os.path.exists(os.path.join(sd, "AAA-from-drive", "on-drive.txt")) or
               any(os.path.exists(os.path.join(root, "AAA-from-drive", "on-drive.txt")) for root, _, _ in os.walk(sd)),
               "picking the drive opened it (its folder was uploaded)")
+
+        # 12 ------------------------------------------------------------------
+        print("[12] delete computer files: Del -> Trash, Shift+Del -> permanent")
+        dm = os.path.join(home, "DeleteMe")
+        os.makedirs(os.path.join(dm, "Folder"))
+        for n in ("keep.txt", "perm-me.txt", "trash-me.txt", os.path.join("Folder", "inside.txt")):
+            with open(os.path.join(dm, n), "w") as f:
+                f.write(n)
+        # rows: folders first, then by name -> Folder, keep.txt, perm-me.txt, trash-me.txt
+        run_app(binary, home, """
+10 key l ctrl
++2 text $HOME/DeleteMe
++8 key enter
++20 moveto Row 3
++1 click
++3 key delete
++3 shot $OUT/12-confirm-trash.png
++1 key enter
++40 moveto Row 0
++1 click
++3 key delete
++3 key enter
++40 moveto Row 1
++1 click
++3 key delete shift
++3 shot $OUT/12-confirm-permanent.png
++1 key enter
++40 shot $OUT/12-done.png
++1 quit
+""", out, "12-delete-local")
+        trash = os.path.join(home, ".local", "share", "Trash")
+        check(not os.path.exists(os.path.join(dm, "trash-me.txt")) and os.path.isfile(os.path.join(trash, "files", "trash-me.txt")),
+              "Del moved the file to the Trash")
+        info = os.path.join(trash, "info", "trash-me.txt.trashinfo")
+        check(os.path.isfile(info) and ("Path=" + os.path.join(dm, "trash-me.txt").replace(" ", "%20")) in open(info).read(),
+              "the Trash remembers where the file came from (restorable)")
+        check(os.path.isfile(os.path.join(trash, "files", "Folder", "inside.txt")), "a folder goes to the Trash with its contents")
+        check(not os.path.exists(os.path.join(dm, "perm-me.txt")) and not os.path.exists(os.path.join(trash, "files", "perm-me.txt")),
+              "Shift+Del deleted permanently (not in the Trash)")
+        check(os.path.isfile(os.path.join(dm, "keep.txt")), "unselected files are untouched")
     finally:
         srv.terminate()
         srv_log.close()
