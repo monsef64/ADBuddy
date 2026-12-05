@@ -384,6 +384,18 @@ static void draw_frame(Clay_RenderCommandArray cmds) {
     }
 }
 
+// Frame rate while active: the refresh rate of the window's monitor (60..240).
+static int active_fps(void) {
+    static int cached = 0;
+    static double checkedAt = -10;
+    if (GetTime() - checkedAt > 2.0) {     // the window may move to another monitor
+        checkedAt = GetTime();
+        int hz = GetMonitorRefreshRate(GetCurrentMonitor());
+        cached = hz >= 60 && hz <= 240 ? hz : 60;
+    }
+    return cached;
+}
+
 int main(int argc, char **argv) {
     const char *screenshotPath = NULL;   // --screenshot FILE: render a few frames, save, exit
     int screenshotFrames = 90;
@@ -451,7 +463,7 @@ int main(int argc, char **argv) {
     renderer_set_window_icon();
     plat_window_set_dark(GetWindowHandle(), g_theme.dark);
     SetExitKey(KEY_NULL);
-    SetTargetFPS(60);
+    SetTargetFPS(active_fps());
 
     dragout_init(GetWindowHandle());
     core_init();
@@ -460,7 +472,9 @@ int main(int argc, char **argv) {
     double startTime = GetTime();
     int frame = 0;
     int lastCursor = -1;
-    bool wasBusy = true;
+    int wasFps = 60;
+    double lastInputTime = 0;
+    float lastMouseX = -1, lastMouseY = -1;
 
     while (!WindowShouldClose()) {
         // follow the monitor's scale (window dragged to another monitor, DPI setting changed)
@@ -501,9 +515,17 @@ int main(int argc, char **argv) {
         for (int i = 0; i < droppedCount; i++) free(dropped[i]);
         free(dropped);
 
-        // Lower the frame rate while idle and unfocused to save power.
-        bool busy = ui_is_busy() || IsWindowFocused() || g_fx.active;
-        if (busy != wasBusy) { SetTargetFPS(busy ? 60 : 15); wasBusy = busy; }
+        // Full frame rate (the monitor's, so 120/144 Hz screens don't judder against a
+        // 60 FPS cap) while focused, animating or receiving input - also when the wheel
+        // scrolls an unfocused window. Idle and unfocused: 15 FPS to save power.
+        bool input = in.wheelX != 0 || in.wheelY != 0 || in.mouseDown || in.mousePressed || in.charCount > 0 ||
+                     in.mouseX != lastMouseX || in.mouseY != lastMouseY;
+        lastMouseX = in.mouseX;
+        lastMouseY = in.mouseY;
+        if (input) lastInputTime = GetTime();
+        bool busy = ui_is_busy() || IsWindowFocused() || g_fx.active || GetTime() - lastInputTime < 1.0;
+        int fps = busy ? active_fps() : 15;
+        if (fps != wasFps) { SetTargetFPS(fps); wasFps = fps; }
 
         ui_after_frame();
 

@@ -20,6 +20,9 @@ Runs on **Linux** (X11) and **Windows**.
   - drag computer files onto the phone pane, or drop files and folders from the OS
     onto the window, to **upload** them.
   - Folders are copied recursively, and modification times are preserved.
+- Path bar with clickable breadcrumbs (Home › Downloads › example): click a
+  folder to jump to it, or click the empty part of the bar to type a path.
+- Smooth, frame-rate independent wheel scrolling.
 - Multi-select (Ctrl/Shift+click, Ctrl+A), new folder, rename, delete (with
   confirmation), Upload/Download buttons and a context menu.
 - Transfer queue with per-file progress, speed and cancel.
@@ -175,8 +178,8 @@ cmake --build build32 -j
 
 | Job | Runner | Output |
 | --- | --- | --- |
-| Linux x86_64 | Ubuntu 22.04, gcc | `ADBuddy-<ver>-linux-x86_64.tar.gz` |
-| Linux i386 | Ubuntu 22.04, gcc multilib | `ADBuddy-<ver>-linux-i386.tar.gz` |
+| Linux x86_64 | Ubuntu 22.04, gcc | `ADBuddy-<ver>-linux-x86_64` `.tar.gz` `.deb` `.rpm` `.pkg.tar.zst` `.AppImage` |
+| Linux i386 | Ubuntu 22.04, gcc multilib | `ADBuddy-<ver>-linux-i386` (same five formats) |
 | Windows x64 | Ubuntu, zig cross-compiler | `ADBuddy-<ver>-windows-x64.zip` |
 | Windows x86 | Ubuntu, zig cross-compiler | `ADBuddy-<ver>-windows-x86.zip` |
 | End-to-end tests | Ubuntu, headless build | screenshots artifact |
@@ -185,7 +188,16 @@ Each job builds with warnings as errors. The Linux jobs run the unit tests and
 check that the binary has the right architecture. The Windows jobs check the PE
 machine type, the GUI subsystem and the embedded version.
 
-**Only if every job succeeds** does the *Publish release* job upload the four
+The Linux packages are built by `packaging/package-linux.sh`, using
+[nfpm](https://nfpm.goreleaser.com) (`packaging/nfpm.yaml`) for .deb, .rpm and
+pacman, and [appimagetool](https://github.com/AppImage/appimagetool) for the
+AppImage. CI then tests each package: it installs the .deb on the runner, runs
+the AppImage, and on x86_64 installs the .rpm in a Fedora container and the
+pacman package in an Arch Linux container. Each install must run and report
+the right version. The packages declare their X11/OpenGL libraries as
+dependencies, and recommend adb (`adb` / `android-tools`) and GStreamer.
+
+**Only if every job succeeds** does the *Publish release* job upload all
 packages plus `SHA256SUMS.txt` to **Releases**:
 
 - **Push a tag `vX.Y.Z`** to get a release called *ADBuddy X.Y.Z*, with
@@ -198,6 +210,21 @@ packages plus `SHA256SUMS.txt` to **Releases**:
 - **Push to `main`** to update the *continuous* pre-release (version
   `X.Y.Z-dev.<run>`), which is replaced on every push.
 - Other branches and pull requests keep the packages as workflow artifacts only.
+
+## Installing on Linux
+
+Download a package from **Releases**:
+
+```sh
+sudo apt install ./ADBuddy-*-linux-x86_64.deb        # Debian, Ubuntu, Mint
+sudo dnf install ./ADBuddy-*-linux-x86_64.rpm        # Fedora (zypper on openSUSE)
+sudo pacman -U ADBuddy-*-linux-x86_64.pkg.tar.zst    # Arch, Manjaro, EndeavourOS
+chmod +x ADBuddy-*-linux-x86_64.AppImage && ./ADBuddy-*-linux-x86_64.AppImage
+```
+
+The packages put `adbuddy` in `/usr/bin` and add a menu entry and icon. The
+32-bit (`i386`) packages are built the same way. All builds need glibc 2.35 or
+later (Ubuntu 22.04, Debian 12, Fedora 36 or newer).
 
 ## Running
 
@@ -242,7 +269,9 @@ ctest --test-dir build-headless --output-on-failure
      with the header button, persisted across restarts, `ADBUDDY_THEME` override;
   7. viewer: open local photos, step through a folder (including an undecodable
      file and a video), close, and open a photo straight from the phone. These
-     checks read pixels from the screenshots.
+     checks read pixels from the screenshots;
+  8. breadcrumbs (computer and phone), typing a path in the empty bar area, and
+     wheel scrolling a long folder.
 
   Screenshots and logs go to `--out DIR` (CTest uses `build-headless/e2e/`).
 
@@ -302,6 +331,7 @@ assets/              Roboto (Apache-2.0), icon, .rc, .desktop
 cmake/               asset embedding, zig toolchain
 tools/               fake adb server, icon generator
 tests/               unit + end-to-end tests
+packaging/           Linux packages: nfpm.yaml (deb/rpm/pacman), package-linux.sh (+ AppImage)
 ```
 
 ## License

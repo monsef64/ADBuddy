@@ -1,0 +1,104 @@
+# nfpm configuration for the Linux packages (.deb, .rpm and Arch .pkg.tar.zst).
+# Used by packaging/package-linux.sh, which sets the environment variables below.
+#
+#   ADBUDDY_BIN       path of the built (stripped) adbuddy executable
+#   ADBUDDY_VERSION   e.g. 1.0.0 or 1.0.0-dev.42 (the part after "-" becomes a pre-release)
+#   NFPM_ARCH         amd64 | 386
+#   RPM_ARCH          x86_64 | i686
+#   RPM_LIB           "()(64bit)" on 64-bit, empty on 32-bit (RPM soname dependencies)
+
+name: adbuddy
+version: ${ADBUDDY_VERSION}
+version_schema: semver
+release: 1
+arch: ${NFPM_ARCH}
+platform: linux
+section: utils
+priority: optional
+maintainer: ADBuddy <https://github.com/monsef64/ADBuddy/issues>
+vendor: ADBuddy
+homepage: https://github.com/monsef64/ADBuddy
+description: |
+  Android phone file manager and APK installer.
+  ADBuddy browses the files of an Android phone over adb, copies files and folders
+  with drag and drop, installs APK and XAPK packages, and previews photos, videos
+  and music. Needs adb (Android SDK platform-tools).
+
+contents:
+  - src: ${ADBUDDY_BIN}
+    dst: /usr/bin/adbuddy
+    file_info:
+      mode: 0755
+  - src: assets/adbuddy.desktop
+    dst: /usr/share/applications/adbuddy.desktop
+    file_info:
+      mode: 0644
+  - src: assets/adbuddy.png
+    dst: /usr/share/icons/hicolor/256x256/apps/adbuddy.png
+    file_info:
+      mode: 0644
+  - src: assets/adbuddy-64.png
+    dst: /usr/share/icons/hicolor/64x64/apps/adbuddy.png
+    file_info:
+      mode: 0644
+  - src: README.md
+    dst: /usr/share/doc/adbuddy/README.md
+    file_info:
+      mode: 0644
+  - src: assets/LICENSE-Roboto.txt
+    dst: /usr/share/doc/adbuddy/LICENSE-Roboto.txt
+    file_info:
+      mode: 0644
+
+# The executable links libX11 directly; GLFW loads OpenGL and the X extensions at
+# run time, so they are listed explicitly. GStreamer (video playback) and adb are
+# optional: the app explains what is missing.
+overrides:
+  deb:
+    depends:
+      - libc6 (>= 2.35)
+      - libx11-6
+      - libxrandr2
+      - libxinerama1
+      - libxcursor1
+      - libxi6
+      - libxext6
+      - libgl1
+    recommends:
+      - adb
+      - gstreamer1.0-plugins-base
+      - gstreamer1.0-plugins-good
+    suggests:
+      - gstreamer1.0-libav
+  rpm:
+    depends:
+      - libX11.so.6${RPM_LIB}
+      - libXrandr.so.2${RPM_LIB}
+      - libXinerama.so.1${RPM_LIB}
+      - libXcursor.so.1${RPM_LIB}
+      - libXi.so.6${RPM_LIB}
+      - libXext.so.6${RPM_LIB}
+      - libGL.so.1${RPM_LIB}
+    recommends:
+      - android-tools
+      - (gstreamer1-plugins-good or gstreamer-plugins-good)
+  archlinux:
+    depends:
+      - glibc
+      - libx11
+      - libxrandr
+      - libxinerama
+      - libxcursor
+      - libxi
+      - libxext
+      - libglvnd
+    recommends:
+      - "android-tools: adb, to talk to the phone"
+      - "gst-plugins-good: video and audio playback"
+    suggests:
+      - "gst-libav: more video formats"
+
+rpm:
+  arch: ${RPM_ARCH}
+  group: Applications/System
+  summary: Android phone file manager and APK installer

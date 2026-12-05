@@ -625,6 +625,64 @@ static void Scrollbar(Clay_ElementId id) {
     }
 }
 
+// Smooth scrolling ------------------------------------------------------------
+// The wheel is not handed to Clay (which jumps a fixed step per notch). Each
+// scroll container instead eases towards a target offset; positions are written
+// in whole pixels so text and backgrounds move together without shimmering.
+// Anything else that moves a container (scrollbar drag, keyboard, a new folder)
+// is detected and simply becomes the new resting point.
+#define SMOOTH_MAX 8
+static struct SmoothScroll {
+    uint32_t id;
+    float    exact;      // animated position (fractional)
+    float    target;
+    float    written;    // last value stored in Clay's scroll position
+    bool     animating;
+} g_ss[SMOOTH_MAX];
+
+static struct SmoothScroll *smooth_get(uint32_t id) {
+    for (int i = 0; i < SMOOTH_MAX; i++) if (g_ss[i].id == id) return &g_ss[i];
+    for (int i = 0; i < SMOOTH_MAX; i++) if (g_ss[i].id == 0) { memset(&g_ss[i], 0, sizeof(g_ss[i])); g_ss[i].id = id; return &g_ss[i]; }
+    return NULL;
+}
+
+static bool smooth_scrolling(void) {
+    for (int i = 0; i < SMOOTH_MAX; i++) if (g_ss[i].id && g_ss[i].animating) return true;
+    return false;
+}
+
+static void smooth_scroll_update(const UiInput *in, bool acceptWheel) {
+    const Clay_ElementId ids[] = { CLAY_IDI("PaneList", 0), CLAY_IDI("PaneList", 1), CLAY_ID("TransferList"),
+                                   CLAY_ID("InstallList"), CLAY_ID("SettingsPage") };
+    // the innermost hovered container takes the wheel (the transfer list sits below the panes)
+    int wheelTarget = -1;
+    if (acceptWheel && in->wheelY != 0)
+        for (int i = 0; i < (int)ARRAY_COUNT(ids); i++) if (Clay_PointerOver(ids[i])) wheelTarget = i;
+    float k = 1.0f - expf(-fmaxf(in->dt, 0.001f) * 18.0f);    // ~95% of the way in 170 ms, frame-rate independent
+    for (int i = 0; i < (int)ARRAY_COUNT(ids); i++) {
+        Clay_ScrollContainerData sd = Clay_GetScrollContainerData(ids[i]);
+        if (!sd.found || !sd.scrollPosition) continue;
+        struct SmoothScroll *ss = smooth_get(ids[i].id);
+        if (!ss) continue;
+        float pos = sd.scrollPosition->y;
+        if (!ss->animating || fabsf(pos - ss->written) > 0.5f) {   // moved by something else: rest there
+            ss->exact = ss->target = ss->written = pos;
+            ss->animating = false;
+        }
+        if (i == wheelTarget) {
+            float maxScroll = fmaxf(0, sd.contentDimensions.height - sd.scrollContainerDimensions.height);
+            ss->target += in->wheelY * SF(60);
+            ss->target = fminf(0, fmaxf(-maxScroll, ss->target));
+            ss->animating = fabsf(ss->target - ss->exact) > 0.25f;
+        }
+        if (!ss->animating) continue;
+        ss->exact += (ss->target - ss->exact) * k;
+        if (fabsf(ss->target - ss->exact) < 0.5f) { ss->exact = ss->target; ss->animating = false; }
+        ss->written = roundf(ss->exact);
+        sd.scrollPosition->y = ss->written;
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Panes: data
 // ---------------------------------------------------------------------------
@@ -1823,30 +1881,56 @@ static void PlaceChip(const char *label, const char *path, int paneIdx) {
     }
 }
 
+// One breadcrumb segment; returns true when clicked.
+static bool Crumb(int paneIdx, int idx, const char *label, int len, bool current, bool clickable) {
+    bool clicked = false;
+    CLAY(CLAY_IDI("Crumb", (uint32_t)(paneIdx * 100 + idx)), {
+        .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(24)) }, .padding = { S(6), S(6), 0, 0 }, .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = (clickable && Clay_Hovered()) ? C_HOVER : C_TRANSPARENT,
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(5)),
+    }) {
+        if (clickable && Clay_Hovered()) {
+            U.cursor = MOUSE_CURSOR_POINTING_HAND;
+            if (U.in->mousePressed) clicked = true;
+        }
+        Clay_Color c = current ? C_TEXT : (clickable && Clay_Hovered() ? C_ACCENT : C_TEXT_DIM);
+        CLAY_TEXT(STRN(label, len), T(current ? FONT_MEDIUM : FONT_BODY, c));
+    }
+    return clicked;
+}
+
+// Path bar: clickable breadcrumbs (Home > Downloads > example); clicking the empty
+// part of the bar turns it into a text field for typing a path.
 static void PathBar(int paneIdx) {
     Pane *p = &U.panes[paneIdx];
     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(12), S(12), 0, S(8) } } }) {
         if (p->editingPath) {
             tf_render(&p->pathField, true, SF(30));
         } else {
-            CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(30)) }, .padding = { S(10), S(10), 0, 0 }, .childGap = S(6),
-                                       .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-                           .backgroundColor = Clay_Hovered() ? C_PANEL3 : C_PANEL2, .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
-                           .clip = { .horizontal = true } }) {
-                if (Clay_Hovered()) {
-                    U.cursor = MOUSE_CURSOR_IBEAM;
-                    if (U.in->mousePressed && (paneIdx == PANE_LOCAL || U.deviceReady)) {
-                        p->editingPath = true;
-                        tf_set_selected(&p->pathField, p->path);
-                        U.panes[1 - paneIdx].editingPath = false;
-                    }
-                }
+            bool usable = paneIdx == PANE_LOCAL || U.deviceReady;
+            Clay_ElementId barId = CLAY_IDI("PathBar", (uint32_t)paneIdx);
+            // keep the end of long paths (the current folder) in view
+            Clay_ScrollContainerData bd = Clay_GetScrollContainerData(barId);
+            float offX = 0;
+            if (bd.found && bd.contentDimensions.width > bd.scrollContainerDimensions.width)
+                offX = bd.scrollContainerDimensions.width - bd.contentDimensions.width;
+            char navTo[PLAT_PATH_MAX] = "";
+            bool crumbHot = false;
+            CLAY(barId, { .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(30)) }, .padding = { S(4), S(10), 0, 0 }, .childGap = S(1),
+                                      .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                          .backgroundColor = Clay_Hovered() ? C_PANEL3 : C_PANEL2, .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
+                          .clip = { .horizontal = true, .childOffset = { offX, 0 } } }) {
+                bool barHot = Clay_Hovered();
                 const char *shown = p->path;
 #if defined(_WIN32)
                 if (paneIdx == PANE_LOCAL && !shown[0]) shown = "This PC";
+                bool unc = paneIdx == PANE_LOCAL && shown[0] == '\\' && shown[1] == '\\';
+#else
+                bool unc = false;
 #endif
-                if (paneIdx == PANE_REMOTE && !U.deviceReady) shown = "";
-                // render path segments with separators
+                if (!usable) shown = "";
+                bool virtualRoot = shown != p->path;   // "This PC": not a real folder
+                int idx = 0;
                 const char *s = shown;
                 bool first = true;
                 while (*s) {
@@ -1854,14 +1938,43 @@ static void PathBar(int paneIdx) {
                     while (*e && *e != '/' && *e != '\\') e++;
                     if (e > s) {
                         if (!first) Icon(ICON_CHEVRON_RIGHT, C_TEXT_MUTE, SF(12));
-                        CLAY_TEXT(STRN(s, (int)(e - s)), T(FONT_BODY, *e ? C_TEXT_DIM : C_TEXT));
+                        bool current = *e == 0 || (e[1] == 0);   // last segment (ignores a trailing separator)
+                        // the target folder: everything up to the end of this segment
+                        char target[PLAT_PATH_MAX];
+                        size_t n = (size_t)(e - shown);
+                        if (n >= sizeof(target)) n = sizeof(target) - 1;
+                        memcpy(target, shown, n);
+                        target[n] = 0;
+                        if (n == 2 && target[1] == ':') str_copy(target + 2, sizeof(target) - 2, "\\");   // "C:" -> "C:\"
+                        bool clickable = usable && !virtualRoot && !(unc && idx == 0);   // "\\server" alone can't be listed
+                        if (Crumb(paneIdx, idx, s, (int)(e - s), current, clickable)) str_copy(navTo, sizeof(navTo), target);
+                        if (clickable && Clay_PointerOver(CLAY_IDI("Crumb", (uint32_t)(paneIdx * 100 + idx)))) crumbHot = true;
+                        idx++;
                         first = false;
-                    } else if (first && (*e == '/')) {
-                        CLAY_TEXT(CLAY_STRING("/"), T(FONT_BODY, C_TEXT_DIM));
+                    } else if (first && *e == '/') {
+                        // file system root
+                        if (Crumb(paneIdx, idx, "/", 1, e[1] == 0, usable)) str_copy(navTo, sizeof(navTo), "/");
+                        if (usable && Clay_PointerOver(CLAY_IDI("Crumb", (uint32_t)(paneIdx * 100 + idx)))) crumbHot = true;
+                        idx++;
                     }
                     s = *e ? e + 1 : e;
                 }
-                if (p->loading) { Spacer(); CLAY_TEXT(CLAY_STRING("Loading..."), T(FONT_SMALL, C_TEXT_MUTE)); }
+                Spacer();
+                if (p->loading) CLAY_TEXT(CLAY_STRING("Loading..."), T(FONT_SMALL, C_TEXT_MUTE));
+                // empty part of the bar: edit the path as text
+                if (barHot && !crumbHot) {
+                    U.cursor = MOUSE_CURSOR_IBEAM;
+                    if (U.in->mousePressed && usable) {
+                        p->editingPath = true;
+                        tf_set_selected(&p->pathField, p->path);
+                        U.panes[1 - paneIdx].editingPath = false;
+                    }
+                }
+            }
+            if (navTo[0]) {
+                U.activePane = paneIdx;
+                if (strcmp(navTo, p->path) != 0) pane_navigate(p, navTo);
+                else pane_refresh(p);
             }
         }
     }
@@ -2029,7 +2142,7 @@ static void FilePane(int paneIdx) {
     bool isDropTarget = U.drag.active && U.drag.pane != paneIdx && Clay_PointerOver(pane_id(paneIdx));
     Clay_ElementData paneData = Clay_GetElementData(pane_id(paneIdx));
     bool narrow = paneData.found && paneData.boundingBox.width < SF(540);
-    float rowH = SF(30);
+    float rowH = roundf(SF(30));   // whole pixels: rows never straddle pixel boundaries
 
     CLAY(pane_id(paneIdx), {
         .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } },
@@ -2822,7 +2935,7 @@ static void StatusBar(void) {
 static void ensure_cursor_visible(Pane *p, int paneIdx) {
     Clay_ScrollContainerData sd = Clay_GetScrollContainerData(pane_list_id(paneIdx));
     if (!sd.found || p->cursor < 0) return;
-    float rowH = SF(30), pad = SF(6);
+    float rowH = roundf(SF(30)), pad = SF(6);
     float top = pad + p->cursor * rowH, bottom = top + rowH;
     float view = sd.scrollContainerDimensions.height;
     float scroll = -sd.scrollPosition->y;
@@ -3190,8 +3303,8 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     // Clay input
     Clay_SetLayoutDimensions((Clay_Dimensions){ in->windowW, in->windowH });
     Clay_SetPointerState((Clay_Vector2){ in->mouseX, in->mouseY }, in->mouseDown);
-    if (V.open) Clay_UpdateScrollContainers(false, (Clay_Vector2){ 0, 0 }, in->dt);
-    else Clay_UpdateScrollContainers(false, (Clay_Vector2){ in->wheelX * SF(40), in->wheelY * SF(48) }, in->dt);
+    Clay_UpdateScrollContainers(false, (Clay_Vector2){ 0, 0 }, in->dt);   // wheel: see smooth_scroll_update
+    smooth_scroll_update(in, !V.open && U.modal == MODAL_NONE && !U.ctxOpen && !U.deviceMenuOpen);
 
     handle_keyboard();
     viewer_update();
@@ -3304,5 +3417,5 @@ bool ui_debug_find(const char *name, uint32_t index, float *x, float *y) {
 }
 
 bool ui_is_busy(void) {
-    return U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || viewer_animating() || U.themeReq;
+    return U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || viewer_animating() || U.themeReq || smooth_scrolling();
 }

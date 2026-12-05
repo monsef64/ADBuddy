@@ -393,6 +393,57 @@ def main():
         check(sum(closed) > 600, f"Escape closes the viewer (bg {closed})")
         green = pixel(os.path.join(out, "7-viewer-phone.png"), cx, cy)
         check(near(green, (30, 200, 60)), f"phone photo is copied and shown (centre {green})")
+
+        # 8 -------------------------------------------------------------------
+        print("[8] breadcrumbs, typing a path, smooth wheel scrolling")
+        os.makedirs(os.path.join(home, "AAA-crumb-test"))
+        with open(os.path.join(home, "AAA-crumb-test", "marker.txt"), "w") as f:
+            f.write("crumb")
+        # crumb 0 is "/", then one crumb per path component: "home" is the last one of $HOME
+        home_crumb = len([c for c in home.split("/") if c])
+        run_app(binary, home, """
+10 key l ctrl
++2 text $HOME/Downloads
++8 key enter
++20 moveto Crumb %d
++1 click
++20 shot $OUT/8-crumb-home.png
++1 moveto Row 0
++1 down
++3 move 300 400
++3 move 900 700
++3 up
++60 moveto Row 1000000
++1 click
++3 key l ctrl
++2 text /sdcard/DCIM/Camera
++8 key enter
++40 move 950 500
++1 wheel -4
++4 shot $OUT/8-scrolling.png
++40 wheel -6
++40 moveto Row 1000030
++1 click
++3 shot $OUT/8-scrolled.png
++1 moveto Crumb 102
++1 click
++30 shot $OUT/8-crumb-dcim.png
++1 move 600 133
++1 click
++3 text $HOME/Pictures
++8 key enter
++20 moveto Row 0
++1 down
++3 move 300 400
++3 move 900 520
++3 up
++80 shot $OUT/8-done.png
++1 quit
+""" % home_crumb, out, "8-breadcrumbs")
+        check(os.path.exists(os.path.join(sd, "AAA-crumb-test", "marker.txt")),
+              "clicking the 'home' crumb opened the home folder (its first folder was uploaded)")
+        check(os.path.exists(os.path.join(sd, "DCIM", "beach.jpg")),
+              "phone crumb 'DCIM' + typed path in the empty bar area: Pictures/beach.jpg uploaded to /sdcard/DCIM")
     finally:
         srv.terminate()
         srv_log.close()
