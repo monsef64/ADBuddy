@@ -23,6 +23,10 @@ concurrency:
 env:
   ZIGLANG_VERSION: '0.17.1'
 
+defaults:
+  run:
+    shell: bash   # -eo pipefail, so "cmd | tee log" still fails the step
+
 jobs:
   version:
     name: Version
@@ -31,7 +35,7 @@ jobs:
       version: ${{ steps.v.outputs.version }}
       build: ${{ steps.v.outputs.build }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: v
         name: Compute version
         run: |
@@ -66,7 +70,7 @@ jobs:
       VERSION: ${{ needs.version.outputs.version }}
       PKG: ADBuddy-${{ needs.version.outputs.version }}-linux-${{ matrix.arch }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install dependencies
         run: |
@@ -74,7 +78,7 @@ jobs:
           if [ -n "$s" ]; then sudo dpkg --add-architecture i386; fi
           sudo apt-get update -q
           extra=""
-          if [ -n "$s" ]; then extra="gcc-multilib"; fi
+          if [ -n "$s" ]; then extra="gcc-multilib g++-multilib"; fi
           sudo apt-get install -y --no-install-recommends $extra \
             libx11-dev$s libxrandr-dev$s libxinerama-dev$s libxcursor-dev$s \
             libxi-dev$s libxext-dev$s libgl-dev$s
@@ -86,12 +90,13 @@ jobs:
           -DADBUDDY_WARNINGS_AS_ERRORS=ON
           -DADBUDDY_VERSION_STRING="$VERSION"
           -DADBUDDY_BUILD_NUMBER=${{ needs.version.outputs.build }}
+          2>&1 | tee configure.log
 
       - name: Build
-        run: cmake --build build --parallel
+        run: cmake --build build --parallel 2>&1 | tee build.log
 
       - name: Test
-        run: ctest --test-dir build --output-on-failure
+        run: ctest --test-dir build --output-on-failure 2>&1 | tee test.log
 
       - name: Check binary
         run: |
@@ -113,7 +118,17 @@ jobs:
           tar -C dist -czf "$PKG.tar.gz" "$PKG"
           ls -l "$PKG.tar.gz"
 
-      - uses: actions/upload-artifact@v4
+      - name: Report failure
+        if: failure()
+        run: |
+          # Surface the end of each log as an annotation (visible on the run summary page).
+          for f in configure.log build.log test.log; do
+            [ -s "$f" ] || continue
+            msg=$(grep -v '^\s*$' "$f" | tail -n 40 | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=$f (last 40 lines)::$msg"
+          done
+
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PKG }}
           path: ${{ env.PKG }}.tar.gz
@@ -137,7 +152,7 @@ jobs:
       VERSION: ${{ needs.version.outputs.version }}
       PKG: ADBuddy-${{ needs.version.outputs.version }}-windows-${{ matrix.arch }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install zig
         run: python3 -m pip install --user "ziglang==$ZIGLANG_VERSION" pefile
@@ -150,9 +165,10 @@ jobs:
           -DADBUDDY_WARNINGS_AS_ERRORS=ON
           -DADBUDDY_VERSION_STRING="$VERSION"
           -DADBUDDY_BUILD_NUMBER=${{ needs.version.outputs.build }}
+          2>&1 | tee configure.log
 
       - name: Build
-        run: cmake --build build --parallel
+        run: cmake --build build --parallel 2>&1 | tee build.log
 
       - name: Check executable
         run: |
@@ -178,7 +194,17 @@ jobs:
           (cd dist && zip -9r "../$PKG.zip" "$PKG")
           ls -l "$PKG.zip"
 
-      - uses: actions/upload-artifact@v4
+      - name: Report failure
+        if: failure()
+        run: |
+          # Surface the end of each log as an annotation (visible on the run summary page).
+          for f in configure.log build.log test.log; do
+            [ -s "$f" ] || continue
+            msg=$(grep -v '^\s*$' "$f" | tail -n 40 | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=$f (last 40 lines)::$msg"
+          done
+
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PKG }}
           path: ${{ env.PKG }}.zip
@@ -188,18 +214,30 @@ jobs:
     name: End-to-end tests
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Configure (headless)
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DADBUDDY_HEADLESS=ON -DADBUDDY_WARNINGS_AS_ERRORS=ON
+        run: >
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DADBUDDY_HEADLESS=ON -DADBUDDY_WARNINGS_AS_ERRORS=ON
+          2>&1 | tee configure.log
 
       - name: Build
-        run: cmake --build build --parallel
+        run: cmake --build build --parallel 2>&1 | tee build.log
 
       - name: Unit + end-to-end tests
-        run: ctest --test-dir build --output-on-failure
+        run: ctest --test-dir build --output-on-failure 2>&1 | tee test.log
 
-      - uses: actions/upload-artifact@v4
+      - name: Report failure
+        if: failure()
+        run: |
+          # Surface the end of each log as an annotation (visible on the run summary page).
+          for f in configure.log build.log test.log; do
+            [ -s "$f" ] || continue
+            msg=$(grep -v '^\s*$' "$f" | tail -n 40 | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=$f (last 40 lines)::$msg"
+          done
+
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: e2e-screenshots
@@ -223,7 +261,7 @@ jobs:
       GH_REPO: ${{ github.repository }}
       VERSION: ${{ needs.version.outputs.version }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: ADBuddy-*
           path: dist
