@@ -83,7 +83,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends $extra \
             libx11-dev$s libxrandr-dev$s libxinerama-dev$s libxcursor-dev$s \
             libxi-dev$s libxext-dev$s libgl-dev$s \
-            desktop-file-utils rpm zstd
+            desktop-file-utils rpm zstd \
+            xvfb xauth libgl1-mesa-dri$s libglx-mesa0$s
 
       - name: Configure
         run: >
@@ -110,6 +111,22 @@ jobs:
             i386)   [[ "$info" == *"ELF 32-bit"*"Intel 80386"* ]] ;;
             x86_64) [[ "$info" == *"ELF 64-bit"*"x86-64"* ]] ;;
           esac
+
+      # The unit and e2e tests use the headless build, so run the real desktop
+      # build on an X server (Xvfb + Mesa software OpenGL) too: it must open its
+      # window, draw the UI in both themes and exit cleanly. An X protocol error
+      # (e.g. BadWindow) makes Xlib exit the process, so this step fails on one.
+      - name: Run on an X server
+        run: |
+          {
+          export ADBUDDY_CONFIG="$RUNNER_TEMP/smoke.ini" ADBUDDY_SCALE=1 LIBGL_ALWAYS_SOFTWARE=1
+          export ANDROID_ADB_SERVER_PORT=15999   # nothing listens there: "no device"
+          for t in light dark; do
+            xvfb-run -a -s "-screen 0 1600x1000x24" \
+              timeout 60 ./build/adbuddy --theme $t --size 1280x800 --frames 90 --screenshot "smoke-$t.png"
+            python3 tools/check_screenshot.py "smoke-$t.png" 1280 800 $t
+          done
+          } 2>&1 | tee smoke.log
 
       - name: Install packaging tools
         run: |
@@ -151,6 +168,11 @@ jobs:
           sudo apt-get remove -y adbuddy
           # the AppImage runs without installation (no FUSE on CI: extract and run)
           v=$("./out/$PKG.AppImage" --appimage-extract-and-run --version); [ "$v" = "ADBuddy $VERSION" ]
+          # ...and opens its window on an X server
+          ADBUDDY_CONFIG="$RUNNER_TEMP/smoke.ini" ADBUDDY_SCALE=1 LIBGL_ALWAYS_SOFTWARE=1 ANDROID_ADB_SERVER_PORT=15999 \
+            xvfb-run -a -s "-screen 0 1600x1000x24" timeout 60 \
+            "./out/$PKG.AppImage" --appimage-extract-and-run --size 1280x800 --frames 60 --screenshot smoke-appimage.png
+          python3 tools/check_screenshot.py smoke-appimage.png 1280 800 light
           if [ "${{ matrix.arch }}" = x86_64 ]; then
             # install the .rpm on Fedora and the pacman package on Arch Linux
             docker run --rm -v "$PWD/out:/out:ro" -e PKG -e VERSION fedora:latest bash -euxc '
@@ -168,7 +190,7 @@ jobs:
         if: failure()
         run: |
           # Surface the end of each log as an annotation (visible on the run summary page).
-          for f in configure.log build.log test.log package.log pkgtest.log; do
+          for f in configure.log build.log test.log smoke.log package.log pkgtest.log; do
             [ -s "$f" ] || continue
             msg=$(grep -v '^\s*$' "$f" | tail -n 40 | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')
             echo "::error title=$f (last 40 lines)::$msg"
@@ -184,6 +206,13 @@ jobs:
             out/${{ env.PKG }}.pkg.tar.zst
             out/${{ env.PKG }}.AppImage
           if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: x11-screenshots-${{ matrix.arch }}
+          path: smoke-*.png
+          if-no-files-found: ignore
 
   windows:
     name: Windows ${{ matrix.arch }}
