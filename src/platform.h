@@ -86,7 +86,16 @@ FILE *plat_fopen(const char *path, const char *mode);
 bool  plat_mkdir(const char *path);           // single level, true if exists
 bool  plat_mkdirs(const char *path);          // recursive
 bool  plat_remove_file(const char *path);
-bool  plat_remove_tree(const char *path);     // used for our own temp dirs only
+bool  plat_remove_tree(const char *path);     // permanent, recursive; symlinks are removed, not followed
+// Moves a file or folder to the Recycle Bin (Windows) or the Trash (freedesktop.org
+// spec: ~/.local/share/Trash, or .Trash-UID at the top of other drives). Never
+// deletes permanently: fails with a message when the location has no trash.
+bool  plat_trash(const char *path, char *err, size_t cap);
+#if defined(_WIN32)
+#define PLAT_TRASH_NAME "Recycle Bin"
+#else
+#define PLAT_TRASH_NAME "Trash"
+#endif
 bool  plat_set_mtime(const char *path, int64_t mtime);
 int64_t plat_ftell64(FILE *f);
 int   plat_fseek64(FILE *f, int64_t off, int whence);

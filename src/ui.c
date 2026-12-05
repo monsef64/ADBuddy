@@ -131,7 +131,7 @@ typedef enum InputPurpose {
     INPUT_ADB_PATH,
     INPUT_INSTALL_PATH,
 } InputPurpose;
-typedef enum ConfirmPurpose { CONFIRM_DELETE_REMOTE } ConfirmPurpose;
+typedef enum ConfirmPurpose { CONFIRM_DELETE_REMOTE, CONFIRM_TRASH_LOCAL, CONFIRM_DELETE_LOCAL } ConfirmPurpose;
 
 typedef struct DragState {
     bool   pressed;        // button went down on a row
@@ -983,6 +983,107 @@ static void act_delete_remote(void) {
     open_confirm_modal(CONFIRM_DELETE_REMOTE, "Delete from phone", msg, "Delete", paths, n);
 }
 
+// ---- Deleting computer files -----------------------------------------------
+// Del moves the selection to the Trash / Recycle Bin, Shift+Del deletes it
+// permanently. Both ask first and run on a worker thread (big folders take time).
+typedef struct LocalDeleteJob {
+    char     **paths;
+    int        count;
+    bool       permanent;
+    PlatMutex *mu;
+    bool       done;
+    int        ok, failed;
+    char       firstFail[256];
+    char       err[256];
+} LocalDeleteJob;
+static LocalDeleteJob *g_localDel;
+
+static void local_delete_worker(void *arg) {
+    LocalDeleteJob *j = (LocalDeleteJob *)arg;
+    int ok = 0, failed = 0;
+    char firstFail[256] = "", err[256] = "";
+    for (int i = 0; i < j->count; i++) {
+        char e[256] = "";
+        bool done;
+        if (j->permanent) {
+            done = plat_remove_tree(j->paths[i]) && !plat_exists(j->paths[i]);
+            if (!done) snprintf(e, sizeof(e), "it is in use or you lack permission");
+        } else {
+            done = plat_trash(j->paths[i], e, sizeof(e));
+        }
+        if (done) ok++;
+        else {
+            if (!failed) { str_copy(firstFail, sizeof(firstFail), path_basename(j->paths[i])); str_copy(err, sizeof(err), e); }
+            failed++;
+        }
+    }
+    plat_mutex_lock(j->mu);
+    j->ok = ok;
+    j->failed = failed;
+    str_copy(j->firstFail, sizeof(j->firstFail), firstFail);
+    str_copy(j->err, sizeof(j->err), err);
+    j->done = true;
+    plat_mutex_unlock(j->mu);
+}
+
+static void local_delete_start(char **paths, int count, bool permanent) {
+    LocalDeleteJob *j = (LocalDeleteJob *)calloc(1, sizeof(LocalDeleteJob));
+    if (!j) return;
+    j->paths = paths;
+    j->count = count;
+    j->permanent = permanent;
+    j->mu = plat_mutex_create();
+    g_localDel = j;
+    set_status(false, permanent ? "Deleting %d item%s..." : "Moving %d item%s to the " PLAT_TRASH_NAME "...", count, count == 1 ? "" : "s");
+    if (!plat_thread_start(local_delete_worker, j)) local_delete_worker(j);
+}
+
+// Once per frame: reports a finished job and refreshes the computer pane.
+static void local_delete_poll(void) {
+    LocalDeleteJob *j = g_localDel;
+    if (!j) return;
+    plat_mutex_lock(j->mu);
+    bool done = j->done;
+    plat_mutex_unlock(j->mu);
+    if (!done) return;
+    char more[48] = "";
+    if (j->failed > 1) snprintf(more, sizeof(more), " and %d more", j->failed - 1);
+    if (j->failed == 0) {
+        if (j->permanent) set_status(false, "Deleted %d item%s", j->ok, j->ok == 1 ? "" : "s");
+        else set_status(false, "Moved %d item%s to the " PLAT_TRASH_NAME, j->ok, j->ok == 1 ? "" : "s");
+    } else if (j->permanent) {
+        set_status(true, "Could not delete \"%s\"%s: %s", j->firstFail,
+                   more, j->err);
+    } else {
+        set_status(true, "Could not move \"%s\"%s to the " PLAT_TRASH_NAME ": %s. Shift+Delete deletes permanently.", j->firstFail,
+                   more, j->err);
+    }
+    pane_refresh(P_local());
+    free_path_list(j->paths, j->count);
+    plat_mutex_destroy(j->mu);
+    free(j);
+    g_localDel = NULL;
+}
+
+static void act_delete_local(bool permanent) {
+    Pane *p = P_local();
+    if (g_localDel) { set_status(true, "Still deleting the previous items..."); return; }
+    if (plat_is_root_path(p->path)) { set_status(true, "Drives cannot be deleted."); return; }
+    int n = 0;
+    char **paths = pane_selected_paths(p, &n);
+    if (n == 0) { free_path_list(paths, n); set_status(true, "Select files to delete."); return; }
+    char msg[1024];
+    if (permanent) {
+        if (n == 1) snprintf(msg, sizeof(msg), "Permanently delete \"%s\" from this computer? It does not go to the " PLAT_TRASH_NAME " and cannot be undone.", path_basename(paths[0]));
+        else snprintf(msg, sizeof(msg), "Permanently delete %d items from this computer? They do not go to the " PLAT_TRASH_NAME " and this cannot be undone.", n);
+        open_confirm_modal(CONFIRM_DELETE_LOCAL, "Delete permanently", msg, "Delete", paths, n);
+    } else {
+        if (n == 1) snprintf(msg, sizeof(msg), "Move \"%s\" to the " PLAT_TRASH_NAME "? You can restore it from there.", path_basename(paths[0]));
+        else snprintf(msg, sizeof(msg), "Move %d items to the " PLAT_TRASH_NAME "? You can restore them from there.", n);
+        open_confirm_modal(CONFIRM_TRASH_LOCAL, "Move to " PLAT_TRASH_NAME, msg, "Move to " PLAT_TRASH_NAME, paths, n);
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Built-in media viewer (photos, GIFs, videos, audio)
 //
@@ -1603,6 +1704,11 @@ static void submit_modal(void) {
         if (U.confirmPurpose == CONFIRM_DELETE_REMOTE && require_device()) {
             core_request_delete(U.serial, (const char *const *)U.confirmPaths, U.confirmCount);
             set_status(false, "Deleting %d item%s...", U.confirmCount, U.confirmCount == 1 ? "" : "s");
+        } else if ((U.confirmPurpose == CONFIRM_TRASH_LOCAL || U.confirmPurpose == CONFIRM_DELETE_LOCAL) && !g_localDel) {
+            // the job takes over the path list
+            local_delete_start(U.confirmPaths, U.confirmCount, U.confirmPurpose == CONFIRM_DELETE_LOCAL);
+            U.confirmPaths = NULL;
+            U.confirmCount = 0;
         }
         close_modal();
         return;
@@ -2031,7 +2137,7 @@ static void MirrorPanel(bool fill) {
                     .padding = { 0, 0, 0, S(8) }, .childGap = S(4) },
         .backgroundColor = fill ? C_BG : C_PANEL,
         .cornerRadius = CLAY_CORNER_RADIUS(fill ? 0 : SF(14)),
-        .border = { .color = (M.focus && !fill) ? C_ACCENT : C_BORDER, .width = CLAY_BORDER_OUTSIDE((uint16_t)(fill ? 0 : 1)) },
+        .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE((uint16_t)(fill ? 0 : 1)) },
     }) {
         // header
         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(14), S(8), S(8), S(2) }, .childGap = S(2),
@@ -2089,7 +2195,8 @@ static void MirrorPanel(bool fill) {
                 CLAY(CLAY_ID("MirrorScreen"), {
                     .layout = { .sizing = { CLAY_SIZING_FIXED(floorf((float)M.tex.width * k)), CLAY_SIZING_FIXED(floorf((float)M.tex.height * k)) } },
                     .backgroundColor = RGB(0, 0, 0),
-                    .border = { .color = M.focus ? C_ACCENT : C_BORDER, .width = CLAY_BORDER_OUTSIDE((uint16_t)(M.focus ? 2 : 1)) },
+                    // neutral edge only (keyboard focus is shown by the hint line below)
+                    .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
                 }) {
                     if (Clay_Hovered() && running && !mirror_blocked()) U.cursor = MOUSE_CURSOR_POINTING_HAND;
                     CLAY(CLAY_ID("MirrorPicture"), { .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } }, .custom = { .customData = im } }) {}
@@ -2743,6 +2850,10 @@ static void FilePane(int paneIdx) {
             if (remote) {
                 if (IconButton(ICON_PENCIL, "Rename (F2)", en && selCount == 1, false)) act_rename_remote();
                 if (IconButton(ICON_TRASH, "Delete (Del)", en && selCount > 0, false)) act_delete_remote();
+            } else {
+                if (IconButton(ICON_TRASH, "Move to the " PLAT_TRASH_NAME " (Del)  -  Shift+Del deletes permanently",
+                               selCount > 0 && !g_localDel && !plat_is_root_path(p->path), false))
+                    act_delete_local(U.in->shift);
             }
             g_toolPane = -1;
             CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(8)), CLAY_SIZING_FIXED(1) } } }) {}
@@ -3414,6 +3525,11 @@ static void ContextMenu(void) {
             MenuSeparator();
             if (MenuItem(ICON_TRASH, selCount == 1 ? "Delete" : "Delete selected", "Del", en, true)) { act_delete_remote(); close = true; }
         }
+        if (!remote && selCount > 0 && !plat_is_root_path(p->path)) {
+            MenuSeparator();
+            if (MenuItem(ICON_TRASH, "Move to " PLAT_TRASH_NAME, "Del", !g_localDel, false)) { act_delete_local(false); close = true; }
+            if (MenuItem(ICON_TRASH, "Delete permanently", "Shift+Del", !g_localDel, true)) { act_delete_local(true); close = true; }
+        }
         if (close) U.ctxOpen = false;
     }
 }
@@ -3618,6 +3734,7 @@ static void handle_keyboard(void) {
     }
     if (in->kBackspace || (in->alt && in->kUp)) { act_up(pi); return; }
     if (in->kDelete && pi == PANE_REMOTE) { act_delete_remote(); return; }
+    if (in->kDelete && pi == PANE_LOCAL) { act_delete_local(in->shift); return; }
     if (in->kF2 && pi == PANE_REMOTE) { act_rename_remote(); return; }
     if (in->kEnter && p->cursor >= 0 && p->cursor < p->visCount) {
         if (pane_selected_count(p, NULL) > 1 && !p->items[p->vis[p->cursor]].isDir) act_copy_to_other(pi);
@@ -3881,6 +3998,8 @@ void ui_set_dpi_scale(float dpi) {
 float ui_dpi_scale(void) { return U.dpi; }
 
 void ui_shutdown(void) {
+    // let a running delete finish rather than stop halfway through a folder
+    while (g_localDel) { local_delete_poll(); if (g_localDel) plat_sleep_ms(20); }
     viewer_close_now();
     mirror_ui_stop();
     mirror_ui_close_child();
@@ -3929,6 +4048,7 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     handle_keyboard();
     viewer_update();
     mirror_ui_update();
+    local_delete_poll();
     if (V.open && U.modal == MODAL_NONE) viewer_mouse(in);
     mirror_ui_mouse(in);
     handle_dropped_files();
@@ -4067,5 +4187,5 @@ bool ui_should_quit(int *exitCode) {
 }
 
 bool ui_is_busy(void) {
-    return M.m != NULL || U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || viewer_animating() || U.themeReq || smooth_scrolling();
+    return M.m != NULL || g_localDel != NULL || U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || viewer_animating() || U.themeReq || smooth_scrolling();
 }

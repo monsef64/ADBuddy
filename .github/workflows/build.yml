@@ -3,7 +3,8 @@ name: Build
 # Builds Windows (x64, x86) and Linux (x86_64, i386) and runs the unit and end-to-end tests.
 # If every job succeeds, the binaries are published on the Releases page:
 #   * pushing a tag vX.Y.Z           -> release "ADBuddy X.Y.Z"
-#   * pushing to main                -> pre-release "continuous" (replaced on every push)
+#   * pushing to main (every merge)  -> its own release "ADBuddy X.Y.Z-dev.N" (tag vX.Y.Z-dev.N),
+#                                       marked as the latest; older ones are kept
 # Other branches and pull requests only keep the binaries as workflow artifacts.
 
 on:
@@ -398,11 +399,17 @@ jobs:
               --title "ADBuddy $VERSION" --notes-file notes.md --generate-notes
           fi
 
-      - name: Publish continuous build
+      # One release per merge, never replaced. The tag is created by this token, which
+      # does not trigger another workflow run. Re-running the workflow re-uploads.
+      - name: Publish release for this merge
         if: github.ref == 'refs/heads/main'
         run: |
+          tag="v$VERSION"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/* --clobber
+          else
+            gh release create "$tag" dist/* --target "$GITHUB_SHA" --latest \
+              --title "ADBuddy $VERSION" --notes-file notes.md --generate-notes
+          fi
+          # the old rolling "continuous" pre-release is no longer used
           gh release delete continuous --yes --cleanup-tag 2>/dev/null || true
-          # give the API a moment to forget the old tag
-          sleep 5
-          gh release create continuous dist/* --target "$GITHUB_SHA" --prerelease \
-            --title "Development build $VERSION" --notes-file notes.md

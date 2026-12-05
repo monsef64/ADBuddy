@@ -28,6 +28,11 @@ Runs on **Linux** (X11) and **Windows**.
 - Smooth, frame-rate independent wheel scrolling.
 - Multi-select (Ctrl/Shift+click, Ctrl+A), new folder, rename, delete (with
   confirmation), Upload/Download buttons and a context menu.
+- Delete computer files too: **Del** moves them to the **Recycle Bin** (Windows)
+  or the **Trash** (Linux, restorable from your file manager); **Shift+Del**
+  deletes permanently. Both ask first. Drives without a Recycle Bin/Trash (USB
+  sticks on Windows, network shares) are never emptied silently: ADBuddy
+  reports it, and Shift+Del is then the way to delete.
 - Transfer queue with per-file progress, speed and cancel.
 
 **Phone screen (mirroring and control)**
@@ -109,7 +114,7 @@ Runs on **Linux** (X11) and **Windows**.
 | Ctrl+A | Select all |
 | Ctrl+L | Edit the path |
 | F2 | Rename |
-| Del | Delete |
+| Del / Shift+Del | Delete (computer: to the Trash / Recycle Bin, or permanently) |
 | F5 | Refresh |
 | Ctrl+H | Show hidden files |
 | Ctrl + / Ctrl − / Ctrl 0 | Zoom in / out / reset |
@@ -239,8 +244,9 @@ packages plus `SHA256SUMS.txt` to **Releases**:
   ```sh
   git tag v1.0.0 && git push origin v1.0.0
   ```
-- **Push to `main`** to update the *continuous* pre-release (version
-  `X.Y.Z-dev.<run>`), which is replaced on every push.
+- **Every merge / push to `main`** publishes its own release, *ADBuddy
+  X.Y.Z-dev.&lt;run&gt;* (tag `vX.Y.Z-dev.<run>`), marked as the latest release, with
+  the merged pull requests in its notes. Older releases are kept.
 - Other branches and pull requests keep the packages as workflow artifacts only.
 
 ## Installing on Linux
@@ -318,7 +324,9 @@ ctest --test-dir build-headless --output-on-failure
   10. separate phone window: started from the setting, fills its window, and
      *attach* exits with code 3;
   11. drive picker with a test mount table (`ADBUDDY_MOUNTS`): open a drive and
-     upload from it.
+     upload from it;
+  12. deleting computer files: Del moves a file and a folder to the Trash (with
+     the `.trashinfo` restore data), Shift+Del deletes permanently.
 - **`h264dec`, `h264dec_landscape`** (`tests/test_h264dec.c`) decode the H.264
   fixtures in `tests/fixtures/` (made by `tools/make_mirror_fixture.py`) and check
   the colours and the bar position. They are skipped (code 77) when no decoder is

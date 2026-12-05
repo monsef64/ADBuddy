@@ -598,6 +598,46 @@ def main():
         check(os.path.exists(os.path.join(sd, "AAA-from-drive", "on-drive.txt")) or
               any(os.path.exists(os.path.join(root, "AAA-from-drive", "on-drive.txt")) for root, _, _ in os.walk(sd)),
               "picking the drive opened it (its folder was uploaded)")
+
+        # 12 ------------------------------------------------------------------
+        print("[12] delete computer files: Del -> Trash, Shift+Del -> permanent")
+        dm = os.path.join(home, "DeleteMe")
+        os.makedirs(os.path.join(dm, "Folder"))
+        for n in ("keep.txt", "perm-me.txt", "trash-me.txt", os.path.join("Folder", "inside.txt")):
+            with open(os.path.join(dm, n), "w") as f:
+                f.write(n)
+        # rows: folders first, then by name -> Folder, keep.txt, perm-me.txt, trash-me.txt
+        run_app(binary, home, """
+10 key l ctrl
++2 text $HOME/DeleteMe
++8 key enter
++20 moveto Row 3
++1 click
++3 key delete
++3 shot $OUT/12-confirm-trash.png
++1 key enter
++40 moveto Row 0
++1 click
++3 key delete
++3 key enter
++40 moveto Row 1
++1 click
++3 key delete shift
++3 shot $OUT/12-confirm-permanent.png
++1 key enter
++40 shot $OUT/12-done.png
++1 quit
+""", out, "12-delete-local")
+        trash = os.path.join(home, ".local", "share", "Trash")
+        check(not os.path.exists(os.path.join(dm, "trash-me.txt")) and os.path.isfile(os.path.join(trash, "files", "trash-me.txt")),
+              "Del moved the file to the Trash")
+        info = os.path.join(trash, "info", "trash-me.txt.trashinfo")
+        check(os.path.isfile(info) and ("Path=" + os.path.join(dm, "trash-me.txt").replace(" ", "%20")) in open(info).read(),
+              "the Trash remembers where the file came from (restorable)")
+        check(os.path.isfile(os.path.join(trash, "files", "Folder", "inside.txt")), "a folder goes to the Trash with its contents")
+        check(not os.path.exists(os.path.join(dm, "perm-me.txt")) and not os.path.exists(os.path.join(trash, "files", "perm-me.txt")),
+              "Shift+Del deleted permanently (not in the Trash)")
+        check(os.path.isfile(os.path.join(dm, "keep.txt")), "unselected files are untouched")
     finally:
         srv.terminate()
         srv_log.close()
