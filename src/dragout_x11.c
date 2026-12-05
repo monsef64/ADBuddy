@@ -37,19 +37,6 @@ typedef struct Atoms {
 
 void dragout_init(void *nativeWindowHandle) { (void)nativeWindowHandle; }
 
-// Mutter/GNOME (and other GTK-aware window managers) pick the dark or light
-// title bar style from this property.
-void plat_window_set_dark(void *nativeWindow, bool dark) {
-    if (!nativeWindow) return;
-    Display *d = XOpenDisplay(NULL);
-    if (!d) return;
-    const char *v = dark ? "dark" : "light";
-    XChangeProperty(d, (Window)(uintptr_t)nativeWindow, XInternAtom(d, "_GTK_THEME_VARIANT", False),
-                    XInternAtom(d, "UTF8_STRING", False), 8, PropModeReplace, (const unsigned char *)v, (int)strlen(v));
-    XFlush(d);
-    XCloseDisplay(d);
-}
-
 static void sleep_ms(int ms) {
     struct timespec ts = { 0, (long)ms * 1000000L };
     nanosleep(&ts, NULL);
@@ -69,6 +56,29 @@ static bool get_atom_prop(Display *d, Window w, Atom prop, Atom type, unsigned l
 
 static int g_xerror;
 static int ignore_x_errors(Display *d, XErrorEvent *e) { (void)d; (void)e; g_xerror = 1; return 0; }
+
+// Mutter/GNOME (and other GTK-aware window managers) pick the dark or light
+// title bar style from this property.
+//
+// nativeWindow is raylib's GetWindowHandle(). With GLFW on X11 that is NOT the
+// X Window itself but a pointer to a variable holding it (&windowHandleX11), so
+// it must be dereferenced. Passing the pointer value as a Window made the X
+// server answer BadWindow, and Xlib's default error handler exits the process.
+// A cosmetic hint must never be able to do that, so errors are also swallowed.
+void plat_window_set_dark(void *nativeWindow, bool dark) {
+    if (!nativeWindow) return;
+    Window w = *(const Window *)nativeWindow;
+    if (w == None) return;
+    Display *d = XOpenDisplay(NULL);
+    if (!d) return;
+    int (*oldHandler)(Display *, XErrorEvent *) = XSetErrorHandler(ignore_x_errors);
+    const char *v = dark ? "dark" : "light";
+    XChangeProperty(d, w, XInternAtom(d, "_GTK_THEME_VARIANT", False),
+                    XInternAtom(d, "UTF8_STRING", False), 8, PropModeReplace, (const unsigned char *)v, (int)strlen(v));
+    XSync(d, False);   // errors (if any) are delivered before the handler is restored
+    XSetErrorHandler(oldHandler);
+    XCloseDisplay(d);
+}
 
 // Returns the XdndAware window under (x,y) (or None). *proxy receives the window
 // messages must be sent to, *version the protocol version. *self is set when the
