@@ -1,0 +1,40 @@
+ADBuddy decodes the phone screen (screen mirroring) with FFmpeg.
+
+The file adbuddy-h264.dll (Windows) / libadbuddy-h264.so (Linux) that comes
+with ADBuddy is FFmpeg's libavcodec and libavutil, version 8.1.4, built with
+only the H.264 video decoder enabled.
+
+FFmpeg (https://ffmpeg.org)
+Copyright (c) the FFmpeg developers
+
+This library is free software; you can redistribute it and/or modify it under
+the terms of the GNU Lesser General Public License as published by the Free
+Software Foundation; either version 2.1 of the License, or (at your option) any
+later version. The full license text is in LICENSE-LGPL-2.1.txt.
+
+This library is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+
+Source code
+  FFmpeg 8.1.4: https://github.com/FFmpeg/FFmpeg/tree/n8.1.4
+                (commit b591b1fc0f69af869a2462963b96ef8aeeb456b6)
+                also at https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz
+  Build script: tools/build_h264_decoder.sh in https://github.com/monsef64/ADBuddy
+                (FFmpeg itself is not modified)
+
+Configuration
+  --disable-everything --disable-autodetect --disable-programs --disable-doc
+  --disable-avdevice --disable-avformat --disable-avfilter --disable-swscale
+  --disable-swresample --disable-network --disable-debug --disable-shared
+  --enable-static --enable-decoder=h264
+  (+ --enable-pic --enable-pthreads on Linux, --enable-w32threads on Windows)
+  libavcodec and libavutil are then linked into the one shared library.
+
+Using your own build
+  ADBuddy loads the library at runtime and uses only FFmpeg's public API, so it
+  can be replaced: put your own build (any FFmpeg 4 or newer with an H.264
+  decoder, as a single library that exports the libavcodec and libavutil
+  functions) in its place, or point the environment variable ADBUDDY_LIBAVCODEC
+  at a libavcodec library. On Linux ADBuddy also uses the system's libavcodec
+  when the bundled file is missing.

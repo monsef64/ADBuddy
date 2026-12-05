@@ -2870,11 +2870,8 @@ static void SettingsPage(void) {
                     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
                         if (!srv) CLAY_TEXT(FMT("Screen mirroring is unavailable: %s", why), TW(FONT_SMALL, C_WARN));
                         else if (dec) CLAY_TEXT(FMT("Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer).", h264dec_backend(), mirror_server_version()), TW(FONT_SMALL, C_TEXT_DIM));
-#if defined(_WIN32)
-                        else CLAY_TEXT(FMT("No H.264 decoder (%s): the screen is updated from screenshots a few times per second.", dwhy), TW(FONT_SMALL, C_WARN));
-#else
-                        else CLAY_TEXT(FMT("No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Install FFmpeg for smooth video.", dwhy), TW(FONT_SMALL, C_WARN));
-#endif
+                        else CLAY_TEXT(FMT("No H.264 decoder (%s): the screen is updated from screenshots a few times per second. "
+                                           "Reinstall ADBuddy (the decoder comes with it) for smooth video.", dwhy), TW(FONT_SMALL, C_WARN));
                     }
                 }
             }

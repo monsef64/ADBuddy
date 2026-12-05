@@ -148,6 +148,8 @@ set(ADBUDDY_SOURCES
     src/settings.c
     src/mirror.c
     src/yuv.c
+    src/h264dec.c
+    src/h264dec_av.c
     src/clay_impl.c)
 
 # Version: CI passes e.g. -DADBUDDY_VERSION_STRING=1.2.0 (from a v1.2.0 tag) or
@@ -170,12 +172,33 @@ if(WIN32)
     configure_file(assets/adbuddy.rc.in ${ADBUDDY_GEN_DIR}/adbuddy.rc @ONLY)
     list(APPEND ADBUDDY_SOURCES ${ADBUDDY_GEN_DIR}/adbuddy.rc)
 else()
-    list(APPEND ADBUDDY_SOURCES src/platform_posix.c src/dragout_x11.c src/h264dec_av.c)
+    list(APPEND ADBUDDY_SOURCES src/platform_posix.c src/dragout_x11.c)
 endif()
 
 add_executable(adbuddy ${ADBUDDY_SOURCES})
 add_dependencies(adbuddy adbuddy_assets)
 set_target_properties(adbuddy PROPERTIES OUTPUT_NAME "adbuddy")
+
+# The H.264 decoder for screen mirroring: an H.264-only libavcodec built by
+# tools/build_h264_decoder.sh (adbuddy-h264.dll / libadbuddy-h264.so). It is
+# copied next to the executable, where ADBuddy looks for it at runtime. Without
+# it, mirroring uses Media Foundation (Windows) or an installed FFmpeg (Linux).
+set(ADBUDDY_H264_DECODER_LIB "" CACHE FILEPATH "Prebuilt H.264 decoder library to ship next to the executable")
+if(ADBUDDY_H264_DECODER_LIB)
+    if(NOT EXISTS "${ADBUDDY_H264_DECODER_LIB}")
+        message(FATAL_ERROR "ADBUDDY_H264_DECODER_LIB does not exist: ${ADBUDDY_H264_DECODER_LIB}")
+    endif()
+    get_filename_component(ADBUDDY_H264_DECODER_NAME "${ADBUDDY_H264_DECODER_LIB}" NAME)
+    add_custom_command(TARGET adbuddy POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${ADBUDDY_H264_DECODER_LIB}" "$<TARGET_FILE_DIR:adbuddy>/${ADBUDDY_H264_DECODER_NAME}"
+        VERBATIM)
+    if(WIN32)
+        install(FILES "${ADBUDDY_H264_DECODER_LIB}" DESTINATION bin)
+    else()
+        install(FILES "${ADBUDDY_H264_DECODER_LIB}" DESTINATION lib/adbuddy)
+    endif()
+    message(STATUS "H.264 decoder: ${ADBUDDY_H264_DECODER_LIB}")
+endif()
 target_include_directories(adbuddy PRIVATE src vendor/clay ${ADBUDDY_GEN_DIR})
 target_link_libraries(adbuddy PRIVATE raylib adbuddy_miniz)
 target_compile_definitions(adbuddy PRIVATE ADBUDDY_VERSION="${ADBUDDY_VERSION_STRING}")
@@ -254,10 +277,10 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
 
     # H.264 decoding through the OS decoder (skipped when none is installed)
     if(WIN32)
-        add_executable(test_h264dec tests/test_h264dec.c src/h264dec_mf.c src/yuv.c)
+        add_executable(test_h264dec tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/yuv.c)
         target_link_libraries(test_h264dec PRIVATE ole32 uuid)
     else()
-        add_executable(test_h264dec tests/test_h264dec.c src/h264dec_av.c src/yuv.c)
+        add_executable(test_h264dec tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/yuv.c)
         target_link_libraries(test_h264dec PRIVATE ${CMAKE_DL_LIBS})
     endif()
     target_include_directories(test_h264dec PRIVATE src)
@@ -267,10 +290,10 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
 
     # Screen mirroring sessions against the fake adb server (tools/fake_adb_server.py)
     if(WIN32)
-        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec_mf.c ${ADBUDDY_TEST_PLATFORM})
+        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c ${ADBUDDY_TEST_PLATFORM})
         target_link_libraries(test_mirror PRIVATE raylib ws2_32 shell32 ole32 uuid advapi32)
     else()
-        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec_av.c ${ADBUDDY_TEST_PLATFORM})
+        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c ${ADBUDDY_TEST_PLATFORM})
         target_link_libraries(test_mirror PRIVATE raylib Threads::Threads m ${CMAKE_DL_LIBS})
     endif()
     target_include_directories(test_mirror PRIVATE src)

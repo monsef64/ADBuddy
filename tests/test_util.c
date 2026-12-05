@@ -8,6 +8,7 @@
 #include "theme.h"
 #include "core.h"
 #include "platform.h"
+#include "yuv.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -185,6 +186,54 @@ static void test_settings(void) {
     remove(path);
 }
 
+// The vectorised converter against a straightforward floating-point reference.
+static int yuv_ref(double v) { v = v < 0 ? 0 : v > 255 ? 255 : v; return (int)(v + 0.5); }
+
+static void test_yuv(void) {
+    static const int sizes[][2] = { { 2, 2 }, { 7, 5 }, { 33, 17 }, { 2051, 3 }, { 4100, 2 } };
+    unsigned seed = 12345;
+    for (int si = 0; si < 5; si++) {
+        int w = sizes[si][0], h = sizes[si][1], cw = (w + 1) / 2, ch = (h + 1) / 2;
+        int ys = w + 3, cs = cw + 5, uvs = cw * 2 + 6;
+        uint8_t *Y = malloc((size_t)ys * h), *U = malloc((size_t)cs * ch), *V = malloc((size_t)cs * ch), *UV = malloc((size_t)uvs * ch);
+        uint8_t *a = malloc((size_t)w * h * 4 + 8), *b = malloc((size_t)w * h * 4 + 8);
+        for (int i = 0; i < ys * h; i++) { seed = seed * 1103515245u + 12345u; Y[i] = (uint8_t)(seed >> 16); }
+        for (int i = 0; i < cs * ch; i++) {
+            seed = seed * 1103515245u + 12345u; U[i] = (uint8_t)(seed >> 16);
+            seed = seed * 1103515245u + 12345u; V[i] = (uint8_t)(seed >> 16);
+        }
+        for (int r = 0; r < ch; r++)
+            for (int k = 0; k < cw; k++) { UV[r * uvs + 2 * k] = U[r * cs + k]; UV[r * uvs + 2 * k + 1] = V[r * cs + k]; }
+        for (int mi = 0; mi < 2; mi++) {
+            for (int full = 0; full < 2; full++) {
+                YuvMatrix m = mi ? YUV_BT709 : YUV_BT601;
+                a[(size_t)w * h * 4] = 0x5a;   // guard byte: nothing is written past the picture
+                yuv_i420_to_rgba(Y, ys, U, cs, V, cs, w, h, a, w * 4, m, full);
+                yuv_nv12_to_rgba(Y, ys, UV, uvs, w, h, b, w * 4, m, full);
+                CHECK(a[(size_t)w * h * 4] == 0x5a);
+                CHECK(memcmp(a, b, (size_t)w * h * 4) == 0);   // I420 and NV12 agree
+                double kr = mi ? 0.2126 : 0.299, kb = mi ? 0.0722 : 0.114, kg = 1 - kr - kb;
+                double yS = full ? 1 : 255.0 / 219, cS = full ? 1 : 255.0 / 224, yo = full ? 0 : 16;
+                int worst = 0, alphaOk = 1;
+                for (int yy = 0; yy < h; yy++) {
+                    for (int x = 0; x < w; x++) {
+                        double L = (Y[yy * ys + x] - yo) * yS, Cb = (U[(yy / 2) * cs + x / 2] - 128) * cS, Cr = (V[(yy / 2) * cs + x / 2] - 128) * cS;
+                        int want[3] = { yuv_ref(L + 2 * (1 - kr) * Cr), yuv_ref(L - 2 * (1 - kb) * kb / kg * Cb - 2 * (1 - kr) * kr / kg * Cr),
+                                        yuv_ref(L + 2 * (1 - kb) * Cb) };
+                        const uint8_t *px = a + ((size_t)yy * w + x) * 4;
+                        for (int c = 0; c < 3; c++) { int d = abs(px[c] - want[c]); if (d > worst) worst = d; }
+                        if (px[3] != 255) alphaOk = 0;
+                    }
+                }
+                if (worst > 1) fprintf(stderr, "yuv %dx%d matrix %d full %d: off by %d\n", w, h, mi, full, worst);
+                CHECK(worst <= 1);
+                CHECK(alphaOk);
+            }
+        }
+        free(Y); free(U); free(V); free(UV); free(a); free(b);
+    }
+}
+
 int main(void) {
     test_strings();
     test_remote_paths();
@@ -193,6 +242,7 @@ int main(void) {
     test_shell_quote();
     test_uri_and_names();
     test_settings();
+    test_yuv();
     printf("%d checks, %d failed\n", g_run, g_failed);
     return g_failed ? 1 : 0;
 }

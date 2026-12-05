@@ -6,6 +6,8 @@
 #   NFPM_ARCH         amd64 | 386
 #   RPM_ARCH          x86_64 | i686
 #   RPM_LIB           "()(64bit)" on 64-bit, empty on 32-bit (RPM soname dependencies)
+#   ADBUDDY_H264_LIB  the bundled H.264 decoder (libadbuddy-h264.so); the lines between
+#                     the "h264" markers are dropped when it is not set
 
 name: adbuddy
 version: ${ADBUDDY_VERSION}
@@ -21,8 +23,8 @@ homepage: https://github.com/monsef64/ADBuddy
 description: |
   Android phone file manager and APK installer.
   ADBuddy browses the files of an Android phone over adb, copies files and folders
-  with drag and drop, installs APK and XAPK packages, and previews photos, videos
-  and music. Needs adb (Android SDK platform-tools).
+  with drag and drop, installs APK and XAPK packages, and shows and controls the
+  phone screen. Needs adb (Android SDK platform-tools).
 
 contents:
   - src: ${ADBUDDY_BIN}
@@ -53,11 +55,25 @@ contents:
     dst: /usr/share/doc/adbuddy/NOTICE-scrcpy.txt
     file_info:
       mode: 0644
+  # h264 begin
+  - src: ${ADBUDDY_H264_LIB}
+    dst: /usr/lib/adbuddy/libadbuddy-h264.so
+    file_info:
+      mode: 0755
+  - src: assets/NOTICE-ffmpeg.txt
+    dst: /usr/share/doc/adbuddy/NOTICE-ffmpeg.txt
+    file_info:
+      mode: 0644
+  - src: assets/LICENSE-LGPL-2.1.txt
+    dst: /usr/share/doc/adbuddy/LICENSE-LGPL-2.1.txt
+    file_info:
+      mode: 0644
+  # h264 end
 
 # The executable links libX11 directly; GLFW loads OpenGL and the X extensions at
-# run time, so they are listed explicitly. libavcodec (smooth phone screen mirroring),
-# xdg-utils (opening files with the default apps) and adb are optional: the app
-# explains what is missing.
+# run time, so they are listed explicitly. xdg-utils (opening files with the
+# default apps) and adb are optional: the app explains what is missing. The H.264
+# decoder for screen mirroring ships in the package (/usr/lib/adbuddy).
 overrides:
   deb:
     depends:
@@ -72,7 +88,6 @@ overrides:
     recommends:
       - adb
       - xdg-utils
-      - libavcodec61 | libavcodec60 | libavcodec59 | libavcodec58
   rpm:
     depends:
       - libX11.so.6${RPM_LIB}
@@ -85,7 +100,6 @@ overrides:
     recommends:
       - android-tools
       - xdg-utils
-      - (libavcodec-free or ffmpeg-libs or libavcodec61 or libavcodec60)
   archlinux:
     depends:
       - glibc
@@ -99,7 +113,6 @@ overrides:
     recommends:
       - "android-tools: adb, to talk to the phone"
       - "xdg-utils: open files with the default apps"
-      - "ffmpeg: smooth phone screen mirroring"
 
 rpm:
   arch: ${RPM_ARCH}

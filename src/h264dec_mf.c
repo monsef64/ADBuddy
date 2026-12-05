@@ -19,7 +19,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "h264dec.h"
+#include "h264dec_impl.h"
 
 // {62CE7E72-4C71-4d20-B15D-452831A87D9D} Microsoft H.264 Video Decoder MFT
 static const GUID kClsidMsH264Dec = { 0x62ce7e72, 0x4c71, 0x4d20, { 0xb1, 0x5d, 0x45, 0x28, 0x31, 0xa8, 0x7d, 0x9d } };
@@ -41,7 +41,7 @@ static struct {
     PFN_MFTEnumEx            enumEx;
 } M;
 
-struct H264Dec {
+struct MfDec {
     IMFTransform *t;
     bool          coInit;
     bool          providesSamples;
@@ -55,16 +55,14 @@ struct H264Dec {
     size_t        bufCap;
 };
 
-const char *h264dec_backend(void) { return M.ok ? "Media Foundation" : "none"; }
+const char *mf_dec_backend(void) { return M.ok ? "Media Foundation" : "none"; }
 
-bool h264dec_available(char *why, size_t cap) {
+bool mf_dec_available(char *why, size_t cap) {
     if (!M.tried) {
         M.tried = true;
-        const char *force = getenv("ADBUDDY_MIRROR_DECODER");
-        HMODULE plat = (force && !strcmp(force, "none")) ? NULL : LoadLibraryW(L"mfplat.dll");
+        HMODULE plat = LoadLibraryW(L"mfplat.dll");
         if (!plat) {
-            snprintf(M.why, sizeof(M.why), force && !strcmp(force, "none") ? "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
-                                                                            : "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)");
+            snprintf(M.why, sizeof(M.why), "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)");
         } else {
             PFN_MFStartup startup = (PFN_MFStartup)(void *)GetProcAddress(plat, "MFStartup");
             M.createMediaType = (PFN_MFCreateMediaType)(void *)GetProcAddress(plat, "MFCreateMediaType");
@@ -106,7 +104,7 @@ static IMFTransform *create_transform(void) {
 }
 
 // Picks NV12 (or I420) output and records the picture geometry.
-static bool set_output_type(H264Dec *d) {
+static bool set_output_type(MfDec *d) {
     IMFMediaType *chosen = NULL;
     for (DWORD i = 0;; i++) {
         IMFMediaType *mt = NULL;
@@ -151,13 +149,13 @@ static bool set_output_type(H264Dec *d) {
     return SUCCEEDED(hr);
 }
 
-H264Dec *h264dec_create(char *err, size_t errCap) {
-    if (!h264dec_available(err, errCap)) return NULL;
-    H264Dec *d = (H264Dec *)calloc(1, sizeof(H264Dec));
+MfDec *mf_dec_create(char *err, size_t errCap) {
+    if (!mf_dec_available(err, errCap)) return NULL;
+    MfDec *d = (MfDec *)calloc(1, sizeof(MfDec));
     HRESULT co = CoInitializeEx(NULL, COINIT_MULTITHREADED);
     d->coInit = SUCCEEDED(co);
     d->t = create_transform();
-    if (!d->t) { snprintf(err, errCap, "Windows has no H.264 decoder (Media Feature Pack missing?)"); h264dec_destroy(d); return NULL; }
+    if (!d->t) { snprintf(err, errCap, "Windows has no H.264 decoder (Media Feature Pack missing?)"); mf_dec_destroy(d); return NULL; }
     IMFAttributes *attrs = NULL;
     if (SUCCEEDED(IMFTransform_GetAttributes(d->t, &attrs)) && attrs) {
         IMFAttributes_SetUINT32(attrs, &kLowLatency, TRUE);
@@ -172,7 +170,7 @@ H264Dec *h264dec_create(char *err, size_t errCap) {
         hr = IMFTransform_SetInputType(d->t, 0, in, 0);
         IMFMediaType_Release(in);
     }
-    if (FAILED(hr)) { snprintf(err, errCap, "the H.264 decoder rejected the stream format (0x%08lX)", (unsigned long)hr); h264dec_destroy(d); return NULL; }
+    if (FAILED(hr)) { snprintf(err, errCap, "the H.264 decoder rejected the stream format (0x%08lX)", (unsigned long)hr); mf_dec_destroy(d); return NULL; }
     set_output_type(d);   // may only be possible after the first picture (MF_E_TRANSFORM_STREAM_CHANGE)
     IMFTransform_ProcessMessage(d->t, MFT_MESSAGE_NOTIFY_BEGIN_STREAMING, 0);
     IMFTransform_ProcessMessage(d->t, MFT_MESSAGE_NOTIFY_START_OF_STREAM, 0);
@@ -180,7 +178,7 @@ H264Dec *h264dec_create(char *err, size_t errCap) {
 }
 
 // Copies the decoded picture out of the sample into d->buf as packed Y + chroma.
-static bool copy_picture(H264Dec *d, IMFSample *s) {
+static bool copy_picture(MfDec *d, IMFSample *s) {
     IMFMediaBuffer *mb = NULL;
     if (FAILED(IMFSample_ConvertToContiguousBuffer(s, &mb))) return false;
     BYTE *p = NULL;
@@ -225,7 +223,7 @@ static bool copy_picture(H264Dec *d, IMFSample *s) {
 }
 
 // Pulls every available picture; returns 1 if at least one was produced.
-static int drain(H264Dec *d) {
+static int drain(MfDec *d) {
     int got = 0;
     for (int guard = 0; guard < 16; guard++) {
         if (!d->providesSamples && !d->outSample && d->outSize > 0) {
@@ -256,7 +254,7 @@ static int drain(H264Dec *d) {
     return got;
 }
 
-int h264dec_decode(H264Dec *d, const uint8_t *data, size_t len, int64_t pts, DecFrame *out) {
+int mf_dec_decode(MfDec *d, const uint8_t *data, size_t len, int64_t pts, DecFrame *out) {
     IMFMediaBuffer *mb = NULL;
     IMFSample *s = NULL;
     if (FAILED(M.createBuffer((DWORD)len, &mb))) return -1;
@@ -303,7 +301,7 @@ int h264dec_decode(H264Dec *d, const uint8_t *data, size_t len, int64_t pts, Dec
     return 1;
 }
 
-void h264dec_destroy(H264Dec *d) {
+void mf_dec_destroy(MfDec *d) {
     if (!d) return;
     if (d->t) {
         IMFTransform_ProcessMessage(d->t, MFT_MESSAGE_NOTIFY_END_OF_STREAM, 0);

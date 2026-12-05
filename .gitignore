@@ -3,3 +3,4 @@
 CMakeUserPresets.json
 __pycache__/
 *.pyc
+/h264dec/
