@@ -337,6 +337,142 @@ void plat_open_path(const char *path) {
     }
 }
 
+const char *plat_config_dir(void) {
+    static char dir[PLAT_PATH_MAX];
+    if (dir[0]) return dir;
+    const char *x = getenv("XDG_CONFIG_HOME");
+    if (x && x[0] == '/') snprintf(dir, sizeof(dir), "%s/adbuddy", x);
+    else snprintf(dir, sizeof(dir), "%s/.config/adbuddy", plat_home_dir());
+    plat_mkdirs(dir);
+    return dir;
+}
+
+// ---------------------------------------------------------------------------
+// Desktop integration: system colour scheme
+// ---------------------------------------------------------------------------
+static bool contains_ci(const char *hay, const char *needle) {
+    size_t n = strlen(needle);
+    for (; *hay; hay++) {
+        size_t i = 0;
+        while (i < n && hay[i] && (hay[i] | 0x20) == (needle[i] | 0x20)) i++;
+        if (i == n) return true;
+    }
+    return false;
+}
+
+// Reads "key=value" from an ini-style file, optionally inside [section].
+static bool ini_get(const char *path, const char *section, const char *key, char *out, size_t cap) {
+    FILE *f = fopen(path, "r");
+    if (!f) return false;
+    char line[1024];
+    bool inSection = section == NULL, found = false;
+    size_t kl = strlen(key);
+    while (fgets(line, sizeof(line), f)) {
+        char *s = line;
+        while (*s == ' ' || *s == '\t') s++;
+        if (*s == '[') {
+            if (section) {
+                char *e = strchr(s, ']');
+                inSection = e && (size_t)(e - s - 1) == strlen(section) && !strncmp(s + 1, section, strlen(section));
+            }
+            continue;
+        }
+        if (!inSection || strncmp(s, key, kl) != 0) continue;
+        char *p = s + kl;
+        while (*p == ' ' || *p == '\t') p++;
+        if (*p != '=') continue;
+        p++;
+        while (*p == ' ' || *p == '\t') p++;
+        size_t len = strcspn(p, "\r\n");
+        while (len && (p[len - 1] == ' ' || p[len - 1] == '\t')) len--;
+        if (len >= cap) len = cap - 1;
+        memcpy(out, p, len);
+        out[len] = 0;
+        found = true;
+        break;
+    }
+    fclose(f);
+    return found;
+}
+
+static bool session_bus_available(void) {
+    const char *addr = getenv("DBUS_SESSION_BUS_ADDRESS");
+    if (addr && addr[0]) return true;
+    const char *rt = getenv("XDG_RUNTIME_DIR");
+    if (!rt || !rt[0]) return false;
+    char bus[PLAT_PATH_MAX];
+    snprintf(bus, sizeof(bus), "%s/bus", rt);
+    return plat_exists(bus);
+}
+
+// XDG desktop portal (GNOME 42+, KDE Plasma 5.24+, most modern desktops).
+static int theme_from_portal(void) {
+    if (!session_bus_available()) return -1;
+    const char *args[] = { "call", "--session", "--timeout", "1", "--dest", "org.freedesktop.portal.Desktop",
+                           "--object-path", "/org/freedesktop/portal/desktop",
+                           "--method", "org.freedesktop.portal.Settings.Read",
+                           "org.freedesktop.appearance", "color-scheme", NULL };
+    char out[512];
+    if (plat_run_process("gdbus", args, out, sizeof(out), 1500) != 0) return -1;
+    const char *u = strstr(out, "uint32 ");
+    if (!u) return -1;
+    int v = atoi(u + 7);
+    return v == 1 ? 1 : v == 2 ? 0 : -1;   // 0 = "no preference"
+}
+
+static int theme_from_gsettings(void) {
+    if (!session_bus_available()) return -1;
+    char out[256];
+    const char *a1[] = { "get", "org.gnome.desktop.interface", "color-scheme", NULL };
+    if (plat_run_process("gsettings", a1, out, sizeof(out), 1500) == 0) {
+        if (strstr(out, "prefer-dark")) return 1;
+        if (strstr(out, "prefer-light")) return 0;
+    }
+    const char *a2[] = { "get", "org.gnome.desktop.interface", "gtk-theme", NULL };
+    if (plat_run_process("gsettings", a2, out, sizeof(out), 1500) == 0 && strchr(out, '\'')) return contains_ci(out, "dark") ? 1 : 0;
+    return -1;
+}
+
+static int theme_from_kde(void) {
+    char path[PLAT_PATH_MAX], v[256];
+    const char *x = getenv("XDG_CONFIG_HOME");
+    if (x && x[0] == '/') snprintf(path, sizeof(path), "%s/kdeglobals", x);
+    else snprintf(path, sizeof(path), "%s/.config/kdeglobals", plat_home_dir());
+    if (ini_get(path, "Colors:Window", "BackgroundNormal", v, sizeof(v))) {
+        int r = 0, g = 0, b = 0;
+        if (sscanf(v, "%d,%d,%d", &r, &g, &b) == 3) return (0.299 * r + 0.587 * g + 0.114 * b) < 128 ? 1 : 0;
+    }
+    if (ini_get(path, "General", "ColorScheme", v, sizeof(v))) return contains_ci(v, "dark") ? 1 : 0;
+    return -1;
+}
+
+static int theme_from_gtk_ini(void) {
+    static const char *files[] = { "gtk-4.0/settings.ini", "gtk-3.0/settings.ini" };
+    const char *x = getenv("XDG_CONFIG_HOME");
+    for (int i = 0; i < 2; i++) {
+        char path[PLAT_PATH_MAX], v[256];
+        if (x && x[0] == '/') snprintf(path, sizeof(path), "%s/%s", x, files[i]);
+        else snprintf(path, sizeof(path), "%s/.config/%s", plat_home_dir(), files[i]);
+        if (ini_get(path, "Settings", "gtk-application-prefer-dark-theme", v, sizeof(v)) && (!strcmp(v, "1") || contains_ci(v, "true"))) return 1;
+        if (ini_get(path, "Settings", "gtk-theme-name", v, sizeof(v))) return contains_ci(v, "dark") ? 1 : 0;
+    }
+    return -1;
+}
+
+int plat_system_theme(void) {
+    int t = theme_from_portal();
+    if (t >= 0) return t;
+    const char *desk = getenv("XDG_CURRENT_DESKTOP");
+    bool kde = desk && contains_ci(desk, "kde");
+    if (kde && (t = theme_from_kde()) >= 0) return t;
+    if (!kde && (t = theme_from_gsettings()) >= 0) return t;
+    if ((t = theme_from_gtk_ini()) >= 0) return t;
+    if (!kde && (t = theme_from_kde()) >= 0) return t;
+    const char *gt = getenv("GTK_THEME");
+    if (gt && gt[0]) return contains_ci(gt, "dark") ? 1 : 0;
+    return -1;
+}
+
 // ---------------------------------------------------------------------------
 // Processes
 // ---------------------------------------------------------------------------

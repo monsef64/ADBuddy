@@ -49,14 +49,51 @@ typedef enum IconId {
     ICON_INFO,
     ICON_FILES,
     ICON_EXTERNAL,
+    ICON_SUN,
+    ICON_MOON,
+    ICON_GEAR,
+    ICON_PLAY,
+    ICON_PAUSE,
+    ICON_VOLUME,
+    ICON_MUTE,
+    ICON_ZOOM_IN,
+    ICON_ZOOM_OUT,
+    ICON_FIT,
+    ICON_ROTATE,
+    ICON_CHEVRON_LEFT,
+    ICON_MUSIC,
+    ICON_IMAGE,
+    ICON_MINUS,
     ICON_COUNT
 } IconId;
 
-// Passed as Clay custom element data.
+// Clay custom element data: every struct starts with its kind.
+typedef enum CustomKind { CUSTOM_ICON = 0, CUSTOM_IMAGE, CUSTOM_SPINNER } CustomKind;
+
 typedef struct IconData {
+    int        kind;      // CUSTOM_ICON
     IconId     icon;
     Clay_Color color;
 } IconData;
+
+// A texture drawn inside the element's box (clipped to it): centred, offset by
+// (offX, offY), scaled and rotated in 90 degree steps. Used by the media viewer.
+typedef struct ImageData {
+    int          kind;    // CUSTOM_IMAGE
+    unsigned int texId;
+    int          texW, texH;
+    int          srcY;    // first row in the texture (texture atlases / GIF frames)
+    float        scale;
+    float        offX, offY;
+    int          rotation;   // quarter turns clockwise
+    bool         checker;    // draw a transparency checkerboard behind the image
+} ImageData;
+
+typedef struct SpinnerData {
+    int        kind;      // CUSTOM_SPINNER
+    float      time;
+    Clay_Color color;
+} SpinnerData;
 
 // Loads embedded fonts at the given UI scale (call again when the scale changes).
 void renderer_load_fonts(float scale);

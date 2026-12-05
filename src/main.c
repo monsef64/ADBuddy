@@ -9,6 +9,8 @@
 #include "dragout.h"
 #include "platform.h"
 #include "util.h"
+#include "theme.h"
+#include "settings.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -86,6 +88,9 @@ static void collect_input(UiInput *in, double startTime, char **droppedStorage, 
     in->kPlus = IsKeyPressed(KEY_EQUAL) || IsKeyPressed(KEY_KP_ADD);
     in->kMinus = IsKeyPressed(KEY_MINUS) || IsKeyPressed(KEY_KP_SUBTRACT);
     in->k0 = IsKeyPressed(KEY_ZERO) || IsKeyPressed(KEY_KP_0);
+    in->k3 = IsKeyPressed(KEY_THREE);
+    in->kM = IsKeyPressed(KEY_M);
+    in->kSpace = IsKeyPressed(KEY_SPACE);
 
     int cp;
     while ((cp = GetCharPressed()) != 0) {
@@ -142,6 +147,7 @@ static int sim_key_code(const char *name) {
         { "tab", KEY_TAB }, { "up", KEY_UP }, { "down", KEY_DOWN }, { "left", KEY_LEFT }, { "right", KEY_RIGHT },
         { "home", KEY_HOME }, { "end", KEY_END }, { "f2", KEY_F2 }, { "f5", KEY_F5 }, { "a", KEY_A }, { "h", KEY_H },
         { "l", KEY_L }, { "1", KEY_ONE }, { "2", KEY_TWO }, { "plus", KEY_EQUAL }, { "minus", KEY_MINUS }, { "0", KEY_ZERO },
+        { "3", KEY_THREE }, { "r", KEY_R }, { "m", KEY_M }, { "space", KEY_SPACE }, { "pageup", KEY_PAGE_UP }, { "pagedown", KEY_PAGE_DOWN },
     };
     for (size_t i = 0; i < ARRAY_COUNT(keys); i++) if (!strcmp(keys[i].n, name)) return keys[i].k;
     return 0;
@@ -190,6 +196,9 @@ static bool sim_apply(UiInput *in, int frame, char ***dropStore, int *dropCount)
             case KEY_ONE: in->k1 = true; break;            case KEY_TWO: in->k2 = true; break;
             case KEY_EQUAL: in->kPlus = true; break;       case KEY_MINUS: in->kMinus = true; break;
             case KEY_ZERO: in->k0 = true; break;
+            case KEY_THREE: in->k3 = true; break;          case KEY_R: in->kR = true; break;
+            case KEY_M: in->kM = true; break;              case KEY_SPACE: in->kSpace = true; break;
+            case KEY_PAGE_UP: in->kPageUp = true; break;   case KEY_PAGE_DOWN: in->kPageDown = true; break;
             default: fprintf(stderr, "sim: unknown key %s\n", name);
             }
         }
@@ -250,25 +259,166 @@ static float monitor_scale(void) {
     return roundf(s * 4.0f) / 4.0f;   // snap to 25 % steps
 }
 
+// ---------------------------------------------------------------------------
+// Theme switch transition
+//
+// When the theme changes, the last frame (old colours) is kept in a texture.
+// "Reveal": the new theme grows as a circle from the theme button over the old
+// frame. "Fade": the old frame fades out over the new one.
+// ---------------------------------------------------------------------------
+static struct {
+    bool            active;
+    int             style;
+    float           t, dur;
+    float           ox, oy, maxR;
+    int             w, h;
+    RenderTexture2D oldRT, newRT;
+} g_fx;
+
+static Color to_rl(Clay_Color c) { return (Color){ (unsigned char)c.r, (unsigned char)c.g, (unsigned char)c.b, (unsigned char)c.a }; }
+
+static void fx_end(void) {
+    if (g_fx.oldRT.id) UnloadRenderTexture(g_fx.oldRT);
+    if (g_fx.newRT.id) UnloadRenderTexture(g_fx.newRT);
+    memset(&g_fx, 0, sizeof(g_fx));
+}
+
+static float ease_in_out_cubic(float x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    return x < 0.5f ? 4 * x * x * x : 1 - powf(-2 * x + 2, 3) / 2;
+}
+
+static void draw_rt(RenderTexture2D rt, Color tint) {
+    Rectangle src = { 0, 0, (float)rt.texture.width, -(float)rt.texture.height };   // render textures are bottom-up
+    DrawTexturePro(rt.texture, src, (Rectangle){ 0, 0, (float)rt.texture.width, (float)rt.texture.height }, (Vector2){ 0, 0 }, 0, tint);
+}
+
+// Draws the part of `rt` inside the circle (cx, cy, r) as a textured triangle fan.
+static void draw_rt_circle(RenderTexture2D rt, float cx, float cy, float r) {
+    if (r <= 0.5f) return;
+    float W = (float)rt.texture.width, H = (float)rt.texture.height;
+    int segs = (int)(r / 3.0f);
+    if (segs < 48) segs = 48;
+    if (segs > 720) segs = 720;
+    float step = 2.0f * PI / (float)segs;
+    rlSetTexture(rt.texture.id);
+    for (int i = 0; i < segs; i++) {
+        if (i % 64 == 0) rlCheckRenderBatchLimit(3 * 64);
+        rlBegin(RL_TRIANGLES);
+        rlColor4ub(255, 255, 255, 255);
+        float a0 = step * (float)i, a1 = step * (float)(i + 1);
+        float x0 = cx + cosf(a0) * r, y0 = cy + sinf(a0) * r, x1 = cx + cosf(a1) * r, y1 = cy + sinf(a1) * r;
+        rlTexCoord2f(cx / W, 1.0f - cy / H); rlVertex2f(cx, cy);
+        rlTexCoord2f(x1 / W, 1.0f - y1 / H); rlVertex2f(x1, y1);
+        rlTexCoord2f(x0 / W, 1.0f - y0 / H); rlVertex2f(x0, y0);
+        rlEnd();
+    }
+    rlSetTexture(0);
+}
+
+static void fx_start(bool dark, float ox, float oy, Clay_RenderCommandArray lastFrame) {
+    fx_end();
+    int style = g_settings.themeFx;
+    int w = GetScreenWidth(), h = GetScreenHeight();
+    if (style != THEME_FX_NONE && w > 0 && h > 0) {
+        g_fx.oldRT = LoadRenderTexture(w, h);
+        if (IsRenderTextureValid(g_fx.oldRT)) {
+            BeginTextureMode(g_fx.oldRT);
+            ClearBackground(to_rl(g_theme.bg));
+            renderer_draw(lastFrame);
+            EndTextureMode();
+            if (style == THEME_FX_REVEAL) {
+                g_fx.newRT = LoadRenderTexture(w, h);
+                if (!IsRenderTextureValid(g_fx.newRT)) { g_fx.newRT.id = 0; style = THEME_FX_FADE; }   // fall back to a crossfade
+            }
+            g_fx.active = true;
+            g_fx.style = style;
+            g_fx.dur = style == THEME_FX_REVEAL ? 0.70f : 0.35f;
+            g_fx.w = w;
+            g_fx.h = h;
+            g_fx.ox = ox;
+            g_fx.oy = oy;
+            float dx = fmaxf(ox, (float)w - ox), dy = fmaxf(oy, (float)h - oy);
+            g_fx.maxR = sqrtf(dx * dx + dy * dy) + 2.0f;
+        } else {
+            g_fx.oldRT.id = 0;
+        }
+    }
+    theme_apply(dark);
+    plat_window_set_dark(GetWindowHandle(), dark);
+}
+
+static void draw_frame(Clay_RenderCommandArray cmds) {
+    if (g_fx.active && (GetScreenWidth() != g_fx.w || GetScreenHeight() != g_fx.h)) fx_end();   // resized mid-way
+    if (!g_fx.active) {
+        BeginDrawing();
+        ClearBackground(to_rl(g_theme.bg));
+        renderer_draw(cmds);
+        EndDrawing();
+        return;
+    }
+    float k = ease_in_out_cubic(g_fx.t / g_fx.dur);
+    if (g_fx.style == THEME_FX_REVEAL) {
+        BeginTextureMode(g_fx.newRT);
+        ClearBackground(to_rl(g_theme.bg));
+        renderer_draw(cmds);
+        EndTextureMode();
+        BeginDrawing();
+        ClearBackground(to_rl(g_theme.bg));
+        draw_rt(g_fx.oldRT, WHITE);
+        float r = k * g_fx.maxR;
+        draw_rt_circle(g_fx.newRT, g_fx.ox, g_fx.oy, r);
+        // soft accent ring on the expanding edge
+        Color ring = to_rl(g_theme.accent);
+        ring.a = (unsigned char)(150.0f * (1.0f - k));
+        float th = 2.0f * ui_dpi_scale();
+        if (r > th) DrawRing((Vector2){ g_fx.ox, g_fx.oy }, r - th, r, 0, 360, 180, ring);
+        EndDrawing();
+    } else {
+        BeginDrawing();
+        ClearBackground(to_rl(g_theme.bg));
+        renderer_draw(cmds);
+        draw_rt(g_fx.oldRT, (Color){ 255, 255, 255, (unsigned char)(255.0f * (1.0f - k)) });
+        EndDrawing();
+    }
+}
+
 int main(int argc, char **argv) {
     const char *screenshotPath = NULL;   // --screenshot FILE: render a few frames, save, exit
     int screenshotFrames = 90;
     int winW = 1280, winH = 800;
+    bool adbGiven = false;
+    const char *themeArg = getenv("ADBUDDY_THEME");   // system | light | dark (session override)
+    settings_load();
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--screenshot") && i + 1 < argc) screenshotPath = argv[++i];
         else if (!strcmp(argv[i], "--frames") && i + 1 < argc) screenshotFrames = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--sim") && i + 1 < argc) sim_load(argv[++i]);
         else if (!strcmp(argv[i], "--size") && i + 1 < argc) sscanf(argv[++i], "%dx%d", &winW, &winH);
-        else if (!strcmp(argv[i], "--adb") && i + 1 < argc) core_set_adb_path(argv[++i]);
+        else if (!strcmp(argv[i], "--adb") && i + 1 < argc) { core_set_adb_path(argv[++i]); adbGiven = true; }
+        else if (!strcmp(argv[i], "--theme") && i + 1 < argc) themeArg = argv[++i];
         else if (!strcmp(argv[i], "--version")) { printf("ADBuddy %s\n", ADBUDDY_VERSION); return 0; }
         else if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) {
-            printf("Usage: adbuddy [--adb PATH_TO_ADB]\n\n"
-                   "Environment:\n  ADBUDDY_SCALE            UI scale factor (e.g. 1.25)\n  ADB                      path to the adb executable\n  ANDROID_ADB_SERVER_PORT  adb server port (default 5037)\n");
+            printf("Usage: adbuddy [--adb PATH_TO_ADB] [--theme system|light|dark]\n\n"
+                   "Environment:\n  ADBUDDY_SCALE            UI scale factor (e.g. 1.25)\n  ADBUDDY_THEME            system, light or dark\n"
+                   "  ADBUDDY_CONFIG           settings file (default: %s)\n"
+                   "  ADB                      path to the adb executable\n  ANDROID_ADB_SERVER_PORT  adb server port (default 5037)\n",
+                   settings_path());
             return 0;
         }
     }
     const char *envAdb = getenv("ADB");
-    if (envAdb && envAdb[0]) core_set_adb_path(envAdb);
+    if (envAdb && envAdb[0]) { core_set_adb_path(envAdb); adbGiven = true; }
+    if (!adbGiven && g_settings.adbPath[0]) core_set_adb_path(g_settings.adbPath);
+    if (themeArg && themeArg[0]) {
+        if (!strcmp(themeArg, "light")) settings_override_theme(THEME_LIGHT);
+        else if (!strcmp(themeArg, "dark")) settings_override_theme(THEME_DARK);
+        else if (!strcmp(themeArg, "system")) settings_override_theme(THEME_SYSTEM);
+        else fprintf(stderr, "Unknown theme '%s' (use system, light or dark)\n", themeArg);
+    }
+    theme_watch_start();   // detects the system theme now, then follows changes
+    theme_apply(theme_mode_is_dark((ThemeMode)g_settings.theme));
     const char *envPort = getenv("ANDROID_ADB_SERVER_PORT");   // same variable the adb tool uses
     if (envPort && atoi(envPort) > 0 && atoi(envPort) < 65536) adb_set_server("127.0.0.1", atoi(envPort));
 
@@ -299,6 +449,7 @@ int main(int argc, char **argv) {
     }
     SetWindowMinSize((int)lroundf(820 * fminf(scale, 1.5f)), (int)lroundf(520 * fminf(scale, 1.5f)));
     renderer_set_window_icon();
+    plat_window_set_dark(GetWindowHandle(), g_theme.dark);
     SetExitKey(KEY_NULL);
     SetTargetFPS(60);
 
@@ -341,16 +492,17 @@ int main(int argc, char **argv) {
         int cursor = ui_cursor();
         if (cursor != lastCursor) { SetMouseCursor(cursor); lastCursor = cursor; }
 
-        BeginDrawing();
-        ClearBackground((Color){ 16, 18, 23, 255 });
-        renderer_draw(cmds);
-        EndDrawing();
+        draw_frame(cmds);
+        if (g_fx.active) {
+            g_fx.t += in.dt;
+            if (g_fx.t >= g_fx.dur) fx_end();
+        }
 
         for (int i = 0; i < droppedCount; i++) free(dropped[i]);
         free(dropped);
 
         // Lower the frame rate while idle and unfocused to save power.
-        bool busy = ui_is_busy() || IsWindowFocused();
+        bool busy = ui_is_busy() || IsWindowFocused() || g_fx.active;
         if (busy != wasBusy) { SetTargetFPS(busy ? 60 : 15); wasBusy = busy; }
 
         ui_after_frame();
@@ -362,6 +514,11 @@ int main(int argc, char **argv) {
         }
         if (g_simState.on) plat_sleep_ms(4);   // let worker threads make progress in deterministic runs
 
+        // theme change requested by the UI (button, settings, or the OS theme changed)
+        bool wantDark;
+        float ox, oy;
+        if (ui_take_theme_request(&wantDark, &ox, &oy)) fx_start(wantDark, ox, oy, cmds);
+
         frame++;
         if (screenshotPath && frame == screenshotFrames) {
             save_screenshot(screenshotPath);
@@ -369,6 +526,7 @@ int main(int argc, char **argv) {
         }
     }
 
+    fx_end();
     ui_shutdown();
     core_shutdown();
     CloseWindow();

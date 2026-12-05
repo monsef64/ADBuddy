@@ -20,7 +20,7 @@ typedef struct UiInput {
     bool kEnter, kEscape, kBackspace, kDelete, kTab;
     bool kUp, kDown, kLeft, kRight, kHome, kEnd, kPageUp, kPageDown;
     bool kF2, kF5;
-    bool kA, kC, kV, kX, kH, kL, kR, k1, k2, kPlus, kMinus, k0;
+    bool kA, kC, kV, kX, kH, kL, kR, kM, k1, k2, k3, kPlus, kMinus, k0, kSpace;
 
     int    chars[32];        // unicode codepoints typed this frame
     int    charCount;
@@ -42,6 +42,9 @@ void ui_after_frame(void);
 int  ui_cursor(void);
 // True while something is animating / running (lets the main loop decide the frame rate).
 bool ui_is_busy(void);
+// The UI wants a different theme (user choice or OS change). Returns the target
+// and the screen point the transition should start from; the caller applies it.
+bool ui_take_theme_request(bool *dark, float *originX, float *originY);
 // Test helper: centre of the element with the given Clay id (name + index).
 bool ui_debug_find(const char *name, uint32_t index, float *x, float *y);
 

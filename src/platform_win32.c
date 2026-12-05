@@ -409,6 +409,50 @@ void plat_open_path(const char *path) {
     free(w);
 }
 
+const char *plat_config_dir(void) {
+    static char dir[PLAT_PATH_MAX];
+    if (dir[0]) return dir;
+    wchar_t w[MAX_PATH];
+    char base[PLAT_PATH_MAX];
+    if (SUCCEEDED(SHGetFolderPathW(NULL, CSIDL_APPDATA, NULL, 0, w))) to_utf8_buf(w, base, sizeof(base));
+    else snprintf(base, sizeof(base), "%s", plat_home_dir());
+    snprintf(dir, sizeof(dir), "%s\\ADBuddy", base);
+    plat_mkdirs(dir);
+    return dir;
+}
+
+// ---------------------------------------------------------------------------
+// Desktop integration
+// ---------------------------------------------------------------------------
+int plat_system_theme(void) {
+    // Settings > Personalization > Colors > "Choose your default app mode"
+    DWORD value = 1, size = sizeof(value);
+    LSTATUS st = RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+                              L"AppsUseLightTheme", RRF_RT_REG_DWORD, NULL, &value, &size);
+    if (st != ERROR_SUCCESS) return -1;   // Windows 7/8 or value missing: unknown
+    return value == 0 ? 1 : 0;
+}
+
+void plat_window_set_dark(void *nativeWindow, bool dark) {
+    // DwmSetWindowAttribute(DWMWA_USE_IMMERSIVE_DARK_MODE) - loaded dynamically so
+    // the executable doesn't depend on dwmapi.dll and still runs on older Windows.
+    typedef HRESULT (WINAPI *DwmSetWindowAttributeFn)(HWND, DWORD, LPCVOID, DWORD);
+    static DwmSetWindowAttributeFn fn;
+    static bool tried;
+    if (!nativeWindow) return;
+    if (!tried) {
+        tried = true;
+        HMODULE dwm = LoadLibraryW(L"dwmapi.dll");
+        if (dwm) fn = (DwmSetWindowAttributeFn)(void *)GetProcAddress(dwm, "DwmSetWindowAttribute");
+    }
+    if (!fn) return;
+    BOOL value = dark ? TRUE : FALSE;
+    // 20 = DWMWA_USE_IMMERSIVE_DARK_MODE (Windows 10 20H1+), 19 on older Windows 10 builds
+    if (FAILED(fn((HWND)nativeWindow, 20, &value, sizeof(value)))) fn((HWND)nativeWindow, 19, &value, sizeof(value));
+    // make the non-client area repaint with the new colours
+    SetWindowPos((HWND)nativeWindow, NULL, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED | SWP_NOACTIVATE);
+}
+
 // ---------------------------------------------------------------------------
 // Processes
 // ---------------------------------------------------------------------------

@@ -35,6 +35,37 @@ Runs on **Linux** (X11) and **Windows**.
 - Shows clear pass/fail results with the `pm` error text (e.g.
   `INSTALL_PARSE_FAILED_NOT_APK`). Temporary files on the phone are always removed.
 
+**Photo viewer and media player**
+- Double-click a photo, video or song (on the computer *or* the phone) to open it
+  in the built-in viewer. Phone files are copied to a temporary folder first.
+- Photos: PNG, JPEG (EXIF rotation honoured), animated GIF, BMP, TGA, QOI, PSD,
+  HDR, PNM. Decoding runs on a worker thread. Images larger than 4096 px are
+  downscaled for display.
+- Controls: zoom with the wheel (around the cursor), drag to pan, double-click
+  for 100% / fit, rotate, previous/next through the folder, download (phone files)
+  and *Open with the default app*.
+- Videos and audio use the operating system's codecs, so nothing extra is
+  bundled: **Media Foundation** on Windows (sound through waveOut) and
+  **GStreamer 1.x** on Linux (`gstreamer1.0-plugins-good`, plus `gstreamer1.0-libav`
+  for more formats). Both are loaded at run time. If they are missing, ADBuddy
+  still starts, and the player offers to open the file in another app instead.
+  Controls: play/pause, seek bar, volume and mute (remembered).
+- Can be turned off in Settings. Files then open as before: computer files in
+  their default app, phone files are downloaded.
+
+**Appearance and settings**
+- Light and dark themes. By default ADBuddy **follows the system theme** and
+  switches live when it changes. Detection uses the Windows *apps use light theme*
+  setting, or on Linux the XDG desktop portal, KDE, GNOME/gsettings, GTK settings
+  and `GTK_THEME`. If the theme can't be detected, ADBuddy uses **light**.
+- Theme changes animate: a circular **reveal** from the button you clicked, a
+  **fade**, or off. The Windows title bar follows the theme.
+- The **Settings** page (header tab or Ctrl+3) has theme, transition,
+  interface size, hidden files, viewer/autoplay, default install options and the
+  adb path, plus version and settings-file information.
+- Settings are saved automatically to `%APPDATA%\ADBuddy\settings.ini` on Windows
+  and `~/.config/adbuddy/settings.ini` on Linux (or `$XDG_CONFIG_HOME`).
+
 **Devices**
 - The device picker lists every connected device. It refreshes 4× a second and
   shows unauthorized/offline devices with a hint.
@@ -44,7 +75,7 @@ Runs on **Linux** (X11) and **Windows**.
 
 | Key | Action |
 | --- | --- |
-| Ctrl+1 / Ctrl+2 | Files / Install page |
+| Ctrl+1 / Ctrl+2 / Ctrl+3 | Files / Install / Settings page |
 | Tab | Switch active pane |
 | ↑ ↓ PgUp PgDn Home End | Move selection |
 | Enter / Backspace | Open folder / go up |
@@ -55,6 +86,15 @@ Runs on **Linux** (X11) and **Windows**.
 | F5 | Refresh |
 | Ctrl+H | Show hidden files |
 | Ctrl + / Ctrl − / Ctrl 0 | Zoom in / out / reset |
+
+In the viewer:
+
+| Key | Action |
+| --- | --- |
+| Esc | Close |
+| ← → / PgUp PgDn / Space | Previous / next photo (PgUp/PgDn for videos) |
+| + − 0 / R (Shift+R) | Zoom in / out / fit, rotate right (left) |
+| Space or Enter, ← →, ↑ ↓, M | Videos: play/pause, seek 5 s, volume, mute |
 
 ## Building
 
@@ -162,16 +202,19 @@ packages plus `SHA256SUMS.txt` to **Releases**:
 ## Running
 
 ```
-adbuddy [--adb PATH] [--size WxH] [--version] [--help]
+adbuddy [--adb PATH] [--theme system|light|dark] [--size WxH] [--version] [--help]
 ```
 
 | Environment variable | |
 | --- | --- |
 | `ADB` | path to the adb executable |
+| `ADBUDDY_THEME` | `system`, `light` or `dark` for this session (like `--theme`; not saved) |
+| `ADBUDDY_CONFIG` | use this settings file instead of the default location |
 | `ADBUDDY_SCALE` | UI scale factor, e.g. `1.25` (the default comes from the monitor DPI) |
 | `ANDROID_ADB_SERVER_PORT` | adb server port (default 5037) |
 
-When adb is needed, it is looked up in this order: `--adb`, `$ADB`, next to the
+When adb is needed, it is looked up in this order: `--adb`, `$ADB`, the path set
+in Settings, next to the
 executable, `platform-tools/` next to the executable, `PATH`, then
 `ANDROID_HOME`/`ANDROID_SDK_ROOT` (on Windows also
 `%LOCALAPPDATA%\Android\Sdk`).
@@ -185,7 +228,8 @@ ctest --test-dir build-headless --output-on-failure
 ```
 
 - **`unit_util`** (`tests/test_util.c`) tests the path, formatting, quoting and
-  URI helpers.
+  URI helpers, the JPEG-orientation and GIF-delay parsers and the settings file
+  (round-trip, session override, bad values).
 - **`e2e`** (`tests/run_e2e.py`, headless builds only, needs Python 3) runs the
   real UI against a fake phone. Each scenario scripts mouse/keyboard input,
   takes screenshots and then checks the resulting files:
@@ -193,7 +237,12 @@ ctest --test-dir build-headless --output-on-failure
   2. drop a file and a folder from the OS onto the phone;
   3. install an APK, an XAPK with OBB and a broken APK, then check temp cleanup;
   4. new folder, rename (F2), delete;
-  5. small window, zoom and hidden files.
+  5. small window, zoom and hidden files;
+  6. theme: light when the system theme is unknown, switch to dark in Settings and
+     with the header button, persisted across restarts, `ADBUDDY_THEME` override;
+  7. viewer: open local photos, step through a folder (including an undecodable
+     file and a video), close, and open a photo straight from the phone. These
+     checks read pixels from the screenshots.
 
   Screenshots and logs go to `--out DIR` (CTest uses `build-headless/e2e/`).
 
@@ -243,6 +292,11 @@ src/
   dragout_*.c        dragging files out of the window (OLE on Windows, XDND on X11)
   platform_*.c       UTF-8 file system, threads, sockets, processes
   util.c             strings, paths, formatting
+  theme.c            light/dark palettes, system theme watcher
+  settings.c         settings.ini load/save
+  media*.c           media types, async image decoding, EXIF/GIF parsing
+  video_mf.c         video/audio playback via Media Foundation (Windows)
+  video_gst.c        video/audio playback via GStreamer (Linux, dlopen)
 vendor/              clay.h (v0.14), miniz 3.0.2
 assets/              Roboto (Apache-2.0), icon, .rc, .desktop
 cmake/               asset embedding, zig toolchain
