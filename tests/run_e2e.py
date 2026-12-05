@@ -188,8 +188,10 @@ def main():
 
         # 4 -------------------------------------------------------------------
         print("[4] new folder, rename, delete on the phone")
+        # "Tool 126" = phone pane (1) * 100 + ICON_FOLDER_PLUS (26): toolbar buttons have
+        # stable element ids, so the test does not depend on pixel positions.
         run_app(binary, home, """
-10 move 1071 93
+10 moveto Tool 126
 +1 click
 +3 text Trip photos
 +3 shot $OUT/4-newfolder.png
@@ -198,13 +200,24 @@ def main():
 +3 text Morocco 2026
 +2 key enter
 +40 shot $OUT/4-renamed.png
-+1 key delete
++1 quit
+""", out, "4-folders")
+        check(os.path.isdir(os.path.join(sd, "Morocco 2026")), "folder created and renamed to 'Morocco 2026'")
+        check(not os.path.exists(os.path.join(sd, "Trip photos")), "old name 'Trip photos' is gone")
+
+        # second run: select the folder (same order as the app: folders first, by name) and delete it
+        entries = [e for e in os.listdir(sd) if not e.startswith(".")]
+        entries.sort(key=lambda e: (not os.path.isdir(os.path.join(sd, e)), e.lower()))
+        row = entries.index("Morocco 2026") if "Morocco 2026" in entries else 0
+        run_app(binary, home, f"""
+10 moveto Row {1000000 + row}
++1 click
++5 key delete
 +3 shot $OUT/4-confirm-delete.png
 +1 key enter
 +40 shot $OUT/4-deleted.png
 +1 quit
-""", out, "4-folders")
-        check(not os.path.exists(os.path.join(sd, "Trip photos")), "'Trip photos' was renamed")
+""", out, "4-delete")
         check(not os.path.exists(os.path.join(sd, "Morocco 2026")), "renamed folder was deleted after confirmation")
         check(os.path.isdir(os.path.join(sd, "DCIM")), "other folders untouched")
 

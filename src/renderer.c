@@ -24,7 +24,7 @@ static float *g_advances[FONT_COUNT];
 typedef struct TtfMetrics {
     const unsigned char *d; size_t len;
     uint32_t hmtx, cmapSub; int cmapFormat;
-    int ascent, descent, numHMetrics;
+    int ascent, descent, numHMetrics, unitsPerEm;
 } TtfMetrics;
 
 static uint16_t ttf_u16(const TtfMetrics *m, size_t o) { return o + 2 <= m->len ? (uint16_t)(m->d[o] << 8 | m->d[o + 1]) : 0; }
@@ -32,7 +32,7 @@ static uint32_t ttf_u32(const TtfMetrics *m, size_t o) { return o + 4 <= m->len 
 
 static bool ttf_open(TtfMetrics *m, const unsigned char *d, size_t len) {
     memset(m, 0, sizeof(*m)); m->d = d; m->len = len;
-    uint32_t hhea = 0, cmap = 0;
+    uint32_t hhea = 0, cmap = 0, head = 0;
     int n = ttf_u16(m, 4);
     for (int i = 0; i < n; i++) {
         size_t rec = 12 + (size_t)i * 16;
@@ -40,8 +40,10 @@ static bool ttf_open(TtfMetrics *m, const unsigned char *d, size_t len) {
         if (tag == 0x68686561u) hhea = off;        // 'hhea'
         else if (tag == 0x686D7478u) m->hmtx = off; // 'hmtx'
         else if (tag == 0x636D6170u) cmap = off;    // 'cmap'
+        else if (tag == 0x68656164u) head = off;    // 'head'
     }
-    if (!hhea || !m->hmtx || !cmap) return false;
+    if (!hhea || !m->hmtx || !cmap || !head) return false;
+    m->unitsPerEm = ttf_u16(m, head + 18);
     m->ascent = (int16_t)ttf_u16(m, hhea + 4);
     m->descent = (int16_t)ttf_u16(m, hhea + 6);
     m->numHMetrics = ttf_u16(m, hhea + 34);
@@ -55,7 +57,7 @@ static bool ttf_open(TtfMetrics *m, const unsigned char *d, size_t len) {
         if (!unicode || (fmt != 4 && fmt != 12)) continue;
         if (!m->cmapSub || fmt == 12) { m->cmapSub = off; m->cmapFormat = fmt; }
     }
-    return m->cmapSub && m->numHMetrics > 0 && m->ascent - m->descent > 0;
+    return m->cmapSub && m->numHMetrics > 0 && m->ascent - m->descent > 0 && m->unitsPerEm > 0;
 }
 
 static int ttf_glyph(const TtfMetrics *m, int cp) {
@@ -96,7 +98,39 @@ static float glyph_advance(int fontIdx, const Font *font, int gi) {
     return font->glyphs[gi].advanceX ? (float)font->glyphs[gi].advanceX : font->recs[gi].width + (float)font->glyphs[gi].offsetX;
 }
 
-static const int kBaseFontSizes[FONT_COUNT] = { 14, 12, 14, 18, 24 };
+// UI font sizes as em sizes in pixels at 100% scale (the "font-size" a browser or
+// Windows would use). raylib/stb_truetype instead size fonts by line height
+// (ascent - descent), which for Roboto is 1.32 em, so these are converted below.
+static const float kFontEmPx[FONT_COUNT] = { 13.0f, 11.5f, 13.0f, 16.0f, 22.0f };
+
+// Coverage -> alpha curve applied to the glyph atlas. stb_truetype produces linear,
+// unhinted coverage; blended in sRGB, light text on our dark background loses its
+// anti-aliased edges and looks thin and soft. Lifting partial coverage restores the
+// stem weight and makes small text read crisper. Fully covered/empty pixels keep
+// their value.
+#define FONT_COVERAGE_GAMMA 1.45f
+
+static Font load_font_sharp(const unsigned char *data, int len, int size, const int *cps, int cpCount) {
+    Font font = { 0 };
+    font.baseSize = size;
+    font.glyphs = LoadFontData(data, len, size, cps, cpCount, FONT_DEFAULT, &font.glyphCount);
+    if (!font.glyphs) return font;
+    font.glyphPadding = 4;
+    Image atlas = GenImageFontAtlas(font.glyphs, &font.recs, font.glyphCount, size, font.glyphPadding, 0);
+    if (atlas.format == PIXELFORMAT_UNCOMPRESSED_GRAY_ALPHA && atlas.data) {
+        unsigned char lut[256];
+        for (int v = 0; v < 256; v++) lut[v] = (unsigned char)lroundf(powf((float)v / 255.0f, 1.0f / FONT_COVERAGE_GAMMA) * 255.0f);
+        unsigned char *px = (unsigned char *)atlas.data;
+        for (int i = 0, n = atlas.width * atlas.height; i < n; i++) px[i * 2 + 1] = lut[px[i * 2 + 1]];
+    }
+    font.texture = LoadTextureFromImage(atlas);
+    for (int i = 0; i < font.glyphCount; i++) {   // same bookkeeping as LoadFontFromMemory
+        UnloadImage(font.glyphs[i].image);
+        font.glyphs[i].image = ImageFromImage(atlas, font.recs[i]);
+    }
+    UnloadImage(atlas);
+    return font;
+}
 
 // Codepoints baked into the font atlases: Latin, Latin-1, Latin Extended A/B,
 // Greek, Cyrillic and a few punctuation / symbol blocks.
@@ -122,16 +156,20 @@ void renderer_load_fonts(float scale) {
     int *cps = build_codepoints(&cpCount);
     for (int i = 0; i < FONT_COUNT; i++) {
         bool medium = (i == FONT_MEDIUM || i == FONT_TITLE || i == FONT_HUGE);
-        int size = (int)lroundf((float)kBaseFontSizes[i] * scale);
-        if (size < 8) size = 8;
-        g_fontSizes[i] = size;
         const unsigned char *data = medium ? font_roboto_medium : font_roboto_regular;
         int len = medium ? (int)font_roboto_medium_len : (int)font_roboto_regular_len;
-        g_fonts[i] = LoadFontFromMemory(".ttf", data, len, size, cps, cpCount);
-        if (g_fonts[i].texture.id == 0) g_fonts[i] = GetFontDefault();
-        SetTextureFilter(g_fonts[i].texture, TEXTURE_FILTER_BILINEAR);
         TtfMetrics tm;
-        if (g_fonts[i].texture.id != GetFontDefault().texture.id && ttf_open(&tm, data, (size_t)len)) {
+        bool haveMetrics = ttf_open(&tm, data, (size_t)len);
+        float lineToEm = haveMetrics ? (float)(tm.ascent - tm.descent) / (float)tm.unitsPerEm : 1.32f;
+        int size = (int)lroundf(kFontEmPx[i] * lineToEm * scale);
+        if (size < 9) size = 9;
+        g_fontSizes[i] = size;
+        g_fonts[i] = load_font_sharp(data, len, size, cps, cpCount);
+        if (g_fonts[i].texture.id == 0) g_fonts[i] = GetFontDefault();
+        // Text is always drawn at its rasterized size on whole pixels (see draw_text_line),
+        // so point sampling maps atlas texels 1:1 to screen pixels with no filtering blur.
+        SetTextureFilter(g_fonts[i].texture, TEXTURE_FILTER_POINT);
+        if (g_fonts[i].texture.id != GetFontDefault().texture.id && haveMetrics) {
             // same scale stb_truetype (and so raylib) rasterizes with: pixel height / (ascent - descent)
             float px = (float)g_fonts[i].baseSize / (float)(tm.ascent - tm.descent);
             g_advances[i] = (float *)malloc(sizeof(float) * (size_t)g_fonts[i].glyphCount);

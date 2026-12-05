@@ -141,8 +141,11 @@ typedef struct DragState {
 } DragState;
 
 static struct {
-    float  scale;
-    float  pendingScale;
+    float  scale;          // effective UI scale = dpi * zoom
+    float  pendingScale;   // applied at the start of the next frame (fonts are rebuilt)
+    float  dpi;            // monitor content scale (1.0 = 96 DPI)
+    float  zoom;           // user zoom, Ctrl +/-/0
+    bool   zoomChanged;
     Tab    tab;
     Pane   panes[2];
     int    activePane;
@@ -380,10 +383,17 @@ static bool Button(const char *label, IconId icon, BtnStyle style, bool enabled)
     return clicked;
 }
 
+// Toolbar icon buttons get stable ids "Tool" (pane * 100 + icon) so scripted tests can
+// target them by name; other icon buttons are numbered in order of appearance.
+static int g_toolPane = -1;
+static uint32_t g_iconSeq;
+
 static bool IconButton(IconId icon, const char *tooltip, bool enabled, bool toggled) {
     bool clicked = false;
     Clay_Color fg = enabled ? (toggled ? C_ACCENT : C_TEXT_DIM) : RGBA(106, 114, 129, 120);
-    CLAY_AUTO_ID({
+    Clay_ElementId id = g_toolPane >= 0 ? CLAY_IDI("Tool", (uint32_t)(g_toolPane * 100 + (int)icon))
+                                        : CLAY_IDI("IconBtn", g_iconSeq++);
+    CLAY(id, {
         .layout = { .sizing = { CLAY_SIZING_FIXED(SF(30)), CLAY_SIZING_FIXED(SF(30)) },
                     .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
         .backgroundColor = (enabled && Clay_Hovered()) ? C_PANEL3 : (toggled ? RGBA(61, 220, 132, 30) : C_TRANSPARENT),
@@ -1396,6 +1406,7 @@ static void FilePane(int paneIdx) {
                 }
             }
             bool en = remote ? U.deviceReady : true;
+            g_toolPane = paneIdx;
             if (IconButton(ICON_UP, "Up one level (Backspace)", en, false)) act_up(paneIdx);
             if (IconButton(ICON_HOME, remote ? "Internal storage" : "Home folder", en, false)) pane_navigate(p, remote ? remote_home() : plat_home_dir());
             if (IconButton(ICON_REFRESH, "Refresh (F5)", en, false)) pane_refresh(p);
@@ -1405,6 +1416,7 @@ static void FilePane(int paneIdx) {
                 if (IconButton(ICON_PENCIL, "Rename (F2)", en && selCount == 1, false)) act_rename_remote();
                 if (IconButton(ICON_TRASH, "Delete (Del)", en && selCount > 0, false)) act_delete_remote();
             }
+            g_toolPane = -1;
             CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(8)), CLAY_SIZING_FIXED(1) } } }) {}
             if (remote) {
                 if (Button(narrow ? "" : "Download", ICON_DOWNLOAD, BTN_SECONDARY, en && selCount > 0)) act_copy_to_other(PANE_REMOTE);
@@ -1678,7 +1690,7 @@ static void InstallPage(void) {
             // Drop zone
             float pulse = 0.5f + 0.5f * sinf((float)U.time * 2.2f);
             CLAY(CLAY_ID("InstallDrop"), {
-                .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(300)) }, .padding = CLAY_PADDING_ALL(S(24)),
+                .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(SF(300)) }, .padding = CLAY_PADDING_ALL(S(24)),
                             .childGap = S(12), .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
                 .backgroundColor = Clay_Hovered() ? RGB(27, 33, 36) : C_PANEL,
                 .cornerRadius = CLAY_CORNER_RADIUS(SF(16)),
@@ -1699,7 +1711,7 @@ static void InstallPage(void) {
                 }
             }
             // Options card
-            CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_FIXED(SF(330)), CLAY_SIZING_FIXED(SF(300)) }, .padding = CLAY_PADDING_ALL(S(14)), .childGap = S(4) },
+            CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_FIXED(SF(330)), CLAY_SIZING_FIT(SF(300)) }, .padding = CLAY_PADDING_ALL(S(14)), .childGap = S(4) },
                            .backgroundColor = C_PANEL, .cornerRadius = CLAY_CORNER_RADIUS(SF(16)),
                            .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) } }) {
                 CLAY_AUTO_ID({ .layout = { .padding = { S(8), S(8), S(2), S(8) } } }) { CLAY_TEXT(CLAY_STRING("Install options"), T(FONT_TITLE, C_TEXT)); }
@@ -1991,13 +2003,15 @@ static void ensure_cursor_visible(Pane *p, int paneIdx) {
 static void handle_keyboard(void) {
     const UiInput *in = U.in;
     if (in->ctrl && (in->kPlus || in->kMinus || in->k0)) {
-        float s = U.scale;
-        if (in->kPlus) s += 0.1f;
-        if (in->kMinus) s -= 0.1f;
-        if (in->k0) s = 1.0f;
-        if (s < 0.7f) s = 0.7f;
-        if (s > 2.5f) s = 2.5f;
-        U.pendingScale = s;
+        float z = U.zoom;
+        if (in->kPlus) z += 0.1f;
+        if (in->kMinus) z -= 0.1f;
+        if (in->k0) z = 1.0f;
+        if (z < 0.7f) z = 0.7f;
+        if (z > 2.0f) z = 2.0f;
+        U.zoom = roundf(z * 10.0f) / 10.0f;
+        U.pendingScale = U.dpi * U.zoom;
+        U.zoomChanged = true;
         return;
     }
     if (U.modal != MODAL_NONE) {
@@ -2260,7 +2274,9 @@ static Clay_Arena g_clayArena;
 void ui_init(float scale) {
     memset(&U, 0, sizeof(U));
     g_arena = (char *)malloc(ARENA_SIZE);
-    U.scale = scale > 0.5f ? scale : 1.0f;
+    U.dpi = scale > 0.5f ? scale : 1.0f;
+    U.zoom = 1.0f;
+    U.scale = U.dpi;
     U.pendingScale = U.scale;
     U.installFlags = INSTALL_REPLACE;
     U.activePane = PANE_LOCAL;
@@ -2284,6 +2300,14 @@ void ui_init(float scale) {
     set_status(false, "Welcome to ADBuddy - looking for devices...");
 }
 
+void ui_set_dpi_scale(float dpi) {
+    if (dpi < 0.5f || dpi > 4.0f || fabsf(dpi - U.dpi) < 0.01f) return;
+    U.dpi = dpi;
+    U.pendingScale = U.dpi * U.zoom;
+}
+
+float ui_dpi_scale(void) { return U.dpi; }
+
 void ui_shutdown(void) {
     pane_free_items(P_local());
     pane_free_items(P_remote());
@@ -2301,12 +2325,14 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     U.cursor = MOUSE_CURSOR_DEFAULT;
     U.tipSeen = false;
     g_arenaUsed = 0;
+    g_iconSeq = 0;
 
     if (U.pendingScale != U.scale) {
         U.scale = U.pendingScale;
         renderer_load_fonts(U.scale);
         Clay_ResetMeasureTextCache();
-        set_status(false, "Zoom %d%%", (int)lroundf(U.scale * 100));
+        if (U.zoomChanged) set_status(false, "Zoom %d%%", (int)lroundf(U.zoom * 100));
+        U.zoomChanged = false;
     }
 
     // background state

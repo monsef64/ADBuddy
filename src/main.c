@@ -13,6 +13,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 
 #ifndef ADBUDDY_VERSION
 #define ADBUDDY_VERSION "1.0.0"
@@ -230,17 +231,23 @@ static bool sim_apply(UiInput *in, int frame, char ***dropStore, int *dropCount)
     return keepRunning;
 }
 
-static float detect_scale(void) {
+// ADBUDDY_SCALE overrides the monitor scale (and disables following DPI changes).
+static float env_scale(void) {
     const char *env = getenv("ADBUDDY_SCALE");
     if (env && env[0]) {
         float s = (float)atof(env);
         if (s >= 0.5f && s <= 4.0f) return s;
     }
+    return 0.0f;
+}
+
+// Monitor content scale: 1.0 at 96 DPI / 100 %, 1.5 at 150 %, ...
+static float monitor_scale(void) {
     Vector2 dpi = GetWindowScaleDPI();
     float s = dpi.x > 0 ? dpi.x : 1.0f;
     if (s < 1.0f) s = 1.0f;
     if (s > 3.0f) s = 3.0f;
-    return s;
+    return roundf(s * 4.0f) / 4.0f;   // snap to 25 % steps
 }
 
 int main(int argc, char **argv) {
@@ -266,18 +273,35 @@ int main(int argc, char **argv) {
     if (envPort && atoi(envPort) > 0 && atoi(envPort) < 65536) adb_set_server("127.0.0.1", atoi(envPort));
 
     SetTraceLogLevel(LOG_WARNING);
-    SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT | FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
+    // No FLAG_WINDOW_HIGHDPI: with it raylib renders at logical size and stretches the
+    // result by the DPI factor on the GPU, which blurs text. Instead we draw 1:1 in
+    // physical pixels and scale the UI (fonts are rasterized at the final pixel size).
+    SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT | FLAG_VSYNC_HINT);
     InitWindow(winW, winH, "ADBuddy");
     if (!IsWindowReady()) {
         fprintf(stderr, "ADBuddy: could not create a window\n");
         return 1;
     }
-    SetWindowMinSize(820, 520);
+    float forcedScale = env_scale();
+    float scale = forcedScale > 0 ? forcedScale : monitor_scale();
+    if (scale > 1.0f && !screenshotPath && !g_simState.on) {
+        // the window was created in physical pixels: grow it to match the UI scale
+        int mon = GetCurrentMonitor();
+        int mw = GetMonitorWidth(mon), mh = GetMonitorHeight(mon);
+        int w = (int)lroundf((float)winW * scale), h = (int)lroundf((float)winH * scale);
+        if (mw > 0 && w > mw * 9 / 10) w = mw * 9 / 10;
+        if (mh > 0 && h > mh * 9 / 10) h = mh * 9 / 10;
+        SetWindowSize(w, h);
+        if (mw > 0 && mh > 0) {
+            Vector2 mp = GetMonitorPosition(mon);
+            SetWindowPosition((int)mp.x + (mw - w) / 2, (int)mp.y + (mh - h) / 2);
+        }
+    }
+    SetWindowMinSize((int)lroundf(820 * fminf(scale, 1.5f)), (int)lroundf(520 * fminf(scale, 1.5f)));
     renderer_set_window_icon();
     SetExitKey(KEY_NULL);
     SetTargetFPS(60);
 
-    float scale = detect_scale();
     dragout_init(GetWindowHandle());
     core_init();
     ui_init(scale);
@@ -288,6 +312,11 @@ int main(int argc, char **argv) {
     bool wasBusy = true;
 
     while (!WindowShouldClose()) {
+        // follow the monitor's scale (window dragged to another monitor, DPI setting changed)
+        if (forcedScale <= 0 && !screenshotPath && !g_simState.on && frame % 30 == 0) {
+            float s = monitor_scale();
+            if (fabsf(s - ui_dpi_scale()) > 0.01f) ui_set_dpi_scale(s);
+        }
         // dropped files (copy paths: raylib frees them on unload)
         char **dropped = NULL;
         int droppedCount = 0;
