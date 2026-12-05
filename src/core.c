@@ -603,7 +603,11 @@ static void run_pull(Task *t, bool exportForDrag) {
     task_set_detail(t, "Scanning files...");
 
     char dstDir[PLAT_PATH_MAX];
-    if (exportForDrag) {
+    if (exportForDrag && t->dst[0]) {
+        // "open with the default app": a folder that outlives this process
+        str_copy(dstDir, sizeof(dstDir), t->dst);
+        plat_mkdirs(dstDir);
+    } else if (exportForDrag) {
         snprintf(dstDir, sizeof(dstDir), "%s%sdrag-%d", plat_app_temp_dir(), PLAT_SEP_STR, t->v.id);
         plat_remove_tree(dstDir);
         plat_mkdirs(dstDir);
@@ -941,12 +945,25 @@ int core_add_install(const char *serial, const char *packagePath, int flags) {
     return add_task(TASK_INSTALL, serial, srcs, 1, NULL, flags, title);
 }
 
+static int add_export(const char *serial, const char *const *remotePaths, int count, const char *dstDir, const char *title);
+
+int core_add_open_export(const char *serial, const char *remotePath, const char *dstDir) {
+    char title[256];
+    snprintf(title, sizeof(title), "Open %s", path_basename(remotePath));
+    const char *paths[1] = { remotePath };
+    return add_export(serial, paths, 1, dstDir, title);
+}
+
 int core_add_drag_export(const char *serial, const char *const *remotePaths, int count) {
     char title[256];
     if (count == 1) snprintf(title, sizeof(title), "Prepare %s for drag", path_basename(remotePaths[0]));
     else snprintf(title, sizeof(title), "Prepare %d items for drag", count);
-    // Drag exports jump the queue: the user is holding the mouse button.
-    int id = add_task(TASK_DRAG_EXPORT, serial, remotePaths, count, NULL, 0, title);
+    return add_export(serial, remotePaths, count, NULL, title);
+}
+
+static int add_export(const char *serial, const char *const *remotePaths, int count, const char *dstDir, const char *title) {
+    // Exports jump the queue: the user is holding the mouse button or waiting for a file to open.
+    int id = add_task(TASK_DRAG_EXPORT, serial, remotePaths, count, dstDir, 0, title);
     plat_mutex_lock(G.mu);
     for (int i = 0; i < G.taskCount; i++) {
         if (G.tasks[i]->v.id == id && i > 0) {

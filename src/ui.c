@@ -14,8 +14,6 @@
 #include "util.h"
 #include "theme.h"
 #include "settings.h"
-#include "media.h"
-#include "video.h"
 #include "mirror.h"
 #include "h264dec.h"
 
@@ -1085,436 +1083,13 @@ static void act_delete_local(bool permanent) {
 }
 
 // ---------------------------------------------------------------------------
-// Built-in media viewer (photos, GIFs, videos, audio)
-//
-// Kept deliberately small: images are decoded on a worker thread (stb_image via
-// raylib) into a single texture, GIF frames are streamed into that texture, and
-// video/audio use the operating system's codecs through video.h. Phone files are
-// first pulled into the temp folder with the same export task drag & drop uses.
+// Opening files with the system's default app (photo viewer, video player,
+// PDF reader, text editor, ...). Phone files are first copied into the temp
+// folder with the same export task drag & drop uses, then opened from there.
 // ---------------------------------------------------------------------------
-#define VIEWER_MAX_DIM 4096
-static void viewer_load(int index);
 static void settings_touch(void);
-#define VIEWER_MAX_ITEMS 4096
 
-typedef enum { VSLIDE_NONE = 0, VSLIDE_SEEK, VSLIDE_VOLUME } ViewerSlider;
-
-static struct Viewer {
-    bool        open;
-    int         pane;
-    char        dir[PLAT_PATH_MAX];
-    char      **names;            // media files of the folder, in display order
-    int         count;
-    int         index;
-    MediaKind   kind;
-    char        path[PLAT_PATH_MAX];   // local file being shown (temp copy for phone files)
-    char        error[512];
-    uint64_t    size;
-    int         exportTask;
-    // image
-    ImageJob   *job;
-    DecodedImage img;
-    Texture2D   tex;
-    int         frame;
-    double      frameAt;
-    bool        fit;
-    float       scale, offX, offY;
-    int         rotation;
-    bool        panning;
-    float       lastMX, lastMY;
-    double      lastClick;
-    // video / audio
-    Video      *vid;
-    int         vidW, vidH;
-    ViewerSlider slider;
-    double      seekValue;
-    double      lastSeekAt;
-    double      lastActivity;
-    double      openedAt;
-    int         navDelta;         // deferred to after layout
-    bool        closeReq;
-} V;
-
-static char *viewer_dup(const char *s) {
-    size_t n = strlen(s) + 1;
-    char *d = (char *)malloc(n);
-    if (d) memcpy(d, s, n);
-    return d;
-}
-
-static void viewer_free_media(void) {
-    if (V.job) { image_job_release(V.job); V.job = NULL; }
-    decoded_image_free(&V.img);
-    memset(&V.img, 0, sizeof(V.img));
-    if (V.tex.id) { UnloadTexture(V.tex); memset(&V.tex, 0, sizeof(V.tex)); }
-    if (V.vid) { video_close(V.vid); V.vid = NULL; }
-    if (V.exportTask > 0) {
-        TaskView tv;
-        if (core_get_task(V.exportTask, &tv) && (tv.state == TS_RUNNING || tv.state == TS_QUEUED)) core_cancel_task(V.exportTask);
-        V.exportTask = 0;
-    }
-    V.vidW = V.vidH = 0;
-    V.error[0] = 0;
-    V.path[0] = 0;
-    V.slider = VSLIDE_NONE;
-    V.panning = false;
-}
-
-static void viewer_close_now(void) {
-    viewer_free_media();
-    free_path_list(V.names, V.count);
-    V.names = NULL;
-    V.count = 0;
-    V.open = false;
-    V.navDelta = 0;
-    V.closeReq = false;
-}
-
-// Applies navigation requested by buttons during layout.
-static void viewer_after_layout(void) {
-    if (!V.open) return;
-    if (V.closeReq) { viewer_close_now(); return; }
-    if (V.navDelta) { int d = V.navDelta; V.navDelta = 0; viewer_load(V.index + d); }
-}
-
-static void viewer_start_local(const char *path) {
-    str_copy(V.path, sizeof(V.path), path);
-    if (V.kind == MEDIA_IMAGE) {
-        V.job = image_job_start(path, VIEWER_MAX_DIM);
-        if (!V.job) str_copy(V.error, sizeof(V.error), "Could not start loading the image.");
-    } else {
-        char err[512] = "";
-        V.vid = video_open(path, g_settings.autoplay, err, sizeof(err));
-        if (!V.vid) str_copy(V.error, sizeof(V.error), err[0] ? err : "This file cannot be played.");
-        else video_set_volume(V.vid, g_settings.volume, g_settings.muted);
-    }
-}
-
-static void viewer_load(int index) {
-    if (V.count <= 0) return;
-    viewer_free_media();
-    V.index = (index % V.count + V.count) % V.count;
-    const char *name = V.names[V.index];
-    V.kind = media_kind_for(name);
-    V.fit = true;
-    V.scale = 1;
-    V.offX = V.offY = 0;
-    V.rotation = 0;
-    V.frame = 0;
-    V.openedAt = U.time;
-    V.lastActivity = U.time;
-    V.size = 0;
-    Pane *p = &U.panes[V.pane];
-    for (int i = 0; i < p->count; i++) if (!strcmp(p->items[i].name, name)) V.size = p->items[i].size;
-    char full[PLAT_PATH_MAX];
-    if (V.pane == PANE_REMOTE) {
-        path_join_remote(full, sizeof(full), V.dir, name);
-        if (!U.deviceReady) { str_copy(V.error, sizeof(V.error), "The phone is not connected."); return; }
-        const char *paths[1] = { full };
-        V.exportTask = core_add_drag_export(U.serial, paths, 1);
-        if (V.exportTask <= 0) str_copy(V.error, sizeof(V.error), "Could not copy the file from the phone.");
-    } else {
-        path_join_local(full, sizeof(full), V.dir, name);
-        viewer_start_local(full);
-    }
-}
-
-// Opens the viewer on row `row` of the pane; the other media files of the folder
-// become reachable with the arrows.
-static bool viewer_open(int paneIdx, int row) {
-    Pane *p = &U.panes[paneIdx];
-    if (row < 0 || row >= p->visCount) return false;
-    const char *target = p->items[p->vis[row]].name;
-    if (media_kind_for(target) == MEDIA_NONE) return false;
-    viewer_close_now();
-    V.names = (char **)calloc(VIEWER_MAX_ITEMS, sizeof(char *));
-    if (!V.names) return false;
-    int start = 0;
-    for (int v = 0; v < p->visCount && V.count < VIEWER_MAX_ITEMS; v++) {
-        FileItem *it = &p->items[p->vis[v]];
-        if (it->isDir || media_kind_for(it->name) == MEDIA_NONE) continue;
-        if (v == row) start = V.count;
-        V.names[V.count++] = viewer_dup(it->name);
-    }
-    if (V.count == 0) { viewer_close_now(); return false; }
-    V.pane = paneIdx;
-    str_copy(V.dir, sizeof(V.dir), p->path);
-    V.open = true;
-    viewer_load(start);
-    return true;
-}
-
-static void viewer_upload(const unsigned char *rgba, int w, int h) {
-    if (!V.tex.id || V.tex.width != w || V.tex.height != h) {
-        if (V.tex.id) UnloadTexture(V.tex);
-        Image im = { (void *)rgba, w, h, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 };
-        V.tex = LoadTextureFromImage(im);
-        if (V.tex.id && V.kind == MEDIA_IMAGE && V.img.frames <= 1) {
-            // stills: mipmaps keep downscaled photos free of shimmer (raylib falls
-            // back to plain bilinear filtering where they are unsupported)
-            GenTextureMipmaps(&V.tex);
-            SetTextureFilter(V.tex, TEXTURE_FILTER_TRILINEAR);
-        } else if (V.tex.id) {
-            SetTextureFilter(V.tex, TEXTURE_FILTER_BILINEAR);
-        }
-    } else {
-        UpdateTexture(V.tex, rgba);
-    }
-}
-
-// Background work, once per frame before layout.
-static void viewer_update(void) {
-    if (!V.open) return;
-    if (V.exportTask > 0) {
-        TaskView tv;
-        if (!core_get_task(V.exportTask, &tv)) {
-            V.exportTask = 0;
-            str_copy(V.error, sizeof(V.error), "Copying the file from the phone was interrupted.");
-        } else if (tv.state == TS_DONE) {
-            char **paths = NULL;
-            int n = 0;
-            int task = V.exportTask;
-            V.exportTask = 0;
-            if (core_take_export_paths(task, &paths, &n) && n > 0) viewer_start_local(paths[0]);
-            else str_copy(V.error, sizeof(V.error), "Could not copy the file from the phone.");
-            free_path_list(paths, n);
-        } else if (tv.state == TS_FAILED || tv.state == TS_CANCELLED) {
-            V.exportTask = 0;
-            snprintf(V.error, sizeof(V.error), "Could not copy the file from the phone: %s", tv.message);
-        }
-    }
-    if (V.job) {
-        char err[256] = "";
-        int r = image_job_poll(V.job, err, sizeof(err));
-        if (r != 0) {
-            if (r > 0 && image_job_take(V.job, &V.img) && V.img.rgba) {
-                viewer_upload(V.img.rgba, V.img.width, V.img.height);
-                if (!V.tex.id) str_copy(V.error, sizeof(V.error), "The image is too large to display.");
-                V.frame = 0;
-                V.frameAt = U.time;
-            } else {
-                str_copy(V.error, sizeof(V.error), err[0] ? err : "This image could not be opened.");
-            }
-            image_job_release(V.job);
-            V.job = NULL;
-        }
-    }
-    if (V.tex.id && V.img.frames > 1 && V.img.delaysMs) {
-        double delay = (V.img.delaysMs[V.frame] < 20 ? 100 : V.img.delaysMs[V.frame]) / 1000.0;
-        if (U.time - V.frameAt >= delay) {
-            V.frame = (V.frame + 1) % V.img.frames;
-            V.frameAt = (U.time - V.frameAt > 1.0) ? U.time : V.frameAt + delay;
-            viewer_upload(V.img.rgba + (size_t)V.frame * (size_t)V.img.width * (size_t)V.img.height * 4, V.img.width, V.img.height);
-        }
-    }
-    if (V.vid) {
-        const unsigned char *rgba = NULL;
-        int w = 0, h = 0;
-        if (video_update(V.vid, &rgba, &w, &h) && rgba && w > 0 && h > 0) {
-            viewer_upload(rgba, w, h);
-            V.vidW = w;
-            V.vidH = h;
-        }
-        if (video_state(V.vid) == VIDEO_ERROR && !V.error[0]) {
-            const char *e = video_error(V.vid);
-            str_copy(V.error, sizeof(V.error), e && e[0] ? e : "Playback failed.");
-        }
-    }
-}
-
-static bool viewer_animating(void) {
-    if (!V.open) return false;
-    if (V.job || V.exportTask > 0 || V.slider != VSLIDE_NONE || V.panning) return true;
-    if (V.img.frames > 1) return true;
-    if (V.vid) { VideoState st = video_state(V.vid); return st == VIDEO_PLAYING || st == VIDEO_LOADING; }
-    return U.time - V.openedAt < 0.3;
-}
-
-// Size of the displayed image (after rotation) and the scale that fits it in `box`.
-static float viewer_fit_scale(float boxW, float boxH) {
-    if (!V.tex.id) return 1;
-    float w = (float)V.tex.width, h = (float)V.tex.height;
-    if (V.rotation & 1) { float t = w; w = h; h = t; }
-    float k = fminf(boxW / w, boxH / h);
-    if (V.kind == MEDIA_IMAGE && k > 1) k = 1;     // photos: never blow up small images when fitting
-    return k > 0 ? k : 1;
-}
-
-static float viewer_current_scale(float boxW, float boxH) {
-    return V.fit ? viewer_fit_scale(boxW, boxH) : V.scale;
-}
-
-// Zooms by `factor` around the stage point (px, py) relative to the stage centre.
-static void viewer_zoom(float factor, float px, float py) {
-    Clay_ElementData st = Clay_GetElementData(CLAY_ID("ViewerStage"));
-    if (!st.found || !V.tex.id || V.kind != MEDIA_IMAGE) return;
-    float fitK = viewer_fit_scale(st.boundingBox.width, st.boundingBox.height);
-    float old = viewer_current_scale(st.boundingBox.width, st.boundingBox.height);
-    float k = old * factor;
-    float minK = fminf(fitK, 1.0f) * 0.5f;
-    if (k < minK) k = minK;
-    if (k > 16) k = 16;
-    if (fabsf(k - fitK) < 0.01f * fitK && factor < 1) { V.fit = true; V.offX = V.offY = 0; return; }
-    V.offX = (V.offX - px) * (k / old) + px;
-    V.offY = (V.offY - py) * (k / old) + py;
-    V.scale = k;
-    V.fit = false;
-}
-
-static void viewer_zoom_center(float factor) { viewer_zoom(factor, 0, 0); }
-
-static void viewer_toggle_play(void) {
-    if (!V.vid) return;
-    VideoState st = video_state(V.vid);
-    if (st == VIDEO_PLAYING) video_pause(V.vid);
-    else video_play(V.vid);
-}
-
-static void viewer_set_volume(float vol, bool muted) {
-    if (vol < 0) vol = 0;
-    if (vol > 1) vol = 1;
-    g_settings.volume = vol;
-    g_settings.muted = muted;
-    if (V.vid) video_set_volume(V.vid, vol, muted);
-    settings_touch();
-}
-
-static void viewer_seek_rel(double secs) {
-    if (!V.vid) return;
-    double d = video_duration(V.vid), t = video_position(V.vid) + secs;
-    if (t < 0) t = 0;
-    if (d > 0 && t > d) t = d;
-    video_seek(V.vid, t, false);
-}
-
-static void viewer_open_external(void) {
-    if (V.path[0]) plat_open_path(V.path);
-}
-
-static void viewer_download(void) {
-    if (V.pane != PANE_REMOTE || V.count == 0) return;
-    char full[PLAT_PATH_MAX];
-    path_join_remote(full, sizeof(full), V.dir, V.names[V.index]);
-    char *paths[1] = { full };
-    act_download_paths(paths, 1, P_local()->path);
-}
-
-static void viewer_keys(const UiInput *in) {
-    if (in->kEscape) { viewer_close_now(); return; }
-    bool media = V.kind != MEDIA_IMAGE;
-    if (in->kPageDown || (!media && (in->kRight || in->kDown))) viewer_load(V.index + 1);
-    else if (in->kPageUp || (!media && (in->kLeft || in->kUp))) viewer_load(V.index - 1);
-    else if (in->kHome && !media) viewer_load(0);
-    else if (in->kEnd && !media) viewer_load(V.count - 1);
-    if (media) {
-        if (in->kSpace || in->kEnter) viewer_toggle_play();
-        if (in->kRight) viewer_seek_rel(5);
-        if (in->kLeft) viewer_seek_rel(-5);
-        if (in->kUp) viewer_set_volume(g_settings.volume + 0.1f, false);
-        if (in->kDown) viewer_set_volume(g_settings.volume - 0.1f, g_settings.muted);
-        if (in->kHome && V.vid) video_seek(V.vid, 0, true);
-        if (in->kM) viewer_set_volume(g_settings.volume, !g_settings.muted);
-    } else {
-        if (in->kR) { V.rotation = (V.rotation + (in->shift ? 3 : 1)) % 4; V.fit = true; V.offX = V.offY = 0; }
-        if (in->kPlus) viewer_zoom_center(1.25f);
-        if (in->kMinus) viewer_zoom_center(1 / 1.25f);
-        if (in->k0) { V.fit = true; V.offX = V.offY = 0; }
-        if (in->kSpace) viewer_load(V.index + 1);
-    }
-}
-
-// Mouse handling on the stage (pan, wheel zoom, double click), before layout.
-static void viewer_mouse(const UiInput *in) {
-    if (in->mouseX != V.lastMX || in->mouseY != V.lastMY) V.lastActivity = U.time;
-    Clay_ElementData st = Clay_GetElementData(CLAY_ID("ViewerStage"));
-    bool overStage = st.found && Clay_PointerOver(CLAY_ID("ViewerStage")) && !Clay_PointerOver(CLAY_ID("ViewerControls"))
-                     && !Clay_PointerOver(CLAY_ID("ViewerPrev")) && !Clay_PointerOver(CLAY_ID("ViewerNext"));
-    if (V.kind == MEDIA_IMAGE && V.tex.id && st.found) {
-        float px = in->mouseX - (st.boundingBox.x + st.boundingBox.width * 0.5f);
-        float py = in->mouseY - (st.boundingBox.y + st.boundingBox.height * 0.5f);
-        if (overStage && in->wheelY != 0) viewer_zoom(powf(1.2f, in->wheelY), px, py);
-        if (overStage && in->mousePressed) {
-            if (U.time - V.lastClick < 0.35) {
-                if (V.fit) { V.fit = false; float old = viewer_fit_scale(st.boundingBox.width, st.boundingBox.height); V.scale = 1; V.offX = px - px / old; V.offY = py - py / old; if (old >= 1) { V.scale = 2; V.offX = px - px * 2 / old; V.offY = py - py * 2 / old; } }
-                else { V.fit = true; V.offX = V.offY = 0; }
-                V.lastClick = 0;
-            } else {
-                V.lastClick = U.time;
-                V.panning = !V.fit;
-            }
-        }
-        if (V.panning) {
-            if (!in->mouseDown) V.panning = false;
-            else { V.offX += in->mouseX - V.lastMX; V.offY += in->mouseY - V.lastMY; }
-            U.cursor = MOUSE_CURSOR_RESIZE_ALL;
-        }
-        // keep at least part of the image on screen
-        float k = viewer_current_scale(st.boundingBox.width, st.boundingBox.height);
-        float w = V.tex.width * k, h = V.tex.height * k;
-        if (V.rotation & 1) { float t = w; w = h; h = t; }
-        float mx = fmaxf(0, (w - st.boundingBox.width) * 0.5f) + st.boundingBox.width * 0.25f;
-        float my = fmaxf(0, (h - st.boundingBox.height) * 0.5f) + st.boundingBox.height * 0.25f;
-        if (V.fit) { V.offX = V.offY = 0; }
-        V.offX = fmaxf(-mx, fminf(mx, V.offX));
-        V.offY = fmaxf(-my, fminf(my, V.offY));
-    } else if (V.vid && overStage && in->mousePressed && V.kind == MEDIA_VIDEO) {
-        if (U.time - V.lastClick < 0.35) V.lastClick = 0;
-        else { V.lastClick = U.time; viewer_toggle_play(); }
-    }
-    V.lastMX = in->mouseX;
-    V.lastMY = in->mouseY;
-}
-
-// Plain icon button for the dark viewer chrome (independent of the app theme).
-static bool ViewerButton(Clay_ElementId id, IconId icon, const char *tip, bool enabled, float size) {
-    bool clicked = false;
-    CLAY(id, {
-        .layout = { .sizing = { CLAY_SIZING_FIXED(SF(size)), CLAY_SIZING_FIXED(SF(size)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
-        .backgroundColor = (enabled && Clay_Hovered()) ? RGBA(255, 255, 255, 34) : RGBA(255, 255, 255, 0),
-        .cornerRadius = CLAY_CORNER_RADIUS(SF(size * 0.5f)),
-    }) {
-        if (Clay_Hovered()) {
-            note_tooltip(tip);
-            if (enabled) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) clicked = true; }
-        }
-        Icon(icon, enabled ? RGBA(240, 242, 245, 255) : RGBA(240, 242, 245, 90), SF(size * 0.56f));
-    }
-    return clicked;
-}
-
-// Horizontal slider; returns true while the user drags it (value in *v).
-static bool ViewerSliderBar(Clay_ElementId id, ViewerSlider which, float value, float *out, float width) {
-    bool hover = false;
-    Clay_ElementData d = Clay_GetElementData(id);
-    if (value < 0) value = 0;
-    if (value > 1) value = 1;
-    CLAY(id, {
-        .layout = { .sizing = { width > 0 ? CLAY_SIZING_FIXED(SF(width)) : CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(22)) }, .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-    }) {
-        hover = Clay_Hovered();
-        bool active = V.slider == which;
-        float th = SF(active || hover ? 6 : 4);
-        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(th) } }, .backgroundColor = RGBA(255, 255, 255, 60), .cornerRadius = CLAY_CORNER_RADIUS(th * 0.5f) }) {
-            CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_PERCENT(value), CLAY_SIZING_GROW(0) } }, .backgroundColor = C_ACCENT, .cornerRadius = CLAY_CORNER_RADIUS(th * 0.5f) }) {}
-        }
-        if (hover) U.cursor = MOUSE_CURSOR_POINTING_HAND;
-    }
-    if (hover && U.in->mousePressed) V.slider = which;
-    if (V.slider == which && d.found && d.boundingBox.width > 0) {
-        float v = (U.in->mouseX - d.boundingBox.x) / d.boundingBox.width;
-        *out = v < 0 ? 0 : v > 1 ? 1 : v;
-        return true;
-    }
-    return false;
-}
-
-static void fmt_clock(double s, char *buf, size_t cap) {
-    if (s < 0 || s != s) s = 0;
-    long t = (long)s;
-    if (t >= 3600) snprintf(buf, cap, "%ld:%02ld:%02ld", t / 3600, (t / 60) % 60, t % 60);
-    else snprintf(buf, cap, "%ld:%02ld", t / 60, t % 60);
-}
-
+// Busy indicator (also used by the phone screen panel).
 static void Spinner(float size, Clay_Color color) {
     SpinnerData *d = (SpinnerData *)arena_alloc(sizeof(SpinnerData));
     if (!d) return;
@@ -1524,147 +1099,82 @@ static void Spinner(float size, Clay_Color color) {
     CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(size), CLAY_SIZING_FIXED(size) } }, .custom = { .customData = d } }) {}
 }
 
-static void ViewerControls(void) {
-    double dur = video_duration(V.vid), pos = video_position(V.vid);
-    VideoState st = video_state(V.vid);
-    bool released = !U.in->mouseDown && V.slider != VSLIDE_NONE;
-    CLAY(CLAY_ID("ViewerControls"), {
-        .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(10), S(16), S(6), S(6) }, .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-        .backgroundColor = RGBA(28, 30, 34, 230),
-        .cornerRadius = CLAY_CORNER_RADIUS(SF(14)),
-    }) {
-        if (ViewerButton(CLAY_ID("ViewerPlay"), st == VIDEO_PLAYING ? ICON_PAUSE : ICON_PLAY, st == VIDEO_PLAYING ? "Pause (Space)" : "Play (Space)", st != VIDEO_ERROR, 38)) viewer_toggle_play();
-        char a[32], b[32];
-        double shown = V.slider == VSLIDE_SEEK ? V.seekValue : pos;
-        fmt_clock(shown, a, sizeof(a));
-        fmt_clock(dur, b, sizeof(b));
-        CLAY_TEXT(STR(a), T(FONT_MEDIUM, RGBA(240, 242, 245, 255)));
-        float v = 0;
-        if (ViewerSliderBar(CLAY_ID("ViewerSeek"), VSLIDE_SEEK, dur > 0 ? (float)(shown / dur) : 0, &v, 0) && dur > 0) {
-            V.seekValue = v * dur;
-            if (U.time - V.lastSeekAt > 0.12) { video_seek(V.vid, V.seekValue, false); V.lastSeekAt = U.time; }
-        }
-        CLAY_TEXT(dur > 0 ? STR(b) : CLAY_STRING("--:--"), T(FONT_MEDIUM, RGBA(170, 175, 182, 255)));
-        bool muted = g_settings.muted || g_settings.volume <= 0.001f;
-        if (ViewerButton(CLAY_ID("ViewerMute"), muted ? ICON_MUTE : ICON_VOLUME, muted ? "Unmute (M)" : "Mute (M)", true, 32))
-            viewer_set_volume(g_settings.volume <= 0.001f ? 0.5f : g_settings.volume, !g_settings.muted && g_settings.volume > 0.001f);
-        if (ViewerSliderBar(CLAY_ID("ViewerVolume"), VSLIDE_VOLUME, g_settings.muted ? 0 : g_settings.volume, &v, 96)) viewer_set_volume(v, false);
-    }
-    if (released) {
-        if (V.slider == VSLIDE_SEEK && V.vid) video_seek(V.vid, V.seekValue, true);
-        V.slider = VSLIDE_NONE;
-    }
+#define OPEN_MAX_PENDING 16
+static struct { int task; char name[256]; } g_opening[OPEN_MAX_PENDING];
+static int g_openingCount;
+
+// Phone files opened with the default app live in their own folder, which is not
+// removed on exit (the app may still be using the file): %TEMP%\ADBuddy-opened on
+// Windows, ~/.cache/adbuddy/opened on Linux. Copies older than a week are cleared
+// at startup.
+static const char *opened_files_dir(void) {
+    static char dir[PLAT_PATH_MAX];
+    if (dir[0]) return dir;
+#if defined(_WIN32)
+    char base[PLAT_PATH_MAX];
+    if (!path_parent_local(base, sizeof(base), plat_app_temp_dir())) str_copy(base, sizeof(base), plat_app_temp_dir());
+    path_join_local(dir, sizeof(dir), base, "ADBuddy-opened");
+#else
+    const char *xdg = getenv("XDG_CACHE_HOME");
+    char base[PLAT_PATH_MAX];
+    if (xdg && xdg[0] == '/') snprintf(base, sizeof(base), "%s/adbuddy", xdg);
+    else snprintf(base, sizeof(base), "%s/.cache/adbuddy", plat_home_dir());
+    path_join_local(dir, sizeof(dir), base, "opened");
+#endif
+    return dir;
 }
 
-static void ViewerOverlay(void) {
-    if (!V.open) return;
-    const Clay_Color fg = RGBA(240, 242, 245, 255), dim = RGBA(160, 166, 174, 255);
-    float W = U.in->windowW, H = U.in->windowH;
-    bool idle = V.vid && video_state(V.vid) == VIDEO_PLAYING && V.kind == MEDIA_VIDEO && U.time - V.lastActivity > 2.5 && V.slider == VSLIDE_NONE;
-    CLAY(CLAY_ID("Viewer"), {
-        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_FIXED(W), CLAY_SIZING_FIXED(H) } },
-        .backgroundColor = RGBA(12, 13, 15, 255),
-        .floating = { .attachTo = CLAY_ATTACH_TO_ROOT, .zIndex = 85 },
-    }) {
-        // top bar
-        CLAY(CLAY_ID("ViewerTop"), {
-            .layout = { .sizing = { .width = CLAY_SIZING_GROW(0), .height = CLAY_SIZING_FIXED(SF(54)) }, .padding = { S(16), S(10), 0, 0 }, .childGap = S(6), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-            .backgroundColor = RGBA(22, 24, 27, 255),
-        }) {
-            IconId ic = V.kind == MEDIA_IMAGE ? ICON_IMAGE : V.kind == MEDIA_VIDEO ? ICON_FILE_VIDEO : ICON_MUSIC;
-            Icon(ic, C_ACCENT, SF(20));
-            CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .childGap = S(1), .padding = { S(6), 0, 0, 0 }, .sizing = { .width = CLAY_SIZING_GROW(0) } }, .clip = { .horizontal = true } }) {
-                CLAY_TEXT(STR(V.names[V.index]), T(FONT_MEDIUM, fg));
-                char sz[32] = "";
-                if (V.size) fmt_size(V.size, sz, sizeof(sz));
-                char dims[64] = "";
-                if (V.kind == MEDIA_IMAGE && V.img.srcWidth) snprintf(dims, sizeof(dims), "  ·  %d × %d", V.img.srcWidth, V.img.srcHeight);
-                else if (V.vidW) snprintf(dims, sizeof(dims), "  ·  %d × %d", V.vidW, V.vidH);
-                CLAY_TEXT(FMT("%d of %d%s%s%s%s", V.index + 1, V.count, dims, sz[0] ? "  ·  " : "", sz, V.pane == PANE_REMOTE ? "  ·  on phone" : ""), T(FONT_SMALL, dim));
-            }
-            if (V.kind == MEDIA_IMAGE) {
-                Clay_ElementData st = Clay_GetElementData(CLAY_ID("ViewerStage"));
-                float k = st.found ? viewer_current_scale(st.boundingBox.width, st.boundingBox.height) : 1;
-                bool ok = V.tex.id != 0;
-                if (ViewerButton(CLAY_ID("ViewerZoomOut"), ICON_ZOOM_OUT, "Zoom out (-)", ok, 34)) viewer_zoom_center(1 / 1.25f);
-                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIXED(SF(52)) }, .childAlignment = { .x = CLAY_ALIGN_X_CENTER } } }) {
-                    CLAY_TEXT(ok ? FMT("%d%%", (int)lroundf(k * 100)) : CLAY_STRING(""), T(FONT_SMALL, dim));
-                }
-                if (ViewerButton(CLAY_ID("ViewerZoomIn"), ICON_ZOOM_IN, "Zoom in (+)", ok, 34)) viewer_zoom_center(1.25f);
-                if (ViewerButton(CLAY_ID("ViewerFit"), ICON_FIT, "Fit to window (0)", ok && !V.fit, 34)) { V.fit = true; V.offX = V.offY = 0; }
-                if (ViewerButton(CLAY_ID("ViewerRotate"), ICON_ROTATE, "Rotate (R)", ok, 34)) { V.rotation = (V.rotation + 1) % 4; V.fit = true; V.offX = V.offY = 0; }
-                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(1)), CLAY_SIZING_FIXED(SF(22)) } }, .backgroundColor = RGBA(255, 255, 255, 30) }) {}
-            }
-            if (V.pane == PANE_REMOTE && ViewerButton(CLAY_ID("ViewerDownload"), ICON_DOWNLOAD, "Download to the computer folder", true, 34)) viewer_download();
-            if (ViewerButton(CLAY_ID("ViewerExternal"), ICON_EXTERNAL, "Open with the default app", V.path[0] != 0, 34)) viewer_open_external();
-            if (ViewerButton(CLAY_ID("ViewerClose"), ICON_CLOSE, "Close (Esc)", true, 34)) V.closeReq = true;
-        }
+static void opened_files_cleanup(void) {
+    PlatDirEntry *e = NULL;
+    int n = plat_list_dir(opened_files_dir(), &e);
+    int64_t now = plat_unix_time();
+    for (int i = 0; i < n; i++) {
+        if (now - e[i].mtime < 7 * 24 * 3600) continue;
+        char full[PLAT_PATH_MAX];
+        path_join_local(full, sizeof(full), opened_files_dir(), e[i].name);
+        plat_remove_tree(full);
+    }
+    plat_free_dir_entries(e, n);
+}
 
-        // stage
-        ImageData *im = NULL;
-        bool showTex = V.tex.id && !V.error[0] && (V.kind == MEDIA_IMAGE || V.vidW > 0);
-        if (showTex) {
-            Clay_ElementData st = Clay_GetElementData(CLAY_ID("ViewerStage"));
-            im = (ImageData *)arena_alloc(sizeof(ImageData));
-            if (im) {
-                memset(im, 0, sizeof(*im));
-                im->kind = CUSTOM_IMAGE;
-                im->texId = V.tex.id;
-                im->texW = V.tex.width;
-                im->texH = V.tex.height;
-                im->scale = st.found ? viewer_current_scale(st.boundingBox.width, st.boundingBox.height) : 0;
-                im->offX = V.offX;
-                im->offY = V.offY;
-                im->rotation = V.kind == MEDIA_IMAGE ? V.rotation : 0;
-                im->checker = V.kind == MEDIA_IMAGE;
-            }
-        }
-        CLAY(CLAY_ID("ViewerStage"), {
-            .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .childGap = S(14),
-                        .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER }, .padding = CLAY_PADDING_ALL(S(24)) },
-            .custom = { .customData = im },
-        }) {
-            if (V.error[0]) {
-                Icon(ICON_WARNING, C_WARN, SF(40));
-                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIT(0, SF(560)) } } }) {
-                    CLAY_TEXT(STR(V.error), TW(FONT_BODY, fg));
-                }
-                if (V.path[0] && Button("Open with the default app", ICON_EXTERNAL, BTN_PRIMARY, true)) viewer_open_external();
-            } else if (V.exportTask > 0 || V.job || (V.vid && video_state(V.vid) == VIDEO_LOADING && V.kind == MEDIA_VIDEO && !V.vidW)) {
-                Spinner(SF(36), C_ACCENT);
-                TaskView tv;
-                if (V.exportTask > 0 && core_get_task(V.exportTask, &tv) && tv.total > 0)
-                    CLAY_TEXT(FMT("Copying from the phone... %d%%", (int)(100.0 * (double)tv.done / (double)tv.total)), T(FONT_BODY, dim));
-                else
-                    CLAY_TEXT(V.exportTask > 0 ? CLAY_STRING("Copying from the phone...") : CLAY_STRING("Loading..."), T(FONT_BODY, dim));
-            } else if (V.vid && (V.kind == MEDIA_AUDIO || !V.vidW)) {
-                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(132)), CLAY_SIZING_FIXED(SF(132)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
-                               .backgroundColor = RGBA(255, 255, 255, 14), .cornerRadius = CLAY_CORNER_RADIUS(SF(66)) }) {
-                    Icon(ICON_MUSIC, C_ACCENT, SF(60));
-                }
-                CLAY_TEXT(STR(V.names[V.index]), T(FONT_TITLE, fg));
-            }
+static void open_remote_file(const char *remotePath) {
+    if (!require_device()) return;
+    if (g_openingCount >= OPEN_MAX_PENDING) { set_status(true, "Still copying other files to open..."); return; }
+    // a fresh sub-folder per open, so the file keeps its own name
+    static unsigned seq;
+    char dir[PLAT_PATH_MAX], sub[64];
+    snprintf(sub, sizeof(sub), "%lld-%u", (long long)plat_unix_time(), ++seq);
+    path_join_local(dir, sizeof(dir), opened_files_dir(), sub);
+    int task = core_add_open_export(U.serial, remotePath, dir);
+    if (task <= 0) { set_status(true, "Could not copy %s from the phone.", path_basename(remotePath)); return; }
+    g_opening[g_openingCount].task = task;
+    str_copy(g_opening[g_openingCount].name, sizeof(g_opening[0].name), path_basename(remotePath));
+    g_openingCount++;
+    set_status(false, "Opening %s...", path_basename(remotePath));
+}
 
-            if (V.count > 1 && !idle) {
-                CLAY_AUTO_ID({ .floating = { .attachTo = CLAY_ATTACH_TO_PARENT, .offset = { SF(14), 0 }, .attachPoints = { CLAY_ATTACH_POINT_LEFT_CENTER, CLAY_ATTACH_POINT_LEFT_CENTER }, .zIndex = 86 },
-                               .backgroundColor = RGBA(20, 22, 25, 170), .cornerRadius = CLAY_CORNER_RADIUS(SF(22)) }) {
-                    if (ViewerButton(CLAY_ID("ViewerPrev"), ICON_CHEVRON_LEFT, "Previous (Page Up)", true, 44)) V.navDelta = -1;
-                }
-                CLAY_AUTO_ID({ .floating = { .attachTo = CLAY_ATTACH_TO_PARENT, .offset = { -SF(14), 0 }, .attachPoints = { CLAY_ATTACH_POINT_RIGHT_CENTER, CLAY_ATTACH_POINT_RIGHT_CENTER }, .zIndex = 86 },
-                               .backgroundColor = RGBA(20, 22, 25, 170), .cornerRadius = CLAY_CORNER_RADIUS(SF(22)) }) {
-                    if (ViewerButton(CLAY_ID("ViewerNext"), ICON_CHEVRON_RIGHT, "Next (Page Down)", true, 44)) V.navDelta = 1;
-                }
+// Once per frame: opens phone files whose copy has finished.
+static void open_update(void) {
+    for (int i = 0; i < g_openingCount; i++) {
+        TaskView tv;
+        bool known = core_get_task(g_opening[i].task, &tv);
+        bool finished = !known || tv.state == TS_DONE || tv.state == TS_FAILED || tv.state == TS_CANCELLED;
+        if (!finished) continue;
+        if (known && tv.state == TS_DONE) {
+            char **paths = NULL;
+            int n = 0;
+            if (core_take_export_paths(g_opening[i].task, &paths, &n) && n > 0) {
+                plat_open_path(paths[0]);
+                set_status(false, "Opened %s with the default app", g_opening[i].name);
+            } else {
+                set_status(true, "Could not copy %s from the phone.", g_opening[i].name);
             }
-            if (V.vid && !V.error[0] && !idle) {
-                Clay_ElementData sd = Clay_GetElementData(CLAY_ID("ViewerStage"));
-                float cw = fminf(SF(900), (sd.found ? sd.boundingBox.width : W) - SF(40));
-                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIXED(cw) } },
-                               .floating = { .attachTo = CLAY_ATTACH_TO_PARENT, .offset = { 0, -SF(18) }, .zIndex = 86,
-                                             .attachPoints = { CLAY_ATTACH_POINT_CENTER_BOTTOM, CLAY_ATTACH_POINT_CENTER_BOTTOM } } }) {
-                    ViewerControls();
-                }
-            }
+            free_path_list(paths, n);
+        } else if (known && tv.state == TS_FAILED) {
+            set_status(true, "Could not copy %s from the phone: %s", g_opening[i].name, tv.message);
         }
+        g_opening[i] = g_opening[--g_openingCount];
+        i--;
     }
 }
 
@@ -1675,19 +1185,16 @@ static void act_open_row(int paneIdx, int row) {
     char full[PLAT_PATH_MAX];
     pane_full_path(p, p->vis[row], full, sizeof(full));
     if (it->isDir) { pane_navigate(p, full); return; }
-    if (g_settings.builtinViewer && media_kind_for(it->name) != MEDIA_NONE && (paneIdx == PANE_LOCAL || U.deviceReady)) {
-        if (viewer_open(paneIdx, row)) return;
-    }
     if (paneIdx == PANE_LOCAL) {
         if (install_is_package_file(full)) {
             char *paths[1] = { full };
             act_install_paths(paths, 1);
         } else {
             plat_open_path(full);
+            set_status(false, "Opened %s with the default app", it->name);
         }
     } else {
-        char *paths[1] = { full };
-        act_download_paths(paths, 1, P_local()->path);
+        open_remote_file(full);
     }
 }
 
@@ -2020,7 +1527,7 @@ static bool mirror_point(float mx, float my, float *nx, float *ny, bool clamp) {
 }
 
 static bool mirror_blocked(void) {
-    return V.open || U.modal != MODAL_NONE || U.ctxOpen || U.deviceMenuOpen || drives_menu_open() || U.drag.active;
+    return U.modal != MODAL_NONE || U.ctxOpen || U.deviceMenuOpen || drives_menu_open() || U.drag.active;
 }
 
 static bool mirror_pointer_over_screen(void) {
@@ -3322,23 +2829,12 @@ static void SettingsPage(void) {
                     pane_rebuild_visible(P_local());
                     pane_rebuild_visible(P_remote());
                 }
-                if (Checkbox(g_settings.builtinViewer, "Open photos and videos in ADBuddy",
-                             "Double-click a photo, video or song to view it in the built-in viewer. When off, phone files are downloaded and computer files open in their default app.")) {
-                    g_settings.builtinViewer = !g_settings.builtinViewer;
-                    settings_touch();
-                }
-                if (Checkbox(g_settings.autoplay, "Play videos automatically", "Start playback as soon as a video or song is opened")) {
-                    g_settings.autoplay = !g_settings.autoplay;
-                    settings_touch();
-                }
-                char why[256] = "";
-                bool ok = video_backend_available(why, sizeof(why));
                 CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(8), S(8), S(6), S(4) }, .childGap = S(10),
                                            .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
-                    Icon(ok ? ICON_CHECK : ICON_WARNING, ok ? C_ACCENT : C_WARN, SF(16));
+                    Icon(ICON_EXTERNAL, C_TEXT_DIM, SF(16));
                     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
-                        if (ok) CLAY_TEXT(FMT("Video playback uses %s (the codecs installed on this computer)", video_backend_name()), TW(FONT_SMALL, C_TEXT_DIM));
-                        else CLAY_TEXT(FMT("Video playback unavailable: %s", why), TW(FONT_SMALL, C_WARN));
+                        CLAY_TEXT(CLAY_STRING("Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."),
+                                  TW(FONT_SMALL, C_TEXT_DIM));
                     }
                 }
             }
@@ -3480,7 +2976,7 @@ static void ContextMenu(void) {
         bool close = false;
         bool en = !remote || U.deviceReady;
         if (single >= 0) {
-            if (MenuItem(singleDir ? ICON_FOLDER : ICON_EXTERNAL, singleDir ? "Open" : (remote ? "Download" : (singlePkg ? "Install on phone" : "Open with system")), "Enter", en, false)) {
+            if (MenuItem(singleDir ? ICON_FOLDER : ICON_EXTERNAL, singleDir ? "Open" : (!remote && singlePkg ? "Install on phone" : "Open with default app"), "Enter", en, false)) {
                 act_open_row(U.ctxPane, single);
                 close = true;
             }
@@ -3685,7 +3181,6 @@ static void handle_keyboard(void) {
         U.modalJustOpened = false;
         return;
     }
-    if (V.open) { viewer_keys(in); return; }
     if (g_drivesOpen && in->kEscape) { g_drivesOpen = false; return; }
     if (mirror_ui_keys(in)) return;
     if (U.ctxOpen && in->kEscape) { U.ctxOpen = false; return; }
@@ -3961,6 +3456,7 @@ static Clay_Arena g_clayArena;
 
 void ui_init(float scale) {
     memset(&U, 0, sizeof(U));
+    opened_files_cleanup();
     g_arena = (char *)malloc(ARENA_SIZE);
     U.dpi = scale > 0.5f ? scale : 1.0f;
     U.zoom = g_settings.zoom >= 0.7f && g_settings.zoom <= 2.0f ? g_settings.zoom : 1.0f;
@@ -4000,7 +3496,6 @@ float ui_dpi_scale(void) { return U.dpi; }
 void ui_shutdown(void) {
     // let a running delete finish rather than stop halfway through a folder
     while (g_localDel) { local_delete_poll(); if (g_localDel) plat_sleep_ms(20); }
-    viewer_close_now();
     mirror_ui_stop();
     mirror_ui_close_child();
     sync_settings();
@@ -4043,13 +3538,12 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     Clay_SetLayoutDimensions((Clay_Dimensions){ in->windowW, in->windowH });
     Clay_SetPointerState((Clay_Vector2){ in->mouseX, in->mouseY }, in->mouseDown);
     Clay_UpdateScrollContainers(false, (Clay_Vector2){ 0, 0 }, in->dt);   // wheel: see smooth_scroll_update
-    smooth_scroll_update(in, !V.open && U.modal == MODAL_NONE && !U.ctxOpen && !U.deviceMenuOpen && !g_drivesOpen && !mirror_pointer_over_screen());
+    smooth_scroll_update(in, U.modal == MODAL_NONE && !U.ctxOpen && !U.deviceMenuOpen && !g_drivesOpen && !mirror_pointer_over_screen());
 
     handle_keyboard();
-    viewer_update();
+    open_update();
     mirror_ui_update();
     local_delete_poll();
-    if (V.open && U.modal == MODAL_NONE) viewer_mouse(in);
     mirror_ui_mouse(in);
     handle_dropped_files();
 
@@ -4094,15 +3588,13 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
         StatusBar();
     }
     ContextMenu();
-    ViewerOverlay();
     Modal();
     DragGhost();
     Tooltip();
     U.ctxJustOpened = false;
-    viewer_after_layout();
 
     // drag & drop state machine (uses hover info gathered during layout)
-    if (U.modal == MODAL_NONE && !V.open) update_drag();
+    if (U.modal == MODAL_NONE) update_drag();
 
     // theme: follow the chosen mode (and the OS theme in System mode)
     bool wantDark = theme_mode_is_dark((ThemeMode)g_settings.theme);
@@ -4187,5 +3679,5 @@ bool ui_should_quit(int *exitCode) {
 }
 
 bool ui_is_busy(void) {
-    return M.m != NULL || g_localDel != NULL || U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || viewer_animating() || U.themeReq || smooth_scrolling();
+    return M.m != NULL || g_localDel != NULL || U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || g_openingCount > 0 || U.themeReq || smooth_scrolling();
 }

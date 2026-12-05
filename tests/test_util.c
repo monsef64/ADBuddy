@@ -1,10 +1,9 @@
-// Unit tests for util.c (string, path, formatting and quoting helpers), the media
-// header parsers and the settings file.
+// Unit tests for util.c (string, path, formatting and quoting helpers) and the
+// settings file.
 #ifndef _WIN32
 #define _POSIX_C_SOURCE 200809L
 #endif
 #include "util.h"
-#include "media.h"
 #include "settings.h"
 #include "theme.h"
 #include "core.h"
@@ -134,63 +133,6 @@ static void test_uri_and_names(void) {
     CHECK(!is_valid_filename("a/b"));
 }
 
-// Builds a JPEG header with an EXIF APP1 segment carrying `orientation`.
-static size_t make_jpeg(unsigned char *b, int orientation, bool littleEndian) {
-    size_t n = 0;
-    b[n++] = 0xFF; b[n++] = 0xD8;                       // SOI
-    b[n++] = 0xFF; b[n++] = 0xE0; b[n++] = 0; b[n++] = 4; b[n++] = 0; b[n++] = 0;   // APP0 (skipped)
-    unsigned char tiff[26];
-    size_t t = 0;
-    if (littleEndian) { tiff[t++] = 'I'; tiff[t++] = 'I'; tiff[t++] = 42; tiff[t++] = 0; tiff[t++] = 8; tiff[t++] = 0; tiff[t++] = 0; tiff[t++] = 0; }
-    else              { tiff[t++] = 'M'; tiff[t++] = 'M'; tiff[t++] = 0; tiff[t++] = 42; tiff[t++] = 0; tiff[t++] = 0; tiff[t++] = 0; tiff[t++] = 8; }
-    // IFD0: one entry, tag 0x0112 (orientation), type SHORT, count 1
-    unsigned char e[14];
-    if (littleEndian) { unsigned char le[14] = { 1, 0, 0x12, 0x01, 3, 0, 1, 0, 0, 0, (unsigned char)orientation, 0, 0, 0 }; memcpy(e, le, 14); }
-    else              { unsigned char be[14] = { 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, (unsigned char)orientation, 0, 0 }; memcpy(e, be, 14); }
-    memcpy(tiff + t, e, 14); t += 14;
-    size_t segLen = 2 + 6 + t;
-    b[n++] = 0xFF; b[n++] = 0xE1; b[n++] = (unsigned char)(segLen >> 8); b[n++] = (unsigned char)segLen;
-    memcpy(b + n, "Exif\0\0", 6); n += 6;
-    memcpy(b + n, tiff, t); n += t;
-    b[n++] = 0xFF; b[n++] = 0xDA;                       // SOS: parsing stops here
-    return n;
-}
-
-static void test_media(void) {
-    CHECK(media_kind_for("IMG_0001.JPG") == MEDIA_IMAGE);
-    CHECK(media_kind_for("anim.gif") == MEDIA_IMAGE);
-    CHECK(media_kind_for("clip.mp4") == MEDIA_VIDEO);
-    CHECK(media_kind_for("Song.MP3") == MEDIA_AUDIO);
-    CHECK(media_kind_for("app.apk") == MEDIA_NONE);
-    CHECK(media_kind_for("noext") == MEDIA_NONE);
-
-    unsigned char j[128];
-    size_t n = make_jpeg(j, 6, true);
-    CHECK(media_jpeg_orientation(j, n) == 6);
-    n = make_jpeg(j, 8, false);
-    CHECK(media_jpeg_orientation(j, n) == 8);
-    n = make_jpeg(j, 3, false);
-    CHECK(media_jpeg_orientation(j, n - 10) == 1);      // truncated: safe default
-    CHECK(media_jpeg_orientation((const unsigned char *)"\xFF\xD8\xFF\xDA", 4) == 1);
-    CHECK(media_jpeg_orientation((const unsigned char *)"GIF89a", 6) == 1);
-
-    // GIF89a, 1x1, global colour table of 2, two frames with 70 ms and 250 ms delays
-    static const unsigned char gif[] = {
-        'G', 'I', 'F', '8', '9', 'a', 1, 0, 1, 0, 0x80, 0, 0,
-        0, 0, 0, 255, 255, 255,
-        0x21, 0xFF, 11, 'N', 'E', 'T', 'S', 'C', 'A', 'P', 'E', '2', '.', '0', 3, 1, 0, 0, 0,
-        0x21, 0xF9, 4, 0, 7, 0, 0, 0,
-        0x2C, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 0x44, 0x01, 0,
-        0x21, 0xF9, 4, 0, 25, 0, 0, 0,
-        0x2C, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 0x44, 0x01, 0,
-        0x3B,
-    };
-    int delays[8] = { 0 };
-    CHECK(media_gif_delays(gif, sizeof(gif), delays, 8) == 2);
-    CHECK(delays[0] == 70 && delays[1] == 250);
-    CHECK(media_gif_delays(gif, 20, delays, 8) == 0);   // truncated
-}
-
 static void test_settings(void) {
     char path[PLAT_PATH_MAX];
     const char *tmp = getenv("TMPDIR");
@@ -207,14 +149,10 @@ static void test_settings(void) {
     remove(path);
     CHECK(!settings_load());                 // no file: defaults
     CHECK(g_settings.theme == THEME_SYSTEM);
-    CHECK(g_settings.builtinViewer);
     g_settings.theme = THEME_DARK;
     g_settings.themeFx = THEME_FX_FADE;
     g_settings.zoom = 1.3f;
     g_settings.showHidden = true;
-    g_settings.volume = 0.25f;
-    g_settings.muted = true;
-    g_settings.builtinViewer = false;
     str_copy(g_settings.adbPath, sizeof(g_settings.adbPath), "/opt/platform tools/adb");
     CHECK(settings_save());
     settings_defaults(&g_settings);
@@ -223,8 +161,6 @@ static void test_settings(void) {
     CHECK(g_settings.themeFx == THEME_FX_FADE);
     CHECK(g_settings.zoom > 1.29f && g_settings.zoom < 1.31f);
     CHECK(g_settings.showHidden);
-    CHECK(g_settings.muted && g_settings.volume > 0.24f && g_settings.volume < 0.26f);
-    CHECK(!g_settings.builtinViewer);
     CHECK_STR(g_settings.adbPath, "/opt/platform tools/adb");
     // a session override is not persisted...
     settings_override_theme(THEME_LIGHT);
@@ -246,7 +182,6 @@ static void test_settings(void) {
     settings_load();
     CHECK(g_settings.theme == THEME_SYSTEM);
     CHECK(g_settings.zoom >= 0.7f && g_settings.zoom <= 2.0f);
-    CHECK(g_settings.volume >= 0.0f && g_settings.volume <= 1.0f);
     remove(path);
 }
 
@@ -257,7 +192,6 @@ int main(void) {
     test_format();
     test_shell_quote();
     test_uri_and_names();
-    test_media();
     test_settings();
     printf("%d checks, %d failed\n", g_run, g_failed);
     return g_failed ? 1 : 0;

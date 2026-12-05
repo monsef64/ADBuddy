@@ -378,7 +378,7 @@ jobs:
           Install: \`sudo apt install ./ADBuddy-*.deb\`, \`sudo dnf install ./ADBuddy-*.rpm\`,
           \`sudo pacman -U ADBuddy-*.pkg.tar.zst\`, or \`chmod +x ADBuddy-*.AppImage\` and run it.
           The packages pull in adb where the distribution has it (Debian/Ubuntu \`adb\`, Fedora/Arch
-          \`android-tools\`) and GStreamer for video playback.
+          \`android-tools\`) and recommend FFmpeg for smooth phone screen mirroring.
 
           ADBuddy needs \`adb\` (Android SDK platform-tools): put it next to the executable, on \`PATH\`,
           or point \`ADB\` / \`--adb\` at it. On Windows, copy \`adb.exe\`, \`AdbWinApi.dll\` and

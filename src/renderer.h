@@ -91,17 +91,13 @@ typedef struct IconData {
     Clay_Color color;
 } IconData;
 
-// A texture drawn inside the element's box (clipped to it): centred, offset by
-// (offX, offY), scaled and rotated in 90 degree steps. Used by the media viewer.
+// A texture drawn centred and scaled inside the element's box (clipped to it).
+// Used by the phone screen.
 typedef struct ImageData {
     int          kind;    // CUSTOM_IMAGE
     unsigned int texId;
     int          texW, texH;
-    int          srcY;    // first row in the texture (texture atlases / GIF frames)
     float        scale;
-    float        offX, offY;
-    int          rotation;   // quarter turns clockwise
-    bool         checker;    // draw a transparency checkerboard behind the image
 } ImageData;
 
 typedef struct SpinnerData {

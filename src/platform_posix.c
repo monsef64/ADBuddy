@@ -690,16 +690,29 @@ void plat_process_kill(PlatProcess *p) {
 
 void plat_process_free(PlatProcess *p) { free(p); }
 
+// Tests: ADBUDDY_OPEN_LOG=FILE records the paths instead of launching apps.
+static bool open_log(const char *path) {
+    const char *log = getenv("ADBUDDY_OPEN_LOG");
+    if (!log || !log[0]) return false;
+    FILE *f = fopen(log, "a");
+    if (f) { fprintf(f, "%s\n", path); fclose(f); }
+    return true;
+}
+
 void plat_open_path(const char *path) {
-    const char *args[] = { path, NULL };
+    if (open_log(path)) return;
+    // double fork: the default app is re-parented to init, so no zombie is left
     pid_t pid = fork();
     if (pid == 0) {
         setsid();
+        if (fork() != 0) _exit(0);
         int devnull = open("/dev/null", O_RDWR);
         if (devnull >= 0) { dup2(devnull, 0); dup2(devnull, 1); dup2(devnull, 2); }
-        execlp("xdg-open", "xdg-open", args[0], (char *)NULL);
+        for (int fd = 3; fd < 1024; fd++) close(fd);
+        execlp("xdg-open", "xdg-open", path, (char *)NULL);
         _exit(127);
     }
+    if (pid > 0) waitpid(pid, NULL, 0);
 }
 
 const char *plat_config_dir(void) {

@@ -55,8 +55,9 @@ contents:
       mode: 0644
 
 # The executable links libX11 directly; GLFW loads OpenGL and the X extensions at
-# run time, so they are listed explicitly. GStreamer (video playback), libavcodec
-# (smooth phone screen mirroring) and adb are optional: the app explains what is missing.
+# run time, so they are listed explicitly. libavcodec (smooth phone screen mirroring),
+# xdg-utils (opening files with the default apps) and adb are optional: the app
+# explains what is missing.
 overrides:
   deb:
     depends:
@@ -70,11 +71,8 @@ overrides:
       - libgl1
     recommends:
       - adb
-      - gstreamer1.0-plugins-base
-      - gstreamer1.0-plugins-good
+      - xdg-utils
       - libavcodec61 | libavcodec60 | libavcodec59 | libavcodec58
-    suggests:
-      - gstreamer1.0-libav
   rpm:
     depends:
       - libX11.so.6${RPM_LIB}
@@ -86,7 +84,7 @@ overrides:
       - libGL.so.1${RPM_LIB}
     recommends:
       - android-tools
-      - (gstreamer1-plugins-good or gstreamer-plugins-good)
+      - xdg-utils
       - (libavcodec-free or ffmpeg-libs or libavcodec61 or libavcodec60)
   archlinux:
     depends:
@@ -100,10 +98,8 @@ overrides:
       - libglvnd
     recommends:
       - "android-tools: adb, to talk to the phone"
-      - "gst-plugins-good: video and audio playback"
+      - "xdg-utils: open files with the default apps"
       - "ffmpeg: smooth phone screen mirroring"
-    suggests:
-      - "gst-libav: more video formats"
 
 rpm:
   arch: ${RPM_ARCH}

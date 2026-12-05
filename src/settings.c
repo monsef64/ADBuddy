@@ -28,9 +28,6 @@ void settings_defaults(Settings *s) {
     s->themeFx = THEME_FX_REVEAL;
     s->zoom = 1.0f;
     s->installFlags = INSTALL_REPLACE;
-    s->builtinViewer = true;
-    s->autoplay = true;
-    s->volume = 0.8f;
     s->mirrorAttach = MIRROR_ATTACH_SAME_WINDOW;
     s->mirrorQuality = MIRROR_Q_BALANCED;
 }
@@ -81,10 +78,6 @@ bool settings_load(void) {
         else if (!strcmp(k, "zoom")) s->zoom = clampf((float)atof(v), 0.7f, 2.0f);
         else if (!strcmp(k, "show_hidden")) s->showHidden = parse_bool(v);
         else if (!strcmp(k, "install_flags")) s->installFlags = atoi(v) & 0xF;
-        else if (!strcmp(k, "builtin_viewer")) s->builtinViewer = parse_bool(v);
-        else if (!strcmp(k, "autoplay")) s->autoplay = parse_bool(v);
-        else if (!strcmp(k, "volume")) s->volume = clampf((float)atof(v), 0.0f, 1.0f);
-        else if (!strcmp(k, "muted")) s->muted = parse_bool(v);
         else if (!strcmp(k, "adb_path")) str_copy(s->adbPath, sizeof(s->adbPath), v);
         else if (!strcmp(k, "mirror_window")) s->mirrorAttach = name_index(v, kAttachNames, 2, MIRROR_ATTACH_SAME_WINDOW);
         else if (!strcmp(k, "mirror_quality")) s->mirrorQuality = name_index(v, kQualityNames, 3, MIRROR_Q_BALANCED);
@@ -111,10 +104,6 @@ bool settings_save(void) {
     fprintf(f, "zoom=%.2f\n", s->zoom);
     fprintf(f, "show_hidden=%d\n", s->showHidden ? 1 : 0);
     fprintf(f, "install_flags=%d\n", s->installFlags);
-    fprintf(f, "builtin_viewer=%d\n", s->builtinViewer ? 1 : 0);
-    fprintf(f, "autoplay=%d\n", s->autoplay ? 1 : 0);
-    fprintf(f, "volume=%.2f\n", s->volume);
-    fprintf(f, "muted=%d\n", s->muted ? 1 : 0);
     fprintf(f, "adb_path=%s\n", s->adbPath);
     fprintf(f, "mirror_window=%s\n", kAttachNames[s->mirrorAttach == MIRROR_ATTACH_SEPARATE ? 1 : 0]);
     fprintf(f, "mirror_quality=%s\n", kQualityNames[s->mirrorQuality >= 0 && s->mirrorQuality < 3 ? s->mirrorQuality : 1]);

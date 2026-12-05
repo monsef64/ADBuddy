@@ -574,6 +574,12 @@ void plat_process_free(PlatProcess *p) {
 }
 
 void plat_open_path(const char *path) {
+    const char *log = getenv("ADBUDDY_OPEN_LOG");   // tests: record instead of launching
+    if (log && log[0]) {
+        FILE *f = plat_fopen(log, "a");
+        if (f) { fprintf(f, "%s\n", path); fclose(f); }
+        return;
+    }
     wchar_t *w = to_wide(path);
     ShellExecuteW(NULL, L"open", w, NULL, NULL, SW_SHOWNORMAL);
     free(w);

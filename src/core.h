@@ -92,6 +92,8 @@ int  core_add_push(const char *serial, const char *const *localPaths, int count,
 int  core_add_pull(const char *serial, const char *const *remotePaths, int count, const char *localDir);
 int  core_add_install(const char *serial, const char *packagePath, int flags);
 int  core_add_drag_export(const char *serial, const char *const *remotePaths, int count);
+// Like a drag export, but into `dstDir` (kept after exit): files opened with the default app.
+int  core_add_open_export(const char *serial, const char *remotePath, const char *dstDir);
 
 int  core_snapshot_tasks(TaskView *out, int max);     // newest last
 bool core_get_task(int id, TaskView *out);
