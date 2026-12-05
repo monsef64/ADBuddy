@@ -5,11 +5,11 @@
 #include "clay.h"
 
 typedef enum FontId {
-    FONT_BODY = 0,     // regular, 14px
-    FONT_SMALL,        // regular, 12px
-    FONT_MEDIUM,       // medium, 14px
-    FONT_TITLE,        // medium, 18px
-    FONT_HUGE,         // medium, 24px
+    FONT_BODY = 0,     // regular, 13px em
+    FONT_SMALL,        // regular, 11.5px em
+    FONT_MEDIUM,       // medium, 13px em
+    FONT_TITLE,        // medium, 16px em
+    FONT_HUGE,         // medium, 22px em
     FONT_COUNT
 } FontId;
 

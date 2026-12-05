@@ -31,6 +31,9 @@ typedef struct UiInput {
 
 void ui_init(float scale);
 void ui_shutdown(void);
+// Monitor content scale changed (window moved to another monitor / DPI setting changed).
+void ui_set_dpi_scale(float dpi);
+float ui_dpi_scale(void);
 // Builds the layout for this frame. The returned commands stay valid until the next call.
 Clay_RenderCommandArray ui_frame(const UiInput *in);
 // Runs work that must happen outside of layout/rendering (e.g. modal OS drag & drop).
