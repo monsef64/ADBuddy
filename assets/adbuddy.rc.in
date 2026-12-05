@@ -1,11 +1,12 @@
-// Windows resources: application icon + version info
+// Windows resources: application icon + version info.
+// Configured by CMake (configure_file) into the build directory.
 #include <winver.h>
 
-1 ICON "adbuddy.ico"
+1 ICON "@ADBUDDY_ICON_FILE@"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION     1,0,0,0
-PRODUCTVERSION  1,0,0,0
+FILEVERSION     @ADBUDDY_VER_MAJOR@,@ADBUDDY_VER_MINOR@,@ADBUDDY_VER_PATCH@,@ADBUDDY_BUILD_NUMBER@
+PRODUCTVERSION  @ADBUDDY_VER_MAJOR@,@ADBUDDY_VER_MINOR@,@ADBUDDY_VER_PATCH@,@ADBUDDY_BUILD_NUMBER@
 FILEOS          VOS_NT_WINDOWS32
 FILETYPE        VFT_APP
 BEGIN
@@ -15,8 +16,8 @@ BEGIN
         BEGIN
             VALUE "FileDescription", "ADBuddy - Android file manager and APK installer"
             VALUE "ProductName", "ADBuddy"
-            VALUE "FileVersion", "1.0.0"
-            VALUE "ProductVersion", "1.0.0"
+            VALUE "FileVersion", "@ADBUDDY_VERSION_STRING@"
+            VALUE "ProductVersion", "@ADBUDDY_VERSION_STRING@"
             VALUE "OriginalFilename", "ADBuddy.exe"
         END
     END

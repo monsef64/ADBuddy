@@ -82,10 +82,25 @@ set(ADBUDDY_SOURCES
     src/util.c
     src/clay_impl.c)
 
+# Version: CI passes e.g. -DADBUDDY_VERSION_STRING=1.2.0 (from a v1.2.0 tag) or
+# 1.2.0-dev.42+abc1234; the numeric X.Y.Z part goes into the Windows VERSIONINFO.
+set(ADBUDDY_VERSION_STRING "${PROJECT_VERSION}" CACHE STRING "Version string shown by --version and embedded in the executable")
+set(ADBUDDY_BUILD_NUMBER 0 CACHE STRING "Fourth component of the Windows file version")
+if(ADBUDDY_VERSION_STRING MATCHES "^([0-9]+)\\.([0-9]+)\\.([0-9]+)")
+    set(ADBUDDY_VER_MAJOR ${CMAKE_MATCH_1})
+    set(ADBUDDY_VER_MINOR ${CMAKE_MATCH_2})
+    set(ADBUDDY_VER_PATCH ${CMAKE_MATCH_3})
+else()
+    message(FATAL_ERROR "ADBUDDY_VERSION_STRING must start with MAJOR.MINOR.PATCH (got '${ADBUDDY_VERSION_STRING}')")
+endif()
+message(STATUS "ADBuddy version: ${ADBUDDY_VERSION_STRING}")
+
 if(WIN32)
     list(APPEND ADBUDDY_SOURCES src/platform_win32.c src/dragout_win32.c)
     enable_language(RC)
-    list(APPEND ADBUDDY_SOURCES assets/adbuddy.rc)
+    set(ADBUDDY_ICON_FILE "${CMAKE_CURRENT_SOURCE_DIR}/assets/adbuddy.ico")
+    configure_file(assets/adbuddy.rc.in ${ADBUDDY_GEN_DIR}/adbuddy.rc @ONLY)
+    list(APPEND ADBUDDY_SOURCES ${ADBUDDY_GEN_DIR}/adbuddy.rc)
 else()
     list(APPEND ADBUDDY_SOURCES src/platform_posix.c src/dragout_x11.c)
 endif()
@@ -95,7 +110,7 @@ add_dependencies(adbuddy adbuddy_assets)
 set_target_properties(adbuddy PROPERTIES OUTPUT_NAME "adbuddy")
 target_include_directories(adbuddy PRIVATE src vendor/clay ${ADBUDDY_GEN_DIR})
 target_link_libraries(adbuddy PRIVATE raylib adbuddy_miniz)
-target_compile_definitions(adbuddy PRIVATE ADBUDDY_VERSION="${PROJECT_VERSION}")
+target_compile_definitions(adbuddy PRIVATE ADBUDDY_VERSION="${ADBUDDY_VERSION_STRING}")
 
 if(MSVC)
     target_compile_options(adbuddy PRIVATE /W3 /utf-8)
