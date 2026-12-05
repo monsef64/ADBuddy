@@ -20,12 +20,36 @@ Runs on **Linux** (X11) and **Windows**.
   - drag computer files onto the phone pane, or drop files and folders from the OS
     onto the window, to **upload** them.
   - Folders are copied recursively, and modification times are preserved.
+- **Drives** menu in the computer pane: every mounted disk, USB stick, network
+  share and CD/DVD (Windows drive letters; on Linux `/`, `/media`, `/run/media`,
+  `/mnt` and network mounts), with free space. Click one to open it.
 - Path bar with clickable breadcrumbs (Home › Downloads › example): click a
   folder to jump to it, or click the empty part of the bar to type a path.
 - Smooth, frame-rate independent wheel scrolling.
 - Multi-select (Ctrl/Shift+click, Ctrl+A), new folder, rename, delete (with
   confirmation), Upload/Download buttons and a context menu.
 - Transfer queue with per-file progress, speed and cancel.
+
+**Phone screen (mirroring and control)**
+- Click **Screen** in the header to see the phone's screen live and use it with
+  the mouse and keyboard: click to tap, drag to swipe, wheel to scroll, right
+  click for Back, and type straight into the phone. Ctrl+C / Ctrl+V copy and
+  paste between the computer and the phone.
+- Buttons for Back, Home, Recent apps, volume, power, notifications, rotate and
+  turning the phone's display off while you keep using it here.
+- **In this window** (the default) docks the screen to the right of the file
+  panes, with a draggable divider. **Separate window** opens it in its own
+  window; the dock button there attaches it back to the main window. The choice
+  is in Settings → *Phone screen*, and each window has a button to switch.
+- Drop files on the phone screen: APK/XAPK files are installed, anything else is
+  copied to `/sdcard/Download`.
+- Uses the **scrcpy server** (v5.0.1, Apache-2.0) on the phone. It is embedded in
+  ADBuddy and needs Android 5.0 or newer; nothing is installed on the phone.
+  Video is H.264, decoded with **Media Foundation** on Windows and
+  **libavcodec** (FFmpeg 4.4 to 8.x, loaded at run time) on Linux. Without a
+  decoder, ADBuddy falls back to screenshots a few times per second.
+- Quality presets: Low (800 px, 2 Mbit/s), Balanced (1280 px, 8 Mbit/s) and High
+  (1920 px, 16 Mbit/s).
 
 **Install APK**
 - Drop `.apk` or `.xapk` files on the Install page, or onto the window while it's
@@ -89,6 +113,11 @@ Runs on **Linux** (X11) and **Windows**.
 | F5 | Refresh |
 | Ctrl+H | Show hidden files |
 | Ctrl + / Ctrl − / Ctrl 0 | Zoom in / out / reset |
+
+On the phone screen (after clicking it), keys go to the phone: letters and
+symbols, Enter, Backspace, Delete, Tab, arrows, Home/End, PgUp/PgDn, Esc = Back,
+Ctrl+C / Ctrl+X / Ctrl+V = copy / cut / paste through the computer's clipboard.
+Click outside the screen to give the keyboard back to ADBuddy.
 
 In the viewer:
 
@@ -168,6 +197,9 @@ cmake --build build32 -j
 | `ADBUDDY_WARNINGS_AS_ERRORS` | OFF | `-Werror` / `/WX` |
 | `ADBUDDY_BUILD_TESTS` | ON | unit tests (skipped when cross-compiling) |
 | `ADBUDDY_RAYLIB_TAG` | 6.2 | raylib git tag to fetch |
+| `ADBUDDY_SCRCPY_SERVER` | – | local `scrcpy-server` file to embed (otherwise it is downloaded from the scrcpy release and checked against its SHA-256) |
+| `ADBUDDY_DOWNLOAD_SCRCPY_SERVER` | ON | allow that download |
+| `ADBUDDY_REQUIRE_SCRCPY_SERVER` | OFF | fail when the server is unavailable (release builds). Without it, mirroring looks for `scrcpy-server` next to the executable |
 | `ADBUDDY_VERSION_STRING` | project version | version shown by `--version` and embedded in the `.exe` (must start with `X.Y.Z`) |
 | `ADBUDDY_BUILD_NUMBER` | 0 | 4th field of the Windows file version |
 | `FETCHCONTENT_SOURCE_DIR_RAYLIB` | – | use a local raylib checkout (offline builds) |
@@ -229,8 +261,12 @@ later (Ubuntu 22.04, Debian 12, Fedora 36 or newer).
 ## Running
 
 ```
-adbuddy [--adb PATH] [--theme system|light|dark] [--size WxH] [--version] [--help]
+adbuddy [--adb PATH] [--theme system|light|dark] [--size WxH] [--mirror SERIAL] [--version] [--help]
 ```
+
+`--mirror SERIAL` opens only the phone screen of that device; this is what the
+*Separate window* option runs. When you attach it back, it exits with code 3 and
+the main window takes over.
 
 | Environment variable | |
 | --- | --- |
@@ -239,6 +275,10 @@ adbuddy [--adb PATH] [--theme system|light|dark] [--size WxH] [--version] [--hel
 | `ADBUDDY_CONFIG` | use this settings file instead of the default location |
 | `ADBUDDY_SCALE` | UI scale factor, e.g. `1.25` (the default comes from the monitor DPI) |
 | `ANDROID_ADB_SERVER_PORT` | adb server port (default 5037) |
+| `ADBUDDY_SCRCPY_SERVER` | use this scrcpy-server file instead of the embedded one |
+| `ADBUDDY_LIBAVCODEC` | Linux: path of the libavcodec library to use for mirroring |
+| `ADBUDDY_MIRROR_DECODER=none` | mirror with screenshots only (no video decoder) |
+| `ADBUDDY_MIRROR_DEBUG=1` | print the mirroring protocol log to stderr |
 
 When adb is needed, it is looked up in this order: `--adb`, `$ADB`, the path set
 in Settings, next to the
@@ -271,7 +311,21 @@ ctest --test-dir build-headless --output-on-failure
      file and a video), close, and open a photo straight from the phone. These
      checks read pixels from the screenshots;
   8. breadcrumbs (computer and phone), typing a path in the empty bar area, and
-     wheel scrolling a long folder.
+     wheel scrolling a long folder;
+  9. phone screen docked in the main window: picture shown (portrait, then
+     landscape after rotating), taps, typing, Enter, Back, Home, notifications,
+     scrolling, dropping a file on it, and stopping;
+  10. separate phone window: started from the setting, fills its window, and
+     *attach* exits with code 3;
+  11. drive picker with a test mount table (`ADBUDDY_MOUNTS`): open a drive and
+     upload from it.
+- **`h264dec`, `h264dec_landscape`** (`tests/test_h264dec.c`) decode the H.264
+  fixtures in `tests/fixtures/` (made by `tools/make_mirror_fixture.py`) and check
+  the colours and the bar position. They are skipped (code 77) when no decoder is
+  installed.
+- **`mirror`** (`tests/run_mirror_test.py`) runs full mirroring sessions against
+  the fake phone: H.264 video, rotation, every control message, clipboard, the
+  screenshot fallback and a server that fails to start.
 
   Screenshots and logs go to `--out DIR` (CTest uses `build-headless/e2e/`).
 
@@ -281,7 +335,9 @@ ctest --test-dir build-headless --output-on-failure
 to develop without a phone: `host:devices-l`, `host:transport`, the sync
 service (`LIST/LIS2`, `STAT/STA2`, `SEND`, `RECV`), and `shell:` with the
 `ls`/`mkdir`/`mv`/`rm`/`pm`/`getprop` commands ADBuddy uses. Files live in a
-local directory.
+local directory. It also plays the phone side of screen mirroring: it starts a
+fake scrcpy server that streams the H.264 test fixtures, logs every control
+message, and answers `screencap -p` for the screenshot fallback.
 
 ```sh
 python3 tools/fake_adb_server.py --root /tmp/fakephone --init --port 15037 -v &
@@ -289,7 +345,8 @@ ANDROID_ADB_SERVER_PORT=15037 ./build/adbuddy
 ```
 
 Options: `--second-device`, `--unauthorized-device`, `--no-v2` (old sync
-protocol only), `--throttle BYTES_PER_SEC`, `--install-delay SEC`.
+protocol only), `--throttle BYTES_PER_SEC`, `--install-delay SEC`,
+`--mirror-log FILE`, `--mirror-fail`, `--mirror-static`.
 
 ### Scripted input (`--sim`)
 
@@ -337,4 +394,5 @@ packaging/           Linux packages: nfpm.yaml (deb/rpm/pacman), package-linux.s
 ## License
 
 Third-party components: Clay (zlib), raylib (zlib), miniz (MIT), Roboto
-(Apache-2.0, see `assets/LICENSE-Roboto.txt`).
+(Apache-2.0, see `assets/LICENSE-Roboto.txt`), scrcpy server (Apache-2.0, see
+`assets/NOTICE-scrcpy.txt`).

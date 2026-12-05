@@ -610,6 +610,82 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
     case ICON_MINUS:
         L(b, 0.18f, 0.50f, 0.82f, 0.50f, c);
         break;
+    case ICON_DRIVE:
+    case ICON_NETWORK_DRIVE:
+        RRectLines(b, 0.08f, 0.30f, 0.92f, 0.70f, 0.08f, c);
+        Dot(b, 0.76f, 0.50f, 0.055f, c);
+        L(b, 0.22f, 0.50f, 0.52f, 0.50f, c);
+        if (icon == ICON_NETWORK_DRIVE) {
+            L(b, 0.50f, 0.70f, 0.50f, 0.86f, c);
+            L(b, 0.20f, 0.88f, 0.80f, 0.88f, c);
+        }
+        break;
+    case ICON_USB_DRIVE:
+        RRectLines(b, 0.30f, 0.30f, 0.70f, 0.92f, 0.07f, c);
+        RRectLines(b, 0.38f, 0.08f, 0.62f, 0.30f, 0.02f, c);
+        L(b, 0.46f, 0.18f, 0.46f, 0.20f, c);
+        L(b, 0.54f, 0.18f, 0.54f, 0.20f, c);
+        break;
+    case ICON_DISC: {
+        Vector2 ctr = P(b, 0.5f, 0.5f);
+        DrawRing(ctr, 0.40f * s - b.t * 0.5f, 0.40f * s + b.t * 0.5f, 0, 360, 36, c);
+        DrawRing(ctr, 0.10f * s - b.t * 0.5f, 0.10f * s + b.t * 0.5f, 0, 360, 16, c);
+    } break;
+    case ICON_MIRROR:
+        RRectLines(b, 0.06f, 0.14f, 0.70f, 0.70f, 0.05f, c);      // computer screen
+        L(b, 0.38f, 0.70f, 0.38f, 0.84f, c);
+        L(b, 0.22f, 0.86f, 0.50f, 0.86f, c);
+        RRect(b, 0.56f, 0.34f, 0.94f, 0.94f, 0.07f, c);           // phone in front
+        RRect(b, 0.61f, 0.42f, 0.89f, 0.82f, 0.02f, shade(c, 0.45f));
+        break;
+    case ICON_NAV_BACK:
+        L(b, 0.70f, 0.20f, 0.70f, 0.80f, c);
+        L(b, 0.70f, 0.20f, 0.24f, 0.50f, c);
+        L(b, 0.70f, 0.80f, 0.24f, 0.50f, c);
+        break;
+    case ICON_NAV_HOME: {
+        Vector2 ctr = P(b, 0.5f, 0.5f);
+        DrawRing(ctr, 0.32f * s - b.t * 0.5f, 0.32f * s + b.t * 0.5f, 0, 360, 32, c);
+    } break;
+    case ICON_NAV_RECENTS:
+        RRectLines(b, 0.22f, 0.22f, 0.78f, 0.78f, 0.06f, c);
+        break;
+    case ICON_POWER: {
+        Vector2 ctr = P(b, 0.5f, 0.54f);
+        DrawRing(ctr, 0.32f * s - b.t * 0.5f, 0.32f * s + b.t * 0.5f, -50, 230, 32, c);
+        L(b, 0.50f, 0.10f, 0.50f, 0.50f, c);
+    } break;
+    case ICON_VOLUME_UP:
+    case ICON_VOLUME_DOWN:
+        RRect(b, 0.06f, 0.38f, 0.24f, 0.62f, 0.02f, c);
+        Tri(b, 0.15f, 0.50f, 0.46f, 0.18f, 0.46f, 0.82f, c);
+        L(b, 0.60f, 0.50f, 0.92f, 0.50f, c);
+        if (icon == ICON_VOLUME_UP) L(b, 0.76f, 0.34f, 0.76f, 0.66f, c);
+        break;
+    case ICON_BELL:
+        DrawCircleSector(P(b, 0.50f, 0.46f), 0.28f * s, 180, 360, 20, c);
+        RRect(b, 0.22f, 0.44f, 0.78f, 0.72f, 0.02f, c);
+        RRect(b, 0.12f, 0.70f, 0.88f, 0.76f, 0.03f, c);
+        Dot(b, 0.50f, 0.85f, 0.08f, c);
+        Dot(b, 0.50f, 0.15f, 0.05f, c);
+        break;
+    case ICON_POPOUT:
+        RRectLines(b, 0.10f, 0.26f, 0.74f, 0.90f, 0.05f, c);
+        L(b, 0.46f, 0.54f, 0.88f, 0.12f, c);
+        L(b, 0.60f, 0.10f, 0.90f, 0.10f, c);
+        L(b, 0.90f, 0.10f, 0.90f, 0.40f, c);
+        break;
+    case ICON_DOCK:
+        RRectLines(b, 0.08f, 0.14f, 0.92f, 0.86f, 0.05f, c);
+        RRect(b, 0.58f, 0.14f, 0.92f, 0.86f, 0.05f, c);
+        L(b, 0.20f, 0.50f, 0.46f, 0.50f, c);
+        L(b, 0.46f, 0.50f, 0.36f, 0.40f, c);
+        L(b, 0.46f, 0.50f, 0.36f, 0.60f, c);
+        break;
+    case ICON_SCREEN_OFF:
+        RRectLines(b, 0.28f, 0.06f, 0.72f, 0.94f, 0.08f, c);
+        L(b, 0.12f, 0.16f, 0.88f, 0.84f, c);
+        break;
     }
 }
 

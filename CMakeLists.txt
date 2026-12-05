@@ -63,6 +63,70 @@ add_custom_command(
 add_custom_target(adbuddy_assets DEPENDS ${ADBUDDY_GEN_DIR}/assets_embedded.h)
 
 # ---------------------------------------------------------------------------
+# scrcpy server (device side of screen mirroring, Apache-2.0) -> scrcpy_server_embedded.h
+# Given explicitly with -DADBUDDY_SCRCPY_SERVER=FILE, otherwise downloaded at
+# configure time and verified against its SHA-256. Without it the app still
+# builds; mirroring then looks for "scrcpy-server" next to the executable.
+# ---------------------------------------------------------------------------
+set(ADBUDDY_SCRCPY_VERSION "5.0.1" CACHE STRING "scrcpy server version (must match the protocol in src/mirror.c)")
+set(ADBUDDY_SCRCPY_SHA256 "764eb6f79811d5211fe9df341120882ba9994c7a61b897d7bf3fb662e53bc536" CACHE STRING "SHA-256 of scrcpy-server-v<version>")
+set(ADBUDDY_SCRCPY_SERVER "" CACHE FILEPATH "Local scrcpy-server file to embed (skips the download)")
+option(ADBUDDY_DOWNLOAD_SCRCPY_SERVER "Download the scrcpy server when ADBUDDY_SCRCPY_SERVER is not set" ON)
+option(ADBUDDY_REQUIRE_SCRCPY_SERVER "Fail the configure step if the scrcpy server is unavailable (release builds)" OFF)
+
+set(ADBUDDY_SCRCPY_FILE "")
+if(ADBUDDY_SCRCPY_SERVER)
+    if(NOT EXISTS "${ADBUDDY_SCRCPY_SERVER}")
+        message(FATAL_ERROR "ADBUDDY_SCRCPY_SERVER: ${ADBUDDY_SCRCPY_SERVER} does not exist")
+    endif()
+    set(ADBUDDY_SCRCPY_FILE "${ADBUDDY_SCRCPY_SERVER}")
+elseif(ADBUDDY_DOWNLOAD_SCRCPY_SERVER)
+    set(_scrcpy_dl "${CMAKE_CURRENT_BINARY_DIR}/scrcpy-server-v${ADBUDDY_SCRCPY_VERSION}")
+    if(EXISTS "${_scrcpy_dl}")
+        file(SHA256 "${_scrcpy_dl}" _scrcpy_have)
+    endif()
+    if(NOT _scrcpy_have STREQUAL ADBUDDY_SCRCPY_SHA256)
+        message(STATUS "Downloading scrcpy-server v${ADBUDDY_SCRCPY_VERSION}")
+        file(DOWNLOAD
+            "https://github.com/Genymobile/scrcpy/releases/download/v${ADBUDDY_SCRCPY_VERSION}/scrcpy-server-v${ADBUDDY_SCRCPY_VERSION}"
+            "${_scrcpy_dl}.part" STATUS _scrcpy_status TIMEOUT 120 TLS_VERIFY ON)
+        list(GET _scrcpy_status 0 _scrcpy_code)
+        set(_scrcpy_have "")
+        if(_scrcpy_code EQUAL 0)
+            file(SHA256 "${_scrcpy_dl}.part" _scrcpy_have)
+        endif()
+        if(_scrcpy_have STREQUAL ADBUDDY_SCRCPY_SHA256)
+            file(RENAME "${_scrcpy_dl}.part" "${_scrcpy_dl}")
+        else()
+            file(REMOVE "${_scrcpy_dl}.part")
+            message(WARNING "scrcpy-server download failed or did not match its SHA-256 (${_scrcpy_status})")
+        endif()
+    endif()
+    if(_scrcpy_have STREQUAL ADBUDDY_SCRCPY_SHA256)
+        set(ADBUDDY_SCRCPY_FILE "${_scrcpy_dl}")
+    endif()
+endif()
+if(ADBUDDY_SCRCPY_FILE)
+    message(STATUS "Embedding scrcpy server: ${ADBUDDY_SCRCPY_FILE}")
+    add_custom_command(
+        OUTPUT  ${ADBUDDY_GEN_DIR}/scrcpy_server_embedded.h
+        COMMAND ${CMAKE_COMMAND} -E make_directory ${ADBUDDY_GEN_DIR}
+        COMMAND ${CMAKE_COMMAND}
+                "-DOUTPUT=${ADBUDDY_GEN_DIR}/scrcpy_server_embedded.h"
+                "-DINPUTS=${ADBUDDY_SCRCPY_FILE}"
+                "-DNAMES=scrcpy_server"
+                -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFiles.cmake
+        DEPENDS ${ADBUDDY_SCRCPY_FILE} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFiles.cmake
+        COMMENT "Embedding the scrcpy server"
+        VERBATIM)
+    add_custom_target(adbuddy_scrcpy DEPENDS ${ADBUDDY_GEN_DIR}/scrcpy_server_embedded.h)
+elseif(ADBUDDY_REQUIRE_SCRCPY_SERVER)
+    message(FATAL_ERROR "The scrcpy server is required (ADBUDDY_REQUIRE_SCRCPY_SERVER) but unavailable")
+else()
+    message(WARNING "Building without the scrcpy server: screen mirroring needs a 'scrcpy-server' file next to the executable")
+endif()
+
+# ---------------------------------------------------------------------------
 # miniz (vendored, compiled without our warning flags)
 # ---------------------------------------------------------------------------
 add_library(adbuddy_miniz STATIC vendor/miniz/miniz.c)
@@ -85,6 +149,8 @@ set(ADBUDDY_SOURCES
     src/settings.c
     src/media.c
     src/media_parse.c
+    src/mirror.c
+    src/yuv.c
     src/clay_impl.c)
 
 # Version: CI passes e.g. -DADBUDDY_VERSION_STRING=1.2.0 (from a v1.2.0 tag) or
@@ -101,13 +167,13 @@ endif()
 message(STATUS "ADBuddy version: ${ADBUDDY_VERSION_STRING}")
 
 if(WIN32)
-    list(APPEND ADBUDDY_SOURCES src/platform_win32.c src/dragout_win32.c src/video_mf.c)
+    list(APPEND ADBUDDY_SOURCES src/platform_win32.c src/dragout_win32.c src/video_mf.c src/h264dec_mf.c)
     enable_language(RC)
     set(ADBUDDY_ICON_FILE "${CMAKE_CURRENT_SOURCE_DIR}/assets/adbuddy.ico")
     configure_file(assets/adbuddy.rc.in ${ADBUDDY_GEN_DIR}/adbuddy.rc @ONLY)
     list(APPEND ADBUDDY_SOURCES ${ADBUDDY_GEN_DIR}/adbuddy.rc)
 else()
-    list(APPEND ADBUDDY_SOURCES src/platform_posix.c src/dragout_x11.c src/video_gst.c)
+    list(APPEND ADBUDDY_SOURCES src/platform_posix.c src/dragout_x11.c src/video_gst.c src/h264dec_av.c)
 endif()
 
 add_executable(adbuddy ${ADBUDDY_SOURCES})
@@ -116,6 +182,11 @@ set_target_properties(adbuddy PROPERTIES OUTPUT_NAME "adbuddy")
 target_include_directories(adbuddy PRIVATE src vendor/clay ${ADBUDDY_GEN_DIR})
 target_link_libraries(adbuddy PRIVATE raylib adbuddy_miniz)
 target_compile_definitions(adbuddy PRIVATE ADBUDDY_VERSION="${ADBUDDY_VERSION_STRING}")
+target_compile_definitions(adbuddy PRIVATE ADBUDDY_SCRCPY_VERSION="${ADBUDDY_SCRCPY_VERSION}")
+if(ADBUDDY_SCRCPY_FILE)
+    add_dependencies(adbuddy adbuddy_scrcpy)
+    target_compile_definitions(adbuddy PRIVATE ADBUDDY_HAVE_SCRCPY_SERVER=1)
+endif()
 
 if(MSVC)
     target_compile_options(adbuddy PRIVATE /W3 /utf-8)
@@ -175,7 +246,7 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
     else()
         set(ADBUDDY_TEST_PLATFORM src/platform_posix.c)
     endif()
-    add_executable(test_util tests/test_util.c src/util.c src/media_parse.c src/settings.c ${ADBUDDY_TEST_PLATFORM})
+    add_executable(test_util tests/test_util.c src/util.c src/media_parse.c src/settings.c src/yuv.c ${ADBUDDY_TEST_PLATFORM})
     target_include_directories(test_util PRIVATE src vendor/clay)
     if(WIN32)
         target_link_libraries(test_util PRIVATE shell32 ole32 uuid advapi32)
@@ -183,6 +254,29 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
         target_link_libraries(test_util PRIVATE Threads::Threads)
     endif()
     add_test(NAME unit_util COMMAND test_util)
+
+    # H.264 decoding through the OS decoder (skipped when none is installed)
+    if(WIN32)
+        add_executable(test_h264dec tests/test_h264dec.c src/h264dec_mf.c src/yuv.c)
+        target_link_libraries(test_h264dec PRIVATE ole32 uuid)
+    else()
+        add_executable(test_h264dec tests/test_h264dec.c src/h264dec_av.c src/yuv.c)
+        target_link_libraries(test_h264dec PRIVATE ${CMAKE_DL_LIBS})
+    endif()
+    target_include_directories(test_h264dec PRIVATE src)
+    add_test(NAME h264dec COMMAND test_h264dec ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/mirror-360x640.h264pk)
+    add_test(NAME h264dec_landscape COMMAND test_h264dec ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/mirror-640x360.h264pk)
+    set_tests_properties(h264dec h264dec_landscape PROPERTIES SKIP_RETURN_CODE 77)
+
+    # Screen mirroring sessions against the fake adb server (tools/fake_adb_server.py)
+    if(WIN32)
+        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec_mf.c ${ADBUDDY_TEST_PLATFORM})
+        target_link_libraries(test_mirror PRIVATE raylib ws2_32 shell32 ole32 uuid advapi32)
+    else()
+        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec_av.c ${ADBUDDY_TEST_PLATFORM})
+        target_link_libraries(test_mirror PRIVATE raylib Threads::Threads m ${CMAKE_DL_LIBS})
+    endif()
+    target_include_directories(test_mirror PRIVATE src)
 
     # The end-to-end suite drives the real UI through scripted input against a
     # fake adb server; it needs the headless build and python3.
@@ -192,5 +286,9 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
                  COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/run_e2e.py
                          $<TARGET_FILE:adbuddy> --out ${CMAKE_CURRENT_BINARY_DIR}/e2e)
         set_tests_properties(e2e PROPERTIES TIMEOUT 600)
+    endif()
+    if(Python3_FOUND)
+        add_test(NAME mirror COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/run_mirror_test.py $<TARGET_FILE:test_mirror>)
+        set_tests_properties(mirror PROPERTIES TIMEOUT 300)
     endif()
 endif()

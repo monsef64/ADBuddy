@@ -6,6 +6,8 @@
 #include "platform.h"
 
 typedef enum ThemeFx { THEME_FX_REVEAL = 0, THEME_FX_FADE, THEME_FX_NONE } ThemeFx;
+typedef enum MirrorAttach { MIRROR_ATTACH_SAME_WINDOW = 0, MIRROR_ATTACH_SEPARATE } MirrorAttach;
+typedef enum MirrorQuality { MIRROR_Q_LOW = 0, MIRROR_Q_BALANCED, MIRROR_Q_HIGH } MirrorQuality;
 
 typedef struct Settings {
     int   theme;           // ThemeMode (system / light / dark)
@@ -18,6 +20,10 @@ typedef struct Settings {
     float volume;          // 0 .. 1
     bool  muted;
     char  adbPath[PLAT_PATH_MAX];   // "" = auto-detect
+    int   mirrorAttach;    // MirrorAttach: phone screen in the main window (default) or its own
+    int   mirrorQuality;   // MirrorQuality: resolution / bit rate of the phone screen
+    bool  mirrorScreenOff; // turn the phone's display off while mirroring
+    int   mirrorPanelWidth;   // docked panel width in unscaled pixels (0 = default)
 } Settings;
 
 extern Settings g_settings;
@@ -30,5 +36,7 @@ bool        settings_save(void);
 const char *settings_path(void);
 // Session-only theme (command line / environment); not written to the file.
 void        settings_override_theme(int theme);
+// Never write the file in this process (the separate mirror window shares it).
+void        settings_set_read_only(bool readOnly);
 
 #endif

@@ -10,6 +10,11 @@ backed by local directories:
   * shell:<cmd>  -> a tiny emulated shell (getprop, mkdir -p, mv, rm -rf, pm install*,
                     echo, the "{ ...; } 2>&1; echo RC" wrapper used by ADBuddy)
   * sync:        -> LIST/LIS2, STAT/STA2, SEND, RECV, QUIT
+  * scrcpy        -> "shell:CLASSPATH=... app_process / com.genymobile.scrcpy.Server"
+                    plus localabstract:scrcpy_<scid> sockets: plays the H.264
+                    fixtures in tests/fixtures as the screen, records control
+                    messages (--mirror-log) and answers clipboard requests
+  * exec:screencap -p -> a PNG screenshot (mirroring without a video decoder)
 
 Usage:
   python3 tools/fake_adb_server.py --root /tmp/fakephone --init
@@ -31,6 +36,7 @@ import sys
 import threading
 import time
 import zipfile
+import zlib
 
 LOCK = threading.Lock()
 LOG_LOCK = threading.Lock()
@@ -461,6 +467,250 @@ def sync_service(sock, dev):
             return
 
 
+
+# ---------------------------------------------------------------------------
+# scrcpy (screen mirroring)
+# ---------------------------------------------------------------------------
+SCRCPY_VERSION = "5.0.1"
+SCRCPY = {}          # scid -> session dict
+SCRCPY_COND = threading.Condition()
+FIXTURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "fixtures")
+MIRROR_LOG = [None]
+CTL_NAMES = {0: "key", 1: "text", 2: "touch", 3: "scroll", 4: "back", 5: "expand_notifications", 6: "expand_settings",
+             7: "collapse", 8: "get_clipboard", 9: "set_clipboard", 10: "display_power", 11: "rotate", 17: "reset_video"}
+
+
+def mirror_log(dev, line):
+    log(f"{dev['serial']} mirror: {line}")
+    if MIRROR_LOG[0]:
+        with LOG_LOCK, open(MIRROR_LOG[0], "a") as fh:
+            fh.write(f"{dev['serial']} {line}\n")
+
+
+def load_fixture(w, h):
+    with open(os.path.join(FIXTURES, f"mirror-{w}x{h}.h264pk"), "rb") as fh:
+        data = fh.read()
+    assert data[:8] == b"AH264PK1"
+    pos, pkts = 16, []
+    while pos + 5 <= len(data):
+        flags, n = struct.unpack(">BI", data[pos:pos + 5])
+        pkts.append((flags, data[pos + 5:pos + 5 + n]))
+        pos += 5 + n
+    return pkts
+
+
+def png_bytes(w, h, rgb_rows):
+    raw = b"".join(b"\0" + row for row in rgb_rows)
+    def chunk(t, d):
+        c = struct.pack(">I", len(d)) + t + d
+        return c + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) +
+            chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b""))
+
+
+def screencap_png(dev):
+    # same picture as the H.264 fixture (red background, white bar, black box)
+    w, h = (640, 360) if dev.get("landscape") else (360, 640)
+    bg, white, black = bytes((220, 30, 30)), b"\xff\xff\xff", b"\0\0\0"
+    plain = bg * w
+    bar = bg * 20 + white * (w - 40) + bg * 20
+    box = bg * 20 + black * 60 + bg * (w - 80)
+    return png_bytes(w, h, [bar if 40 <= y < 100 else box if h - 120 <= y < h - 60 else plain for y in range(h)])
+
+
+def scrcpy_launch(sock, dev, cmd):
+    """The shell process running the scrcpy server: stays open for the whole session."""
+    m = re.match(r"CLASSPATH=(\S+) app_process / com\.genymobile\.scrcpy\.Server (\S+)(.*)$", cmd)
+    if not m:
+        sock.sendall(b"Aborted\n")
+        return
+    jar, version, rest = m.group(1), m.group(2), m.group(3).split()
+    path = host_path(dev, jar)
+    if not path or not os.path.isfile(path):
+        sock.sendall(b"Error: Could not find or load main class com.genymobile.scrcpy.Server\n"
+                     b"Caused by: java.lang.ClassNotFoundException: com.genymobile.scrcpy.Server\n")
+        return
+    if version != SCRCPY_VERSION:
+        sock.sendall(f"[server] ERROR: The server version ({SCRCPY_VERSION}) does not match the client ({version})\n".encode())
+        return
+    opts = {}
+    for kv in rest:
+        if "=" not in kv:
+            sock.sendall(f"[server] ERROR: Invalid key=value pair: \"{kv}\"\n".encode())
+            return
+        k, v = kv.split("=", 1)
+        opts[k] = v
+    scid = opts.get("scid", "")
+    if not re.fullmatch(r"[0-9a-f]{8}", scid) or int(scid, 16) >= 0x80000000:
+        sock.sendall(b"[server] ERROR: Invalid scid\n")
+        return
+    if dev.get("mirror_fail"):
+        sock.sendall(f"[server] INFO: Device: [{dev['props'].get('ro.product.manufacturer')}] {dev['model']}\n".encode())
+        time.sleep(0.3)
+        sock.sendall(b"[server] ERROR: Could not open video stream\njava.io.IOException: android.media.MediaCodec$CodecException: Error 0xfffffff4\n")
+        return
+    mirror_log(dev, "start " + " ".join(f"{k}={opts[k]}" for k in sorted(opts) if k != "scid"))
+    sess = {"dev": dev, "opts": opts, "conns": [], "closed": False, "video": opts.get("video", "true") == "true"}
+    with SCRCPY_COND:
+        SCRCPY[scid] = sess
+        SCRCPY_COND.notify_all()
+    sock.sendall(f"[server] INFO: Device: [{dev['props'].get('ro.product.manufacturer')}] {dev['model']} "
+                 f"(Android {dev['props'].get('ro.build.version.release')})\n".encode())
+    threading.Thread(target=scrcpy_session, args=(sess, scid), daemon=True).start()
+    try:
+        sock.settimeout(None)
+        while True:   # the client closes this socket to stop the server
+            if not sock.recv(4096):
+                break
+    except OSError:
+        pass
+    sess["closed"] = True
+    mirror_log(dev, "stop")
+    with SCRCPY_COND:
+        SCRCPY.pop(scid, None)
+        SCRCPY_COND.notify_all()
+    for c in sess["conns"]:
+        try:
+            c.shutdown(socket.SHUT_RDWR)
+        except OSError:
+            pass
+
+
+def scrcpy_connect(sock, dev, name):
+    """localabstract:scrcpy_<scid>: hands the socket to the session (or fails like adb when nobody listens)."""
+    scid = name[len("scrcpy_"):]
+    with SCRCPY_COND:
+        sess = SCRCPY.get(scid)
+        if not sess or sess["dev"] is not dev or len(sess["conns"]) >= (2 if sess["video"] else 1):
+            fail(sock, "closed")
+            return
+        okay(sock)
+        done = threading.Event()
+        sess["conns"].append(sock)
+        sess.setdefault("done", []).append(done)
+        SCRCPY_COND.notify_all()
+    done.wait()   # keep the handler thread (and the socket) alive
+
+
+def scrcpy_session(sess, scid):
+    dev = sess["dev"]
+    need = 2 if sess["video"] else 1
+    with SCRCPY_COND:
+        deadline = time.time() + 15
+        while len(sess["conns"]) < 1 and not sess["closed"] and time.time() < deadline:
+            SCRCPY_COND.wait(0.2)
+        if len(sess["conns"]) < 1:
+            return
+    first = sess["conns"][0]
+    try:
+        first.sendall(b"\0")   # dummy byte
+        with SCRCPY_COND:
+            deadline = time.time() + 5
+            while len(sess["conns"]) < need and not sess["closed"] and time.time() < deadline:
+                SCRCPY_COND.wait(0.2)
+            if len(sess["conns"]) < need:
+                return
+        name = dev["model"].replace("_", "-").encode()[:63]
+        first.sendall(name + b"\0" * (64 - len(name)))
+        control = sess["conns"][-1]
+        if sess["video"]:
+            threading.Thread(target=scrcpy_control, args=(sess, control), daemon=True).start()
+            scrcpy_video(sess, first)
+        else:
+            scrcpy_control(sess, control)
+    except OSError:
+        pass
+    finally:
+        for d in sess.get("done", []):
+            d.set()
+
+
+def scrcpy_video(sess, sock):
+    dev = sess["dev"]
+    opts = sess["opts"]
+    fps = max(1, min(60, int(opts.get("max_fps", "30") or 30)))
+    fps = min(fps, 30)
+    sock.sendall(struct.pack(">I", 0x68323634))   # "h264"
+    current = None
+    t0 = time.time()
+    n = 0
+    while not sess["closed"]:
+        orient = "landscape" if dev.get("landscape") else "portrait"
+        if orient != current:   # new session: size + config + stream from its first (key) frame
+            current = orient
+            w, h = (640, 360) if orient == "landscape" else (360, 640)
+            pkts = load_fixture(w, h)
+            sock.sendall(struct.pack(">III", 0x80000000, w, h))
+            flags, config = pkts[0]
+            sock.sendall(struct.pack(">QI", 1 << 62, len(config)) + config)
+            frames = pkts[1:]
+            i = 0
+        flags, data = frames[i % len(frames)]
+        pts = int(n * 1000000 / fps)
+        sock.sendall(struct.pack(">QI", pts | ((1 << 61) if flags & 2 else 0), len(data)) + data)
+        i += 1
+        n += 1
+        if dev.get("mirror_static") and i % len(frames) == 0:
+            i = len(frames) - 1   # stop on the last frame (static screen)
+        delay = t0 + n / fps - time.time()
+        if delay > 0:
+            time.sleep(delay)
+
+
+def scrcpy_control(sess, sock):
+    try:
+        _scrcpy_control(sess, sock)
+    except (OSError, ConnectionError, struct.error):
+        pass
+
+
+def _scrcpy_control(sess, sock):
+    dev = sess["dev"]
+    def rd(n):
+        return recv_exact(sock, n)
+    while not sess["closed"]:
+        t = rd(1)
+        if not t:
+            break
+        t = t[0]
+        name = CTL_NAMES.get(t, f"type{t}")
+        if t == 0:
+            action, code, repeat, meta = struct.unpack(">BIII", rd(13))
+            mirror_log(dev, f"key action={action} code={code} repeat={repeat} meta={meta}")
+        elif t == 1:
+            (n,) = struct.unpack(">I", rd(4))
+            mirror_log(dev, "text " + rd(n).decode("utf-8", "replace"))
+        elif t == 2:
+            action, pid, x, y, w, h, pressure, ab, buttons = struct.unpack(">BQiiHHHII", rd(31))
+            mirror_log(dev, f"touch action={action} x={x} y={y} size={w}x{h} pressure={pressure} buttons={buttons}")
+        elif t == 3:
+            x, y, w, h, hs, vs, buttons = struct.unpack(">iiHHhhI", rd(20))
+            mirror_log(dev, f"scroll x={x} y={y} size={w}x{h} h={hs} v={vs}")
+        elif t == 4:
+            mirror_log(dev, f"back action={rd(1)[0]}")
+        elif t == 8:
+            copy_key = rd(1)[0]
+            mirror_log(dev, f"get_clipboard copy_key={copy_key}")
+            text = dev.get("clipboard", "").encode()
+            sock.sendall(b"\0" + struct.pack(">I", len(text)) + text)
+        elif t == 9:
+            seq, paste, n = struct.unpack(">QBI", rd(13))
+            text = rd(n).decode("utf-8", "replace")
+            dev["clipboard"] = text
+            mirror_log(dev, f"set_clipboard paste={paste} text={text}")
+            if seq:
+                sock.sendall(b"\1" + struct.pack(">Q", seq))
+        elif t == 10:
+            mirror_log(dev, f"display_power on={rd(1)[0]}")
+        elif t == 11:
+            dev["landscape"] = not dev.get("landscape")
+            mirror_log(dev, "rotate")
+        elif t in (5, 6, 7, 17):
+            mirror_log(dev, name)
+        else:
+            mirror_log(dev, f"unknown control message {t}")
+            break
+
 # ---------------------------------------------------------------------------
 # Server
 # ---------------------------------------------------------------------------
@@ -517,6 +767,17 @@ class Handler(socketserver.BaseRequestHandler):
             svc = read_request(sock)
             if VERBOSE[0]:
                 log(d["serial"], "service:", svc[:200])
+            if svc.startswith("shell:CLASSPATH="):
+                okay(sock)
+                scrcpy_launch(sock, d, svc[6:])
+                return
+            if svc.startswith("localabstract:scrcpy_"):
+                scrcpy_connect(sock, d, svc[len("localabstract:"):])
+                return
+            if svc == "exec:screencap -p":
+                okay(sock)
+                sock.sendall(screencap_png(d))
+                return
             if svc.startswith("shell:"):
                 okay(sock)
                 out = run_shell(d, svc[6:])
@@ -546,9 +807,13 @@ def main():
     ap.add_argument("--no-v2", action="store_true", help="advertise no stat_v2/ls_v2 (old devices)")
     ap.add_argument("--throttle", type=float, default=0, help="limit transfers to N MB/s (to watch progress bars)")
     ap.add_argument("--install-delay", type=float, default=1.5)
+    ap.add_argument("--mirror-log", help="append scrcpy control messages to this file")
+    ap.add_argument("--mirror-fail", action="store_true", help="the main device's video encoder fails")
+    ap.add_argument("--mirror-static", action="store_true", help="the mirrored screen stops changing after one loop")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
     VERBOSE[0] = a.verbose
+    MIRROR_LOG[0] = a.mirror_log
     if a.init or not os.path.exists(a.root):
         init_root(a.root)
     feats = "shell_v2,cmd,stat_v2,ls_v2,fixed_push_mkdir,apex,abb,fixed_push_symlink_timestamp,abb_exec,remount_shell,track_app,sendrecv_v2"
@@ -557,6 +822,7 @@ def main():
     DEVICES.append({
         "serial": "R5CW71XQ2LM", "state": "device", "model": "SM_S911B", "product": "dm1qxeea", "device": "dm1q", "tid": 1,
         "root": os.path.abspath(a.root), "features": feats, "throttle": a.throttle * 1024 * 1024, "install_delay": a.install_delay,
+        "mirror_fail": a.mirror_fail, "mirror_static": a.mirror_static, "clipboard": "copied on the phone",
         "props": {"ro.product.manufacturer": "samsung", "ro.product.model": "SM-S911B", "ro.build.version.release": "15",
                   "ro.build.version.sdk": "35", "ro.product.cpu.abi": "arm64-v8a"},
     })

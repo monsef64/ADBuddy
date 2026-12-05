@@ -38,7 +38,7 @@ chmod 755 "$work/adbuddy"
 
 # --- portable archive -------------------------------------------------------
 mkdir -p "$work/$base"
-cp "$work/adbuddy" assets/adbuddy.desktop assets/adbuddy.png README.md assets/LICENSE-Roboto.txt "$work/$base/"
+cp "$work/adbuddy" assets/adbuddy.desktop assets/adbuddy.png README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt "$work/$base/"
 tar -C "$work" -czf "$out/$base.tar.gz" "$base"
 
 # --- deb / rpm / pacman (nfpm) ------------------------------------------------

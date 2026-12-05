@@ -84,7 +84,8 @@ jobs:
             libx11-dev$s libxrandr-dev$s libxinerama-dev$s libxcursor-dev$s \
             libxi-dev$s libxext-dev$s libgl-dev$s \
             desktop-file-utils rpm zstd \
-            xvfb xauth libgl1-mesa-dri$s libglx-mesa0$s
+            xvfb xauth libgl1-mesa-dri$s libglx-mesa0$s \
+            libavcodec58$s
 
       - name: Configure
         run: >
@@ -93,6 +94,7 @@ jobs:
           -DADBUDDY_WARNINGS_AS_ERRORS=ON
           -DADBUDDY_VERSION_STRING="$VERSION"
           -DADBUDDY_BUILD_NUMBER=${{ needs.version.outputs.build }}
+          -DADBUDDY_REQUIRE_SCRCPY_SERVER=ON
           2>&1 | tee configure.log
 
       - name: Build
@@ -245,6 +247,7 @@ jobs:
           -DADBUDDY_WARNINGS_AS_ERRORS=ON
           -DADBUDDY_VERSION_STRING="$VERSION"
           -DADBUDDY_BUILD_NUMBER=${{ needs.version.outputs.build }}
+          -DADBUDDY_REQUIRE_SCRCPY_SERVER=ON
           2>&1 | tee configure.log
 
       - name: Build
@@ -270,7 +273,7 @@ jobs:
       - name: Package
         run: |
           mkdir -p "dist/$PKG"
-          cp build/ADBuddy.exe README.md assets/LICENSE-Roboto.txt "dist/$PKG/"
+          cp build/ADBuddy.exe README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt "dist/$PKG/"
           (cd dist && zip -9r "../$PKG.zip" "$PKG")
           ls -l "$PKG.zip"
 
@@ -295,6 +298,12 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7
+
+      # libavcodec: the H.264 decoder for screen mirroring (tests skip it when missing)
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends libavcodec58
 
       - name: Configure (headless)
         run: >

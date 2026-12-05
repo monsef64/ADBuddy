@@ -20,6 +20,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <wchar.h>
+#include <wctype.h>
 
 #include "platform.h"
 
@@ -186,6 +187,11 @@ int plat_sock_recv_some(PlatSocket s, void *data, size_t cap) {
 }
 
 void plat_sock_close(PlatSocket s) { if (s != PLAT_INVALID_SOCKET) closesocket((SOCKET)s); }
+void plat_sock_shutdown(PlatSocket s) { if (s != PLAT_INVALID_SOCKET) shutdown((SOCKET)s, SD_BOTH); }
+void plat_sock_set_nodelay(PlatSocket s, bool on) {
+    BOOL v = on ? TRUE : FALSE;
+    if (s != PLAT_INVALID_SOCKET) setsockopt((SOCKET)s, IPPROTO_TCP, TCP_NODELAY, (const char *)&v, sizeof(v));
+}
 
 // ---------------------------------------------------------------------------
 // Filesystem
@@ -402,6 +408,123 @@ const char *plat_exe_dir(void) {
 }
 
 bool plat_is_root_path(const char *path) { return !path[0]; }
+
+const char *plat_self_exe(void) {
+    static char exe[PLAT_PATH_MAX];
+    if (exe[0]) return exe;
+    wchar_t w[MAX_PATH * 2];
+    DWORD n = GetModuleFileNameW(NULL, w, MAX_PATH * 2);
+    if (n == 0) { snprintf(exe, sizeof(exe), "ADBuddy.exe"); return exe; }
+    to_utf8_buf(w, exe, sizeof(exe));
+    return exe;
+}
+
+// ---------------------------------------------------------------------------
+// Drives
+// ---------------------------------------------------------------------------
+int plat_list_drives(PlatDrive *out, int max) {
+    int n = 0;
+    // never pop up "insert a disk" dialogs for empty card readers / DVD drives
+    UINT oldMode = SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX);
+    wchar_t sysDir[MAX_PATH] = L"";
+    GetWindowsDirectoryW(sysDir, MAX_PATH);
+    DWORD mask = GetLogicalDrives();
+    for (int i = 0; i < 26 && n < max; i++) {
+        if (!(mask & (1u << i))) continue;
+        wchar_t root[4] = { (wchar_t)(L'A' + i), L':', L'\\', 0 };
+        UINT type = GetDriveTypeW(root);
+        if (type == DRIVE_NO_ROOT_DIR || type == DRIVE_UNKNOWN) continue;
+        PlatDrive *d = &out[n];
+        memset(d, 0, sizeof(*d));
+        snprintf(d->path, sizeof(d->path), "%c:\\", 'A' + i);
+        bool isSystem = sysDir[0] && towupper(sysDir[0]) == (wchar_t)(L'A' + i);
+        d->kind = isSystem ? PLAT_DRIVE_SYSTEM : type == DRIVE_REMOVABLE ? PLAT_DRIVE_REMOVABLE : type == DRIVE_REMOTE ? PLAT_DRIVE_NETWORK
+                : type == DRIVE_CDROM ? PLAT_DRIVE_OPTICAL : PLAT_DRIVE_FIXED;
+        bool hasMedia = true;
+        if (type != DRIVE_REMOTE) {   // network drives can block for seconds when the server is gone
+            wchar_t label[MAX_PATH + 1] = L"", fs[MAX_PATH + 1] = L"";
+            if (GetVolumeInformationW(root, label, MAX_PATH + 1, NULL, NULL, NULL, fs, MAX_PATH + 1)) {
+                to_utf8_buf(label, d->label, sizeof(d->label));
+                to_utf8_buf(fs, d->fs, sizeof(d->fs));
+            } else if (type == DRIVE_REMOVABLE || type == DRIVE_CDROM) {
+                hasMedia = false;
+            }
+            ULARGE_INTEGER avail, total;
+            if (hasMedia && GetDiskFreeSpaceExW(root, &avail, &total, NULL)) { d->avail = avail.QuadPart; d->total = total.QuadPart; }
+        }
+        if (!hasMedia) continue;   // empty card reader / DVD drive
+        if (!d->label[0]) {
+            const char *name = d->kind == PLAT_DRIVE_SYSTEM ? "Local Disk" : d->kind == PLAT_DRIVE_REMOVABLE ? "USB Drive"
+                             : d->kind == PLAT_DRIVE_NETWORK ? "Network Drive" : d->kind == PLAT_DRIVE_OPTICAL ? "DVD Drive" : "Local Disk";
+            snprintf(d->label, sizeof(d->label), "%s", name);
+        }
+        n++;
+    }
+    SetErrorMode(oldMode);
+    for (int i = 1; i < n; i++) {
+        if (out[i].kind == PLAT_DRIVE_SYSTEM) {
+            PlatDrive t = out[i];
+            memmove(&out[1], &out[0], sizeof(PlatDrive) * (size_t)i);
+            out[0] = t;
+            break;
+        }
+    }
+    return n;
+}
+
+// ---------------------------------------------------------------------------
+// Child processes
+// ---------------------------------------------------------------------------
+static void append_quoted(wchar_t *cmd, size_t cap, const wchar_t *arg);
+struct PlatProcess { HANDLE h; bool exited; int code; };
+
+PlatProcess *plat_spawn(const char *exe, const char *const *args) {
+    wchar_t *wexe = to_wide(exe);
+    wchar_t *cmd = (wchar_t *)calloc(32768, sizeof(wchar_t));
+    append_quoted(cmd, 32768, wexe);
+    for (int i = 0; args && args[i]; i++) {
+        wchar_t *wa = to_wide(args[i]);
+        wcsncat(cmd, L" ", 32767 - wcslen(cmd));
+        append_quoted(cmd, 32768, wa);
+        free(wa);
+    }
+    STARTUPINFOW si;
+    PROCESS_INFORMATION pi;
+    memset(&si, 0, sizeof(si));
+    si.cb = sizeof(si);
+    BOOL ok = CreateProcessW(wexe, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi);
+    free(wexe);
+    free(cmd);
+    if (!ok) return NULL;
+    CloseHandle(pi.hThread);
+    PlatProcess *p = (PlatProcess *)calloc(1, sizeof(PlatProcess));
+    p->h = pi.hProcess;
+    return p;
+}
+
+bool plat_process_poll(PlatProcess *p, int *exitCode) {
+    if (!p) return true;
+    if (!p->exited && WaitForSingleObject(p->h, 0) == WAIT_OBJECT_0) {
+        DWORD code = 0;
+        p->code = GetExitCodeProcess(p->h, &code) ? (int)code : -1;
+        p->exited = true;
+    }
+    if (p->exited && exitCode) *exitCode = p->code;
+    return p->exited;
+}
+
+void plat_process_kill(PlatProcess *p) {
+    if (!p || p->exited) return;
+    TerminateProcess(p->h, 1);
+    WaitForSingleObject(p->h, 2000);
+    plat_process_poll(p, NULL);
+}
+
+void plat_process_free(PlatProcess *p) {
+    if (!p) return;
+    if (p->h) CloseHandle(p->h);
+    free(p);
+}
 
 void plat_open_path(const char *path) {
     wchar_t *w = to_wide(path);

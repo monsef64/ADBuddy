@@ -126,7 +126,44 @@ def near(c, ref, tol=40):
     return all(abs(a - b) <= tol for a, b in zip(c, ref))
 
 
-def run_app(binary, home, script, out, name, size="1280x800", env_extra=None):
+def icon_ids():
+    """IconId values from src/renderer.h (mirror buttons are "MirrorBtn <icon>")."""
+    ids, n, on = {}, 0, False
+    for line in open(os.path.join(ROOT, "src", "renderer.h")):
+        line = line.strip()
+        if line.startswith("ICON_NONE = 0"):
+            on = True
+        if on and line.startswith("ICON_"):
+            name = line.split(",")[0].split("=")[0].strip()
+            ids[name] = n
+            n += 1
+            if name == "ICON_COUNT":
+                break
+    return ids
+
+
+COLORS = [(220, 30, 30), (30, 200, 60), (40, 60, 230)]   # backgrounds of the fake phone screen
+
+
+def phone_picture(path, x0=0):
+    """Bounding box (x1, y1, x2, y2) of the fake phone picture in a screenshot (right of x0), or None."""
+    try:
+        w, h, px = read_png(path)
+    except (OSError, ValueError, zlib.error, struct.error):
+        return None
+    xs, ys = [], []
+    for y in range(0, h, 4):
+        for x in range(x0, w, 4):
+            c = px(x, y)
+            if any(near(c, ref, 30) for ref in COLORS):
+                xs.append(x)
+                ys.append(y)
+    if len(xs) < 50:
+        return None
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def run_app(binary, home, script, out, name, size="1280x800", env_extra=None, args=(), expect_rc=0):
     path = os.path.join(out, name + ".sim")
     with open(path, "w") as f:
         f.write(script.replace("$OUT", out).replace("$HOME", home))
@@ -135,12 +172,12 @@ def run_app(binary, home, script, out, name, size="1280x800", env_extra=None):
                ADBUDDY_CONFIG=os.path.join(out, name + ".ini"))
     env.pop("ADBUDDY_THEME", None)
     env.update(env_extra or {})
-    r = subprocess.run([binary, "--sim", path, "--size", size], env=env, cwd=out,
+    r = subprocess.run([binary, "--sim", path, "--size", size, *args], env=env, cwd=out,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
     errors = [l for l in r.stdout.decode(errors="replace").splitlines() if l.startswith("sim:") or "[clay]" in l]
     for e in errors:
         print("    !!  ", e)
-    check(r.returncode == 0, f"{name}: app exited cleanly (rc={r.returncode})")
+    check(r.returncode == expect_rc, f"{name}: app exited with {expect_rc} (rc={r.returncode})")
     check(not errors, f"{name}: no sim/clay errors")
 
 
@@ -170,8 +207,15 @@ def main():
         f.write(b"not a zip" * 50)
 
     srv_log = open(os.path.join(out, "fake-adb.log"), "w")
+    mirror_log = os.path.join(out, "mirror.log")
     srv = subprocess.Popen([sys.executable, os.path.join(ROOT, "tools", "fake_adb_server.py"), "--root", phone, "--init",
-                            "--port", str(PORT), "--install-delay", "0.3"], stdout=srv_log, stderr=subprocess.STDOUT)
+                            "--port", str(PORT), "--install-delay", "0.3", "--mirror-log", mirror_log],
+                           stdout=srv_log, stderr=subprocess.STDOUT)
+    # a stand-in for the scrcpy server jar (the fake phone only checks that it was pushed)
+    fake_jar = os.path.join(work, "scrcpy-server")
+    with open(fake_jar, "wb") as f:
+        f.write(b"PK\x03\x04 fake scrcpy server")
+    drive_dir = tempfile.mkdtemp(prefix="adbuddy-e2e-drive-", dir=os.path.expanduser("~"))
     try:
         if not wait_port(PORT):
             print("fake adb server did not start")
@@ -444,10 +488,121 @@ def main():
               "clicking the 'home' crumb opened the home folder (its first folder was uploaded)")
         check(os.path.exists(os.path.join(sd, "DCIM", "beach.jpg")),
               "phone crumb 'DCIM' + typed path in the empty bar area: Pictures/beach.jpg uploaded to /sdcard/DCIM")
+
+        # 9 -------------------------------------------------------------------
+        ic = icon_ids()
+        mirror_env = {"ADBUDDY_SCRCPY_SERVER": fake_jar}
+        print("[9] phone screen in the main window: see it, tap, type, keys, rotate, drop a file on it")
+        open(mirror_log, "w").close()
+        run_app(binary, home, """
+10 moveto MirrorToggle
++1 click
++150 shot $OUT/9-mirror.png
++1 moveto MirrorScreen
++1 click
++5 text hi phone
++10 key enter
++3 key escape
++3 moveto MirrorBtn %(home)d
++1 click
++3 moveto MirrorBtn %(bell)d
++1 click
++3 moveto MirrorScreen
++1 wheel -2
++3 rclick
++3 drop $HOME/Pictures/beach.jpg
++5 moveto MirrorBtn %(rotate)d
++1 click
++150 shot $OUT/9-rotated.png
++1 moveto MirrorBtn %(close)d
++1 click
++20 shot $OUT/9-closed.png
++1 quit
+""" % {"home": ic["ICON_NAV_HOME"], "bell": ic["ICON_BELL"], "rotate": ic["ICON_ROTATE"], "close": ic["ICON_CLOSE"]},
+            out, "9-mirror", env_extra=mirror_env)
+        time.sleep(0.5)
+        log = open(mirror_log).read()
+        pic = phone_picture(os.path.join(out, "9-mirror.png"), 820)
+        check(pic is not None and (pic[3] - pic[1]) > 1.5 * (pic[2] - pic[0]), f"the portrait phone screen is shown docked at the right ({pic})")
+        rot = phone_picture(os.path.join(out, "9-rotated.png"), 820)
+        check(rot is not None and (rot[2] - rot[0]) > 1.5 * (rot[3] - rot[1]), f"after rotating, the landscape picture is shown ({rot})")
+        check(phone_picture(os.path.join(out, "9-closed.png"), 820) is None, "closing the panel removes the phone screen")
+        check("start " in log and "audio=false" in log, "the scrcpy server was started on the phone")
+        check("touch action=0" in log and "touch action=1" in log, "clicking the screen sends a tap")
+        check("text hi phone" in log, "typing goes to the phone")
+        check("key action=0 code=66" in log, "Enter is sent as KEYCODE_ENTER")
+        check(log.count("back action=0") >= 2, "Escape and right click press Back")
+        check("key action=0 code=3 " in log, "the Home button works")
+        check("expand_notifications" in log, "the notifications button works")
+        check("scroll " in log, "the mouse wheel scrolls the phone")
+        check("rotate" in log, "the rotate button works")
+        check("stop" in log, "closing the panel stops the server")
+        check(os.path.exists(os.path.join(sd, "Download", "beach.jpg")), "a file dropped on the phone screen is copied to Download")
+
+        # 10 ------------------------------------------------------------------
+        print("[10] separate phone window: open from the setting, attach it back")
+        open(mirror_log, "w").close()
+        ini = os.path.join(out, "10-separate.ini")
+        with open(ini, "w") as f:
+            f.write("mirror_window=separate_window\n")
+        run_app(binary, home, """
+10 moveto MirrorToggle
++1 click
++120 shot $OUT/10-main.png
++1 quit
+""", out, "10-separate", env_extra=dict(mirror_env, ADBUDDY_CONFIG=ini))
+        time.sleep(0.5)
+        log = open(mirror_log).read()
+        check("start " in log, "the separate window started mirroring")
+        check(phone_picture(os.path.join(out, "10-main.png"), 820) is None, "the main window does not dock the screen in separate-window mode")
+        check(open(ini).read().strip() == "mirror_window=separate_window" or "mirror_window=separate_window" in open(ini).read(),
+              "the separate-window setting is kept")
+        run_app(binary, home, """
+10 shot $OUT/10-window-wait.png
++150 shot $OUT/10-window.png
++1 moveto MirrorScreen
++1 click
++5 moveto MirrorBtn %d
++1 click
++30 quit
+""" % ic["ICON_DOCK"], out, "10-window", size="440x860", env_extra=mirror_env, args=("--mirror", "R5CW71XQ2LM"), expect_rc=3)
+        win = phone_picture(os.path.join(out, "10-window.png"))
+        check(win is not None and win[2] - win[0] > 250, f"the phone window shows the screen filling the window ({win})")
+
+        # 11 ------------------------------------------------------------------
+        print("[11] drive picker: choose a mounted drive in the computer panel")
+        os.makedirs(os.path.join(drive_dir, "AAA-from-drive"))
+        with open(os.path.join(drive_dir, "AAA-from-drive", "on-drive.txt"), "w") as f:
+            f.write("drive")
+        mounts = os.path.join(work, "mounts")
+        with open(mounts, "w") as f:
+            f.write("/dev/sda2 / ext4 rw,relatime 0 0\nproc /proc proc rw 0 0\ntmpfs /run tmpfs rw 0 0\n"
+                    f"/dev/sdz1 {drive_dir} ext4 rw,relatime 0 0\n")
+        run_app(binary, home, """
+10 moveto DrivesButton
++1 click
++5 shot $OUT/11-drives.png
++1 moveto Drive 1
++1 click
++30 moveto Row 1000000
++1 click
++3 click
++30 moveto Row 0
++1 down
++3 move 300 400
++3 move 900 520
++3 up
++90 shot $OUT/11-done.png
++1 quit
+""", out, "11-drives", env_extra={"ADBUDDY_MOUNTS": mounts})
+        check(os.path.exists(os.path.join(sd, "AAA-from-drive", "on-drive.txt")) or
+              any(os.path.exists(os.path.join(root, "AAA-from-drive", "on-drive.txt")) for root, _, _ in os.walk(sd)),
+              "picking the drive opened it (its folder was uploaded)")
     finally:
         srv.terminate()
         srv_log.close()
         shutil.rmtree(work, ignore_errors=True)
+        shutil.rmtree(drive_dir, ignore_errors=True)
 
     print()
     print(f"screenshots: {out}")

@@ -63,6 +63,10 @@ bool adb_shell(const char *serial, const char *cmd, char *out, size_t cap, char 
 // Runs a shell command and also captures its exit status.
 bool adb_shell_rc(const char *serial, const char *cmd, char *out, size_t cap, int *exitCode, char *err, size_t errCap);
 
+// Opens any device service ("shell:...", "exec:...", "localabstract:NAME", ...)
+// and returns the raw stream socket, or PLAT_INVALID_SOCKET with err set.
+PlatSocket adb_open_service(const char *serial, const char *service, char *err, size_t errCap);
+
 // SYNC protocol
 bool adb_sync_open(AdbConn *c, const char *serial, const char *features);
 void adb_sync_close(AdbConn *c);

@@ -16,6 +16,8 @@
 #include "settings.h"
 #include "media.h"
 #include "video.h"
+#include "mirror.h"
+#include "h264dec.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -1714,6 +1716,466 @@ static const char *device_display_name(const AdbDevice *d) {
 }
 
 // ---------------------------------------------------------------------------
+// Phone screen: mirroring and remote control
+//
+// Same window (default): a panel docked at the right of the main window.
+// Separate window: a second ADBuddy process started with --mirror SERIAL that
+// shows only the phone; its "attach" button exits with MIRROR_EXIT_ATTACH and
+// the main window docks the screen again.
+// ---------------------------------------------------------------------------
+#define MIRROR_EXIT_ATTACH   3
+#define MIRROR_PANEL_DEFAULT 400   // docked panel width, unscaled pixels
+#define MIRROR_PANEL_MIN     260
+
+static struct MirrorUi {
+    Mirror      *m;
+    char         serial[128];
+    Texture2D    tex;
+    uint32_t     seq;
+    MirrorState  state;
+    char         msg[512];
+    bool         focus;            // keyboard input goes to the phone
+    bool         touching;         // left button held on the screen
+    float        lastNX, lastNY;
+    bool         windowOnly;       // this process is the separate phone window
+    bool         quit;
+    int          exitCode;
+    PlatProcess *child;            // main window: the separate phone window
+    char         childSerial[128];
+    bool         resizing;         // dragging the splitter of the docked panel
+    float        resizeX0, resizeW0;
+    double       copyAt;           // waiting for the phone's clipboard (Ctrl+C / Ctrl+X)
+    char         title[160];
+    bool         stopRequested;    // close button: stopped before the next layout
+} M;
+
+static bool drives_menu_open(void);
+
+static MirrorOptions mirror_options(void) {
+    static const int sizes[3] = { 800, 1280, 1920 };
+    static const int rates[3] = { 2000000, 8000000, 16000000 };
+    int q = g_settings.mirrorQuality >= 0 && g_settings.mirrorQuality < 3 ? g_settings.mirrorQuality : MIRROR_Q_BALANCED;
+    MirrorOptions o;
+    memset(&o, 0, sizeof(o));
+    o.maxSize = sizes[q];
+    o.bitRate = rates[q];
+    o.maxFps = 60;
+    o.screenOff = g_settings.mirrorScreenOff;
+    o.stayAwake = true;
+    return o;
+}
+
+static const char *mirror_device_label(const char *serial) {
+    for (int i = 0; i < U.deviceCount; i++) if (!strcmp(U.devices[i].serial, serial)) return device_display_name(&U.devices[i]);
+    return serial;
+}
+
+static void mirror_ui_stop(void) {
+    if (M.m) { mirror_stop(M.m); M.m = NULL; }
+    if (M.tex.id) { UnloadTexture(M.tex); memset(&M.tex, 0, sizeof(M.tex)); }
+    M.seq = 0;
+    M.focus = M.touching = M.resizing = false;
+    M.copyAt = 0;
+    M.state = MIRROR_ENDED;
+    M.msg[0] = 0;
+}
+
+static void mirror_ui_start(const char *serial) {
+    mirror_ui_stop();
+    str_copy(M.serial, sizeof(M.serial), serial);
+    MirrorOptions o = mirror_options();
+    M.m = mirror_start(serial, &o);
+    M.state = MIRROR_CONNECTING;
+    M.focus = true;
+}
+
+static void mirror_ui_close_child(void) {
+    if (!M.child) return;
+    plat_process_kill(M.child);
+    plat_process_free(M.child);
+    M.child = NULL;
+}
+
+static void mirror_ui_spawn(const char *serial) {
+    if (M.child) { set_status(false, "The phone screen is already open in its own window"); return; }
+    static const char *themes[] = { "system", "light", "dark" };
+    char adb[PLAT_PATH_MAX];
+    core_get_adb_path(adb, sizeof(adb));
+    const char *args[8];
+    int n = 0;
+    args[n++] = "--mirror";
+    args[n++] = serial;
+    args[n++] = "--theme";
+    args[n++] = themes[g_settings.theme >= 0 && g_settings.theme < 3 ? g_settings.theme : 0];
+    if (adb[0]) { args[n++] = "--adb"; args[n++] = adb; }
+    args[n] = NULL;
+    M.child = plat_spawn(plat_self_exe(), args);
+    if (!M.child) {
+        set_status(true, "Could not open a separate window - showing the phone screen here instead");
+        mirror_ui_start(serial);
+        return;
+    }
+    str_copy(M.childSerial, sizeof(M.childSerial), serial);
+    set_status(false, "Opened the screen of %s in its own window", mirror_device_label(serial));
+}
+
+// Header button: show / hide the phone screen the way the settings say.
+static void mirror_ui_toggle(void) {
+    if (M.m) { mirror_ui_stop(); set_status(false, "Stopped showing the phone screen"); return; }
+    if (M.child) { mirror_ui_close_child(); set_status(false, "Closed the phone screen window"); return; }
+    if (!require_device()) return;
+    if (g_settings.mirrorAttach == MIRROR_ATTACH_SEPARATE) mirror_ui_spawn(U.serial);
+    else mirror_ui_start(U.serial);
+}
+
+static void mirror_ui_popout(void) {
+    char serial[128];
+    str_copy(serial, sizeof(serial), M.serial);
+    mirror_ui_stop();
+    mirror_ui_spawn(serial);
+}
+
+static void mirror_ui_upload(const uint8_t *rgba, int w, int h) {
+    if (!M.tex.id || M.tex.width != w || M.tex.height != h) {
+        if (M.tex.id) UnloadTexture(M.tex);
+        Image im = { (void *)rgba, w, h, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 };
+        M.tex = LoadTextureFromImage(im);
+        if (M.tex.id) SetTextureFilter(M.tex, TEXTURE_FILTER_BILINEAR);
+    } else {
+        UpdateTexture(M.tex, rgba);
+    }
+}
+
+// Once per frame, before layout.
+static void mirror_ui_update(void) {
+    if (M.m && !M.windowOnly && strcmp(M.serial, U.serial) != 0) {
+        // another phone was chosen in the header (or this one was unplugged)
+        mirror_ui_stop();
+        set_status(false, "Stopped showing the screen of the previous phone");
+    }
+    if (M.stopRequested) {
+        M.stopRequested = false;
+        mirror_ui_stop();
+        if (M.windowOnly) { M.quit = true; M.exitCode = 0; }   // closing the phone window ends it
+        else set_status(false, "Stopped showing the phone screen");
+    }
+    if (M.child) {
+        int code = 0;
+        if (plat_process_poll(M.child, &code)) {
+            plat_process_free(M.child);
+            M.child = NULL;
+            if (code == MIRROR_EXIT_ATTACH && !M.m) {
+                mirror_ui_start(M.childSerial);
+                set_status(false, "The phone screen is back in the main window");
+            }
+        }
+    }
+    if (!M.m) return;
+    char msg[512];
+    MirrorState st = mirror_state(M.m, msg, sizeof(msg));
+    if (st != M.state) {
+        if (st == MIRROR_RUNNING) set_status(false, "Showing the screen of %s - click it to control the phone", mirror_device_label(M.serial));
+        else if (st == MIRROR_FAILED || st == MIRROR_ENDED) set_status(st == MIRROR_FAILED, "%s", msg);
+        M.state = st;
+    }
+    str_copy(M.msg, sizeof(M.msg), msg);
+    const uint8_t *px;
+    int w, h;
+    if (mirror_lock_frame(M.m, &M.seq, &px, &w, &h)) {
+        mirror_ui_upload(px, w, h);
+        mirror_unlock_frame(M.m);
+    }
+    char *clip = mirror_take_clipboard(M.m);
+    if (clip && M.copyAt > 0) {
+        SetClipboardText(clip);
+        set_status(false, "Copied from the phone");
+        M.copyAt = 0;
+    }
+    free(clip);
+    if (M.copyAt > 0 && U.time - M.copyAt > 3) M.copyAt = 0;
+    if (st != MIRROR_RUNNING) M.touching = false;
+    if (M.windowOnly) {
+        char title[160];
+        snprintf(title, sizeof(title), "%s - ADBuddy", mirror_device_label(M.serial));
+        if (strcmp(title, M.title) != 0) { str_copy(M.title, sizeof(M.title), title); SetWindowTitle(title); }
+    }
+}
+
+// Normalised position of a window point on the phone picture (last frame's layout).
+static bool mirror_point(float mx, float my, float *nx, float *ny, bool clamp) {
+    Clay_ElementData d = Clay_GetElementData(CLAY_ID("MirrorScreen"));
+    if (!d.found || d.boundingBox.width < 2 || d.boundingBox.height < 2) return false;
+    float x = (mx - d.boundingBox.x) / d.boundingBox.width, y = (my - d.boundingBox.y) / d.boundingBox.height;
+    bool inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+    if (clamp) { x = x < 0 ? 0 : x > 1 ? 1 : x; y = y < 0 ? 0 : y > 1 ? 1 : y; }
+    *nx = x;
+    *ny = y;
+    return inside || clamp;
+}
+
+static bool mirror_blocked(void) {
+    return V.open || U.modal != MODAL_NONE || U.ctxOpen || U.deviceMenuOpen || drives_menu_open() || U.drag.active;
+}
+
+static bool mirror_pointer_over_screen(void) {
+    return M.m && M.tex.id && Clay_PointerOver(CLAY_ID("MirrorScreen"));
+}
+
+// Mouse on the phone picture: touch, drag, right click = back, wheel = scroll.
+static void mirror_ui_mouse(const UiInput *in) {
+    if (!M.m) return;
+    float nx, ny;
+    if (M.touching) {   // the finger follows the mouse even outside the picture
+        if (mirror_point(in->mouseX, in->mouseY, &nx, &ny, true)) {
+            if (!in->mouseDown) {
+                mirror_touch(M.m, AMOTION_UP, nx, ny);
+                M.touching = false;
+            } else if (fabsf(nx - M.lastNX) > 0.0005f || fabsf(ny - M.lastNY) > 0.0005f) {
+                mirror_touch(M.m, AMOTION_MOVE, nx, ny);
+                M.lastNX = nx;
+                M.lastNY = ny;
+            }
+        } else if (!in->mouseDown) {
+            M.touching = false;
+        }
+        return;
+    }
+    if (in->mousePressed && !Clay_PointerOver(CLAY_ID("MirrorPanel"))) M.focus = false;
+    if (M.state != MIRROR_RUNNING || !M.tex.id || mirror_blocked() || !mirror_pointer_over_screen()) return;
+    if (!mirror_point(in->mouseX, in->mouseY, &nx, &ny, false)) return;
+    if (in->mousePressed) {
+        mirror_touch(M.m, AMOTION_DOWN, nx, ny);
+        M.touching = true;
+        M.lastNX = nx;
+        M.lastNY = ny;
+        M.focus = true;
+        U.panes[0].editingPath = U.panes[1].editingPath = false;
+    }
+    if (in->rightPressed) { mirror_back(M.m); M.focus = true; }
+    if (in->wheelX != 0 || in->wheelY != 0) mirror_scroll(M.m, nx, ny, in->wheelX, in->wheelY);
+}
+
+static int utf8_put(char *out, int cp) {
+    if (cp < 0x80) { out[0] = (char)cp; return 1; }
+    if (cp < 0x800) { out[0] = (char)(0xC0 | (cp >> 6)); out[1] = (char)(0x80 | (cp & 0x3F)); return 2; }
+    if (cp < 0x10000) { out[0] = (char)(0xE0 | (cp >> 12)); out[1] = (char)(0x80 | ((cp >> 6) & 0x3F)); out[2] = (char)(0x80 | (cp & 0x3F)); return 3; }
+    out[0] = (char)(0xF0 | (cp >> 18)); out[1] = (char)(0x80 | ((cp >> 12) & 0x3F));
+    out[2] = (char)(0x80 | ((cp >> 6) & 0x3F)); out[3] = (char)(0x80 | (cp & 0x3F));
+    return 4;
+}
+
+// Keyboard while the phone has focus. Returns true when the keys were used.
+static bool mirror_ui_keys(const UiInput *in) {
+    if (!M.m || !M.focus || M.state != MIRROR_RUNNING || mirror_blocked()) return false;
+    if (in->ctrl && (in->k1 || in->k2 || in->k3)) return false;   // switching tabs still works
+    if (in->ctrl && in->kV) {
+        const char *t = GetClipboardText();
+        if (t && t[0]) mirror_set_clipboard(M.m, t, true);
+        return true;
+    }
+    if (in->ctrl && (in->kC || in->kX)) {
+        mirror_request_clipboard(M.m, in->kC ? 1 : 2);
+        M.copyAt = U.time;
+        return true;
+    }
+    if (in->ctrl && in->kA) { mirror_key(M.m, AKEYCODE_A, AMETA_CTRL_ON); return true; }
+    if (in->kEscape) { mirror_back(M.m); return true; }
+    int meta = (in->shift ? AMETA_SHIFT_ON : 0) | (in->ctrl ? AMETA_CTRL_ON : 0) | (in->alt ? AMETA_ALT_ON : 0);
+    const struct { bool hit; int code; } keys[] = {
+        { in->kEnter, AKEYCODE_ENTER }, { in->kBackspace, AKEYCODE_DEL }, { in->kDelete, AKEYCODE_FORWARD_DEL },
+        { in->kTab, AKEYCODE_TAB }, { in->kUp, AKEYCODE_DPAD_UP }, { in->kDown, AKEYCODE_DPAD_DOWN },
+        { in->kLeft, AKEYCODE_DPAD_LEFT }, { in->kRight, AKEYCODE_DPAD_RIGHT }, { in->kHome, AKEYCODE_MOVE_HOME },
+        { in->kEnd, AKEYCODE_MOVE_END }, { in->kPageUp, AKEYCODE_PAGE_UP }, { in->kPageDown, AKEYCODE_PAGE_DOWN },
+    };
+    for (size_t i = 0; i < ARRAY_COUNT(keys); i++) if (keys[i].hit) mirror_key(M.m, keys[i].code, meta);
+    if (in->charCount > 0 && !in->ctrl) {
+        char text[32 * 4 + 1];
+        int n = 0;
+        for (int i = 0; i < in->charCount; i++) if (in->chars[i] >= 32) n += utf8_put(text + n, in->chars[i]);
+        text[n] = 0;
+        if (n) mirror_text(M.m, text);
+    }
+    return true;
+}
+
+static bool MirrorButton(IconId icon, const char *tip, bool enabled, bool toggled) {
+    bool clicked = false;
+    CLAY(CLAY_IDI("MirrorBtn", (uint32_t)icon), {
+        .layout = { .sizing = { CLAY_SIZING_FIXED(SF(32)), CLAY_SIZING_FIXED(SF(32)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = (enabled && Clay_Hovered()) ? C_PANEL3 : (toggled ? g_theme.accentSoft : C_TRANSPARENT),
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(8)),
+    }) {
+        if (Clay_Hovered()) {
+            note_tooltip(tip);
+            if (enabled) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) clicked = true; }
+        }
+        Icon(icon, !enabled ? g_theme.iconDisabled : (toggled ? C_ACCENT : (Clay_Hovered() ? C_TEXT : C_TEXT_DIM)), SF(18));
+    }
+    return clicked;
+}
+
+static float mirror_panel_width(void) {
+    float w = SF(g_settings.mirrorPanelWidth > 0 ? g_settings.mirrorPanelWidth : MIRROR_PANEL_DEFAULT);
+    float maxW = U.in->windowW - SF(420);   // leave room for the rest of the window
+    if (w > maxW) w = maxW;
+    if (w < SF(MIRROR_PANEL_MIN)) w = SF(MIRROR_PANEL_MIN);
+    return w;
+}
+
+// The phone: header, picture and navigation buttons. fill = the whole window.
+static void MirrorPanel(bool fill) {
+    bool running = M.state == MIRROR_RUNNING;
+    bool showPic = M.tex.id && (running || M.state == MIRROR_CONNECTING);
+    CLAY(CLAY_ID("MirrorPanel"), {
+        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { fill ? CLAY_SIZING_GROW(0) : CLAY_SIZING_FIXED(mirror_panel_width()), CLAY_SIZING_GROW(0) },
+                    .padding = { 0, 0, 0, S(8) }, .childGap = S(4) },
+        .backgroundColor = fill ? C_BG : C_PANEL,
+        .cornerRadius = CLAY_CORNER_RADIUS(fill ? 0 : SF(14)),
+        .border = { .color = (M.focus && !fill) ? C_ACCENT : C_BORDER, .width = CLAY_BORDER_OUTSIDE((uint16_t)(fill ? 0 : 1)) },
+    }) {
+        // header
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(14), S(8), S(8), S(2) }, .childGap = S(2),
+                                   .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+            Icon(ICON_MIRROR, C_ACCENT, SF(20));
+            CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(8), 0, 0, 0 }, .childGap = S(1) },
+                           .clip = { .horizontal = true } }) {
+                char name[64] = "";
+                if (M.m) mirror_device_name(M.m, name, sizeof(name));
+                CLAY_TEXT(STR(name[0] ? name : mirror_device_label(M.serial)), T(FONT_MEDIUM, C_TEXT));
+                if (running && M.m) {
+                    char desc[64];
+                    mirror_describe(M.m, desc, sizeof(desc));
+                    float fps = mirror_fps(M.m);
+                    if (fps >= 1) CLAY_TEXT(FMT("%s  ·  %d fps", desc, (int)lroundf(fps)), T(FONT_SMALL, C_TEXT_MUTE));
+                    else CLAY_TEXT(STR(desc), T(FONT_SMALL, C_TEXT_MUTE));
+                } else {
+                    CLAY_TEXT(M.state == MIRROR_CONNECTING ? CLAY_STRING("Connecting...") : CLAY_STRING("Not connected"), T(FONT_SMALL, C_TEXT_MUTE));
+                }
+            }
+            if (MirrorButton(ICON_ROTATE, "Rotate the phone", running, false)) mirror_rotate(M.m);
+            bool on = M.m ? mirror_display_on(M.m) : true;
+            if (MirrorButton(ICON_SCREEN_OFF, on ? "Turn the phone's display off (mirroring continues)" : "Turn the phone's display back on", running, !on))
+                mirror_set_display_power(M.m, !on);
+            if (M.windowOnly) {
+                if (MirrorButton(ICON_DOCK, "Attach to the main window", true, false)) { M.quit = true; M.exitCode = MIRROR_EXIT_ATTACH; }
+            } else {
+                if (MirrorButton(ICON_POPOUT, "Open in a separate window", true, false)) mirror_ui_popout();
+                if (MirrorButton(ICON_CLOSE, "Stop showing the phone screen", true, false)) M.stopRequested = true;
+            }
+        }
+
+        // picture
+        Clay_ElementData sd = Clay_GetElementData(CLAY_ID("MirrorStage"));
+        CLAY(CLAY_ID("MirrorStage"), {
+            .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .padding = { S(12), S(12), S(6), S(6) },
+                        .childGap = S(12), .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
+            // clipped: the picture is sized from this element, so it must not grow it in turn
+            .clip = { .horizontal = true, .vertical = true },
+        }) {
+            if (showPic) {
+                float aw = (sd.found ? sd.boundingBox.width : SF(300)) - SF(24), ah = (sd.found ? sd.boundingBox.height : SF(500)) - SF(12);
+                float k = fminf(aw / (float)M.tex.width, ah / (float)M.tex.height);
+                if (k <= 0) k = 0.01f;
+                ImageData *im = (ImageData *)arena_alloc(sizeof(ImageData));
+                if (im) {
+                    memset(im, 0, sizeof(*im));
+                    im->kind = CUSTOM_IMAGE;
+                    im->texId = M.tex.id;
+                    im->texW = M.tex.width;
+                    im->texH = M.tex.height;
+                    im->scale = k;
+                }
+                // the custom image goes on a child: Clay draws an element's background over its custom content
+                CLAY(CLAY_ID("MirrorScreen"), {
+                    .layout = { .sizing = { CLAY_SIZING_FIXED(floorf((float)M.tex.width * k)), CLAY_SIZING_FIXED(floorf((float)M.tex.height * k)) } },
+                    .backgroundColor = RGB(0, 0, 0),
+                    .border = { .color = M.focus ? C_ACCENT : C_BORDER, .width = CLAY_BORDER_OUTSIDE((uint16_t)(M.focus ? 2 : 1)) },
+                }) {
+                    if (Clay_Hovered() && running && !mirror_blocked()) U.cursor = MOUSE_CURSOR_POINTING_HAND;
+                    CLAY(CLAY_ID("MirrorPicture"), { .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } }, .custom = { .customData = im } }) {}
+                }
+            } else if (!M.m || M.state == MIRROR_CONNECTING) {
+                Spinner(SF(34), C_ACCENT);
+                CLAY_TEXT(CLAY_STRING("Starting screen mirroring..."), T(FONT_BODY, C_TEXT_DIM));
+                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIT(0, SF(300)) } } }) {
+                    CLAY_TEXT(CLAY_STRING("Unlock the phone if it asks for permission."), TW(FONT_SMALL, C_TEXT_MUTE));
+                }
+            } else {
+                Icon(ICON_WARNING, C_WARN, SF(36));
+                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIT(0, SF(320)) } } }) {
+                    CLAY_TEXT(STR(M.msg[0] ? M.msg : "The phone screen is not available"), TW(FONT_BODY, C_TEXT));
+                }
+                if (Button("Try again", ICON_REFRESH, BTN_PRIMARY, true)) { char s[128]; str_copy(s, sizeof(s), M.serial); mirror_ui_start(s); }
+            }
+        }
+
+        // Android navigation + hardware keys
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(8), S(8), 0, 0 }, .childGap = S(2),
+                                   .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } } }) {
+            if (MirrorButton(ICON_NAV_BACK, "Back (right click, Esc)", running, false)) mirror_back(M.m);
+            if (MirrorButton(ICON_NAV_HOME, "Home", running, false)) mirror_key(M.m, AKEYCODE_HOME, 0);
+            if (MirrorButton(ICON_NAV_RECENTS, "Recent apps", running, false)) mirror_key(M.m, AKEYCODE_APP_SWITCH, 0);
+            CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(1)), CLAY_SIZING_FIXED(SF(20)) } }, .backgroundColor = C_BORDER }) {}
+            if (MirrorButton(ICON_VOLUME_DOWN, "Volume down", running, false)) mirror_key(M.m, AKEYCODE_VOLUME_DOWN, 0);
+            if (MirrorButton(ICON_VOLUME_UP, "Volume up", running, false)) mirror_key(M.m, AKEYCODE_VOLUME_UP, 0);
+            if (MirrorButton(ICON_POWER, "Power (lock / wake)", running, false)) mirror_key(M.m, AKEYCODE_POWER, 0);
+            if (MirrorButton(ICON_BELL, "Notifications", running, false)) mirror_expand_notifications(M.m);
+        }
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(12), S(12), 0, 0 }, .childAlignment = { .x = CLAY_ALIGN_X_CENTER } },
+                       .clip = { .horizontal = true } }) {
+            if (running)
+                CLAY_TEXT(M.focus ? CLAY_STRING("Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back")
+                                  : CLAY_STRING("Click the screen to use the phone  ·  drop files to copy them"), T(FONT_SMALL, C_TEXT_MUTE));
+        }
+    }
+}
+
+// Splitter + panel at the right of the main window.
+static void MirrorDock(void) {
+    CLAY_AUTO_ID({ .layout = { .sizing = { .height = CLAY_SIZING_GROW(0) }, .padding = { 0, S(12), S(12), S(12) } } }) {
+        CLAY(CLAY_ID("MirrorSplit"), { .layout = { .sizing = { CLAY_SIZING_FIXED(SF(10)), CLAY_SIZING_GROW(0) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } } }) {
+            bool hot = Clay_Hovered() || M.resizing;
+            if (hot) U.cursor = MOUSE_CURSOR_RESIZE_EW;
+            if (Clay_Hovered() && U.in->mousePressed && !mirror_blocked()) {
+                M.resizing = true;
+                M.resizeX0 = U.in->mouseX;
+                M.resizeW0 = mirror_panel_width();
+            }
+            CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(3)), CLAY_SIZING_FIXED(SF(36)) } },
+                           .backgroundColor = hot ? C_ACCENT : C_TRANSPARENT, .cornerRadius = CLAY_CORNER_RADIUS(SF(2)) }) {}
+        }
+        MirrorPanel(false);
+    }
+    if (M.resizing) {
+        float w = M.resizeW0 - (U.in->mouseX - M.resizeX0);
+        int unscaled = (int)lroundf(w / U.scale);
+        if (unscaled < MIRROR_PANEL_MIN) unscaled = MIRROR_PANEL_MIN;
+        if (unscaled > 2000) unscaled = 2000;
+        g_settings.mirrorPanelWidth = unscaled;
+        if (!U.in->mouseDown) { M.resizing = false; settings_touch(); }
+    }
+}
+
+// Header button.
+static void MirrorToggle(void) {
+    bool active = M.m || M.child;
+    bool enabled = active || U.deviceReady;
+    CLAY(CLAY_ID("MirrorToggle"), {
+        .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(40)) }, .padding = { S(12), S(14), 0, 0 }, .childGap = S(8), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = active ? g_theme.accentSoft : ((enabled && Clay_Hovered()) ? C_PANEL3 : C_PANEL2),
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(9)),
+        .border = { .color = active ? C_ACCENT : C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
+    }) {
+        if (Clay_Hovered()) {
+            note_tooltip(active ? "Stop showing the phone screen" : (enabled ? "Show and control the phone screen" : "Connect a phone to show its screen"));
+            if (enabled) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) mirror_ui_toggle(); }
+        }
+        Icon(ICON_MIRROR, active ? C_ACCENT : (enabled ? C_TEXT_DIM : C_TEXT_MUTE), SF(19));
+        CLAY_TEXT(CLAY_STRING("Screen"), T(FONT_MEDIUM, active ? C_ACCENT : (enabled ? C_TEXT : C_TEXT_MUTE)));
+    }
+}
+
+// ---------------------------------------------------------------------------
 // Layout: header
 // ---------------------------------------------------------------------------
 static void TabButton(const char *label, IconId icon, Tab tab) {
@@ -1830,6 +2292,7 @@ static void Header(void) {
             TabButton("Settings", ICON_GEAR, TAB_SETTINGS);
         }
         Spacer();
+        MirrorToggle();
 
         const AdbDevice *d = selected_device();
         CLAY(CLAY_ID("DeviceButton"), {
@@ -1980,6 +2443,108 @@ static void PathBar(int paneIdx) {
     }
 }
 
+// ---- Drive picker (computer panel): mounted disks, USB sticks, network shares
+static PlatDrive g_drives[32];
+static int       g_driveCount;
+static bool      g_drivesOpen;
+
+static bool drives_menu_open(void) { return g_drivesOpen; }
+
+static IconId drive_icon(int kind) {
+    switch (kind) {
+    case PLAT_DRIVE_REMOVABLE: return ICON_USB_DRIVE;
+    case PLAT_DRIVE_NETWORK:   return ICON_NETWORK_DRIVE;
+    case PLAT_DRIVE_OPTICAL:   return ICON_DISC;
+    default:                   return ICON_DRIVE;
+    }
+}
+
+static void DrivesMenu(int paneIdx) {
+    Pane *p = &U.panes[paneIdx];
+    // the drive containing the current folder: longest matching mount point
+    int current = -1;
+    size_t best = 0;
+    for (int i = 0; i < g_driveCount; i++) {
+        size_t n = strlen(g_drives[i].path);
+        if (n >= best && path_is_inside(p->path, g_drives[i].path)) { best = n; current = i; }
+    }
+    CLAY(CLAY_ID("DrivesMenu"), {
+        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_FIXED(SF(400)) }, .padding = CLAY_PADDING_ALL(S(6)), .childGap = S(2) },
+        .backgroundColor = C_PANEL2,
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(10)),
+        .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
+        .floating = { .attachTo = CLAY_ATTACH_TO_PARENT, .attachPoints = { CLAY_ATTACH_POINT_LEFT_TOP, CLAY_ATTACH_POINT_LEFT_BOTTOM },
+                      .offset = { 0, SF(6) }, .zIndex = 60, .clipTo = CLAY_CLIP_TO_NONE },
+    }) {
+        CLAY_AUTO_ID({ .layout = { .padding = { S(10), S(10), S(6), S(4) } } }) {
+            CLAY_TEXT(CLAY_STRING("Drives on this computer"), T(FONT_SMALL, C_TEXT_MUTE));
+        }
+        if (g_driveCount == 0) {
+            CLAY_AUTO_ID({ .layout = { .padding = CLAY_PADDING_ALL(S(10)) } }) {
+                CLAY_TEXT(CLAY_STRING("No drives found"), T(FONT_BODY, C_TEXT_DIM));
+            }
+        }
+        for (int i = 0; i < g_driveCount; i++) {
+            const PlatDrive *dr = &g_drives[i];
+            bool sel = i == current;
+            CLAY(CLAY_IDI("Drive", (uint32_t)i), {
+                .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(10), S(10), S(8), S(8) }, .childGap = S(12),
+                            .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                .backgroundColor = Clay_Hovered() ? C_HOVER : (sel ? C_PANEL3 : C_TRANSPARENT),
+                .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
+            }) {
+                if (Clay_Hovered()) {
+                    U.cursor = MOUSE_CURSOR_POINTING_HAND;
+                    if (U.in->mousePressed) {
+                        U.activePane = paneIdx;
+                        pane_navigate(p, dr->path);
+                        g_drivesOpen = false;
+                    }
+                }
+                Icon(drive_icon(dr->kind), sel ? C_ACCENT : C_TEXT_DIM, SF(22));
+                CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(3) },
+                               .clip = { .horizontal = true } }) {
+                    CLAY_TEXT(STR(dr->label[0] ? dr->label : dr->path), T(FONT_MEDIUM, C_TEXT));
+                    char sizeTxt[96] = "";
+                    if (dr->total > 0) {
+                        char a[32], t[32];
+                        fmt_size(dr->avail, a, sizeof(a));
+                        fmt_size(dr->total, t, sizeof(t));
+                        snprintf(sizeTxt, sizeof(sizeTxt), "  ·  %s free of %s", a, t);
+                    }
+                    CLAY_TEXT(FMT("%s%s%s%s", dr->path, dr->fs[0] ? "  ·  " : "", dr->fs, sizeTxt), T(FONT_SMALL, C_TEXT_MUTE));
+                    if (dr->total > 0) {
+                        double used = 1.0 - (double)dr->avail / (double)dr->total;
+                        ProgressBar(used, used > 0.9 ? C_DANGER : C_ACCENT, SF(4));
+                    }
+                }
+                if (sel) Icon(ICON_CHECK, C_ACCENT, SF(16));
+            }
+        }
+    }
+}
+
+static void DrivesChip(int paneIdx) {
+    CLAY(CLAY_ID("DrivesButton"), {
+        .layout = { .padding = { S(8), S(7), S(4), S(5) }, .childGap = S(5), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = (g_drivesOpen || Clay_Hovered()) ? C_PANEL3 : C_PANEL2,
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(11)),
+    }) {
+        if (Clay_Hovered()) {
+            U.cursor = MOUSE_CURSOR_POINTING_HAND;
+            note_tooltip("Choose a drive: disks, USB sticks and network shares");
+            if (U.in->mousePressed) {
+                g_drivesOpen = !g_drivesOpen;
+                if (g_drivesOpen) { g_driveCount = plat_list_drives(g_drives, (int)ARRAY_COUNT(g_drives)); U.deviceMenuOpen = false; U.ctxOpen = false; }
+            }
+        }
+        Icon(ICON_DRIVE, C_TEXT_DIM, SF(14));
+        CLAY_TEXT(CLAY_STRING("Drives"), T(FONT_SMALL, C_TEXT_DIM));
+        Icon(ICON_CHEVRON_DOWN, C_TEXT_MUTE, SF(12));
+        if (g_drivesOpen) DrivesMenu(paneIdx);
+    }
+}
+
 static void PlacesRow(int paneIdx) {
     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(12), S(12), 0, S(8) }, .childGap = S(6) },
                    .clip = { .horizontal = true } }) {
@@ -2007,6 +2572,7 @@ static void PlacesRow(int paneIdx) {
                 exists[0] = plat_exists(desk); exists[1] = plat_exists(down);
                 exists[2] = plat_exists(docs); exists[3] = plat_exists(pics);
             }
+            DrivesChip(paneIdx);
             PlaceChip("Home", home, paneIdx);
             if (exists[0]) PlaceChip("Desktop", desk, paneIdx);
             if (exists[1]) PlaceChip("Downloads", down, paneIdx);
@@ -2592,7 +3158,8 @@ static void SettingLabel(const char *title, const char *desc) {
                                .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } })
 
 static void SettingsPage(void) {
-    float colW = fminf(SF(780), U.in->windowW - SF(32));
+    Clay_ElementData content = Clay_GetElementData(CLAY_ID("Content"));
+    float colW = fminf(SF(780), (content.found ? content.boundingBox.width : U.in->windowW) - SF(32));
     CLAY(CLAY_ID("SettingsPage"), {
         .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .padding = { S(16), S(16), S(18), S(24) },
                     .childAlignment = { .x = CLAY_ALIGN_X_CENTER } },
@@ -2661,6 +3228,46 @@ static void SettingsPage(void) {
                     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
                         if (ok) CLAY_TEXT(FMT("Video playback uses %s (the codecs installed on this computer)", video_backend_name()), TW(FONT_SMALL, C_TEXT_DIM));
                         else CLAY_TEXT(FMT("Video playback unavailable: %s", why), TW(FONT_SMALL, C_WARN));
+                    }
+                }
+            }
+
+            // ---- Phone screen
+            SETTINGS_CARD("SetMirror") {
+                SettingsCardTitle(ICON_MIRROR, "Phone screen");
+                SETTING_ROW {
+                    SettingLabel("Show the phone screen", "Where the Screen button opens it. A separate window can be attached back at any time.");
+                    static const char *labels[] = { "In this window", "Separate window" };
+                    static const IconId icons[] = { ICON_DOCK, ICON_POPOUT };
+                    int c = Segmented(4, labels, icons, 2, g_settings.mirrorAttach == MIRROR_ATTACH_SEPARATE ? 1 : 0);
+                    if (c >= 0) { g_settings.mirrorAttach = c; settings_touch(); }
+                }
+                SETTING_ROW {
+                    SettingLabel("Quality", "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens.");
+                    static const char *labels[] = { "Low", "Balanced", "High" };
+                    int c = Segmented(5, labels, NULL, 3, g_settings.mirrorQuality);
+                    if (c >= 0) { g_settings.mirrorQuality = c; settings_touch(); }
+                }
+                if (Checkbox(g_settings.mirrorScreenOff, "Turn the phone's display off while mirroring",
+                             "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops.")) {
+                    g_settings.mirrorScreenOff = !g_settings.mirrorScreenOff;
+                    settings_touch();
+                }
+                char why[256] = "";
+                bool srv = mirror_supported(why, sizeof(why));
+                char dwhy[256] = "";
+                bool dec = srv && h264dec_available(dwhy, sizeof(dwhy));
+                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(8), S(8), S(6), S(4) }, .childGap = S(10),
+                                           .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+                    Icon(dec ? ICON_CHECK : ICON_WARNING, dec ? C_ACCENT : C_WARN, SF(16));
+                    CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
+                        if (!srv) CLAY_TEXT(FMT("Screen mirroring is unavailable: %s", why), TW(FONT_SMALL, C_WARN));
+                        else if (dec) CLAY_TEXT(FMT("Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer).", h264dec_backend(), mirror_server_version()), TW(FONT_SMALL, C_TEXT_DIM));
+#if defined(_WIN32)
+                        else CLAY_TEXT(FMT("No H.264 decoder (%s): the screen is updated from screenshots a few times per second.", dwhy), TW(FONT_SMALL, C_WARN));
+#else
+                        else CLAY_TEXT(FMT("No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Install FFmpeg for smooth video.", dwhy), TW(FONT_SMALL, C_WARN));
+#endif
                     }
                 }
             }
@@ -2963,6 +3570,8 @@ static void handle_keyboard(void) {
         return;
     }
     if (V.open) { viewer_keys(in); return; }
+    if (g_drivesOpen && in->kEscape) { g_drivesOpen = false; return; }
+    if (mirror_ui_keys(in)) return;
     if (U.ctxOpen && in->kEscape) { U.ctxOpen = false; return; }
     if (U.deviceMenuOpen && in->kEscape) { U.deviceMenuOpen = false; return; }
     if (in->kEscape && U.drag.pressed) { U.drag.pressed = U.drag.active = false; return; }
@@ -3049,6 +3658,15 @@ static void handle_dropped_files(void) {
         paths[n++] = in->dropped[i];
     }
     if (n == 0) { free(paths); return; }
+    if (M.m && Clay_PointerOver(CLAY_ID("MirrorPanel")) && !strcmp(M.serial, U.serial)) {
+        // onto the phone screen: install packages, copy anything else to Download
+        bool allPkgs = true;
+        for (int i = 0; i < n; i++) if (!install_is_package_file(paths[i])) allPkgs = false;
+        if (allPkgs) act_install_paths(paths, n);
+        else act_upload_paths(paths, n, "/sdcard/Download");
+        free(paths);
+        return;
+    }
     if (U.tab == TAB_INSTALL) {
         act_install_paths(paths, n);
     } else {
@@ -3264,6 +3882,8 @@ float ui_dpi_scale(void) { return U.dpi; }
 
 void ui_shutdown(void) {
     viewer_close_now();
+    mirror_ui_stop();
+    mirror_ui_close_child();
     sync_settings();
     if (U.settingsDirty) settings_save();
     pane_free_items(P_local());
@@ -3304,33 +3924,51 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     Clay_SetLayoutDimensions((Clay_Dimensions){ in->windowW, in->windowH });
     Clay_SetPointerState((Clay_Vector2){ in->mouseX, in->mouseY }, in->mouseDown);
     Clay_UpdateScrollContainers(false, (Clay_Vector2){ 0, 0 }, in->dt);   // wheel: see smooth_scroll_update
-    smooth_scroll_update(in, !V.open && U.modal == MODAL_NONE && !U.ctxOpen && !U.deviceMenuOpen);
+    smooth_scroll_update(in, !V.open && U.modal == MODAL_NONE && !U.ctxOpen && !U.deviceMenuOpen && !g_drivesOpen && !mirror_pointer_over_screen());
 
     handle_keyboard();
     viewer_update();
+    mirror_ui_update();
     if (V.open && U.modal == MODAL_NONE) viewer_mouse(in);
+    mirror_ui_mouse(in);
     handle_dropped_files();
 
     // Close menus when clicking elsewhere (before layout so the click isn't eaten)
     if (U.deviceMenuOpen && in->mousePressed && !Clay_PointerOver(CLAY_ID("DeviceMenu")) && !Clay_PointerOver(CLAY_ID("DeviceButton"))) U.deviceMenuOpen = false;
+    if (g_drivesOpen && in->mousePressed && !Clay_PointerOver(CLAY_ID("DrivesMenu")) && !Clay_PointerOver(CLAY_ID("DrivesButton"))) g_drivesOpen = false;
 
     Clay_BeginLayout();
+    if (M.windowOnly) {
+        // separate phone window: only the phone (and the status line)
+        CLAY(CLAY_ID("Root"), {
+            .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } },
+            .backgroundColor = C_BG,
+        }) {
+            MirrorPanel(true);
+            StatusBar();
+        }
+    } else
     CLAY(CLAY_ID("Root"), {
         .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } },
         .backgroundColor = C_BG,
     }) {
         Header();
-        if (U.tab == TAB_FILES) {
-            CLAY(CLAY_ID("FilesBody"), {
-                .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(12)), .childGap = S(12) },
-            }) {
-                FilePane(PANE_LOCAL);
-                FilePane(PANE_REMOTE);
+        CLAY(CLAY_ID("Main"), { .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } } }) {
+            CLAY(CLAY_ID("Content"), { .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } } }) {
+                if (U.tab == TAB_FILES) {
+                    CLAY(CLAY_ID("FilesBody"), {
+                        .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .padding = { S(12), M.m ? 0 : S(12), S(12), S(12) }, .childGap = S(12) },
+                    }) {
+                        FilePane(PANE_LOCAL);
+                        FilePane(PANE_REMOTE);
+                    }
+                } else if (U.tab == TAB_INSTALL) {
+                    InstallPage();
+                } else {
+                    SettingsPage();
+                }
             }
-        } else if (U.tab == TAB_INSTALL) {
-            InstallPage();
-        } else {
-            SettingsPage();
+            if (M.m) MirrorDock();
         }
         TransfersPanel();
         StatusBar();
@@ -3416,6 +4054,18 @@ bool ui_debug_find(const char *name, uint32_t index, float *x, float *y) {
     return true;
 }
 
+void ui_set_mirror_window(const char *serial) {
+    M.windowOnly = true;
+    select_device(serial);
+    mirror_ui_start(serial);
+}
+
+bool ui_should_quit(int *exitCode) {
+    if (!M.quit) return false;
+    if (exitCode) *exitCode = M.exitCode;
+    return true;
+}
+
 bool ui_is_busy(void) {
-    return U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || viewer_animating() || U.themeReq || smooth_scrolling();
+    return M.m != NULL || U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || viewer_animating() || U.themeReq || smooth_scrolling();
 }

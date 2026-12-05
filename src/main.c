@@ -148,6 +148,7 @@ static int sim_key_code(const char *name) {
         { "home", KEY_HOME }, { "end", KEY_END }, { "f2", KEY_F2 }, { "f5", KEY_F5 }, { "a", KEY_A }, { "h", KEY_H },
         { "l", KEY_L }, { "1", KEY_ONE }, { "2", KEY_TWO }, { "plus", KEY_EQUAL }, { "minus", KEY_MINUS }, { "0", KEY_ZERO },
         { "3", KEY_THREE }, { "r", KEY_R }, { "m", KEY_M }, { "space", KEY_SPACE }, { "pageup", KEY_PAGE_UP }, { "pagedown", KEY_PAGE_DOWN },
+        { "c", KEY_C }, { "v", KEY_V }, { "x", KEY_X },
     };
     for (size_t i = 0; i < ARRAY_COUNT(keys); i++) if (!strcmp(keys[i].n, name)) return keys[i].k;
     return 0;
@@ -199,6 +200,8 @@ static bool sim_apply(UiInput *in, int frame, char ***dropStore, int *dropCount)
             case KEY_THREE: in->k3 = true; break;          case KEY_R: in->kR = true; break;
             case KEY_M: in->kM = true; break;              case KEY_SPACE: in->kSpace = true; break;
             case KEY_PAGE_UP: in->kPageUp = true; break;   case KEY_PAGE_DOWN: in->kPageDown = true; break;
+            case KEY_C: in->kC = true; break;              case KEY_V: in->kV = true; break;
+            case KEY_X: in->kX = true; break;
             default: fprintf(stderr, "sim: unknown key %s\n", name);
             }
         }
@@ -401,6 +404,7 @@ int main(int argc, char **argv) {
     int screenshotFrames = 90;
     int winW = 1280, winH = 800;
     bool adbGiven = false;
+    const char *mirrorSerial = NULL;     // --mirror SERIAL: the separate phone-screen window
     const char *themeArg = getenv("ADBUDDY_THEME");   // system | light | dark (session override)
     settings_load();
     for (int i = 1; i < argc; i++) {
@@ -410,15 +414,21 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--size") && i + 1 < argc) sscanf(argv[++i], "%dx%d", &winW, &winH);
         else if (!strcmp(argv[i], "--adb") && i + 1 < argc) { core_set_adb_path(argv[++i]); adbGiven = true; }
         else if (!strcmp(argv[i], "--theme") && i + 1 < argc) themeArg = argv[++i];
+        else if (!strcmp(argv[i], "--mirror") && i + 1 < argc) mirrorSerial = argv[++i];
         else if (!strcmp(argv[i], "--version")) { printf("ADBuddy %s\n", ADBUDDY_VERSION); return 0; }
         else if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) {
-            printf("Usage: adbuddy [--adb PATH_TO_ADB] [--theme system|light|dark]\n\n"
+            printf("Usage: adbuddy [--adb PATH_TO_ADB] [--theme system|light|dark] [--mirror SERIAL]\n\n"
+                   "  --mirror SERIAL          only show (and control) the screen of that phone\n\n"
                    "Environment:\n  ADBUDDY_SCALE            UI scale factor (e.g. 1.25)\n  ADBUDDY_THEME            system, light or dark\n"
                    "  ADBUDDY_CONFIG           settings file (default: %s)\n"
                    "  ADB                      path to the adb executable\n  ANDROID_ADB_SERVER_PORT  adb server port (default 5037)\n",
                    settings_path());
             return 0;
         }
+    }
+    if (mirrorSerial) {
+        settings_set_read_only(true);   // the main window owns the settings file
+        if (winW == 1280 && winH == 800) { winW = 440; winH = 860; }
     }
     const char *envAdb = getenv("ADB");
     if (envAdb && envAdb[0]) { core_set_adb_path(envAdb); adbGiven = true; }
@@ -439,7 +449,7 @@ int main(int argc, char **argv) {
     // result by the DPI factor on the GPU, which blurs text. Instead we draw 1:1 in
     // physical pixels and scale the UI (fonts are rasterized at the final pixel size).
     SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT | FLAG_VSYNC_HINT);
-    InitWindow(winW, winH, "ADBuddy");
+    InitWindow(winW, winH, mirrorSerial ? "Phone screen - ADBuddy" : "ADBuddy");
     if (!IsWindowReady()) {
         fprintf(stderr, "ADBuddy: could not create a window\n");
         return 1;
@@ -459,7 +469,8 @@ int main(int argc, char **argv) {
             SetWindowPosition((int)mp.x + (mw - w) / 2, (int)mp.y + (mh - h) / 2);
         }
     }
-    SetWindowMinSize((int)lroundf(820 * fminf(scale, 1.5f)), (int)lroundf(520 * fminf(scale, 1.5f)));
+    if (mirrorSerial) SetWindowMinSize((int)lroundf(300 * fminf(scale, 1.5f)), (int)lroundf(420 * fminf(scale, 1.5f)));
+    else SetWindowMinSize((int)lroundf(820 * fminf(scale, 1.5f)), (int)lroundf(520 * fminf(scale, 1.5f)));
     renderer_set_window_icon();
     plat_window_set_dark(GetWindowHandle(), g_theme.dark);
     SetExitKey(KEY_NULL);
@@ -468,6 +479,8 @@ int main(int argc, char **argv) {
     dragout_init(GetWindowHandle());
     core_init();
     ui_init(scale);
+    if (mirrorSerial) ui_set_mirror_window(mirrorSerial);
+    int exitCode = 0;
 
     double startTime = GetTime();
     int frame = 0;
@@ -528,6 +541,7 @@ int main(int argc, char **argv) {
         if (fps != wasFps) { SetTargetFPS(fps); wasFps = fps; }
 
         ui_after_frame();
+        if (ui_should_quit(&exitCode)) break;
 
         if (g_simState.drop) {   // pending "shot" command
             save_screenshot(g_simState.drop);
@@ -552,5 +566,5 @@ int main(int argc, char **argv) {
     ui_shutdown();
     core_shutdown();
     CloseWindow();
-    return 0;
+    return exitCode;
 }
