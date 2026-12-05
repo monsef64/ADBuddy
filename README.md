@@ -104,6 +104,17 @@ install Android platform-tools.
 pip install ziglang            # or have `zig` on PATH, or set ZIG=/path/to/zig
 cmake -B build-win -DCMAKE_TOOLCHAIN_FILE=cmake/zig-windows.cmake -DCMAKE_BUILD_TYPE=Release
 cmake --build build-win -j
+# 32-bit Windows: -DCMAKE_TOOLCHAIN_FILE=cmake/zig-windows-x86.cmake
+```
+
+### 32-bit Linux (i386)
+
+```sh
+sudo dpkg --add-architecture i386 && sudo apt update
+sudo apt install gcc-multilib g++-multilib libx11-dev:i386 libxrandr-dev:i386 libxinerama-dev:i386 \
+                 libxcursor-dev:i386 libxi-dev:i386 libxext-dev:i386 libgl-dev:i386
+cmake -B build32 -DCMAKE_TOOLCHAIN_FILE=cmake/linux-i386.cmake -DCMAKE_BUILD_TYPE=Release
+cmake --build build32 -j
 ```
 
 ### Build options
@@ -114,7 +125,39 @@ cmake --build build-win -j
 | `ADBUDDY_WARNINGS_AS_ERRORS` | OFF | `-Werror` / `/WX` |
 | `ADBUDDY_BUILD_TESTS` | ON | unit tests (skipped when cross-compiling) |
 | `ADBUDDY_RAYLIB_TAG` | 6.2 | raylib git tag to fetch |
+| `ADBUDDY_VERSION_STRING` | project version | version shown by `--version` and embedded in the `.exe` (must start with `X.Y.Z`) |
+| `ADBUDDY_BUILD_NUMBER` | 0 | 4th field of the Windows file version |
 | `FETCHCONTENT_SOURCE_DIR_RAYLIB` | – | use a local raylib checkout (offline builds) |
+
+## Continuous integration and releases
+
+`.github/workflows/build.yml` runs on every push and pull request:
+
+| Job | Runner | Output |
+| --- | --- | --- |
+| Linux x86_64 | Ubuntu 22.04, gcc | `ADBuddy-<ver>-linux-x86_64.tar.gz` |
+| Linux i386 | Ubuntu 22.04, gcc multilib | `ADBuddy-<ver>-linux-i386.tar.gz` |
+| Windows x64 | Ubuntu, zig cross-compiler | `ADBuddy-<ver>-windows-x64.zip` |
+| Windows x86 | Ubuntu, zig cross-compiler | `ADBuddy-<ver>-windows-x86.zip` |
+| End-to-end tests | Ubuntu, headless build | screenshots artifact |
+
+Each job builds with warnings as errors. The Linux jobs run the unit tests and
+check that the binary has the right architecture. The Windows jobs check the PE
+machine type, the GUI subsystem and the embedded version.
+
+**Only if every job succeeds** does the *Publish release* job upload the four
+packages plus `SHA256SUMS.txt` to **Releases**:
+
+- **Push a tag `vX.Y.Z`** to get a release called *ADBuddy X.Y.Z*, with
+  auto-generated notes. Tags with a suffix, such as `v1.1.0-rc.1`, are marked
+  as pre-releases.
+
+  ```sh
+  git tag v1.0.0 && git push origin v1.0.0
+  ```
+- **Push to `main`** to update the *continuous* pre-release (version
+  `X.Y.Z-dev.<run>`), which is replaced on every push.
+- Other branches and pull requests keep the packages as workflow artifacts only.
 
 ## Running
 
