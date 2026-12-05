@@ -60,6 +60,9 @@ bool       plat_sock_send_all(PlatSocket s, const void *data, size_t len);
 bool       plat_sock_recv_all(PlatSocket s, void *data, size_t len);  // exactly len bytes
 int        plat_sock_recv_some(PlatSocket s, void *data, size_t cap); // <=0 on EOF/error
 void       plat_sock_close(PlatSocket s);
+// Unblocks threads waiting in send/recv on s (the socket stays open until closed).
+void       plat_sock_shutdown(PlatSocket s);
+void       plat_sock_set_nodelay(PlatSocket s, bool on);
 
 // ---------------------------------------------------------------------------
 // Filesystem
@@ -100,6 +103,31 @@ void  plat_open_path(const char *path);
 // Windows %APPDATA%\ADBuddy, elsewhere $XDG_CONFIG_HOME/adbuddy or ~/.config/adbuddy.
 const char *plat_config_dir(void);
 
+// Mounted drives / volumes, for the drive picker of the computer panel.
+typedef enum PlatDriveKind {
+    PLAT_DRIVE_SYSTEM,      // "/" or the Windows system drive
+    PLAT_DRIVE_FIXED,       // other internal disks / partitions
+    PLAT_DRIVE_REMOVABLE,   // USB sticks, SD cards, external disks
+    PLAT_DRIVE_NETWORK,     // NFS / SMB / sshfs / mapped network drives
+    PLAT_DRIVE_OPTICAL,     // CD / DVD
+} PlatDriveKind;
+
+typedef struct PlatDrive {
+    char     path[512];     // mount point ("/media/me/USB") or drive root ("D:\\")
+    char     label[128];    // volume label or a readable name
+    char     fs[32];        // file system type (ext4, ntfs, vfat, NTFS ...), may be empty
+    int      kind;          // PlatDriveKind
+    uint64_t total, avail;  // bytes; 0 if unknown
+} PlatDrive;
+
+// Returns the number of drives written to out (system drive first).
+int   plat_list_drives(PlatDrive *out, int max);
+#if !defined(_WIN32)
+// The filtering part of plat_list_drives on Linux: picks user-relevant mounts
+// from /proc/self/mounts text (no size information). Exposed for unit tests.
+int   plat_drives_from_mounts(const char *mountsText, const char *user, PlatDrive *out, int max);
+#endif
+
 // ---------------------------------------------------------------------------
 // Desktop integration
 // ---------------------------------------------------------------------------
@@ -118,6 +146,16 @@ void  plat_window_set_dark(void *nativeWindow, bool dark);
 // or -1 if the process could not be started, -2 on timeout.
 int   plat_run_process(const char *exe, const char *const *args,
                        char *out, size_t outCap, int timeoutMs);
+
+// Starts a child process without waiting for it (the separate mirror window).
+// args as for plat_run_process. stdin is /dev/null, stdout/stderr are inherited.
+typedef struct PlatProcess PlatProcess;
+PlatProcess *plat_spawn(const char *exe, const char *const *args);
+// True once the process has exited (exit code in *exitCode, -1 if it crashed).
+bool  plat_process_poll(PlatProcess *p, int *exitCode);
+void  plat_process_kill(PlatProcess *p);
+void  plat_process_free(PlatProcess *p);       // does not kill a running process
+const char *plat_self_exe(void);               // full path of the running executable
 
 // Locates the adb executable. Order: $ADB, next to our executable,
 // platform-tools next to our executable, PATH, Android SDK default locations.

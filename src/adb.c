@@ -123,6 +123,10 @@ static PlatSocket open_transport(const char *serial, const char *service, char *
     return s;
 }
 
+PlatSocket adb_open_service(const char *serial, const char *service, char *err, size_t errCap) {
+    return open_transport(serial, service, err, errCap);
+}
+
 bool adb_ensure_server(char *err, size_t cap) {
     PlatSocket s = plat_tcp_connect(g_adbHost, g_adbPort, 500);
     if (s != PLAT_INVALID_SOCKET) { plat_sock_close(s); return true; }

@@ -45,6 +45,11 @@ bool ui_is_busy(void);
 // The UI wants a different theme (user choice or OS change). Returns the target
 // and the screen point the transition should start from; the caller applies it.
 bool ui_take_theme_request(bool *dark, float *originX, float *originY);
+// Makes this process the separate phone-screen window for `serial` (--mirror).
+void ui_set_mirror_window(const char *serial);
+// True when the UI wants the program to end (separate phone window: "attach"),
+// with the process exit code to use.
+bool ui_should_quit(int *exitCode);
 // Test helper: centre of the element with the given Clay id (name + index).
 bool ui_debug_find(const char *name, uint32_t index, float *x, float *y);
 

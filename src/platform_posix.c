@@ -26,6 +26,7 @@
 #include <netdb.h>
 #include <pwd.h>
 #include <limits.h>
+#include <sys/statvfs.h>
 
 // ---------------------------------------------------------------------------
 // Threads
@@ -170,6 +171,11 @@ int plat_sock_recv_some(PlatSocket s, void *data, size_t cap) {
 }
 
 void plat_sock_close(PlatSocket s) { if (s != PLAT_INVALID_SOCKET) close((int)s); }
+void plat_sock_shutdown(PlatSocket s) { if (s != PLAT_INVALID_SOCKET) shutdown((int)s, SHUT_RDWR); }
+void plat_sock_set_nodelay(PlatSocket s, bool on) {
+    int v = on ? 1 : 0;
+    if (s != PLAT_INVALID_SOCKET) setsockopt((int)s, IPPROTO_TCP, TCP_NODELAY, &v, sizeof(v));
+}
 
 // ---------------------------------------------------------------------------
 // Filesystem
@@ -324,6 +330,218 @@ const char *plat_exe_dir(void) {
 }
 
 bool plat_is_root_path(const char *path) { return !path[0] || !strcmp(path, "/"); }
+
+const char *plat_self_exe(void) {
+    static char exe[PLAT_PATH_MAX];
+    if (exe[0]) return exe;
+    ssize_t n = readlink("/proc/self/exe", exe, sizeof(exe) - 1);
+    if (n <= 0) { snprintf(exe, sizeof(exe), "adbuddy"); return exe; }
+    exe[n] = 0;
+    return exe;
+}
+
+// ---------------------------------------------------------------------------
+// Drives (mounted file systems)
+// ---------------------------------------------------------------------------
+// /proc/mounts escapes space, tab, newline and backslash as \ooo octal.
+static void unescape_mount_field(char *s) {
+    char *w = s;
+    for (char *r = s; *r; r++) {
+        if (r[0] == '\\' && r[1] >= '0' && r[1] <= '3' && r[2] >= '0' && r[2] <= '7' && r[3] >= '0' && r[3] <= '7') {
+            *w++ = (char)(((r[1] - '0') << 6) | ((r[2] - '0') << 3) | (r[3] - '0'));
+            r += 3;
+        } else {
+            *w++ = *r;
+        }
+    }
+    *w = 0;
+}
+
+static bool starts_with(const char *s, const char *prefix) { return strncmp(s, prefix, strlen(prefix)) == 0; }
+
+static bool path_under(const char *path, const char *dir) {
+    size_t n = strlen(dir);
+    return !strncmp(path, dir, n) && (path[n] == 0 || path[n] == '/');
+}
+
+static bool is_network_fs(const char *fs) {
+    static const char *const net[] = { "nfs", "nfs4", "cifs", "smb3", "smbfs", "fuse.sshfs", "sshfs", "fuse.rclone", "afs", "ceph", "glusterfs", "fuse.glusterfs", "davfs", "fuse.davfs2", "9p", NULL };
+    for (int i = 0; net[i]; i++) if (!strcmp(fs, net[i])) return true;
+    return false;
+}
+
+int plat_drives_from_mounts(const char *text, const char *user, PlatDrive *out, int max) {
+    // Pseudo / system file systems that are never interesting to browse.
+    static const char *const skipFs[] = {
+        "proc", "sysfs", "devtmpfs", "devpts", "tmpfs", "cgroup", "cgroup2", "pstore", "bpf", "tracefs", "debugfs",
+        "securityfs", "mqueue", "hugetlbfs", "configfs", "fusectl", "autofs", "squashfs", "binfmt_misc", "efivarfs",
+        "ramfs", "nsfs", "rpc_pipefs", "fuse.portal", "fuse.gvfsd-fuse", "fuse.snapfuse", "selinuxfs", "overlay", "nfsd",
+        "fuse.lxcfs", "fuse.appimage", "fuse.AppImage", "devfs", "zram", "swap", NULL };
+    // System locations: real partitions mounted here are not user drives.
+    static const char *const skipDirs[] = { "/boot", "/efi", "/snap", "/var", "/usr", "/nix", "/gnu", "/tmp", "/proc", "/sys",
+                                            "/dev", "/recovery", "/opt", "/srv", "/swap", NULL };
+    int n = 0;
+    char userMedia[256] = "", userRunMedia[256] = "";
+    if (user && user[0]) {
+        snprintf(userMedia, sizeof(userMedia), "/media/%s", user);
+        snprintf(userRunMedia, sizeof(userRunMedia), "/run/media/%s", user);
+    }
+    const char *line = text;
+    while (line && *line && n < max) {
+        const char *eol = strchr(line, '\n');
+        size_t len = eol ? (size_t)(eol - line) : strlen(line);
+        char buf[1536];
+        if (len >= sizeof(buf)) len = sizeof(buf) - 1;
+        memcpy(buf, line, len);
+        buf[len] = 0;
+        line = eol ? eol + 1 : NULL;
+
+        char src[512], mnt[512], fs[64];
+        if (sscanf(buf, "%511s %511s %63s", src, mnt, fs) != 3) continue;
+        unescape_mount_field(src);
+        unescape_mount_field(mnt);
+        bool skip = false;
+        for (int i = 0; skipFs[i]; i++) if (!strcmp(fs, skipFs[i])) skip = true;
+        if (skip && strcmp(mnt, "/") != 0) continue;   // e.g. overlay root in containers stays
+
+        bool root = !strcmp(mnt, "/");
+        bool media = starts_with(mnt, "/media/") || starts_with(mnt, "/run/media/");
+        bool mntDir = starts_with(mnt, "/mnt/");
+        bool net = is_network_fs(fs);
+        bool device = starts_with(src, "/dev/");
+        if (!root) {
+            if (starts_with(mnt, "/run/") && !starts_with(mnt, "/run/media/")) continue;
+            for (int i = 0; skipDirs[i]; i++) if (path_under(mnt, skipDirs[i])) skip = true;
+            if (skip) continue;
+            if (!(media || mntDir || net || device)) continue;
+            if (!strcmp(mnt, "/media") || !strcmp(mnt, "/mnt") || !strcmp(mnt, userMedia) || !strcmp(mnt, userRunMedia)) continue;
+        }
+        bool dup = false;
+        for (int i = 0; i < n; i++) if (!strcmp(out[i].path, mnt)) dup = true;   // stacked mounts: keep the first
+        if (dup) continue;
+
+        PlatDrive *d = &out[n++];
+        memset(d, 0, sizeof(*d));
+        snprintf(d->path, sizeof(d->path), "%s", mnt);
+        snprintf(d->fs, sizeof(d->fs), "%s", fs);
+        if (root) {
+            d->kind = PLAT_DRIVE_SYSTEM;
+            snprintf(d->label, sizeof(d->label), "File system");
+        } else {
+            const char *base = strrchr(mnt, '/');
+            base = base && base[1] ? base + 1 : mnt;
+            snprintf(d->label, sizeof(d->label), "%s", base);
+            if (net) d->kind = PLAT_DRIVE_NETWORK;
+            else if (!strcmp(fs, "iso9660") || !strcmp(fs, "udf")) d->kind = PLAT_DRIVE_OPTICAL;
+            else if (media) d->kind = PLAT_DRIVE_REMOVABLE;
+            else d->kind = PLAT_DRIVE_FIXED;
+        }
+    }
+    // system drive first, the rest in mount order
+    for (int i = 1; i < n; i++) {
+        if (out[i].kind == PLAT_DRIVE_SYSTEM) {
+            PlatDrive t = out[i];
+            memmove(&out[1], &out[0], sizeof(PlatDrive) * (size_t)i);
+            out[0] = t;
+            break;
+        }
+    }
+    return n;
+}
+
+// Reads the whole of a /proc file (their size is reported as 0, so no fstat).
+static char *read_proc_file(const char *path) {
+    FILE *f = fopen(path, "r");
+    if (!f) return NULL;
+    size_t cap = 16384, used = 0;
+    char *buf = (char *)malloc(cap);
+    for (;;) {
+        if (used + 4096 + 1 > cap) { cap *= 2; buf = (char *)realloc(buf, cap); }
+        size_t r = fread(buf + used, 1, 4096, f);
+        used += r;
+        if (r == 0) break;
+    }
+    fclose(f);
+    buf[used] = 0;
+    return buf;
+}
+
+int plat_list_drives(PlatDrive *out, int max) {
+    const char *fake = getenv("ADBUDDY_MOUNTS");   // tests: a mount table in /proc/mounts format
+    char *text = read_proc_file(fake && fake[0] ? fake : "/proc/self/mounts");
+    if (!text) text = read_proc_file("/proc/mounts");
+    if (!text) {
+        if (max <= 0) return 0;
+        memset(out, 0, sizeof(*out));
+        snprintf(out->path, sizeof(out->path), "/");
+        snprintf(out->label, sizeof(out->label), "File system");
+        out->kind = PLAT_DRIVE_SYSTEM;
+        return 1;
+    }
+    const char *user = getenv("USER");
+    struct passwd *pw = getpwuid(getuid());
+    if (pw && pw->pw_name) user = pw->pw_name;
+    int n = plat_drives_from_mounts(text, user, out, max);
+    free(text);
+    for (int i = 0; i < n; i++) {
+        if (out[i].kind == PLAT_DRIVE_NETWORK) continue;   // statvfs can block on a dead server
+        struct statvfs sv;
+        if (statvfs(out[i].path, &sv) == 0) {
+            out[i].total = (uint64_t)sv.f_blocks * sv.f_frsize;
+            out[i].avail = (uint64_t)sv.f_bavail * sv.f_frsize;
+        }
+    }
+    return n;
+}
+
+// ---------------------------------------------------------------------------
+// Child processes
+// ---------------------------------------------------------------------------
+struct PlatProcess { pid_t pid; bool exited; int code; };
+
+PlatProcess *plat_spawn(const char *exe, const char *const *args) {
+    const char *argv[64];
+    int argc = 0;
+    argv[argc++] = exe;
+    for (int i = 0; args && args[i] && argc < 62; i++) argv[argc++] = args[i];
+    argv[argc] = NULL;
+    pid_t pid = fork();
+    if (pid < 0) return NULL;
+    if (pid == 0) {
+        int devnull = open("/dev/null", O_RDWR);
+        if (devnull >= 0) dup2(devnull, 0);
+        long maxfd = sysconf(_SC_OPEN_MAX);
+        for (long fd = 3; fd < (maxfd > 0 ? maxfd : 1024) && fd < 4096; fd++) close((int)fd);
+        execv(exe, (char *const *)argv);
+        _exit(127);
+    }
+    PlatProcess *p = (PlatProcess *)calloc(1, sizeof(PlatProcess));
+    p->pid = pid;
+    return p;
+}
+
+bool plat_process_poll(PlatProcess *p, int *exitCode) {
+    if (!p) return true;
+    if (!p->exited) {
+        int status = 0;
+        pid_t r = waitpid(p->pid, &status, WNOHANG);
+        if (r == p->pid || (r < 0 && errno == ECHILD)) {
+            p->exited = true;
+            p->code = (r == p->pid && WIFEXITED(status)) ? WEXITSTATUS(status) : -1;
+        }
+    }
+    if (p->exited && exitCode) *exitCode = p->code;
+    return p->exited;
+}
+
+void plat_process_kill(PlatProcess *p) {
+    if (!p || p->exited) return;
+    kill(p->pid, SIGTERM);
+    for (int i = 0; i < 40 && !plat_process_poll(p, NULL); i++) plat_sleep_ms(25);
+    if (!p->exited) { kill(p->pid, SIGKILL); plat_process_poll(p, NULL); if (!p->exited) { waitpid(p->pid, NULL, 0); p->exited = true; p->code = -1; } }
+}
+
+void plat_process_free(PlatProcess *p) { free(p); }
 
 void plat_open_path(const char *path) {
     const char *args[] = { path, NULL };

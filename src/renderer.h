@@ -64,6 +64,21 @@ typedef enum IconId {
     ICON_MUSIC,
     ICON_IMAGE,
     ICON_MINUS,
+    ICON_DRIVE,          // fixed disk
+    ICON_USB_DRIVE,      // removable
+    ICON_NETWORK_DRIVE,
+    ICON_DISC,
+    ICON_MIRROR,         // phone screen (mirroring)
+    ICON_NAV_BACK,       // Android navigation: triangle
+    ICON_NAV_HOME,       //                     circle
+    ICON_NAV_RECENTS,    //                     square
+    ICON_POWER,
+    ICON_VOLUME_UP,
+    ICON_VOLUME_DOWN,
+    ICON_BELL,
+    ICON_POPOUT,         // move into its own window
+    ICON_DOCK,           // attach to the main window
+    ICON_SCREEN_OFF,
     ICON_COUNT
 } IconId;
 
