@@ -17,7 +17,9 @@ import subprocess
 import sys
 import tempfile
 import time
+import struct
 import zipfile
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -62,11 +64,77 @@ def wait_port(port, timeout=10):
     return False
 
 
-def run_app(binary, home, script, out, name, size="1280x800"):
+def write_png(path, w, h, rgba):
+    """Writes a solid-colour RGBA PNG (no third-party modules needed)."""
+    row = b"\x00" + bytes(rgba) * w
+    raw = row * h
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+    with open(path, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
+def read_png(path):
+    """Minimal 8-bit RGB/RGBA PNG decoder for screenshots: returns (w, h, pixel(x, y))."""
+    with open(path, "rb") as f:
+        data = f.read()
+    pos, idat, w, h, ctype = 8, b"", 0, 0, 6
+    while pos < len(data):
+        n, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        body = data[pos + 8:pos + 8 + n]
+        if kind == b"IHDR":
+            w, h, _, ctype = struct.unpack(">IIBB", body[:10])
+        elif kind == b"IDAT":
+            idat += body
+        pos += 12 + n
+    bpp = 4 if ctype == 6 else 3
+    raw = zlib.decompress(idat)
+    stride = w * bpp
+    rows, prev = [], bytearray(stride)
+    for y in range(h):
+        ft = raw[y * (stride + 1)]
+        cur = bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        for i in range(stride):
+            a = cur[i - bpp] if i >= bpp else 0
+            b = prev[i]
+            c = prev[i - bpp] if i >= bpp else 0
+            if ft == 1:
+                cur[i] = (cur[i] + a) & 255
+            elif ft == 2:
+                cur[i] = (cur[i] + b) & 255
+            elif ft == 3:
+                cur[i] = (cur[i] + ((a + b) >> 1)) & 255
+            elif ft == 4:
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                cur[i] = (cur[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        rows.append(cur)
+        prev = cur
+    return w, h, lambda x, y: tuple(rows[y][x * bpp:x * bpp + 3])
+
+
+def pixel(path, x, y):
+    try:
+        return read_png(path)[2](x, y)
+    except (OSError, IndexError, ValueError, zlib.error, struct.error):
+        return (-1, -1, -1)
+
+
+def near(c, ref, tol=40):
+    return all(abs(a - b) <= tol for a, b in zip(c, ref))
+
+
+def run_app(binary, home, script, out, name, size="1280x800", env_extra=None):
     path = os.path.join(out, name + ".sim")
     with open(path, "w") as f:
         f.write(script.replace("$OUT", out).replace("$HOME", home))
-    env = dict(os.environ, HOME=home, ANDROID_ADB_SERVER_PORT=str(PORT), ADBUDDY_SCALE="1")
+    # every run gets its own settings file unless the scenario shares one on purpose
+    env = dict(os.environ, HOME=home, ANDROID_ADB_SERVER_PORT=str(PORT), ADBUDDY_SCALE="1",
+               ADBUDDY_CONFIG=os.path.join(out, name + ".ini"))
+    env.pop("ADBUDDY_THEME", None)
+    env.update(env_extra or {})
     r = subprocess.run([binary, "--sim", path, "--size", size], env=env, cwd=out,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
     errors = [l for l in r.stdout.decode(errors="replace").splitlines() if l.startswith("sim:") or "[clay]" in l]
@@ -229,6 +297,153 @@ def main():
 +10 shot $OUT/5-small-zoomed.png
 +1 quit
 """, out, "5-layout", size="900x600")
+
+        # 6 -------------------------------------------------------------------
+        print("[6] settings page: light by default, switch to dark, persisted")
+        cfg = os.path.join(work, "settings.ini")
+        run_app(binary, home, """
+10 key 3 ctrl
++5 shot $OUT/6-settings-light.png
++1 moveto Seg 12
++1 click
++6 shot $OUT/6-transition.png
++90 shot $OUT/6-settings-dark.png
++40 quit
+""", out, "6-settings", env_extra={"ADBUDDY_CONFIG": cfg})
+        light_bg = pixel(os.path.join(out, "6-settings-light.png"), 4, 300)
+        dark_bg = pixel(os.path.join(out, "6-settings-dark.png"), 4, 300)
+        check(sum(light_bg) > 600, f"light theme when the system theme is unknown (bg {light_bg})")
+        check(0 <= sum(dark_bg) < 200, f"dark theme after choosing Dark (bg {dark_bg})")
+        saved = open(cfg).read() if os.path.exists(cfg) else ""
+        check("theme=dark" in saved, "theme choice saved to settings.ini")
+        run_app(binary, home, """
+10 shot $OUT/6-restart.png
++1 quit
+""", out, "6-restart", env_extra={"ADBUDDY_CONFIG": cfg})
+        check(0 <= sum(pixel(os.path.join(out, "6-restart.png"), 4, 300)) < 200, "dark theme restored on restart")
+        run_app(binary, home, """
+10 shot $OUT/6-override.png
++1 quit
+""", out, "6-override", env_extra={"ADBUDDY_CONFIG": cfg, "ADBUDDY_THEME": "light"})
+        check(sum(pixel(os.path.join(out, "6-override.png"), 4, 300)) > 600, "ADBUDDY_THEME=light overrides the saved theme")
+        check("theme=dark" in open(cfg).read(), "session theme override is not written to settings.ini")
+        cfg2 = os.path.join(work, "toggle.ini")
+        run_app(binary, home, """
+10 moveto ThemeToggle 0
++1 click
++80 shot $OUT/6-toggle-dark.png
++1 key 3 ctrl
++3 moveto Seg 21
++1 click
++3 moveto ThemeToggle 0
++1 click
++80 shot $OUT/6-toggle-light.png
++40 quit
+""", out, "6-toggle", env_extra={"ADBUDDY_CONFIG": cfg2})
+        check(0 <= sum(pixel(os.path.join(out, "6-toggle-dark.png"), 4, 300)) < 200, "header button switches to dark")
+        check(sum(pixel(os.path.join(out, "6-toggle-light.png"), 4, 300)) > 600, "header button switches back (fade transition)")
+        saved = open(cfg2).read() if os.path.exists(cfg2) else ""
+        check("theme=light" in saved and "theme_transition=fade" in saved, "toggle and transition choice saved")
+
+        # 7 -------------------------------------------------------------------
+        print("[7] built-in photo viewer: local photos, broken file, phone photo")
+        pics = os.path.join(home, "Pictures")
+        write_png(os.path.join(pics, "red.png"), 300, 200, (220, 30, 30, 255))
+        write_png(os.path.join(pics, "blue.png"), 300, 200, (30, 60, 220, 255))
+        with open(os.path.join(pics, "clip.mp4"), "wb") as f:
+            f.write(os.urandom(4000))
+        write_png(os.path.join(sd, "Pictures", "green.png"), 300, 200, (30, 200, 60, 255))
+        # local Pictures: beach.jpg (garbage), blue.png, clip.mp4, red.png
+        run_app(binary, home, """
+10 key l ctrl
++2 text $HOME/Pictures
++1 key enter
++20 moveto Row 3
++1 click
++3 click
++40 shot $OUT/7-viewer-red.png
++1 key pagedown
++20 shot $OUT/7-viewer-broken.png
++1 key pagedown
++30 shot $OUT/7-viewer-blue.png
++1 key pagedown
++30 shot $OUT/7-viewer-video.png
++1 key escape
++5 shot $OUT/7-viewer-closed.png
++1 moveto Row 1000000
++1 click
++3 key l ctrl
++2 text /sdcard/Pictures
++1 key enter
++40 moveto Row 1000002
++1 click
++3 click
++120 shot $OUT/7-viewer-phone.png
++1 key escape
++3 quit
+""", out, "7-viewer")
+        cx, cy = 640, 427
+        red = pixel(os.path.join(out, "7-viewer-red.png"), cx, cy)
+        check(near(red, (220, 30, 30)), f"double-click opens the photo in the viewer (centre {red})")
+        broken = pixel(os.path.join(out, "7-viewer-broken.png"), 60, 400)
+        check(0 <= sum(broken) < 120, f"undecodable file shows an error inside the viewer (bg {broken})")
+        blue = pixel(os.path.join(out, "7-viewer-blue.png"), cx, cy)
+        check(near(blue, (30, 60, 220)), f"Page Down moves to the next photo (centre {blue})")
+        closed = pixel(os.path.join(out, "7-viewer-closed.png"), 60, 400)
+        check(sum(closed) > 600, f"Escape closes the viewer (bg {closed})")
+        green = pixel(os.path.join(out, "7-viewer-phone.png"), cx, cy)
+        check(near(green, (30, 200, 60)), f"phone photo is copied and shown (centre {green})")
+
+        # 8 -------------------------------------------------------------------
+        print("[8] breadcrumbs, typing a path, smooth wheel scrolling")
+        os.makedirs(os.path.join(home, "AAA-crumb-test"))
+        with open(os.path.join(home, "AAA-crumb-test", "marker.txt"), "w") as f:
+            f.write("crumb")
+        # crumb 0 is "/", then one crumb per path component: "home" is the last one of $HOME
+        home_crumb = len([c for c in home.split("/") if c])
+        run_app(binary, home, """
+10 key l ctrl
++2 text $HOME/Downloads
++8 key enter
++20 moveto Crumb %d
++1 click
++20 shot $OUT/8-crumb-home.png
++1 moveto Row 0
++1 down
++3 move 300 400
++3 move 900 700
++3 up
++60 moveto Row 1000000
++1 click
++3 key l ctrl
++2 text /sdcard/DCIM/Camera
++8 key enter
++40 move 950 500
++1 wheel -4
++4 shot $OUT/8-scrolling.png
++40 wheel -6
++40 moveto Row 1000030
++1 click
++3 shot $OUT/8-scrolled.png
++1 moveto Crumb 102
++1 click
++30 shot $OUT/8-crumb-dcim.png
++1 move 600 133
++1 click
++3 text $HOME/Pictures
++8 key enter
++20 moveto Row 0
++1 down
++3 move 300 400
++3 move 900 520
++3 up
++80 shot $OUT/8-done.png
++1 quit
+""" % home_crumb, out, "8-breadcrumbs")
+        check(os.path.exists(os.path.join(sd, "AAA-crumb-test", "marker.txt")),
+              "clicking the 'home' crumb opened the home folder (its first folder was uploaded)")
+        check(os.path.exists(os.path.join(sd, "DCIM", "beach.jpg")),
+              "phone crumb 'DCIM' + typed path in the empty bar area: Pictures/beach.jpg uploaded to /sdcard/DCIM")
     finally:
         srv.terminate()
         srv_log.close()

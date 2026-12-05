@@ -12,6 +12,10 @@
 #include "dragout.h"
 #include "platform.h"
 #include "util.h"
+#include "theme.h"
+#include "settings.h"
+#include "media.h"
+#include "video.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -19,33 +23,36 @@
 #include <string.h>
 #include <math.h>
 
+#ifndef ADBUDDY_VERSION
+#define ADBUDDY_VERSION "1.0.0"
+#endif
+
 // ---------------------------------------------------------------------------
 // Theme
 // ---------------------------------------------------------------------------
 #define RGB(r, g, b)      ((Clay_Color){ (r), (g), (b), 255 })
 #define RGBA(r, g, b, a)  ((Clay_Color){ (r), (g), (b), (a) })
 
-#define C_BG          RGB(16, 18, 23)
-#define C_HEADER      RGB(21, 24, 30)
-#define C_PANEL       RGB(25, 28, 35)
-#define C_PANEL2      RGB(31, 35, 44)
-#define C_PANEL3      RGB(38, 43, 54)
-#define C_BORDER      RGB(42, 47, 58)
-#define C_HOVER       RGB(35, 40, 50)
-#define C_SEL         RGB(27, 62, 47)
-#define C_SEL_HOVER   RGB(33, 74, 56)
-#define C_TEXT        RGB(230, 233, 239)
-#define C_TEXT_DIM    RGB(158, 166, 180)
-#define C_TEXT_MUTE   RGB(106, 114, 129)
-#define C_ACCENT      RGB(61, 220, 132)
-#define C_ACCENT_HI   RGB(94, 234, 158)
-#define C_ACCENT_DK   RGB(30, 110, 70)
-#define C_ACCENT_TXT  RGB(8, 32, 18)
-#define C_DANGER      RGB(239, 83, 80)
-#define C_DANGER_DK   RGB(120, 36, 36)
-#define C_WARN        RGB(245, 176, 65)
-#define C_BLUE        RGB(96, 165, 250)
-#define C_FOLDER      RGB(240, 190, 80)
+#define C_BG          (g_theme.bg)
+#define C_HEADER      (g_theme.header)
+#define C_PANEL       (g_theme.panel)
+#define C_PANEL2      (g_theme.panel2)
+#define C_PANEL3      (g_theme.panel3)
+#define C_BORDER      (g_theme.border)
+#define C_HOVER       (g_theme.hover)
+#define C_SEL         (g_theme.sel)
+#define C_SEL_HOVER   (g_theme.selHover)
+#define C_TEXT        (g_theme.text)
+#define C_TEXT_DIM    (g_theme.textDim)
+#define C_TEXT_MUTE   (g_theme.textMute)
+#define C_ACCENT      (g_theme.accent)
+#define C_ACCENT_HI   (g_theme.accentHi)
+#define C_ACCENT_DK   (g_theme.accentDk)
+#define C_ACCENT_TXT  (g_theme.accentTxt)
+#define C_DANGER      (g_theme.danger)
+#define C_WARN        (g_theme.warn)
+#define C_BLUE        (g_theme.blue)
+#define C_FOLDER      (g_theme.folder)
 #define C_TRANSPARENT RGBA(0, 0, 0, 0)
 
 #define S(x)  ((uint16_t)((float)(x) * U.scale + 0.5f))
@@ -112,7 +119,7 @@ typedef struct Pane {
     int       lastClickRow;
 } Pane;
 
-typedef enum Tab { TAB_FILES, TAB_INSTALL } Tab;
+typedef enum Tab { TAB_FILES, TAB_INSTALL, TAB_SETTINGS } Tab;
 
 typedef enum ModalKind { MODAL_NONE, MODAL_INPUT, MODAL_CONFIRM } ModalKind;
 typedef enum InputPurpose {
@@ -203,6 +210,16 @@ static struct {
     char     tipText[128];
 
     DragState drag;
+
+    // theme / settings
+    bool   themeReq;          // waiting for the main loop to apply a theme change
+    bool   themeReqDark;
+    float  themeReqX, themeReqY;
+    bool   themeOriginSet;    // a click asked for the change: start the transition there
+    float  themeOriginX, themeOriginY;
+    bool   settingsDirty;
+    double settingsChangedAt;
+
     int    cursor;            // raylib mouse cursor
     const UiInput *in;
     double time;
@@ -296,6 +313,7 @@ static void set_status(bool error, const char *fmt, ...) {
 static void Icon(IconId icon, Clay_Color color, float size) {
     IconData *d = (IconData *)arena_alloc(sizeof(IconData));
     if (!d) return;
+    d->kind = CUSTOM_ICON;
     d->icon = icon;
     d->color = color;
     CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(size), CLAY_SIZING_FIXED(size) } }, .custom = { .customData = d } }) {}
@@ -326,16 +344,16 @@ static void file_icon_for(const char *name, bool isDir, IconId *icon, Clay_Color
     static const char *txt[] = { ".txt", ".log", ".md", ".json", ".xml", ".csv", ".ini", ".cfg", ".conf", ".yaml", ".yml", ".sh", ".prop", ".html", ".js", ".c", ".h", ".py", ".java", ".kt" };
     static const char *doc[] = { ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".odt", ".ods", ".odp", ".rtf", ".epub" };
 #define MATCH(arr) for (size_t i = 0; i < ARRAY_COUNT(arr); i++) if (!strcmp(ext, arr[i]))
-    MATCH(img) { *icon = ICON_FILE_IMAGE;   *color = RGB(167, 139, 250); return; }
-    MATCH(vid) { *icon = ICON_FILE_VIDEO;   *color = RGB(248, 113, 113); return; }
-    MATCH(aud) { *icon = ICON_FILE_AUDIO;   *color = RGB(244, 114, 182); return; }
-    MATCH(apk) { *icon = ICON_FILE_APK;     *color = RGB(52, 199, 116); return; }
-    MATCH(arc) { *icon = ICON_FILE_ARCHIVE; *color = RGB(251, 146, 60); return; }
-    MATCH(txt) { *icon = ICON_FILE_TEXT;    *color = RGB(129, 146, 170); return; }
-    MATCH(doc) { *icon = ICON_FILE_DOC;     *color = RGB(96, 165, 250); return; }
+    MATCH(img) { *icon = ICON_FILE_IMAGE;   *color = g_theme.fileImage; return; }
+    MATCH(vid) { *icon = ICON_FILE_VIDEO;   *color = g_theme.fileVideo; return; }
+    MATCH(aud) { *icon = ICON_FILE_AUDIO;   *color = g_theme.fileAudio; return; }
+    MATCH(apk) { *icon = ICON_FILE_APK;     *color = g_theme.fileApk; return; }
+    MATCH(arc) { *icon = ICON_FILE_ARCHIVE; *color = g_theme.fileArchive; return; }
+    MATCH(txt) { *icon = ICON_FILE_TEXT;    *color = g_theme.fileText; return; }
+    MATCH(doc) { *icon = ICON_FILE_DOC;     *color = g_theme.fileDoc; return; }
 #undef MATCH
     *icon = ICON_FILE;
-    *color = RGB(118, 128, 145);
+    *color = g_theme.fileOther;
 }
 
 // ---------------------------------------------------------------------------
@@ -359,7 +377,7 @@ static bool Button(const char *label, IconId icon, BtnStyle style, bool enabled)
     Clay_Color bg, fg, border = C_TRANSPARENT;
     switch (style) {
     case BTN_PRIMARY:   bg = C_ACCENT; fg = C_ACCENT_TXT; break;
-    case BTN_DANGER:    bg = C_DANGER; fg = RGB(255, 255, 255); break;
+    case BTN_DANGER:    bg = C_DANGER; fg = g_theme.onDanger; break;
     case BTN_SECONDARY: bg = C_PANEL3; fg = C_TEXT; border = C_BORDER; break;
     default:            bg = C_TRANSPARENT; fg = C_TEXT_DIM; break;
     }
@@ -368,7 +386,7 @@ static bool Button(const char *label, IconId icon, BtnStyle style, bool enabled)
         .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(30)) }, .padding = { S(11), S(12), 0, 0 }, .childGap = S(7),
                     .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
         .backgroundColor = (enabled && Clay_Hovered())
-            ? (style == BTN_PRIMARY ? C_ACCENT_HI : style == BTN_DANGER ? RGB(248, 113, 113) : style == BTN_SECONDARY ? RGB(48, 54, 67) : C_HOVER)
+            ? (style == BTN_PRIMARY ? C_ACCENT_HI : style == BTN_DANGER ? g_theme.dangerHi : style == BTN_SECONDARY ? g_theme.btnSecondaryHover : C_HOVER)
             : bg,
         .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
         .border = { .color = border, .width = { (uint16_t)(border.a > 0), (uint16_t)(border.a > 0), (uint16_t)(border.a > 0), (uint16_t)(border.a > 0), 0 } },
@@ -390,13 +408,13 @@ static uint32_t g_iconSeq;
 
 static bool IconButton(IconId icon, const char *tooltip, bool enabled, bool toggled) {
     bool clicked = false;
-    Clay_Color fg = enabled ? (toggled ? C_ACCENT : C_TEXT_DIM) : RGBA(106, 114, 129, 120);
+    Clay_Color fg = enabled ? (toggled ? C_ACCENT : C_TEXT_DIM) : g_theme.iconDisabled;
     Clay_ElementId id = g_toolPane >= 0 ? CLAY_IDI("Tool", (uint32_t)(g_toolPane * 100 + (int)icon))
                                         : CLAY_IDI("IconBtn", g_iconSeq++);
     CLAY(id, {
         .layout = { .sizing = { CLAY_SIZING_FIXED(SF(30)), CLAY_SIZING_FIXED(SF(30)) },
                     .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
-        .backgroundColor = (enabled && Clay_Hovered()) ? C_PANEL3 : (toggled ? RGBA(61, 220, 132, 30) : C_TRANSPARENT),
+        .backgroundColor = (enabled && Clay_Hovered()) ? C_PANEL3 : (toggled ? g_theme.accentSoft : C_TRANSPARENT),
         .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
     }) {
         if (Clay_Hovered()) {
@@ -545,7 +563,7 @@ static void tf_render(TextField *tf, bool focused, float height) {
         if (Clay_Hovered()) U.cursor = MOUSE_CURSOR_IBEAM;
         int len = (int)strlen(tf->buf);
         if (tf->selAll && len > 0) {
-            CLAY_AUTO_ID({ .layout = { .padding = { S(2), S(2), S(1), S(1) } }, .backgroundColor = RGBA(61, 220, 132, 70), .cornerRadius = CLAY_CORNER_RADIUS(SF(3)) }) {
+            CLAY_AUTO_ID({ .layout = { .padding = { S(2), S(2), S(1), S(1) } }, .backgroundColor = g_theme.accentStrong, .cornerRadius = CLAY_CORNER_RADIUS(SF(3)) }) {
                 CLAY_TEXT(STR(tf->buf), T(FONT_BODY, C_TEXT));
             }
         } else if (tf->cursor > 0) CLAY_TEXT(STRN(tf->buf, tf->cursor), T(FONT_BODY, C_TEXT));
@@ -590,7 +608,7 @@ static void Scrollbar(Clay_ElementId id) {
         bool hot = Clay_Hovered() || dragging;
         CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(thumbY) } } }) {}
         CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(thumbH) } },
-                       .backgroundColor = hot ? RGBA(160, 170, 190, 150) : RGBA(140, 150, 170, 70),
+                       .backgroundColor = hot ? g_theme.scrollThumbHot : g_theme.scrollThumb,
                        .cornerRadius = CLAY_CORNER_RADIUS(SF(3)) }) {
             if (Clay_Hovered() && U.in->mousePressed) {
                 g_sb.id = id.id;
@@ -604,6 +622,64 @@ static void Scrollbar(Clay_ElementId id) {
             float ns = scroll + (my < thumbY ? -viewH : viewH) * 0.9f;
             sd.scrollPosition->y = -fminf(fmaxf(ns, 0), maxScroll);
         }
+    }
+}
+
+// Smooth scrolling ------------------------------------------------------------
+// The wheel is not handed to Clay (which jumps a fixed step per notch). Each
+// scroll container instead eases towards a target offset; positions are written
+// in whole pixels so text and backgrounds move together without shimmering.
+// Anything else that moves a container (scrollbar drag, keyboard, a new folder)
+// is detected and simply becomes the new resting point.
+#define SMOOTH_MAX 8
+static struct SmoothScroll {
+    uint32_t id;
+    float    exact;      // animated position (fractional)
+    float    target;
+    float    written;    // last value stored in Clay's scroll position
+    bool     animating;
+} g_ss[SMOOTH_MAX];
+
+static struct SmoothScroll *smooth_get(uint32_t id) {
+    for (int i = 0; i < SMOOTH_MAX; i++) if (g_ss[i].id == id) return &g_ss[i];
+    for (int i = 0; i < SMOOTH_MAX; i++) if (g_ss[i].id == 0) { memset(&g_ss[i], 0, sizeof(g_ss[i])); g_ss[i].id = id; return &g_ss[i]; }
+    return NULL;
+}
+
+static bool smooth_scrolling(void) {
+    for (int i = 0; i < SMOOTH_MAX; i++) if (g_ss[i].id && g_ss[i].animating) return true;
+    return false;
+}
+
+static void smooth_scroll_update(const UiInput *in, bool acceptWheel) {
+    const Clay_ElementId ids[] = { CLAY_IDI("PaneList", 0), CLAY_IDI("PaneList", 1), CLAY_ID("TransferList"),
+                                   CLAY_ID("InstallList"), CLAY_ID("SettingsPage") };
+    // the innermost hovered container takes the wheel (the transfer list sits below the panes)
+    int wheelTarget = -1;
+    if (acceptWheel && in->wheelY != 0)
+        for (int i = 0; i < (int)ARRAY_COUNT(ids); i++) if (Clay_PointerOver(ids[i])) wheelTarget = i;
+    float k = 1.0f - expf(-fmaxf(in->dt, 0.001f) * 18.0f);    // ~95% of the way in 170 ms, frame-rate independent
+    for (int i = 0; i < (int)ARRAY_COUNT(ids); i++) {
+        Clay_ScrollContainerData sd = Clay_GetScrollContainerData(ids[i]);
+        if (!sd.found || !sd.scrollPosition) continue;
+        struct SmoothScroll *ss = smooth_get(ids[i].id);
+        if (!ss) continue;
+        float pos = sd.scrollPosition->y;
+        if (!ss->animating || fabsf(pos - ss->written) > 0.5f) {   // moved by something else: rest there
+            ss->exact = ss->target = ss->written = pos;
+            ss->animating = false;
+        }
+        if (i == wheelTarget) {
+            float maxScroll = fmaxf(0, sd.contentDimensions.height - sd.scrollContainerDimensions.height);
+            ss->target += in->wheelY * SF(60);
+            ss->target = fminf(0, fmaxf(-maxScroll, ss->target));
+            ss->animating = fabsf(ss->target - ss->exact) > 0.25f;
+        }
+        if (!ss->animating) continue;
+        ss->exact += (ss->target - ss->exact) * k;
+        if (fabsf(ss->target - ss->exact) < 0.5f) { ss->exact = ss->target; ss->animating = false; }
+        ss->written = roundf(ss->exact);
+        sd.scrollPosition->y = ss->written;
     }
 }
 
@@ -905,6 +981,590 @@ static void act_delete_remote(void) {
     open_confirm_modal(CONFIRM_DELETE_REMOTE, "Delete from phone", msg, "Delete", paths, n);
 }
 
+// ---------------------------------------------------------------------------
+// Built-in media viewer (photos, GIFs, videos, audio)
+//
+// Kept deliberately small: images are decoded on a worker thread (stb_image via
+// raylib) into a single texture, GIF frames are streamed into that texture, and
+// video/audio use the operating system's codecs through video.h. Phone files are
+// first pulled into the temp folder with the same export task drag & drop uses.
+// ---------------------------------------------------------------------------
+#define VIEWER_MAX_DIM 4096
+static void viewer_load(int index);
+static void settings_touch(void);
+#define VIEWER_MAX_ITEMS 4096
+
+typedef enum { VSLIDE_NONE = 0, VSLIDE_SEEK, VSLIDE_VOLUME } ViewerSlider;
+
+static struct Viewer {
+    bool        open;
+    int         pane;
+    char        dir[PLAT_PATH_MAX];
+    char      **names;            // media files of the folder, in display order
+    int         count;
+    int         index;
+    MediaKind   kind;
+    char        path[PLAT_PATH_MAX];   // local file being shown (temp copy for phone files)
+    char        error[512];
+    uint64_t    size;
+    int         exportTask;
+    // image
+    ImageJob   *job;
+    DecodedImage img;
+    Texture2D   tex;
+    int         frame;
+    double      frameAt;
+    bool        fit;
+    float       scale, offX, offY;
+    int         rotation;
+    bool        panning;
+    float       lastMX, lastMY;
+    double      lastClick;
+    // video / audio
+    Video      *vid;
+    int         vidW, vidH;
+    ViewerSlider slider;
+    double      seekValue;
+    double      lastSeekAt;
+    double      lastActivity;
+    double      openedAt;
+    int         navDelta;         // deferred to after layout
+    bool        closeReq;
+} V;
+
+static char *viewer_dup(const char *s) {
+    size_t n = strlen(s) + 1;
+    char *d = (char *)malloc(n);
+    if (d) memcpy(d, s, n);
+    return d;
+}
+
+static void viewer_free_media(void) {
+    if (V.job) { image_job_release(V.job); V.job = NULL; }
+    decoded_image_free(&V.img);
+    memset(&V.img, 0, sizeof(V.img));
+    if (V.tex.id) { UnloadTexture(V.tex); memset(&V.tex, 0, sizeof(V.tex)); }
+    if (V.vid) { video_close(V.vid); V.vid = NULL; }
+    if (V.exportTask > 0) {
+        TaskView tv;
+        if (core_get_task(V.exportTask, &tv) && (tv.state == TS_RUNNING || tv.state == TS_QUEUED)) core_cancel_task(V.exportTask);
+        V.exportTask = 0;
+    }
+    V.vidW = V.vidH = 0;
+    V.error[0] = 0;
+    V.path[0] = 0;
+    V.slider = VSLIDE_NONE;
+    V.panning = false;
+}
+
+static void viewer_close_now(void) {
+    viewer_free_media();
+    free_path_list(V.names, V.count);
+    V.names = NULL;
+    V.count = 0;
+    V.open = false;
+    V.navDelta = 0;
+    V.closeReq = false;
+}
+
+// Applies navigation requested by buttons during layout.
+static void viewer_after_layout(void) {
+    if (!V.open) return;
+    if (V.closeReq) { viewer_close_now(); return; }
+    if (V.navDelta) { int d = V.navDelta; V.navDelta = 0; viewer_load(V.index + d); }
+}
+
+static void viewer_start_local(const char *path) {
+    str_copy(V.path, sizeof(V.path), path);
+    if (V.kind == MEDIA_IMAGE) {
+        V.job = image_job_start(path, VIEWER_MAX_DIM);
+        if (!V.job) str_copy(V.error, sizeof(V.error), "Could not start loading the image.");
+    } else {
+        char err[512] = "";
+        V.vid = video_open(path, g_settings.autoplay, err, sizeof(err));
+        if (!V.vid) str_copy(V.error, sizeof(V.error), err[0] ? err : "This file cannot be played.");
+        else video_set_volume(V.vid, g_settings.volume, g_settings.muted);
+    }
+}
+
+static void viewer_load(int index) {
+    if (V.count <= 0) return;
+    viewer_free_media();
+    V.index = (index % V.count + V.count) % V.count;
+    const char *name = V.names[V.index];
+    V.kind = media_kind_for(name);
+    V.fit = true;
+    V.scale = 1;
+    V.offX = V.offY = 0;
+    V.rotation = 0;
+    V.frame = 0;
+    V.openedAt = U.time;
+    V.lastActivity = U.time;
+    V.size = 0;
+    Pane *p = &U.panes[V.pane];
+    for (int i = 0; i < p->count; i++) if (!strcmp(p->items[i].name, name)) V.size = p->items[i].size;
+    char full[PLAT_PATH_MAX];
+    if (V.pane == PANE_REMOTE) {
+        path_join_remote(full, sizeof(full), V.dir, name);
+        if (!U.deviceReady) { str_copy(V.error, sizeof(V.error), "The phone is not connected."); return; }
+        const char *paths[1] = { full };
+        V.exportTask = core_add_drag_export(U.serial, paths, 1);
+        if (V.exportTask <= 0) str_copy(V.error, sizeof(V.error), "Could not copy the file from the phone.");
+    } else {
+        path_join_local(full, sizeof(full), V.dir, name);
+        viewer_start_local(full);
+    }
+}
+
+// Opens the viewer on row `row` of the pane; the other media files of the folder
+// become reachable with the arrows.
+static bool viewer_open(int paneIdx, int row) {
+    Pane *p = &U.panes[paneIdx];
+    if (row < 0 || row >= p->visCount) return false;
+    const char *target = p->items[p->vis[row]].name;
+    if (media_kind_for(target) == MEDIA_NONE) return false;
+    viewer_close_now();
+    V.names = (char **)calloc(VIEWER_MAX_ITEMS, sizeof(char *));
+    if (!V.names) return false;
+    int start = 0;
+    for (int v = 0; v < p->visCount && V.count < VIEWER_MAX_ITEMS; v++) {
+        FileItem *it = &p->items[p->vis[v]];
+        if (it->isDir || media_kind_for(it->name) == MEDIA_NONE) continue;
+        if (v == row) start = V.count;
+        V.names[V.count++] = viewer_dup(it->name);
+    }
+    if (V.count == 0) { viewer_close_now(); return false; }
+    V.pane = paneIdx;
+    str_copy(V.dir, sizeof(V.dir), p->path);
+    V.open = true;
+    viewer_load(start);
+    return true;
+}
+
+static void viewer_upload(const unsigned char *rgba, int w, int h) {
+    if (!V.tex.id || V.tex.width != w || V.tex.height != h) {
+        if (V.tex.id) UnloadTexture(V.tex);
+        Image im = { (void *)rgba, w, h, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 };
+        V.tex = LoadTextureFromImage(im);
+        if (V.tex.id && V.kind == MEDIA_IMAGE && V.img.frames <= 1) {
+            // stills: mipmaps keep downscaled photos free of shimmer (raylib falls
+            // back to plain bilinear filtering where they are unsupported)
+            GenTextureMipmaps(&V.tex);
+            SetTextureFilter(V.tex, TEXTURE_FILTER_TRILINEAR);
+        } else if (V.tex.id) {
+            SetTextureFilter(V.tex, TEXTURE_FILTER_BILINEAR);
+        }
+    } else {
+        UpdateTexture(V.tex, rgba);
+    }
+}
+
+// Background work, once per frame before layout.
+static void viewer_update(void) {
+    if (!V.open) return;
+    if (V.exportTask > 0) {
+        TaskView tv;
+        if (!core_get_task(V.exportTask, &tv)) {
+            V.exportTask = 0;
+            str_copy(V.error, sizeof(V.error), "Copying the file from the phone was interrupted.");
+        } else if (tv.state == TS_DONE) {
+            char **paths = NULL;
+            int n = 0;
+            int task = V.exportTask;
+            V.exportTask = 0;
+            if (core_take_export_paths(task, &paths, &n) && n > 0) viewer_start_local(paths[0]);
+            else str_copy(V.error, sizeof(V.error), "Could not copy the file from the phone.");
+            free_path_list(paths, n);
+        } else if (tv.state == TS_FAILED || tv.state == TS_CANCELLED) {
+            V.exportTask = 0;
+            snprintf(V.error, sizeof(V.error), "Could not copy the file from the phone: %s", tv.message);
+        }
+    }
+    if (V.job) {
+        char err[256] = "";
+        int r = image_job_poll(V.job, err, sizeof(err));
+        if (r != 0) {
+            if (r > 0 && image_job_take(V.job, &V.img) && V.img.rgba) {
+                viewer_upload(V.img.rgba, V.img.width, V.img.height);
+                if (!V.tex.id) str_copy(V.error, sizeof(V.error), "The image is too large to display.");
+                V.frame = 0;
+                V.frameAt = U.time;
+            } else {
+                str_copy(V.error, sizeof(V.error), err[0] ? err : "This image could not be opened.");
+            }
+            image_job_release(V.job);
+            V.job = NULL;
+        }
+    }
+    if (V.tex.id && V.img.frames > 1 && V.img.delaysMs) {
+        double delay = (V.img.delaysMs[V.frame] < 20 ? 100 : V.img.delaysMs[V.frame]) / 1000.0;
+        if (U.time - V.frameAt >= delay) {
+            V.frame = (V.frame + 1) % V.img.frames;
+            V.frameAt = (U.time - V.frameAt > 1.0) ? U.time : V.frameAt + delay;
+            viewer_upload(V.img.rgba + (size_t)V.frame * (size_t)V.img.width * (size_t)V.img.height * 4, V.img.width, V.img.height);
+        }
+    }
+    if (V.vid) {
+        const unsigned char *rgba = NULL;
+        int w = 0, h = 0;
+        if (video_update(V.vid, &rgba, &w, &h) && rgba && w > 0 && h > 0) {
+            viewer_upload(rgba, w, h);
+            V.vidW = w;
+            V.vidH = h;
+        }
+        if (video_state(V.vid) == VIDEO_ERROR && !V.error[0]) {
+            const char *e = video_error(V.vid);
+            str_copy(V.error, sizeof(V.error), e && e[0] ? e : "Playback failed.");
+        }
+    }
+}
+
+static bool viewer_animating(void) {
+    if (!V.open) return false;
+    if (V.job || V.exportTask > 0 || V.slider != VSLIDE_NONE || V.panning) return true;
+    if (V.img.frames > 1) return true;
+    if (V.vid) { VideoState st = video_state(V.vid); return st == VIDEO_PLAYING || st == VIDEO_LOADING; }
+    return U.time - V.openedAt < 0.3;
+}
+
+// Size of the displayed image (after rotation) and the scale that fits it in `box`.
+static float viewer_fit_scale(float boxW, float boxH) {
+    if (!V.tex.id) return 1;
+    float w = (float)V.tex.width, h = (float)V.tex.height;
+    if (V.rotation & 1) { float t = w; w = h; h = t; }
+    float k = fminf(boxW / w, boxH / h);
+    if (V.kind == MEDIA_IMAGE && k > 1) k = 1;     // photos: never blow up small images when fitting
+    return k > 0 ? k : 1;
+}
+
+static float viewer_current_scale(float boxW, float boxH) {
+    return V.fit ? viewer_fit_scale(boxW, boxH) : V.scale;
+}
+
+// Zooms by `factor` around the stage point (px, py) relative to the stage centre.
+static void viewer_zoom(float factor, float px, float py) {
+    Clay_ElementData st = Clay_GetElementData(CLAY_ID("ViewerStage"));
+    if (!st.found || !V.tex.id || V.kind != MEDIA_IMAGE) return;
+    float fitK = viewer_fit_scale(st.boundingBox.width, st.boundingBox.height);
+    float old = viewer_current_scale(st.boundingBox.width, st.boundingBox.height);
+    float k = old * factor;
+    float minK = fminf(fitK, 1.0f) * 0.5f;
+    if (k < minK) k = minK;
+    if (k > 16) k = 16;
+    if (fabsf(k - fitK) < 0.01f * fitK && factor < 1) { V.fit = true; V.offX = V.offY = 0; return; }
+    V.offX = (V.offX - px) * (k / old) + px;
+    V.offY = (V.offY - py) * (k / old) + py;
+    V.scale = k;
+    V.fit = false;
+}
+
+static void viewer_zoom_center(float factor) { viewer_zoom(factor, 0, 0); }
+
+static void viewer_toggle_play(void) {
+    if (!V.vid) return;
+    VideoState st = video_state(V.vid);
+    if (st == VIDEO_PLAYING) video_pause(V.vid);
+    else video_play(V.vid);
+}
+
+static void viewer_set_volume(float vol, bool muted) {
+    if (vol < 0) vol = 0;
+    if (vol > 1) vol = 1;
+    g_settings.volume = vol;
+    g_settings.muted = muted;
+    if (V.vid) video_set_volume(V.vid, vol, muted);
+    settings_touch();
+}
+
+static void viewer_seek_rel(double secs) {
+    if (!V.vid) return;
+    double d = video_duration(V.vid), t = video_position(V.vid) + secs;
+    if (t < 0) t = 0;
+    if (d > 0 && t > d) t = d;
+    video_seek(V.vid, t, false);
+}
+
+static void viewer_open_external(void) {
+    if (V.path[0]) plat_open_path(V.path);
+}
+
+static void viewer_download(void) {
+    if (V.pane != PANE_REMOTE || V.count == 0) return;
+    char full[PLAT_PATH_MAX];
+    path_join_remote(full, sizeof(full), V.dir, V.names[V.index]);
+    char *paths[1] = { full };
+    act_download_paths(paths, 1, P_local()->path);
+}
+
+static void viewer_keys(const UiInput *in) {
+    if (in->kEscape) { viewer_close_now(); return; }
+    bool media = V.kind != MEDIA_IMAGE;
+    if (in->kPageDown || (!media && (in->kRight || in->kDown))) viewer_load(V.index + 1);
+    else if (in->kPageUp || (!media && (in->kLeft || in->kUp))) viewer_load(V.index - 1);
+    else if (in->kHome && !media) viewer_load(0);
+    else if (in->kEnd && !media) viewer_load(V.count - 1);
+    if (media) {
+        if (in->kSpace || in->kEnter) viewer_toggle_play();
+        if (in->kRight) viewer_seek_rel(5);
+        if (in->kLeft) viewer_seek_rel(-5);
+        if (in->kUp) viewer_set_volume(g_settings.volume + 0.1f, false);
+        if (in->kDown) viewer_set_volume(g_settings.volume - 0.1f, g_settings.muted);
+        if (in->kHome && V.vid) video_seek(V.vid, 0, true);
+        if (in->kM) viewer_set_volume(g_settings.volume, !g_settings.muted);
+    } else {
+        if (in->kR) { V.rotation = (V.rotation + (in->shift ? 3 : 1)) % 4; V.fit = true; V.offX = V.offY = 0; }
+        if (in->kPlus) viewer_zoom_center(1.25f);
+        if (in->kMinus) viewer_zoom_center(1 / 1.25f);
+        if (in->k0) { V.fit = true; V.offX = V.offY = 0; }
+        if (in->kSpace) viewer_load(V.index + 1);
+    }
+}
+
+// Mouse handling on the stage (pan, wheel zoom, double click), before layout.
+static void viewer_mouse(const UiInput *in) {
+    if (in->mouseX != V.lastMX || in->mouseY != V.lastMY) V.lastActivity = U.time;
+    Clay_ElementData st = Clay_GetElementData(CLAY_ID("ViewerStage"));
+    bool overStage = st.found && Clay_PointerOver(CLAY_ID("ViewerStage")) && !Clay_PointerOver(CLAY_ID("ViewerControls"))
+                     && !Clay_PointerOver(CLAY_ID("ViewerPrev")) && !Clay_PointerOver(CLAY_ID("ViewerNext"));
+    if (V.kind == MEDIA_IMAGE && V.tex.id && st.found) {
+        float px = in->mouseX - (st.boundingBox.x + st.boundingBox.width * 0.5f);
+        float py = in->mouseY - (st.boundingBox.y + st.boundingBox.height * 0.5f);
+        if (overStage && in->wheelY != 0) viewer_zoom(powf(1.2f, in->wheelY), px, py);
+        if (overStage && in->mousePressed) {
+            if (U.time - V.lastClick < 0.35) {
+                if (V.fit) { V.fit = false; float old = viewer_fit_scale(st.boundingBox.width, st.boundingBox.height); V.scale = 1; V.offX = px - px / old; V.offY = py - py / old; if (old >= 1) { V.scale = 2; V.offX = px - px * 2 / old; V.offY = py - py * 2 / old; } }
+                else { V.fit = true; V.offX = V.offY = 0; }
+                V.lastClick = 0;
+            } else {
+                V.lastClick = U.time;
+                V.panning = !V.fit;
+            }
+        }
+        if (V.panning) {
+            if (!in->mouseDown) V.panning = false;
+            else { V.offX += in->mouseX - V.lastMX; V.offY += in->mouseY - V.lastMY; }
+            U.cursor = MOUSE_CURSOR_RESIZE_ALL;
+        }
+        // keep at least part of the image on screen
+        float k = viewer_current_scale(st.boundingBox.width, st.boundingBox.height);
+        float w = V.tex.width * k, h = V.tex.height * k;
+        if (V.rotation & 1) { float t = w; w = h; h = t; }
+        float mx = fmaxf(0, (w - st.boundingBox.width) * 0.5f) + st.boundingBox.width * 0.25f;
+        float my = fmaxf(0, (h - st.boundingBox.height) * 0.5f) + st.boundingBox.height * 0.25f;
+        if (V.fit) { V.offX = V.offY = 0; }
+        V.offX = fmaxf(-mx, fminf(mx, V.offX));
+        V.offY = fmaxf(-my, fminf(my, V.offY));
+    } else if (V.vid && overStage && in->mousePressed && V.kind == MEDIA_VIDEO) {
+        if (U.time - V.lastClick < 0.35) V.lastClick = 0;
+        else { V.lastClick = U.time; viewer_toggle_play(); }
+    }
+    V.lastMX = in->mouseX;
+    V.lastMY = in->mouseY;
+}
+
+// Plain icon button for the dark viewer chrome (independent of the app theme).
+static bool ViewerButton(Clay_ElementId id, IconId icon, const char *tip, bool enabled, float size) {
+    bool clicked = false;
+    CLAY(id, {
+        .layout = { .sizing = { CLAY_SIZING_FIXED(SF(size)), CLAY_SIZING_FIXED(SF(size)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = (enabled && Clay_Hovered()) ? RGBA(255, 255, 255, 34) : RGBA(255, 255, 255, 0),
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(size * 0.5f)),
+    }) {
+        if (Clay_Hovered()) {
+            note_tooltip(tip);
+            if (enabled) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) clicked = true; }
+        }
+        Icon(icon, enabled ? RGBA(240, 242, 245, 255) : RGBA(240, 242, 245, 90), SF(size * 0.56f));
+    }
+    return clicked;
+}
+
+// Horizontal slider; returns true while the user drags it (value in *v).
+static bool ViewerSliderBar(Clay_ElementId id, ViewerSlider which, float value, float *out, float width) {
+    bool hover = false;
+    Clay_ElementData d = Clay_GetElementData(id);
+    if (value < 0) value = 0;
+    if (value > 1) value = 1;
+    CLAY(id, {
+        .layout = { .sizing = { width > 0 ? CLAY_SIZING_FIXED(SF(width)) : CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(22)) }, .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+    }) {
+        hover = Clay_Hovered();
+        bool active = V.slider == which;
+        float th = SF(active || hover ? 6 : 4);
+        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(th) } }, .backgroundColor = RGBA(255, 255, 255, 60), .cornerRadius = CLAY_CORNER_RADIUS(th * 0.5f) }) {
+            CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_PERCENT(value), CLAY_SIZING_GROW(0) } }, .backgroundColor = C_ACCENT, .cornerRadius = CLAY_CORNER_RADIUS(th * 0.5f) }) {}
+        }
+        if (hover) U.cursor = MOUSE_CURSOR_POINTING_HAND;
+    }
+    if (hover && U.in->mousePressed) V.slider = which;
+    if (V.slider == which && d.found && d.boundingBox.width > 0) {
+        float v = (U.in->mouseX - d.boundingBox.x) / d.boundingBox.width;
+        *out = v < 0 ? 0 : v > 1 ? 1 : v;
+        return true;
+    }
+    return false;
+}
+
+static void fmt_clock(double s, char *buf, size_t cap) {
+    if (s < 0 || s != s) s = 0;
+    long t = (long)s;
+    if (t >= 3600) snprintf(buf, cap, "%ld:%02ld:%02ld", t / 3600, (t / 60) % 60, t % 60);
+    else snprintf(buf, cap, "%ld:%02ld", t / 60, t % 60);
+}
+
+static void Spinner(float size, Clay_Color color) {
+    SpinnerData *d = (SpinnerData *)arena_alloc(sizeof(SpinnerData));
+    if (!d) return;
+    d->kind = CUSTOM_SPINNER;
+    d->time = (float)U.time;
+    d->color = color;
+    CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(size), CLAY_SIZING_FIXED(size) } }, .custom = { .customData = d } }) {}
+}
+
+static void ViewerControls(void) {
+    double dur = video_duration(V.vid), pos = video_position(V.vid);
+    VideoState st = video_state(V.vid);
+    bool released = !U.in->mouseDown && V.slider != VSLIDE_NONE;
+    CLAY(CLAY_ID("ViewerControls"), {
+        .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(10), S(16), S(6), S(6) }, .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = RGBA(28, 30, 34, 230),
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(14)),
+    }) {
+        if (ViewerButton(CLAY_ID("ViewerPlay"), st == VIDEO_PLAYING ? ICON_PAUSE : ICON_PLAY, st == VIDEO_PLAYING ? "Pause (Space)" : "Play (Space)", st != VIDEO_ERROR, 38)) viewer_toggle_play();
+        char a[32], b[32];
+        double shown = V.slider == VSLIDE_SEEK ? V.seekValue : pos;
+        fmt_clock(shown, a, sizeof(a));
+        fmt_clock(dur, b, sizeof(b));
+        CLAY_TEXT(STR(a), T(FONT_MEDIUM, RGBA(240, 242, 245, 255)));
+        float v = 0;
+        if (ViewerSliderBar(CLAY_ID("ViewerSeek"), VSLIDE_SEEK, dur > 0 ? (float)(shown / dur) : 0, &v, 0) && dur > 0) {
+            V.seekValue = v * dur;
+            if (U.time - V.lastSeekAt > 0.12) { video_seek(V.vid, V.seekValue, false); V.lastSeekAt = U.time; }
+        }
+        CLAY_TEXT(dur > 0 ? STR(b) : CLAY_STRING("--:--"), T(FONT_MEDIUM, RGBA(170, 175, 182, 255)));
+        bool muted = g_settings.muted || g_settings.volume <= 0.001f;
+        if (ViewerButton(CLAY_ID("ViewerMute"), muted ? ICON_MUTE : ICON_VOLUME, muted ? "Unmute (M)" : "Mute (M)", true, 32))
+            viewer_set_volume(g_settings.volume <= 0.001f ? 0.5f : g_settings.volume, !g_settings.muted && g_settings.volume > 0.001f);
+        if (ViewerSliderBar(CLAY_ID("ViewerVolume"), VSLIDE_VOLUME, g_settings.muted ? 0 : g_settings.volume, &v, 96)) viewer_set_volume(v, false);
+    }
+    if (released) {
+        if (V.slider == VSLIDE_SEEK && V.vid) video_seek(V.vid, V.seekValue, true);
+        V.slider = VSLIDE_NONE;
+    }
+}
+
+static void ViewerOverlay(void) {
+    if (!V.open) return;
+    const Clay_Color fg = RGBA(240, 242, 245, 255), dim = RGBA(160, 166, 174, 255);
+    float W = U.in->windowW, H = U.in->windowH;
+    bool idle = V.vid && video_state(V.vid) == VIDEO_PLAYING && V.kind == MEDIA_VIDEO && U.time - V.lastActivity > 2.5 && V.slider == VSLIDE_NONE;
+    CLAY(CLAY_ID("Viewer"), {
+        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_FIXED(W), CLAY_SIZING_FIXED(H) } },
+        .backgroundColor = RGBA(12, 13, 15, 255),
+        .floating = { .attachTo = CLAY_ATTACH_TO_ROOT, .zIndex = 85 },
+    }) {
+        // top bar
+        CLAY(CLAY_ID("ViewerTop"), {
+            .layout = { .sizing = { .width = CLAY_SIZING_GROW(0), .height = CLAY_SIZING_FIXED(SF(54)) }, .padding = { S(16), S(10), 0, 0 }, .childGap = S(6), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+            .backgroundColor = RGBA(22, 24, 27, 255),
+        }) {
+            IconId ic = V.kind == MEDIA_IMAGE ? ICON_IMAGE : V.kind == MEDIA_VIDEO ? ICON_FILE_VIDEO : ICON_MUSIC;
+            Icon(ic, C_ACCENT, SF(20));
+            CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .childGap = S(1), .padding = { S(6), 0, 0, 0 }, .sizing = { .width = CLAY_SIZING_GROW(0) } }, .clip = { .horizontal = true } }) {
+                CLAY_TEXT(STR(V.names[V.index]), T(FONT_MEDIUM, fg));
+                char sz[32] = "";
+                if (V.size) fmt_size(V.size, sz, sizeof(sz));
+                char dims[64] = "";
+                if (V.kind == MEDIA_IMAGE && V.img.srcWidth) snprintf(dims, sizeof(dims), "  ·  %d × %d", V.img.srcWidth, V.img.srcHeight);
+                else if (V.vidW) snprintf(dims, sizeof(dims), "  ·  %d × %d", V.vidW, V.vidH);
+                CLAY_TEXT(FMT("%d of %d%s%s%s%s", V.index + 1, V.count, dims, sz[0] ? "  ·  " : "", sz, V.pane == PANE_REMOTE ? "  ·  on phone" : ""), T(FONT_SMALL, dim));
+            }
+            if (V.kind == MEDIA_IMAGE) {
+                Clay_ElementData st = Clay_GetElementData(CLAY_ID("ViewerStage"));
+                float k = st.found ? viewer_current_scale(st.boundingBox.width, st.boundingBox.height) : 1;
+                bool ok = V.tex.id != 0;
+                if (ViewerButton(CLAY_ID("ViewerZoomOut"), ICON_ZOOM_OUT, "Zoom out (-)", ok, 34)) viewer_zoom_center(1 / 1.25f);
+                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIXED(SF(52)) }, .childAlignment = { .x = CLAY_ALIGN_X_CENTER } } }) {
+                    CLAY_TEXT(ok ? FMT("%d%%", (int)lroundf(k * 100)) : CLAY_STRING(""), T(FONT_SMALL, dim));
+                }
+                if (ViewerButton(CLAY_ID("ViewerZoomIn"), ICON_ZOOM_IN, "Zoom in (+)", ok, 34)) viewer_zoom_center(1.25f);
+                if (ViewerButton(CLAY_ID("ViewerFit"), ICON_FIT, "Fit to window (0)", ok && !V.fit, 34)) { V.fit = true; V.offX = V.offY = 0; }
+                if (ViewerButton(CLAY_ID("ViewerRotate"), ICON_ROTATE, "Rotate (R)", ok, 34)) { V.rotation = (V.rotation + 1) % 4; V.fit = true; V.offX = V.offY = 0; }
+                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(1)), CLAY_SIZING_FIXED(SF(22)) } }, .backgroundColor = RGBA(255, 255, 255, 30) }) {}
+            }
+            if (V.pane == PANE_REMOTE && ViewerButton(CLAY_ID("ViewerDownload"), ICON_DOWNLOAD, "Download to the computer folder", true, 34)) viewer_download();
+            if (ViewerButton(CLAY_ID("ViewerExternal"), ICON_EXTERNAL, "Open with the default app", V.path[0] != 0, 34)) viewer_open_external();
+            if (ViewerButton(CLAY_ID("ViewerClose"), ICON_CLOSE, "Close (Esc)", true, 34)) V.closeReq = true;
+        }
+
+        // stage
+        ImageData *im = NULL;
+        bool showTex = V.tex.id && !V.error[0] && (V.kind == MEDIA_IMAGE || V.vidW > 0);
+        if (showTex) {
+            Clay_ElementData st = Clay_GetElementData(CLAY_ID("ViewerStage"));
+            im = (ImageData *)arena_alloc(sizeof(ImageData));
+            if (im) {
+                memset(im, 0, sizeof(*im));
+                im->kind = CUSTOM_IMAGE;
+                im->texId = V.tex.id;
+                im->texW = V.tex.width;
+                im->texH = V.tex.height;
+                im->scale = st.found ? viewer_current_scale(st.boundingBox.width, st.boundingBox.height) : 0;
+                im->offX = V.offX;
+                im->offY = V.offY;
+                im->rotation = V.kind == MEDIA_IMAGE ? V.rotation : 0;
+                im->checker = V.kind == MEDIA_IMAGE;
+            }
+        }
+        CLAY(CLAY_ID("ViewerStage"), {
+            .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .childGap = S(14),
+                        .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER }, .padding = CLAY_PADDING_ALL(S(24)) },
+            .custom = { .customData = im },
+        }) {
+            if (V.error[0]) {
+                Icon(ICON_WARNING, C_WARN, SF(40));
+                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIT(0, SF(560)) } } }) {
+                    CLAY_TEXT(STR(V.error), TW(FONT_BODY, fg));
+                }
+                if (V.path[0] && Button("Open with the default app", ICON_EXTERNAL, BTN_PRIMARY, true)) viewer_open_external();
+            } else if (V.exportTask > 0 || V.job || (V.vid && video_state(V.vid) == VIDEO_LOADING && V.kind == MEDIA_VIDEO && !V.vidW)) {
+                Spinner(SF(36), C_ACCENT);
+                TaskView tv;
+                if (V.exportTask > 0 && core_get_task(V.exportTask, &tv) && tv.total > 0)
+                    CLAY_TEXT(FMT("Copying from the phone... %d%%", (int)(100.0 * (double)tv.done / (double)tv.total)), T(FONT_BODY, dim));
+                else
+                    CLAY_TEXT(V.exportTask > 0 ? CLAY_STRING("Copying from the phone...") : CLAY_STRING("Loading..."), T(FONT_BODY, dim));
+            } else if (V.vid && (V.kind == MEDIA_AUDIO || !V.vidW)) {
+                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(132)), CLAY_SIZING_FIXED(SF(132)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
+                               .backgroundColor = RGBA(255, 255, 255, 14), .cornerRadius = CLAY_CORNER_RADIUS(SF(66)) }) {
+                    Icon(ICON_MUSIC, C_ACCENT, SF(60));
+                }
+                CLAY_TEXT(STR(V.names[V.index]), T(FONT_TITLE, fg));
+            }
+
+            if (V.count > 1 && !idle) {
+                CLAY_AUTO_ID({ .floating = { .attachTo = CLAY_ATTACH_TO_PARENT, .offset = { SF(14), 0 }, .attachPoints = { CLAY_ATTACH_POINT_LEFT_CENTER, CLAY_ATTACH_POINT_LEFT_CENTER }, .zIndex = 86 },
+                               .backgroundColor = RGBA(20, 22, 25, 170), .cornerRadius = CLAY_CORNER_RADIUS(SF(22)) }) {
+                    if (ViewerButton(CLAY_ID("ViewerPrev"), ICON_CHEVRON_LEFT, "Previous (Page Up)", true, 44)) V.navDelta = -1;
+                }
+                CLAY_AUTO_ID({ .floating = { .attachTo = CLAY_ATTACH_TO_PARENT, .offset = { -SF(14), 0 }, .attachPoints = { CLAY_ATTACH_POINT_RIGHT_CENTER, CLAY_ATTACH_POINT_RIGHT_CENTER }, .zIndex = 86 },
+                               .backgroundColor = RGBA(20, 22, 25, 170), .cornerRadius = CLAY_CORNER_RADIUS(SF(22)) }) {
+                    if (ViewerButton(CLAY_ID("ViewerNext"), ICON_CHEVRON_RIGHT, "Next (Page Down)", true, 44)) V.navDelta = 1;
+                }
+            }
+            if (V.vid && !V.error[0] && !idle) {
+                Clay_ElementData sd = Clay_GetElementData(CLAY_ID("ViewerStage"));
+                float cw = fminf(SF(900), (sd.found ? sd.boundingBox.width : W) - SF(40));
+                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIXED(cw) } },
+                               .floating = { .attachTo = CLAY_ATTACH_TO_PARENT, .offset = { 0, -SF(18) }, .zIndex = 86,
+                                             .attachPoints = { CLAY_ATTACH_POINT_CENTER_BOTTOM, CLAY_ATTACH_POINT_CENTER_BOTTOM } } }) {
+                    ViewerControls();
+                }
+            }
+        }
+    }
+}
+
 static void act_open_row(int paneIdx, int row) {
     Pane *p = &U.panes[paneIdx];
     if (row < 0 || row >= p->visCount) return;
@@ -912,6 +1572,9 @@ static void act_open_row(int paneIdx, int row) {
     char full[PLAT_PATH_MAX];
     pane_full_path(p, p->vis[row], full, sizeof(full));
     if (it->isDir) { pane_navigate(p, full); return; }
+    if (g_settings.builtinViewer && media_kind_for(it->name) != MEDIA_NONE && (paneIdx == PANE_LOCAL || U.deviceReady)) {
+        if (viewer_open(paneIdx, row)) return;
+    }
     if (paneIdx == PANE_LOCAL) {
         if (install_is_package_file(full)) {
             char *paths[1] = { full };
@@ -977,6 +1640,9 @@ static void submit_modal(void) {
     case INPUT_ADB_PATH:
         if (!plat_exists(value)) { set_status(true, "File not found: %s", value); return; }
         core_set_adb_path(value);
+        str_copy(g_settings.adbPath, sizeof(g_settings.adbPath), value);
+        U.settingsDirty = true;
+        U.settingsChangedAt = U.time;
         set_status(false, "Using adb at %s", value);
         break;
     case INPUT_INSTALL_PATH: {
@@ -1104,6 +1770,45 @@ static void DeviceMenu(void) {
     }
 }
 
+static void settings_touch(void) {
+    U.settingsDirty = true;
+    U.settingsChangedAt = U.time;
+}
+
+// Changes the theme mode; the transition starts from (x, y).
+static void set_theme_mode(ThemeMode mode, float x, float y) {
+    if (g_settings.theme == (int)mode) return;
+    g_settings.theme = mode;
+    U.themeOriginSet = true;
+    U.themeOriginX = x;
+    U.themeOriginY = y;
+    settings_touch();
+}
+
+// Sun / moon button in the header: flips between light and dark.
+static void ThemeToggle(void) {
+    bool dark = g_theme.dark;
+    CLAY(CLAY_ID("ThemeToggle"), {
+        .layout = { .sizing = { CLAY_SIZING_FIXED(SF(40)), CLAY_SIZING_FIXED(SF(40)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = Clay_Hovered() ? C_PANEL3 : C_PANEL2,
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(9)),
+        .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
+    }) {
+        bool hot = Clay_Hovered();
+        if (hot) {
+            note_tooltip(dark ? "Switch to light theme" : "Switch to dark theme");
+            U.cursor = MOUSE_CURSOR_POINTING_HAND;
+            if (U.in->mousePressed) {
+                Clay_ElementData d = Clay_GetElementData(CLAY_ID("ThemeToggle"));
+                float x = d.found ? d.boundingBox.x + d.boundingBox.width * 0.5f : U.in->mouseX;
+                float y = d.found ? d.boundingBox.y + d.boundingBox.height * 0.5f : U.in->mouseY;
+                set_theme_mode(dark ? THEME_LIGHT : THEME_DARK, x, y);
+            }
+        }
+        Icon(dark ? ICON_SUN : ICON_MOON, hot ? (dark ? g_theme.warn : g_theme.blue) : C_TEXT_DIM, SF(19));
+    }
+}
+
 static void Header(void) {
     CLAY(CLAY_ID("Header"), {
         .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(56)) }, .padding = { S(16), S(16), 0, 0 }, .childGap = S(18),
@@ -1113,7 +1818,7 @@ static void Header(void) {
     }) {
         CLAY_AUTO_ID({ .layout = { .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
             CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(32)), CLAY_SIZING_FIXED(SF(32)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
-                           .backgroundColor = RGBA(61, 220, 132, 34), .cornerRadius = CLAY_CORNER_RADIUS(SF(9)) }) {
+                           .backgroundColor = g_theme.accentSoft, .cornerRadius = CLAY_CORNER_RADIUS(SF(9)) }) {
                 Icon(ICON_ANDROID, C_ACCENT, SF(22));
             }
             CLAY_TEXT(CLAY_STRING("ADBuddy"), T(FONT_TITLE, C_TEXT));
@@ -1122,6 +1827,7 @@ static void Header(void) {
                        .backgroundColor = C_PANEL, .cornerRadius = CLAY_CORNER_RADIUS(SF(10)) }) {
             TabButton("Files", ICON_FILES, TAB_FILES);
             TabButton("Install APK", ICON_PACKAGE, TAB_INSTALL);
+            TabButton("Settings", ICON_GEAR, TAB_SETTINGS);
         }
         Spacer();
 
@@ -1154,6 +1860,7 @@ static void Header(void) {
             Icon(ICON_CHEVRON_DOWN, C_TEXT_DIM, SF(16));
             if (U.deviceMenuOpen) DeviceMenu();
         }
+        ThemeToggle();
     }
 }
 
@@ -1167,37 +1874,63 @@ static void PlaceChip(const char *label, const char *path, int paneIdx) {
     Pane *p = &U.panes[paneIdx];
     bool active = !strcmp(p->path, path);
     CLAY_AUTO_ID({ .layout = { .padding = { S(9), S(9), S(4), S(5) } },
-                   .backgroundColor = active ? RGBA(61, 220, 132, 36) : (Clay_Hovered() ? C_PANEL3 : C_PANEL2),
+                   .backgroundColor = active ? g_theme.accentSoft : (Clay_Hovered() ? C_PANEL3 : C_PANEL2),
                    .cornerRadius = CLAY_CORNER_RADIUS(SF(11)) }) {
         if (Clay_Hovered()) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) pane_navigate(p, path); }
         CLAY_TEXT(STR(label), T(FONT_SMALL, active ? C_ACCENT : C_TEXT_DIM));
     }
 }
 
+// One breadcrumb segment; returns true when clicked.
+static bool Crumb(int paneIdx, int idx, const char *label, int len, bool current, bool clickable) {
+    bool clicked = false;
+    CLAY(CLAY_IDI("Crumb", (uint32_t)(paneIdx * 100 + idx)), {
+        .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(24)) }, .padding = { S(6), S(6), 0, 0 }, .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = (clickable && Clay_Hovered()) ? C_HOVER : C_TRANSPARENT,
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(5)),
+    }) {
+        if (clickable && Clay_Hovered()) {
+            U.cursor = MOUSE_CURSOR_POINTING_HAND;
+            if (U.in->mousePressed) clicked = true;
+        }
+        Clay_Color c = current ? C_TEXT : (clickable && Clay_Hovered() ? C_ACCENT : C_TEXT_DIM);
+        CLAY_TEXT(STRN(label, len), T(current ? FONT_MEDIUM : FONT_BODY, c));
+    }
+    return clicked;
+}
+
+// Path bar: clickable breadcrumbs (Home > Downloads > example); clicking the empty
+// part of the bar turns it into a text field for typing a path.
 static void PathBar(int paneIdx) {
     Pane *p = &U.panes[paneIdx];
     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(12), S(12), 0, S(8) } } }) {
         if (p->editingPath) {
             tf_render(&p->pathField, true, SF(30));
         } else {
-            CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(30)) }, .padding = { S(10), S(10), 0, 0 }, .childGap = S(6),
-                                       .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-                           .backgroundColor = Clay_Hovered() ? C_PANEL3 : C_PANEL2, .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
-                           .clip = { .horizontal = true } }) {
-                if (Clay_Hovered()) {
-                    U.cursor = MOUSE_CURSOR_IBEAM;
-                    if (U.in->mousePressed && (paneIdx == PANE_LOCAL || U.deviceReady)) {
-                        p->editingPath = true;
-                        tf_set_selected(&p->pathField, p->path);
-                        U.panes[1 - paneIdx].editingPath = false;
-                    }
-                }
+            bool usable = paneIdx == PANE_LOCAL || U.deviceReady;
+            Clay_ElementId barId = CLAY_IDI("PathBar", (uint32_t)paneIdx);
+            // keep the end of long paths (the current folder) in view
+            Clay_ScrollContainerData bd = Clay_GetScrollContainerData(barId);
+            float offX = 0;
+            if (bd.found && bd.contentDimensions.width > bd.scrollContainerDimensions.width)
+                offX = bd.scrollContainerDimensions.width - bd.contentDimensions.width;
+            char navTo[PLAT_PATH_MAX] = "";
+            bool crumbHot = false;
+            CLAY(barId, { .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(30)) }, .padding = { S(4), S(10), 0, 0 }, .childGap = S(1),
+                                      .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                          .backgroundColor = Clay_Hovered() ? C_PANEL3 : C_PANEL2, .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
+                          .clip = { .horizontal = true, .childOffset = { offX, 0 } } }) {
+                bool barHot = Clay_Hovered();
                 const char *shown = p->path;
 #if defined(_WIN32)
                 if (paneIdx == PANE_LOCAL && !shown[0]) shown = "This PC";
+                bool unc = paneIdx == PANE_LOCAL && shown[0] == '\\' && shown[1] == '\\';
+#else
+                bool unc = false;
 #endif
-                if (paneIdx == PANE_REMOTE && !U.deviceReady) shown = "";
-                // render path segments with separators
+                if (!usable) shown = "";
+                bool virtualRoot = shown != p->path;   // "This PC": not a real folder
+                int idx = 0;
                 const char *s = shown;
                 bool first = true;
                 while (*s) {
@@ -1205,14 +1938,43 @@ static void PathBar(int paneIdx) {
                     while (*e && *e != '/' && *e != '\\') e++;
                     if (e > s) {
                         if (!first) Icon(ICON_CHEVRON_RIGHT, C_TEXT_MUTE, SF(12));
-                        CLAY_TEXT(STRN(s, (int)(e - s)), T(FONT_BODY, *e ? C_TEXT_DIM : C_TEXT));
+                        bool current = *e == 0 || (e[1] == 0);   // last segment (ignores a trailing separator)
+                        // the target folder: everything up to the end of this segment
+                        char target[PLAT_PATH_MAX];
+                        size_t n = (size_t)(e - shown);
+                        if (n >= sizeof(target)) n = sizeof(target) - 1;
+                        memcpy(target, shown, n);
+                        target[n] = 0;
+                        if (n == 2 && target[1] == ':') str_copy(target + 2, sizeof(target) - 2, "\\");   // "C:" -> "C:\"
+                        bool clickable = usable && !virtualRoot && !(unc && idx == 0);   // "\\server" alone can't be listed
+                        if (Crumb(paneIdx, idx, s, (int)(e - s), current, clickable)) str_copy(navTo, sizeof(navTo), target);
+                        if (clickable && Clay_PointerOver(CLAY_IDI("Crumb", (uint32_t)(paneIdx * 100 + idx)))) crumbHot = true;
+                        idx++;
                         first = false;
-                    } else if (first && (*e == '/')) {
-                        CLAY_TEXT(CLAY_STRING("/"), T(FONT_BODY, C_TEXT_DIM));
+                    } else if (first && *e == '/') {
+                        // file system root
+                        if (Crumb(paneIdx, idx, "/", 1, e[1] == 0, usable)) str_copy(navTo, sizeof(navTo), "/");
+                        if (usable && Clay_PointerOver(CLAY_IDI("Crumb", (uint32_t)(paneIdx * 100 + idx)))) crumbHot = true;
+                        idx++;
                     }
                     s = *e ? e + 1 : e;
                 }
-                if (p->loading) { Spacer(); CLAY_TEXT(CLAY_STRING("Loading..."), T(FONT_SMALL, C_TEXT_MUTE)); }
+                Spacer();
+                if (p->loading) CLAY_TEXT(CLAY_STRING("Loading..."), T(FONT_SMALL, C_TEXT_MUTE));
+                // empty part of the bar: edit the path as text
+                if (barHot && !crumbHot) {
+                    U.cursor = MOUSE_CURSOR_IBEAM;
+                    if (U.in->mousePressed && usable) {
+                        p->editingPath = true;
+                        tf_set_selected(&p->pathField, p->path);
+                        U.panes[1 - paneIdx].editingPath = false;
+                    }
+                }
+            }
+            if (navTo[0]) {
+                U.activePane = paneIdx;
+                if (strcmp(navTo, p->path) != 0) pane_navigate(p, navTo);
+                else pane_refresh(p);
             }
         }
     }
@@ -1306,7 +2068,7 @@ static void FileRow(int paneIdx, int row, bool showDate, float rowH) {
         .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(rowH) }, .padding = { S(12), S(12), 0, 0 }, .childGap = S(10),
                     .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
         .backgroundColor = it->selected ? (Clay_Hovered() ? C_SEL_HOVER : C_SEL)
-                         : ((Clay_Hovered() && (!U.drag.active || dropTarget)) ? (dropTarget ? RGBA(61, 220, 132, 40) : C_HOVER) : ((row & 1) ? RGBA(255, 255, 255, 4) : C_TRANSPARENT)),
+                         : ((Clay_Hovered() && (!U.drag.active || dropTarget)) ? (dropTarget ? g_theme.accentSoft : C_HOVER) : ((row & 1) ? g_theme.rowStripe : C_TRANSPARENT)),
         .cornerRadius = CLAY_CORNER_RADIUS(SF(6)),
         .border = { .color = (dropTarget && Clay_Hovered()) ? C_ACCENT : C_TRANSPARENT, .width = CLAY_BORDER_OUTSIDE((uint16_t)((dropTarget && Clay_Hovered()) ? 1 : 0)) },
     }) {
@@ -1380,13 +2142,13 @@ static void FilePane(int paneIdx) {
     bool isDropTarget = U.drag.active && U.drag.pane != paneIdx && Clay_PointerOver(pane_id(paneIdx));
     Clay_ElementData paneData = Clay_GetElementData(pane_id(paneIdx));
     bool narrow = paneData.found && paneData.boundingBox.width < SF(540);
-    float rowH = SF(30);
+    float rowH = roundf(SF(30));   // whole pixels: rows never straddle pixel boundaries
 
     CLAY(pane_id(paneIdx), {
         .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } },
         .backgroundColor = C_PANEL,
         .cornerRadius = CLAY_CORNER_RADIUS(SF(12)),
-        .border = { .color = isDropTarget ? C_ACCENT : (U.activePane == paneIdx ? RGB(52, 58, 72) : C_BORDER), .width = CLAY_BORDER_OUTSIDE((uint16_t)(isDropTarget ? 2 : 1)) },
+        .border = { .color = isDropTarget ? C_ACCENT : (U.activePane == paneIdx ? g_theme.borderActive : C_BORDER), .width = CLAY_BORDER_OUTSIDE((uint16_t)(isDropTarget ? 2 : 1)) },
     }) {
         if (Clay_Hovered() && (U.in->mousePressed || U.in->rightPressed)) U.activePane = paneIdx;
 
@@ -1614,7 +2376,7 @@ static void TaskRow(const TaskView *t, bool large) {
                 }
             } else if (t->message[0]) {
                 CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
-                    CLAY_TEXT(STR(t->message), TW(FONT_SMALL, t->state == TS_FAILED ? RGB(252, 165, 165) : C_TEXT_DIM));
+                    CLAY_TEXT(STR(t->message), TW(FONT_SMALL, t->state == TS_FAILED ? g_theme.dangerText : C_TEXT_DIM));
                 }
             }
         }
@@ -1651,7 +2413,7 @@ static void TransfersPanel(void) {
                 if (Clay_Hovered()) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) U.transfersCollapsed = !U.transfersCollapsed; }
                 Icon(U.transfersCollapsed ? ICON_CHEVRON_RIGHT : ICON_CHEVRON_DOWN, C_TEXT_DIM, SF(14));
                 CLAY_TEXT(CLAY_STRING("Transfers"), T(FONT_MEDIUM, C_TEXT));
-                if (activeShown > 0) Badge(FMT("%d active", activeShown).chars, C_BLUE, RGBA(96, 165, 250, 36));
+                if (activeShown > 0) Badge(FMT("%d active", activeShown).chars, C_BLUE, g_theme.blueSoft);
             }
             // overall progress
             if (activeShown > 0) {
@@ -1692,12 +2454,12 @@ static void InstallPage(void) {
             CLAY(CLAY_ID("InstallDrop"), {
                 .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(SF(300)) }, .padding = CLAY_PADDING_ALL(S(24)),
                             .childGap = S(12), .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
-                .backgroundColor = Clay_Hovered() ? RGB(27, 33, 36) : C_PANEL,
+                .backgroundColor = Clay_Hovered() ? g_theme.dropHover : C_PANEL,
                 .cornerRadius = CLAY_CORNER_RADIUS(SF(16)),
                 .border = { .color = mix(C_ACCENT_DK, C_ACCENT, U.deviceReady ? pulse * 0.6f : 0.0f), .width = CLAY_BORDER_OUTSIDE(2) },
             }) {
                 CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(84)), CLAY_SIZING_FIXED(SF(84)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
-                               .backgroundColor = RGBA(61, 220, 132, 26), .cornerRadius = CLAY_CORNER_RADIUS(SF(42)) }) {
+                               .backgroundColor = g_theme.accentSoft, .cornerRadius = CLAY_CORNER_RADIUS(SF(42)) }) {
                     Icon(ICON_ANDROID, C_ACCENT, SF(46));
                 }
                 CLAY_TEXT(CLAY_STRING("Drop APK / XAPK files here"), T(FONT_HUGE, C_TEXT));
@@ -1762,11 +2524,194 @@ static void InstallPage(void) {
 // ---------------------------------------------------------------------------
 // Layout: overlays
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Layout: settings page
+// ---------------------------------------------------------------------------
+static void apply_zoom(float z) {
+    if (z < 0.7f) z = 0.7f;
+    if (z > 2.0f) z = 2.0f;
+    U.zoom = roundf(z * 10.0f) / 10.0f;
+    U.pendingScale = U.dpi * U.zoom;
+    U.zoomChanged = true;
+}
+
+// Segmented control. Segments get ids "Seg" (group * 10 + index) for scripted tests.
+// Returns the clicked index or -1.
+static int Segmented(uint32_t group, const char *const *labels, const IconId *icons, int count, int current) {
+    int clicked = -1;
+    CLAY_AUTO_ID({ .layout = { .childGap = S(3), .padding = CLAY_PADDING_ALL(S(3)), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                   .backgroundColor = C_PANEL2, .cornerRadius = CLAY_CORNER_RADIUS(SF(10)),
+                   .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) } }) {
+        for (int i = 0; i < count; i++) {
+            bool active = i == current;
+            CLAY(CLAY_IDI("Seg", group * 10 + (uint32_t)i), {
+                .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(30)) }, .padding = { S(12), S(13), 0, 0 }, .childGap = S(7),
+                            .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                .backgroundColor = active ? (g_theme.dark ? C_PANEL3 : C_PANEL) : (Clay_Hovered() ? C_HOVER : C_TRANSPARENT),
+                .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
+                .border = { .color = active ? C_BORDER : C_TRANSPARENT, .width = CLAY_BORDER_OUTSIDE((uint16_t)(active ? 1 : 0)) },
+            }) {
+                if (Clay_Hovered()) {
+                    U.cursor = MOUSE_CURSOR_POINTING_HAND;
+                    if (U.in->mousePressed && !active) clicked = i;
+                }
+                if (icons) Icon(icons[i], active ? C_ACCENT : C_TEXT_DIM, SF(16));
+                CLAY_TEXT(STR(labels[i]), T(FONT_MEDIUM, active ? C_TEXT : C_TEXT_DIM));
+            }
+        }
+    }
+    return clicked;
+}
+
+static void SettingsCardTitle(IconId icon, const char *title) {
+    CLAY_AUTO_ID({ .layout = { .childGap = S(10), .padding = { S(8), 0, 0, S(6) }, .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(30)), CLAY_SIZING_FIXED(SF(30)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
+                       .backgroundColor = g_theme.accentSoft, .cornerRadius = CLAY_CORNER_RADIUS(SF(8)) }) {
+            Icon(icon, C_ACCENT, SF(17));
+        }
+        CLAY_TEXT(STR(title), T(FONT_TITLE, C_TEXT));
+    }
+}
+
+// Left half of a settings row: title + description.
+static void SettingLabel(const char *title, const char *desc) {
+    CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .childGap = S(3), .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
+        CLAY_TEXT(STR(title), T(FONT_MEDIUM, C_TEXT));
+        if (desc && desc[0]) CLAY_TEXT(STR(desc), TW(FONT_SMALL, C_TEXT_MUTE));
+    }
+}
+
+#define SETTINGS_CARD(name) \
+    CLAY(CLAY_ID(name), { .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, \
+                                      .padding = CLAY_PADDING_ALL(S(16)), .childGap = S(6) }, \
+                          .backgroundColor = C_PANEL, .cornerRadius = CLAY_CORNER_RADIUS(SF(14)), \
+                          .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) } })
+
+#define SETTING_ROW \
+    CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(8), S(8), S(9), S(9) }, .childGap = S(16), \
+                               .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } })
+
+static void SettingsPage(void) {
+    float colW = fminf(SF(780), U.in->windowW - SF(32));
+    CLAY(CLAY_ID("SettingsPage"), {
+        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .padding = { S(16), S(16), S(18), S(24) },
+                    .childAlignment = { .x = CLAY_ALIGN_X_CENTER } },
+        .clip = { .vertical = true, .childOffset = Clay_GetScrollOffset() },
+    }) {
+        CLAY(CLAY_ID("SettingsColumn"), { .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_FIXED(colW) }, .childGap = S(14) } }) {
+            CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .childGap = S(4), .padding = { S(4), 0, 0, S(4) } } }) {
+                CLAY_TEXT(CLAY_STRING("Settings"), T(FONT_HUGE, C_TEXT));
+                CLAY_TEXT(FMT("Saved automatically to %s", settings_path()), T(FONT_SMALL, C_TEXT_MUTE));
+            }
+
+            // ---- Appearance
+            SETTINGS_CARD("SetAppearance") {
+                SettingsCardTitle(ICON_SUN, "Appearance");
+                SETTING_ROW {
+                    int sys = theme_system();
+                    const char *desc = sys < 0 ? "Your system theme could not be detected, so System uses the light theme"
+                                               : (sys ? "System is currently using a dark theme" : "System is currently using a light theme");
+                    SettingLabel("Theme", desc);
+                    static const char *labels[] = { "System", "Light", "Dark" };
+                    static const IconId icons[] = { ICON_COMPUTER, ICON_SUN, ICON_MOON };
+                    int c = Segmented(1, labels, icons, 3, g_settings.theme);
+                    if (c >= 0) set_theme_mode((ThemeMode)c, U.in->mouseX, U.in->mouseY);
+                }
+                SETTING_ROW {
+                    SettingLabel("Theme transition", "Animation played when the theme changes");
+                    static const char *labels[] = { "Reveal", "Fade", "Off" };
+                    int c = Segmented(2, labels, NULL, 3, g_settings.themeFx);
+                    if (c >= 0) { g_settings.themeFx = c; settings_touch(); }
+                }
+                SETTING_ROW {
+                    SettingLabel("Interface size", "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets");
+                    CLAY_AUTO_ID({ .layout = { .childGap = S(4), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+                        if (IconButton(ICON_MINUS, "Smaller", U.zoom > 0.71f, false)) apply_zoom(U.zoom - 0.1f);
+                        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIXED(SF(54)) }, .childAlignment = { .x = CLAY_ALIGN_X_CENTER } } }) {
+                            CLAY_TEXT(FMT("%d%%", (int)lroundf(U.zoom * 100)), T(FONT_MEDIUM, C_TEXT));
+                        }
+                        if (IconButton(ICON_PLUS, "Larger", U.zoom < 1.99f, false)) apply_zoom(U.zoom + 0.1f);
+                        if (Button("Reset", ICON_NONE, BTN_GHOST, fabsf(U.zoom - 1.0f) > 0.01f)) apply_zoom(1.0f);
+                    }
+                }
+            }
+
+            // ---- Files & media
+            SETTINGS_CARD("SetFiles") {
+                SettingsCardTitle(ICON_FILES, "Files & media");
+                if (Checkbox(U.showHidden, "Show hidden files", "Files and folders whose name starts with a dot (Ctrl+H)")) {
+                    U.showHidden = !U.showHidden;
+                    pane_rebuild_visible(P_local());
+                    pane_rebuild_visible(P_remote());
+                }
+                if (Checkbox(g_settings.builtinViewer, "Open photos and videos in ADBuddy",
+                             "Double-click a photo, video or song to view it in the built-in viewer. When off, phone files are downloaded and computer files open in their default app.")) {
+                    g_settings.builtinViewer = !g_settings.builtinViewer;
+                    settings_touch();
+                }
+                if (Checkbox(g_settings.autoplay, "Play videos automatically", "Start playback as soon as a video or song is opened")) {
+                    g_settings.autoplay = !g_settings.autoplay;
+                    settings_touch();
+                }
+                char why[256] = "";
+                bool ok = video_backend_available(why, sizeof(why));
+                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(8), S(8), S(6), S(4) }, .childGap = S(10),
+                                           .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+                    Icon(ok ? ICON_CHECK : ICON_WARNING, ok ? C_ACCENT : C_WARN, SF(16));
+                    CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
+                        if (ok) CLAY_TEXT(FMT("Video playback uses %s (the codecs installed on this computer)", video_backend_name()), TW(FONT_SMALL, C_TEXT_DIM));
+                        else CLAY_TEXT(FMT("Video playback unavailable: %s", why), TW(FONT_SMALL, C_WARN));
+                    }
+                }
+            }
+
+            // ---- Install defaults
+            SETTINGS_CARD("SetInstall") {
+                SettingsCardTitle(ICON_PACKAGE, "Install defaults");
+                if (Checkbox(U.installFlags & INSTALL_REPLACE, "Replace existing app (-r)", "Update an installed app, keeping its data")) U.installFlags ^= INSTALL_REPLACE;
+                if (Checkbox(U.installFlags & INSTALL_DOWNGRADE, "Allow downgrade (-d)", "Install an older version over a newer one")) U.installFlags ^= INSTALL_DOWNGRADE;
+                if (Checkbox(U.installFlags & INSTALL_GRANT, "Grant all permissions (-g)", "Grant every runtime permission on install")) U.installFlags ^= INSTALL_GRANT;
+                if (Checkbox(U.installFlags & INSTALL_TEST, "Allow test packages (-t)", NULL)) U.installFlags ^= INSTALL_TEST;
+            }
+
+            // ---- adb
+            SETTINGS_CARD("SetAdb") {
+                SettingsCardTitle(ICON_ANDROID, "adb");
+                SETTING_ROW {
+                    char adb[PLAT_PATH_MAX];
+                    core_get_adb_path(adb, sizeof(adb));
+                    CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .childGap = S(3), .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
+                        CLAY_TEXT(g_settings.adbPath[0] ? CLAY_STRING("Custom adb executable") : CLAY_STRING("adb executable (auto-detected)"), T(FONT_MEDIUM, C_TEXT));
+                        CLAY_TEXT(adb[0] ? STR(adb) : CLAY_STRING("Not found - install Android platform-tools or choose the file"), TW(FONT_SMALL, adb[0] ? C_TEXT_MUTE : C_WARN));
+                    }
+                    if (Button("Change...", ICON_PENCIL, BTN_SECONDARY, true))
+                        open_input_modal(INPUT_ADB_PATH, "Path to adb executable", "Full path to adb (adb.exe on Windows) from Android platform-tools.", adb, "Use this adb");
+                    if (g_settings.adbPath[0] && Button("Auto-detect", ICON_REFRESH, BTN_GHOST, true)) {
+                        g_settings.adbPath[0] = 0;
+                        core_set_adb_path("");
+                        settings_touch();
+                        set_status(false, "adb will be detected automatically");
+                    }
+                }
+            }
+
+            // ---- About
+            SETTINGS_CARD("SetAbout") {
+                SettingsCardTitle(ICON_INFO, "About");
+                SETTING_ROW {
+                    SettingLabel(FMT("ADBuddy %s", ADBUDDY_VERSION).chars, "Android file manager and APK installer - Linux and Windows");
+                    if (Button("Open settings folder", ICON_EXTERNAL, BTN_GHOST, true)) plat_open_path(plat_config_dir());
+                }
+            }
+        }
+    }
+}
+
 static bool MenuItem(IconId icon, const char *label, const char *shortcut, bool enabled, bool danger) {
     bool clicked = false;
     Clay_Color fg = !enabled ? C_TEXT_MUTE : (danger ? C_DANGER : C_TEXT);
     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(10), S(12), S(7), S(7) }, .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-                   .backgroundColor = (enabled && Clay_Hovered()) ? (danger ? RGBA(239, 83, 80, 40) : C_PANEL3) : C_TRANSPARENT,
+                   .backgroundColor = (enabled && Clay_Hovered()) ? (danger ? g_theme.dangerSoft : C_PANEL3) : C_TRANSPARENT,
                    .cornerRadius = CLAY_CORNER_RADIUS(SF(6)) }) {
         if (enabled && Clay_Hovered()) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) clicked = true; }
         Icon(icon, danger && enabled ? C_DANGER : (enabled ? C_TEXT_DIM : C_TEXT_MUTE), SF(16));
@@ -1870,7 +2815,7 @@ static void Modal(void) {
     if (U.modal == MODAL_NONE) return;
     CLAY(CLAY_ID("ModalBackdrop"), {
         .layout = { .sizing = { CLAY_SIZING_FIXED(U.in->windowW), CLAY_SIZING_FIXED(U.in->windowH) } },
-        .backgroundColor = RGBA(0, 0, 0, 150),
+        .backgroundColor = g_theme.scrim,
         .floating = { .attachTo = CLAY_ATTACH_TO_ROOT, .zIndex = 90 },
     }) {}
     bool okClicked = false, cancelClicked = false;
@@ -1914,7 +2859,7 @@ static void DragGhost(void) {
     float gy = fminf(fmaxf(U.in->mouseY + SF(12), 0), U.in->windowH - SF(60));
     CLAY(CLAY_ID("DragGhost"), {
         .layout = { .padding = { S(12), S(14), S(8), S(8) }, .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-        .backgroundColor = RGBA(40, 46, 58, 240),
+        .backgroundColor = g_theme.ghost,
         .cornerRadius = CLAY_CORNER_RADIUS(SF(10)),
         .border = { .color = C_ACCENT, .width = CLAY_BORDER_OUTSIDE(1) },
         .floating = { .attachTo = CLAY_ATTACH_TO_ROOT, .offset = { gx, gy }, .zIndex = 100, .pointerCaptureMode = CLAY_POINTER_CAPTURE_MODE_PASSTHROUGH },
@@ -1951,13 +2896,13 @@ static void Tooltip(void) {
     if (!U.tipSeen || U.tipId == 0 || U.time - U.tipStart < 0.5 || U.drag.active || U.ctxOpen || U.modal != MODAL_NONE) return;
     CLAY(CLAY_ID("Tooltip"), {
         .layout = { .padding = { S(8), S(8), S(4), S(5) } },
-        .backgroundColor = RGB(8, 9, 12),
+        .backgroundColor = g_theme.tipBg,
         .cornerRadius = CLAY_CORNER_RADIUS(SF(6)),
         .floating = { .attachTo = CLAY_ATTACH_TO_ELEMENT_WITH_ID, .parentId = U.tipId,
                       .attachPoints = { CLAY_ATTACH_POINT_CENTER_TOP, CLAY_ATTACH_POINT_CENTER_BOTTOM }, .offset = { 0, SF(6) },
                       .zIndex = 120, .pointerCaptureMode = CLAY_POINTER_CAPTURE_MODE_PASSTHROUGH },
     }) {
-        CLAY_TEXT(STR(U.tipText), T(FONT_SMALL, C_TEXT));
+        CLAY_TEXT(STR(U.tipText), T(FONT_SMALL, g_theme.tipText));
     }
 }
 
@@ -1972,7 +2917,7 @@ static void StatusBar(void) {
         if (U.status[0]) {
             if (U.statusError) Icon(ICON_WARNING, C_DANGER, SF(14));
             CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } }, .clip = { .horizontal = true } }) {
-                CLAY_TEXT(STR(U.status), T(FONT_SMALL, U.statusError ? (fresh ? RGB(252, 165, 165) : C_TEXT_MUTE) : (fresh ? C_TEXT_DIM : C_TEXT_MUTE)));
+                CLAY_TEXT(STR(U.status), T(FONT_SMALL, U.statusError ? (fresh ? g_theme.dangerText : C_TEXT_MUTE) : (fresh ? C_TEXT_DIM : C_TEXT_MUTE)));
             }
         } else {
             Spacer();
@@ -1990,7 +2935,7 @@ static void StatusBar(void) {
 static void ensure_cursor_visible(Pane *p, int paneIdx) {
     Clay_ScrollContainerData sd = Clay_GetScrollContainerData(pane_list_id(paneIdx));
     if (!sd.found || p->cursor < 0) return;
-    float rowH = SF(30), pad = SF(6);
+    float rowH = roundf(SF(30)), pad = SF(6);
     float top = pad + p->cursor * rowH, bottom = top + rowH;
     float view = sd.scrollContainerDimensions.height;
     float scroll = -sd.scrollPosition->y;
@@ -2007,11 +2952,7 @@ static void handle_keyboard(void) {
         if (in->kPlus) z += 0.1f;
         if (in->kMinus) z -= 0.1f;
         if (in->k0) z = 1.0f;
-        if (z < 0.7f) z = 0.7f;
-        if (z > 2.0f) z = 2.0f;
-        U.zoom = roundf(z * 10.0f) / 10.0f;
-        U.pendingScale = U.dpi * U.zoom;
-        U.zoomChanged = true;
+        apply_zoom(z);
         return;
     }
     if (U.modal != MODAL_NONE) {
@@ -2021,6 +2962,7 @@ static void handle_keyboard(void) {
         U.modalJustOpened = false;
         return;
     }
+    if (V.open) { viewer_keys(in); return; }
     if (U.ctxOpen && in->kEscape) { U.ctxOpen = false; return; }
     if (U.deviceMenuOpen && in->kEscape) { U.deviceMenuOpen = false; return; }
     if (in->kEscape && U.drag.pressed) { U.drag.pressed = U.drag.active = false; return; }
@@ -2045,6 +2987,7 @@ static void handle_keyboard(void) {
 
     if (in->ctrl && in->k1) U.tab = TAB_FILES;
     if (in->ctrl && in->k2) U.tab = TAB_INSTALL;
+    if (in->ctrl && in->k3) U.tab = TAB_SETTINGS;
     if (in->ctrl && in->kH) {
         U.showHidden = !U.showHidden;
         pane_rebuild_visible(P_local());
@@ -2269,16 +3212,27 @@ static void handle_clay_error(Clay_ErrorData e) {
     fprintf(stderr, "[clay] %.*s\n", e.errorText.length, e.errorText.chars);
 }
 
+// Copies settings that live in the UI state into g_settings (marks them for saving).
+static void sync_settings(void) {
+    if (fabsf(g_settings.zoom - U.zoom) > 0.001f || g_settings.showHidden != U.showHidden || g_settings.installFlags != U.installFlags) {
+        g_settings.zoom = U.zoom;
+        g_settings.showHidden = U.showHidden;
+        g_settings.installFlags = U.installFlags;
+        settings_touch();
+    }
+}
+
 static Clay_Arena g_clayArena;
 
 void ui_init(float scale) {
     memset(&U, 0, sizeof(U));
     g_arena = (char *)malloc(ARENA_SIZE);
     U.dpi = scale > 0.5f ? scale : 1.0f;
-    U.zoom = 1.0f;
-    U.scale = U.dpi;
+    U.zoom = g_settings.zoom >= 0.7f && g_settings.zoom <= 2.0f ? g_settings.zoom : 1.0f;
+    U.scale = U.dpi * U.zoom;
     U.pendingScale = U.scale;
-    U.installFlags = INSTALL_REPLACE;
+    U.installFlags = g_settings.installFlags;
+    U.showHidden = g_settings.showHidden;
     U.activePane = PANE_LOCAL;
 
     Clay_SetMaxElementCount(16384);
@@ -2309,6 +3263,9 @@ void ui_set_dpi_scale(float dpi) {
 float ui_dpi_scale(void) { return U.dpi; }
 
 void ui_shutdown(void) {
+    viewer_close_now();
+    sync_settings();
+    if (U.settingsDirty) settings_save();
     pane_free_items(P_local());
     pane_free_items(P_remote());
     free(P_local()->vis);
@@ -2346,9 +3303,12 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     // Clay input
     Clay_SetLayoutDimensions((Clay_Dimensions){ in->windowW, in->windowH });
     Clay_SetPointerState((Clay_Vector2){ in->mouseX, in->mouseY }, in->mouseDown);
-    Clay_UpdateScrollContainers(false, (Clay_Vector2){ in->wheelX * SF(40), in->wheelY * SF(48) }, in->dt);
+    Clay_UpdateScrollContainers(false, (Clay_Vector2){ 0, 0 }, in->dt);   // wheel: see smooth_scroll_update
+    smooth_scroll_update(in, !V.open && U.modal == MODAL_NONE && !U.ctxOpen && !U.deviceMenuOpen);
 
     handle_keyboard();
+    viewer_update();
+    if (V.open && U.modal == MODAL_NONE) viewer_mouse(in);
     handle_dropped_files();
 
     // Close menus when clicking elsewhere (before layout so the click isn't eaten)
@@ -2367,20 +3327,42 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
                 FilePane(PANE_LOCAL);
                 FilePane(PANE_REMOTE);
             }
-        } else {
+        } else if (U.tab == TAB_INSTALL) {
             InstallPage();
+        } else {
+            SettingsPage();
         }
         TransfersPanel();
         StatusBar();
     }
     ContextMenu();
+    ViewerOverlay();
     Modal();
     DragGhost();
     Tooltip();
     U.ctxJustOpened = false;
+    viewer_after_layout();
 
     // drag & drop state machine (uses hover info gathered during layout)
-    if (U.modal == MODAL_NONE) update_drag();
+    if (U.modal == MODAL_NONE && !V.open) update_drag();
+
+    // theme: follow the chosen mode (and the OS theme in System mode)
+    bool wantDark = theme_mode_is_dark((ThemeMode)g_settings.theme);
+    if (wantDark != g_theme.dark && !U.themeReq) {
+        U.themeReq = true;
+        U.themeReqDark = wantDark;
+        Clay_ElementData tb = Clay_GetElementData(CLAY_ID("ThemeToggle"));
+        if (U.themeOriginSet) { U.themeReqX = U.themeOriginX; U.themeReqY = U.themeOriginY; }
+        else if (tb.found) { U.themeReqX = tb.boundingBox.x + tb.boundingBox.width * 0.5f; U.themeReqY = tb.boundingBox.y + tb.boundingBox.height * 0.5f; }
+        else { U.themeReqX = in->windowW * 0.5f; U.themeReqY = in->windowH * 0.5f; }
+    }
+    U.themeOriginSet = false;
+
+    sync_settings();
+    if (U.settingsDirty && U.time - U.settingsChangedAt > 0.4) {
+        if (!settings_save()) set_status(true, "Could not save settings to %s", settings_path());
+        U.settingsDirty = false;
+    }
     if (U.drag.active) U.cursor = MOUSE_CURSOR_POINTING_HAND;
 
     return Clay_EndLayout(in->dt);
@@ -2415,9 +3397,19 @@ void ui_after_frame(void) {
 
 int ui_cursor(void) { return U.cursor; }
 
+bool ui_take_theme_request(bool *dark, float *x, float *y) {
+    if (!U.themeReq) return false;
+    U.themeReq = false;
+    *dark = U.themeReqDark;
+    *x = U.themeReqX;
+    *y = U.themeReqY;
+    return true;
+}
+
 bool ui_debug_find(const char *name, uint32_t index, float *x, float *y) {
     Clay_String s = { .isStaticallyAllocated = false, .length = (int32_t)strlen(name), .chars = name };
     Clay_ElementData d = Clay_GetElementData(Clay_GetElementIdWithIndex(s, index));
+    if (!d.found && index == 0) d = Clay_GetElementData(Clay_GetElementId(s));   // plain CLAY_ID elements
     if (!d.found) return false;
     *x = d.boundingBox.x + d.boundingBox.width * 0.5f;
     *y = d.boundingBox.y + d.boundingBox.height * 0.5f;
@@ -2425,5 +3417,5 @@ bool ui_debug_find(const char *name, uint32_t index, float *x, float *y) {
 }
 
 bool ui_is_busy(void) {
-    return U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL;
+    return U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || viewer_animating() || U.themeReq || smooth_scrolling();
 }

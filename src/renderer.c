@@ -506,6 +506,110 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         L(b, 0.56f, 0.16f, 0.84f, 0.16f, c);
         L(b, 0.84f, 0.16f, 0.84f, 0.44f, c);
         break;
+    case ICON_SUN: {
+        Vector2 ctr = P(b, 0.5f, 0.5f);
+        DrawRing(ctr, 0.19f * s - b.t * 0.5f, 0.19f * s + b.t * 0.5f, 0, 360, 32, c);
+        for (int i = 0; i < 8; i++) {
+            float a = (float)i * 45.0f * DEG2RAD, ca = cosf(a), sa = sinf(a);
+            L(b, 0.5f + ca * 0.31f, 0.5f + sa * 0.31f, 0.5f + ca * 0.43f, 0.5f + sa * 0.43f, c);
+        }
+    } break;
+    case ICON_MOON: {
+        // crescent: outer arc of circle 1 and inner arc of circle 2 between their intersections
+        float x1 = 0.47f, y1 = 0.53f, r1 = 0.36f, x2 = 0.68f, y2 = 0.34f, r2 = 0.30f;
+        float dx = x2 - x1, dy = y2 - y1, d = sqrtf(dx * dx + dy * dy);
+        float a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), h = sqrtf(fmaxf(0.0f, r1 * r1 - a * a));
+        float mx = x1 + a * dx / d, my = y1 + a * dy / d;
+        float ix1 = mx + h * dy / d, iy1 = my - h * dx / d, ix2 = mx - h * dy / d, iy2 = my + h * dx / d;
+        float o1 = atan2f(iy1 - y1, ix1 - x1), o2 = atan2f(iy2 - y1, ix2 - x1);
+        float i1 = atan2f(iy1 - y2, ix1 - x2), i2 = atan2f(iy2 - y2, ix2 - x2);
+        while (o2 > o1) o2 -= 2 * PI;   // outer arc runs the long way round, away from circle 2
+        while (i2 > i1) i2 -= 2 * PI;
+        if (i1 - i2 > PI) i2 += 2 * PI; // inner arc: the short way
+        const int N = 28;
+        for (int k = 0; k < N; k++) {
+            float t0 = (float)k / N, t1 = (float)(k + 1) / N;
+            Vector2 a0 = P(b, x1 + cosf(o1 + (o2 - o1) * t0) * r1, y1 + sinf(o1 + (o2 - o1) * t0) * r1);
+            Vector2 a1 = P(b, x1 + cosf(o1 + (o2 - o1) * t1) * r1, y1 + sinf(o1 + (o2 - o1) * t1) * r1);
+            Vector2 b0 = P(b, x2 + cosf(i1 + (i2 - i1) * t0) * r2, y2 + sinf(i1 + (i2 - i1) * t0) * r2);
+            Vector2 b1 = P(b, x2 + cosf(i1 + (i2 - i1) * t1) * r2, y2 + sinf(i1 + (i2 - i1) * t1) * r2);
+            Vector2 tri1[3] = { a0, a1, b1 }, tri2[3] = { a0, b1, b0 };
+            for (int q = 0; q < 2; q++) {
+                Vector2 *t = q ? tri2 : tri1;
+                float cr = (t[1].x - t[0].x) * (t[2].y - t[0].y) - (t[1].y - t[0].y) * (t[2].x - t[0].x);
+                if (cr > 0) DrawTriangle(t[0], t[2], t[1], c); else DrawTriangle(t[0], t[1], t[2], c);
+            }
+        }
+    } break;
+    case ICON_GEAR: {
+        Vector2 ctr = P(b, 0.5f, 0.5f);
+        IconBox tb = b;
+        tb.t = 0.14f * s;
+        for (int i = 0; i < 8; i++) {
+            float a = ((float)i * 45.0f + 22.5f) * DEG2RAD, ca = cosf(a), sa = sinf(a);
+            L(tb, 0.5f + ca * 0.26f, 0.5f + sa * 0.26f, 0.5f + ca * 0.42f, 0.5f + sa * 0.42f, c);
+        }
+        DrawRing(ctr, 0.13f * s, 0.32f * s, 0, 360, 36, c);
+    } break;
+    case ICON_PLAY:
+        Tri(b, 0.30f, 0.16f, 0.30f, 0.84f, 0.84f, 0.50f, c);
+        break;
+    case ICON_PAUSE:
+        RRect(b, 0.24f, 0.18f, 0.41f, 0.82f, 0.04f, c);
+        RRect(b, 0.59f, 0.18f, 0.76f, 0.82f, 0.04f, c);
+        break;
+    case ICON_VOLUME:
+    case ICON_MUTE: {
+        RRect(b, 0.10f, 0.38f, 0.30f, 0.62f, 0.02f, c);
+        Tri(b, 0.20f, 0.50f, 0.52f, 0.16f, 0.52f, 0.84f, c);
+        if (icon == ICON_VOLUME) {
+            Vector2 ctr = P(b, 0.50f, 0.50f);
+            DrawRing(ctr, 0.18f * s - b.t * 0.5f, 0.18f * s + b.t * 0.5f, -50, 50, 16, c);
+            DrawRing(ctr, 0.34f * s - b.t * 0.5f, 0.34f * s + b.t * 0.5f, -50, 50, 20, c);
+        } else {
+            L(b, 0.64f, 0.36f, 0.90f, 0.64f, c);
+            L(b, 0.90f, 0.36f, 0.64f, 0.64f, c);
+        }
+    } break;
+    case ICON_ZOOM_IN:
+    case ICON_ZOOM_OUT: {
+        Vector2 ctr = P(b, 0.43f, 0.43f);
+        DrawRing(ctr, 0.28f * s - b.t * 0.5f, 0.28f * s + b.t * 0.5f, 0, 360, 32, c);
+        L(b, 0.64f, 0.64f, 0.88f, 0.88f, c);
+        L(b, 0.30f, 0.43f, 0.56f, 0.43f, c);
+        if (icon == ICON_ZOOM_IN) L(b, 0.43f, 0.30f, 0.43f, 0.56f, c);
+    } break;
+    case ICON_FIT:
+        L(b, 0.14f, 0.36f, 0.14f, 0.14f, c); L(b, 0.14f, 0.14f, 0.36f, 0.14f, c);
+        L(b, 0.64f, 0.14f, 0.86f, 0.14f, c); L(b, 0.86f, 0.14f, 0.86f, 0.36f, c);
+        L(b, 0.86f, 0.64f, 0.86f, 0.86f, c); L(b, 0.86f, 0.86f, 0.64f, 0.86f, c);
+        L(b, 0.36f, 0.86f, 0.14f, 0.86f, c); L(b, 0.14f, 0.86f, 0.14f, 0.64f, c);
+        break;
+    case ICON_ROTATE: {
+        Vector2 ctr = P(b, 0.5f, 0.54f);
+        DrawRing(ctr, 0.30f * s - b.t * 0.5f, 0.30f * s + b.t * 0.5f, -80, 180, 32, c);
+        Tri(b, 0.50f, 0.06f, 0.50f, 0.42f, 0.70f, 0.24f, c);
+    } break;
+    case ICON_CHEVRON_LEFT:
+        L(b, 0.62f, 0.24f, 0.36f, 0.50f, c);
+        L(b, 0.36f, 0.50f, 0.62f, 0.76f, c);
+        break;
+    case ICON_MUSIC:
+        Dot(b, 0.30f, 0.76f, 0.12f, c);
+        Dot(b, 0.72f, 0.66f, 0.12f, c);
+        L(b, 0.41f, 0.76f, 0.41f, 0.20f, c);
+        L(b, 0.83f, 0.66f, 0.83f, 0.10f, c);
+        { IconBox tb = b; tb.t = 0.10f * s; L(tb, 0.41f, 0.24f, 0.83f, 0.14f, c); }
+        break;
+    case ICON_IMAGE:
+        RRectLines(b, 0.08f, 0.16f, 0.92f, 0.84f, 0.06f, c);
+        Tri(b, 0.18f, 0.74f, 0.40f, 0.42f, 0.60f, 0.74f, c);
+        Tri(b, 0.48f, 0.74f, 0.66f, 0.52f, 0.82f, 0.74f, c);
+        Dot(b, 0.68f, 0.34f, 0.07f, c);
+        break;
+    case ICON_MINUS:
+        L(b, 0.18f, 0.50f, 0.82f, 0.50f, c);
+        break;
     }
 }
 
@@ -527,6 +631,46 @@ static Rectangle rect_intersect(Rectangle a, Rectangle b) {
     float x2 = fminf(a.x + a.width, b.x + b.width), y2 = fminf(a.y + a.height, b.y + b.height);
     Rectangle r = { x1, y1, fmaxf(0, x2 - x1), fmaxf(0, y2 - y1) };
     return r;
+}
+
+// Checkerboard texture (2x2, repeated) shown behind transparent images.
+static Texture2D g_checker;
+
+static void draw_image(const ImageData *im, Rectangle box) {
+    if (!im->texId || im->texW <= 0 || im->texH <= 0) return;
+    Rectangle clip = box;
+    if (g_scissorDepth > 0) clip = rect_intersect(clip, g_scissor[g_scissorDepth - 1]);
+    if (clip.width <= 0 || clip.height <= 0) return;
+    if (g_scissorDepth < SCISSOR_STACK_MAX) g_scissor[g_scissorDepth++] = clip;
+    apply_scissor();
+
+    int frameH = im->texH;
+    Texture2D tex = { im->texId, im->texW, im->texH, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 };
+    float w = (float)im->texW * im->scale, h = (float)frameH * im->scale;
+    int rot = ((im->rotation % 4) + 4) % 4;
+    float cx = box.x + box.width * 0.5f + im->offX, cy = box.y + box.height * 0.5f + im->offY;
+    if (im->checker) {
+        if (g_checker.id == 0) {
+            Color px[4] = { { 204, 204, 204, 255 }, { 255, 255, 255, 255 }, { 255, 255, 255, 255 }, { 204, 204, 204, 255 } };
+            Image ci = { px, 2, 2, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 };
+            g_checker = LoadTextureFromImage(ci);
+            SetTextureWrap(g_checker, TEXTURE_WRAP_REPEAT);
+            SetTextureFilter(g_checker, TEXTURE_FILTER_POINT);
+        }
+        float bw = (rot & 1) ? h : w, bh = (rot & 1) ? w : h;
+        Rectangle area = rect_intersect((Rectangle){ cx - bw * 0.5f, cy - bh * 0.5f, bw, bh }, clip);
+        if (area.width > 0 && area.height > 0 && g_checker.id) {
+            float cell = 10.0f;
+            Rectangle src = { area.x / cell, area.y / cell, area.width / cell, area.height / cell };
+            DrawTexturePro(g_checker, src, area, (Vector2){ 0, 0 }, 0, WHITE);
+        }
+    }
+    Rectangle src = { 0, (float)im->srcY, (float)im->texW, (float)frameH };
+    Rectangle dst = { cx, cy, w, h };
+    DrawTexturePro(tex, src, dst, (Vector2){ w * 0.5f, h * 0.5f }, (float)rot * 90.0f, WHITE);
+
+    g_scissorDepth--;
+    apply_scissor();
 }
 
 void renderer_draw(Clay_RenderCommandArray commands) {
@@ -594,8 +738,24 @@ void renderer_draw(Clay_RenderCommandArray commands) {
             }
         } break;
         case CLAY_RENDER_COMMAND_TYPE_CUSTOM: {
-            IconData *icon = (IconData *)cmd->renderData.custom.customData;
-            if (icon) draw_icon(icon->icon, rect, to_color(icon->color));
+            void *data = cmd->renderData.custom.customData;
+            if (!data) break;
+            switch (*(int *)data) {
+            case CUSTOM_ICON: { IconData *icon = (IconData *)data; draw_icon(icon->icon, rect, to_color(icon->color)); } break;
+            case CUSTOM_IMAGE: draw_image((ImageData *)data, rect); break;
+            case CUSTOM_SPINNER: {
+                SpinnerData *sp = (SpinnerData *)data;
+                float r = fminf(rect.width, rect.height) * 0.5f, th = fmaxf(2.0f, r * 0.16f);
+                Vector2 ctr = { rect.x + rect.width * 0.5f, rect.y + rect.height * 0.5f };
+                Color col = to_color(sp->color);
+                Color faint = col;
+                faint.a = (unsigned char)(col.a / 4);
+                DrawRing(ctr, r - th, r, 0, 360, 48, faint);
+                float a0 = fmodf(sp->time * 300.0f, 360.0f);
+                DrawRing(ctr, r - th, r, a0, a0 + 100.0f, 24, col);
+            } break;
+            default: break;
+            }
         } break;
         case CLAY_RENDER_COMMAND_TYPE_OVERLAY_COLOR_START:
         case CLAY_RENDER_COMMAND_TYPE_OVERLAY_COLOR_END:

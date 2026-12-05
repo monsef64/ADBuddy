@@ -22,6 +22,7 @@ concurrency:
 
 env:
   ZIGLANG_VERSION: '0.17.1'
+  NFPM_VERSION: '2.49.0'
 
 defaults:
   run:
@@ -81,7 +82,8 @@ jobs:
           if [ -n "$s" ]; then extra="gcc-multilib g++-multilib"; fi
           sudo apt-get install -y --no-install-recommends $extra \
             libx11-dev$s libxrandr-dev$s libxinerama-dev$s libxcursor-dev$s \
-            libxi-dev$s libxext-dev$s libgl-dev$s
+            libxi-dev$s libxext-dev$s libgl-dev$s \
+            desktop-file-utils rpm zstd
 
       - name: Configure
         run: >
@@ -109,20 +111,64 @@ jobs:
             x86_64) [[ "$info" == *"ELF 64-bit"*"x86-64"* ]] ;;
           esac
 
-      - name: Package
+      - name: Install packaging tools
         run: |
-          mkdir -p "dist/$PKG"
-          cp build/adbuddy "dist/$PKG/"
-          strip "dist/$PKG/adbuddy"
-          cp assets/adbuddy.desktop assets/adbuddy.png README.md assets/LICENSE-Roboto.txt "dist/$PKG/"
-          tar -C dist -czf "$PKG.tar.gz" "$PKG"
-          ls -l "$PKG.tar.gz"
+          mkdir -p "$RUNNER_TEMP/tools"
+          cd "$RUNNER_TEMP/tools"
+          curl -fsSL --retry 3 -o nfpm.tar.gz \
+            "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
+          tar -xzf nfpm.tar.gz nfpm
+          curl -fsSL --retry 3 -o appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          rt=x86_64; [ "${{ matrix.arch }}" = i386 ] && rt=i686
+          curl -fsSL --retry 3 -o runtime \
+            "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-$rt"
+          chmod +x nfpm appimagetool
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+          ./nfpm --version
+
+      - name: Package (tar.gz, deb, rpm, pacman, AppImage)
+        run: |
+          APPIMAGE_RUNTIME="$RUNNER_TEMP/tools/runtime" \
+            packaging/package-linux.sh build/adbuddy "$VERSION" "${{ matrix.arch }}" out 2>&1 | tee package.log
+
+      - name: Test packages
+        run: |
+          set -x
+          {
+          # metadata of every package
+          dpkg-deb --info "out/$PKG.deb"
+          dpkg-deb --contents "out/$PKG.deb"
+          rpm -qpi "out/$PKG.rpm"
+          rpm -qp --requires --recommends "out/$PKG.rpm"
+          rpm -qpl "out/$PKG.rpm"
+          zstd -dc "out/$PKG.pkg.tar.zst" | tar -xO .PKGINFO
+          # install the .deb on this runner and run it
+          sudo apt-get install -y --no-install-recommends "./out/$PKG.deb"
+          v=$(/usr/bin/adbuddy --version); [ "$v" = "ADBuddy $VERSION" ]
+          test -f /usr/share/applications/adbuddy.desktop
+          test -f /usr/share/icons/hicolor/256x256/apps/adbuddy.png
+          sudo apt-get remove -y adbuddy
+          # the AppImage runs without installation (no FUSE on CI: extract and run)
+          v=$("./out/$PKG.AppImage" --appimage-extract-and-run --version); [ "$v" = "ADBuddy $VERSION" ]
+          if [ "${{ matrix.arch }}" = x86_64 ]; then
+            # install the .rpm on Fedora and the pacman package on Arch Linux
+            docker run --rm -v "$PWD/out:/out:ro" -e PKG -e VERSION fedora:latest bash -euxc '
+              dnf install -y --setopt=install_weak_deps=False "/out/$PKG.rpm"
+              v=$(adbuddy --version); [ "$v" = "ADBuddy $VERSION" ]'
+            docker run --rm -v "$PWD/out:/out:ro" -e PKG -e VERSION archlinux:latest bash -euxc '
+              pacman -Sy --noconfirm
+              pacman -U --noconfirm "/out/$PKG.pkg.tar.zst"
+              v=$(adbuddy --version); [ "$v" = "ADBuddy $VERSION" ]
+              pacman -Qi adbuddy'
+          fi
+          } 2>&1 | tee pkgtest.log
 
       - name: Report failure
         if: failure()
         run: |
           # Surface the end of each log as an annotation (visible on the run summary page).
-          for f in configure.log build.log test.log; do
+          for f in configure.log build.log test.log package.log pkgtest.log; do
             [ -s "$f" ] || continue
             msg=$(grep -v '^\s*$' "$f" | tail -n 40 | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')
             echo "::error title=$f (last 40 lines)::$msg"
@@ -131,7 +177,12 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ env.PKG }}
-          path: ${{ env.PKG }}.tar.gz
+          path: |
+            out/${{ env.PKG }}.tar.gz
+            out/${{ env.PKG }}.deb
+            out/${{ env.PKG }}.rpm
+            out/${{ env.PKG }}.pkg.tar.zst
+            out/${{ env.PKG }}.AppImage
           if-no-files-found: error
 
   windows:
@@ -276,12 +327,19 @@ jobs:
       - name: Release notes
         run: |
           cat > notes.md <<EOF
-          | Platform | Download |
-          | --- | --- |
-          | Windows 64-bit | \`ADBuddy-$VERSION-windows-x64.zip\` |
-          | Windows 32-bit | \`ADBuddy-$VERSION-windows-x86.zip\` |
-          | Linux x86_64 | \`ADBuddy-$VERSION-linux-x86_64.tar.gz\` |
-          | Linux i386 | \`ADBuddy-$VERSION-linux-i386.tar.gz\` |
+          | Platform | 64-bit | 32-bit |
+          | --- | --- | --- |
+          | Windows | \`ADBuddy-$VERSION-windows-x64.zip\` | \`ADBuddy-$VERSION-windows-x86.zip\` |
+          | Debian, Ubuntu, Mint (.deb) | \`ADBuddy-$VERSION-linux-x86_64.deb\` | \`ADBuddy-$VERSION-linux-i386.deb\` |
+          | Fedora, openSUSE, RHEL (.rpm) | \`ADBuddy-$VERSION-linux-x86_64.rpm\` | \`ADBuddy-$VERSION-linux-i386.rpm\` |
+          | Arch, Manjaro (pacman) | \`ADBuddy-$VERSION-linux-x86_64.pkg.tar.zst\` | \`ADBuddy-$VERSION-linux-i386.pkg.tar.zst\` |
+          | Any Linux (AppImage) | \`ADBuddy-$VERSION-linux-x86_64.AppImage\` | \`ADBuddy-$VERSION-linux-i386.AppImage\` |
+          | Any Linux (archive) | \`ADBuddy-$VERSION-linux-x86_64.tar.gz\` | \`ADBuddy-$VERSION-linux-i386.tar.gz\` |
+
+          Install: \`sudo apt install ./ADBuddy-*.deb\`, \`sudo dnf install ./ADBuddy-*.rpm\`,
+          \`sudo pacman -U ADBuddy-*.pkg.tar.zst\`, or \`chmod +x ADBuddy-*.AppImage\` and run it.
+          The packages pull in adb where the distribution has it (Debian/Ubuntu \`adb\`, Fedora/Arch
+          \`android-tools\`) and GStreamer for video playback.
 
           ADBuddy needs \`adb\` (Android SDK platform-tools): put it next to the executable, on \`PATH\`,
           or point \`ADB\` / \`--adb\` at it. On Windows, copy \`adb.exe\`, \`AdbWinApi.dll\` and

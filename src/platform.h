@@ -96,6 +96,20 @@ bool  plat_is_root_path(const char *path);    // "/" or "" (Windows: drive list)
 // Opens a folder (or file) with the system file manager.
 void  plat_open_path(const char *path);
 
+// Per-user configuration directory for ADBuddy (created on demand):
+// Windows %APPDATA%\ADBuddy, elsewhere $XDG_CONFIG_HOME/adbuddy or ~/.config/adbuddy.
+const char *plat_config_dir(void);
+
+// ---------------------------------------------------------------------------
+// Desktop integration
+// ---------------------------------------------------------------------------
+// System colour scheme: 1 = dark, 0 = light, -1 = could not be detected.
+// Windows: AppsUseLightTheme registry value. Linux: XDG desktop portal,
+// GNOME/GTK settings, KDE kdeglobals, GTK_THEME.
+int   plat_system_theme(void);
+// Asks the window manager to draw the title bar in dark/light style.
+void  plat_window_set_dark(void *nativeWindow, bool dark);
+
 // ---------------------------------------------------------------------------
 // Processes
 // ---------------------------------------------------------------------------

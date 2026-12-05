@@ -6,5 +6,5 @@ Comment=Browse your Android phone's files, transfer with drag and drop and insta
 Exec=adbuddy
 Icon=adbuddy
 Terminal=false
-Categories=Utility;FileManager;Development;
+Categories=Utility;FileTools;FileManager;
 Keywords=android;adb;apk;phone;transfer;

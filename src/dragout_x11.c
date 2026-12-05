@@ -37,6 +37,19 @@ typedef struct Atoms {
 
 void dragout_init(void *nativeWindowHandle) { (void)nativeWindowHandle; }
 
+// Mutter/GNOME (and other GTK-aware window managers) pick the dark or light
+// title bar style from this property.
+void plat_window_set_dark(void *nativeWindow, bool dark) {
+    if (!nativeWindow) return;
+    Display *d = XOpenDisplay(NULL);
+    if (!d) return;
+    const char *v = dark ? "dark" : "light";
+    XChangeProperty(d, (Window)(uintptr_t)nativeWindow, XInternAtom(d, "_GTK_THEME_VARIANT", False),
+                    XInternAtom(d, "UTF8_STRING", False), 8, PropModeReplace, (const unsigned char *)v, (int)strlen(v));
+    XFlush(d);
+    XCloseDisplay(d);
+}
+
 static void sleep_ms(int ms) {
     struct timespec ts = { 0, (long)ms * 1000000L };
     nanosleep(&ts, NULL);
@@ -297,6 +310,8 @@ DragOutResult dragout_files(const char *const *paths, int count) {
 #elif !defined(_WIN32)
 // Built without X11 support
 #include "dragout.h"
+#include "platform.h"
 void dragout_init(void *h) { (void)h; }
+void plat_window_set_dark(void *nativeWindow, bool dark) { (void)nativeWindow; (void)dark; }
 DragOutResult dragout_files(const char *const *paths, int count) { (void)paths; (void)count; return DRAGOUT_UNSUPPORTED; }
 #endif
