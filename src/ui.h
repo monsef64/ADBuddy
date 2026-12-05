@@ -1,0 +1,45 @@
+// ADBuddy - user interface (Clay layout + interaction logic)
+#ifndef ADBUDDY_UI_H
+#define ADBUDDY_UI_H
+
+#include <stdbool.h>
+#include <stdint.h>
+#include "clay.h"
+
+typedef struct UiInput {
+    float  windowW, windowH;
+    float  mouseX, mouseY;
+    bool   mouseDown, mousePressed, mouseReleased;
+    bool   rightPressed;
+    float  wheelX, wheelY;
+    float  dt;
+    double time;
+    bool   ctrl, shift, alt;
+
+    // keys pressed this frame (with key repeat for navigation keys)
+    bool kEnter, kEscape, kBackspace, kDelete, kTab;
+    bool kUp, kDown, kLeft, kRight, kHome, kEnd, kPageUp, kPageDown;
+    bool kF2, kF5;
+    bool kA, kC, kV, kX, kH, kL, kR, k1, k2, kPlus, kMinus, k0;
+
+    int    chars[32];        // unicode codepoints typed this frame
+    int    charCount;
+
+    char **dropped;          // files dropped onto the window this frame
+    int    droppedCount;
+} UiInput;
+
+void ui_init(float scale);
+void ui_shutdown(void);
+// Builds the layout for this frame. The returned commands stay valid until the next call.
+Clay_RenderCommandArray ui_frame(const UiInput *in);
+// Runs work that must happen outside of layout/rendering (e.g. modal OS drag & drop).
+void ui_after_frame(void);
+// Desired mouse cursor (raylib MouseCursor value).
+int  ui_cursor(void);
+// True while something is animating / running (lets the main loop decide the frame rate).
+bool ui_is_busy(void);
+// Test helper: centre of the element with the given Clay id (name + index).
+bool ui_debug_find(const char *name, uint32_t index, float *x, float *y);
+
+#endif

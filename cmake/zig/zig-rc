@@ -1,0 +1,4 @@
+#!/bin/sh
+. "$(dirname "$0")/zig-common.sh"
+# Emit a COFF object instead of a .res so the resource can be archived/linked like any object.
+exec $ZIGCMD rc /:output-format coff /:target x64 "$@"

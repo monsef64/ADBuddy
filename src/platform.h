@@ -1,0 +1,112 @@
+// ADBuddy - platform abstraction layer (threads, sockets, filesystem, processes)
+//
+// Everything in this header uses UTF-8 encoded paths. The Windows backend
+// converts to UTF-16 internally, the POSIX backend passes paths through.
+//
+// NOTE: this header must stay free of <windows.h> and <raylib.h> so that it can
+// be included from every translation unit (raylib and windows.h clash).
+#ifndef ADBUDDY_PLATFORM_H
+#define ADBUDDY_PLATFORM_H
+
+#include <stdint.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+
+#if defined(_WIN32)
+  #define PLAT_SEP '\\'
+  #define PLAT_SEP_STR "\\"
+#else
+  #define PLAT_SEP '/'
+  #define PLAT_SEP_STR "/"
+#endif
+
+#define PLAT_PATH_MAX 2048
+
+// ---------------------------------------------------------------------------
+// Threads & synchronisation
+// ---------------------------------------------------------------------------
+typedef struct PlatMutex PlatMutex;
+typedef struct PlatCond PlatCond;
+typedef void (*PlatThreadFn)(void *arg);
+
+PlatMutex *plat_mutex_create(void);
+void       plat_mutex_destroy(PlatMutex *m);
+void       plat_mutex_lock(PlatMutex *m);
+void       plat_mutex_unlock(PlatMutex *m);
+
+PlatCond  *plat_cond_create(void);
+void       plat_cond_destroy(PlatCond *c);
+// Waits until signalled or timeoutMs elapsed. Mutex must be locked.
+void       plat_cond_wait(PlatCond *c, PlatMutex *m, int timeoutMs);
+void       plat_cond_broadcast(PlatCond *c);
+
+// Starts a detached thread. Returns false on failure.
+bool       plat_thread_start(PlatThreadFn fn, void *arg);
+void       plat_sleep_ms(int ms);
+uint64_t   plat_time_ms(void);          // monotonic milliseconds
+int64_t    plat_unix_time(void);        // wall clock seconds since epoch
+
+// ---------------------------------------------------------------------------
+// TCP sockets (only what the ADB client needs)
+// ---------------------------------------------------------------------------
+typedef intptr_t PlatSocket;
+#define PLAT_INVALID_SOCKET ((PlatSocket)-1)
+
+bool       plat_net_init(void);
+PlatSocket plat_tcp_connect(const char *host, int port, int timeoutMs);
+void       plat_sock_set_timeout(PlatSocket s, int ms);
+bool       plat_sock_send_all(PlatSocket s, const void *data, size_t len);
+bool       plat_sock_recv_all(PlatSocket s, void *data, size_t len);  // exactly len bytes
+int        plat_sock_recv_some(PlatSocket s, void *data, size_t cap); // <=0 on EOF/error
+void       plat_sock_close(PlatSocket s);
+
+// ---------------------------------------------------------------------------
+// Filesystem
+// ---------------------------------------------------------------------------
+typedef struct PlatDirEntry {
+    char    *name;      // heap allocated UTF-8 name (no directory part)
+    bool     isDir;
+    bool     isLink;
+    uint64_t size;
+    int64_t  mtime;     // unix seconds
+} PlatDirEntry;
+
+// Lists a directory. Returns number of entries (>=0) or -1 on error.
+// "." and ".." are skipped. On Windows, an empty path lists drive letters.
+int   plat_list_dir(const char *path, PlatDirEntry **outEntries);
+void  plat_free_dir_entries(PlatDirEntry *entries, int count);
+
+bool  plat_stat(const char *path, bool *isDir, uint64_t *size, int64_t *mtime);
+bool  plat_exists(const char *path);
+FILE *plat_fopen(const char *path, const char *mode);
+bool  plat_mkdir(const char *path);           // single level, true if exists
+bool  plat_mkdirs(const char *path);          // recursive
+bool  plat_remove_file(const char *path);
+bool  plat_remove_tree(const char *path);     // used for our own temp dirs only
+bool  plat_set_mtime(const char *path, int64_t mtime);
+int64_t plat_ftell64(FILE *f);
+int   plat_fseek64(FILE *f, int64_t off, int whence);
+
+const char *plat_home_dir(void);              // user home directory
+const char *plat_app_temp_dir(void);          // per-process temp dir (created on demand)
+const char *plat_exe_dir(void);               // directory containing the executable
+bool  plat_is_root_path(const char *path);    // "/" or "" (Windows: drive list) etc.
+
+// Opens a folder (or file) with the system file manager.
+void  plat_open_path(const char *path);
+
+// ---------------------------------------------------------------------------
+// Processes
+// ---------------------------------------------------------------------------
+// Runs `exe` with args (NULL terminated, args[0] is NOT the program name).
+// Captures combined stdout/stderr into out (optional). Returns exit code,
+// or -1 if the process could not be started, -2 on timeout.
+int   plat_run_process(const char *exe, const char *const *args,
+                       char *out, size_t outCap, int timeoutMs);
+
+// Locates the adb executable. Order: $ADB, next to our executable,
+// platform-tools next to our executable, PATH, Android SDK default locations.
+bool  plat_find_adb(char *out, size_t cap);
+
+#endif
