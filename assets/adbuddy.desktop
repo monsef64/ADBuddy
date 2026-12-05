@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ADBuddy
+GenericName=Android File Manager
+Comment=Browse your Android phone's files, transfer with drag and drop and install APKs
+Exec=adbuddy
+Icon=adbuddy
+Terminal=false
+Categories=Utility;FileManager;Development;
+Keywords=android;adb;apk;phone;transfer;

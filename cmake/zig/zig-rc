@@ -1,0 +1,5 @@
+#!/bin/sh
+. "$(dirname "$0")/zig-common.sh"
+# Emit a COFF object instead of a .res so the resource can be archived/linked like any object.
+# The target machine (/:target x64|x86) comes from CMAKE_RC_FLAGS (see zig-windows-common.cmake).
+exec $ZIGCMD rc /:output-format coff "$@"

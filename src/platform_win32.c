@@ -1,0 +1,583 @@
+// ADBuddy - Win32 implementation of platform.h
+#if defined(_WIN32)
+
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0601
+#endif
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <windows.h>
+#include <shellapi.h>
+#include <shlobj.h>
+#include <process.h>
+#include <time.h>
+#include <string.h>
+#include <stdlib.h>
+#include <wchar.h>
+
+#include "platform.h"
+
+// ---------------------------------------------------------------------------
+// UTF-8 <-> UTF-16 helpers
+// ---------------------------------------------------------------------------
+static wchar_t *to_wide(const char *s) {
+    int n = MultiByteToWideChar(CP_UTF8, 0, s, -1, NULL, 0);
+    if (n <= 0) n = 1;
+    wchar_t *w = (wchar_t *)malloc(sizeof(wchar_t) * (size_t)n);
+    if (!MultiByteToWideChar(CP_UTF8, 0, s, -1, w, n)) w[0] = 0;
+    return w;
+}
+
+static char *to_utf8(const wchar_t *w) {
+    int n = WideCharToMultiByte(CP_UTF8, 0, w, -1, NULL, 0, NULL, NULL);
+    if (n <= 0) n = 1;
+    char *s = (char *)malloc((size_t)n);
+    if (!WideCharToMultiByte(CP_UTF8, 0, w, -1, s, n, NULL, NULL)) s[0] = 0;
+    return s;
+}
+
+static void to_utf8_buf(const wchar_t *w, char *out, size_t cap) {
+    if (!WideCharToMultiByte(CP_UTF8, 0, w, -1, out, (int)cap, NULL, NULL)) out[0] = 0;
+}
+
+static int64_t filetime_to_unix(FILETIME ft) {
+    ULARGE_INTEGER u;
+    u.LowPart = ft.dwLowDateTime;
+    u.HighPart = ft.dwHighDateTime;
+    if (u.QuadPart < 116444736000000000ULL) return 0;
+    return (int64_t)((u.QuadPart - 116444736000000000ULL) / 10000000ULL);
+}
+
+static FILETIME unix_to_filetime(int64_t t) {
+    ULARGE_INTEGER u;
+    u.QuadPart = (ULONGLONG)t * 10000000ULL + 116444736000000000ULL;
+    FILETIME ft;
+    ft.dwLowDateTime = u.LowPart;
+    ft.dwHighDateTime = u.HighPart;
+    return ft;
+}
+
+// ---------------------------------------------------------------------------
+// Threads
+// ---------------------------------------------------------------------------
+struct PlatMutex { CRITICAL_SECTION cs; };
+struct PlatCond  { CONDITION_VARIABLE cv; };
+
+PlatMutex *plat_mutex_create(void) {
+    PlatMutex *m = (PlatMutex *)calloc(1, sizeof(*m));
+    InitializeCriticalSection(&m->cs);
+    return m;
+}
+void plat_mutex_destroy(PlatMutex *m) { if (m) { DeleteCriticalSection(&m->cs); free(m); } }
+void plat_mutex_lock(PlatMutex *m) { EnterCriticalSection(&m->cs); }
+void plat_mutex_unlock(PlatMutex *m) { LeaveCriticalSection(&m->cs); }
+
+PlatCond *plat_cond_create(void) {
+    PlatCond *c = (PlatCond *)calloc(1, sizeof(*c));
+    InitializeConditionVariable(&c->cv);
+    return c;
+}
+void plat_cond_destroy(PlatCond *c) { free(c); }
+void plat_cond_wait(PlatCond *c, PlatMutex *m, int timeoutMs) {
+    SleepConditionVariableCS(&c->cv, &m->cs, (DWORD)timeoutMs);
+}
+void plat_cond_broadcast(PlatCond *c) { WakeAllConditionVariable(&c->cv); }
+
+typedef struct { PlatThreadFn fn; void *arg; } ThreadStart;
+static unsigned __stdcall thread_trampoline(void *p) {
+    ThreadStart ts = *(ThreadStart *)p;
+    free(p);
+    ts.fn(ts.arg);
+    return 0;
+}
+bool plat_thread_start(PlatThreadFn fn, void *arg) {
+    ThreadStart *ts = (ThreadStart *)malloc(sizeof(*ts));
+    ts->fn = fn; ts->arg = arg;
+    uintptr_t h = _beginthreadex(NULL, 0, thread_trampoline, ts, 0, NULL);
+    if (!h) { free(ts); return false; }
+    CloseHandle((HANDLE)h);
+    return true;
+}
+void plat_sleep_ms(int ms) { Sleep((DWORD)ms); }
+uint64_t plat_time_ms(void) { return (uint64_t)GetTickCount64(); }
+int64_t plat_unix_time(void) { return (int64_t)time(NULL); }
+
+// ---------------------------------------------------------------------------
+// Sockets
+// ---------------------------------------------------------------------------
+bool plat_net_init(void) {
+    WSADATA wsa;
+    return WSAStartup(MAKEWORD(2, 2), &wsa) == 0;
+}
+
+PlatSocket plat_tcp_connect(const char *host, int port, int timeoutMs) {
+    struct addrinfo hints, *res = NULL;
+    memset(&hints, 0, sizeof(hints));
+    hints.ai_family = AF_UNSPEC;
+    hints.ai_socktype = SOCK_STREAM;
+    char portStr[16];
+    snprintf(portStr, sizeof(portStr), "%d", port);
+    if (getaddrinfo(host, portStr, &hints, &res) != 0 || !res) return PLAT_INVALID_SOCKET;
+    SOCKET fd = INVALID_SOCKET;
+    for (struct addrinfo *ai = res; ai; ai = ai->ai_next) {
+        fd = socket(ai->ai_family, ai->ai_socktype, ai->ai_protocol);
+        if (fd == INVALID_SOCKET) continue;
+        u_long nb = 1;
+        ioctlsocket(fd, FIONBIO, &nb);
+        int rc = connect(fd, ai->ai_addr, (int)ai->ai_addrlen);
+        if (rc != 0 && WSAGetLastError() == WSAEWOULDBLOCK) {
+            fd_set wfds, efds;
+            FD_ZERO(&wfds); FD_SET(fd, &wfds);
+            FD_ZERO(&efds); FD_SET(fd, &efds);
+            struct timeval tv = { timeoutMs / 1000, (timeoutMs % 1000) * 1000 };
+            rc = select(0, NULL, &wfds, &efds, &tv);
+            rc = (rc == 1 && FD_ISSET(fd, &wfds)) ? 0 : -1;
+        }
+        if (rc == 0) {
+            nb = 0;
+            ioctlsocket(fd, FIONBIO, &nb);
+            BOOL one = TRUE;
+            setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, (const char *)&one, sizeof(one));
+            break;
+        }
+        closesocket(fd);
+        fd = INVALID_SOCKET;
+    }
+    freeaddrinfo(res);
+    return fd == INVALID_SOCKET ? PLAT_INVALID_SOCKET : (PlatSocket)fd;
+}
+
+void plat_sock_set_timeout(PlatSocket s, int ms) {
+    DWORD t = (DWORD)ms;
+    setsockopt((SOCKET)s, SOL_SOCKET, SO_RCVTIMEO, (const char *)&t, sizeof(t));
+    setsockopt((SOCKET)s, SOL_SOCKET, SO_SNDTIMEO, (const char *)&t, sizeof(t));
+}
+
+bool plat_sock_send_all(PlatSocket s, const void *data, size_t len) {
+    const char *p = (const char *)data;
+    while (len > 0) {
+        int chunk = len > 0x10000000 ? 0x10000000 : (int)len;
+        int n = send((SOCKET)s, p, chunk, 0);
+        if (n <= 0) return false;
+        p += n; len -= (size_t)n;
+    }
+    return true;
+}
+
+bool plat_sock_recv_all(PlatSocket s, void *data, size_t len) {
+    char *p = (char *)data;
+    while (len > 0) {
+        int chunk = len > 0x10000000 ? 0x10000000 : (int)len;
+        int n = recv((SOCKET)s, p, chunk, 0);
+        if (n <= 0) return false;
+        p += n; len -= (size_t)n;
+    }
+    return true;
+}
+
+int plat_sock_recv_some(PlatSocket s, void *data, size_t cap) {
+    return recv((SOCKET)s, (char *)data, (int)(cap > 0x10000000 ? 0x10000000 : cap), 0);
+}
+
+void plat_sock_close(PlatSocket s) { if (s != PLAT_INVALID_SOCKET) closesocket((SOCKET)s); }
+
+// ---------------------------------------------------------------------------
+// Filesystem
+// ---------------------------------------------------------------------------
+static char *xstrdup(const char *s) {
+    size_t n = strlen(s) + 1;
+    char *d = (char *)malloc(n);
+    memcpy(d, s, n);
+    return d;
+}
+
+int plat_list_dir(const char *path, PlatDirEntry **outEntries) {
+    *outEntries = NULL;
+    int count = 0, cap = 64;
+    PlatDirEntry *arr = (PlatDirEntry *)malloc(sizeof(PlatDirEntry) * (size_t)cap);
+
+    if (!path || !path[0]) {
+        // Virtual root: list drive letters
+        DWORD mask = GetLogicalDrives();
+        for (int i = 0; i < 26; i++) {
+            if (!(mask & (1u << i))) continue;
+            char name[4] = { (char)('A' + i), ':', 0, 0 };
+            PlatDirEntry *e = &arr[count++];
+            e->name = xstrdup(name);
+            e->isDir = true;
+            e->isLink = false;
+            e->size = 0;
+            e->mtime = 0;
+        }
+        *outEntries = arr;
+        return count;
+    }
+
+    char pattern[PLAT_PATH_MAX];
+    size_t plen = strlen(path);
+    bool hasSep = plen > 0 && (path[plen - 1] == '\\' || path[plen - 1] == '/');
+    snprintf(pattern, sizeof(pattern), "%s%s*", path, hasSep ? "" : "\\");
+    wchar_t *wpat = to_wide(pattern);
+    WIN32_FIND_DATAW fd;
+    HANDLE h = FindFirstFileExW(wpat, FindExInfoBasic, &fd, FindExSearchNameMatch, NULL, FIND_FIRST_EX_LARGE_FETCH);
+    free(wpat);
+    if (h == INVALID_HANDLE_VALUE) {
+        free(arr);
+        return GetLastError() == ERROR_FILE_NOT_FOUND ? 0 : -1;
+    }
+    do {
+        if (!wcscmp(fd.cFileName, L".") || !wcscmp(fd.cFileName, L"..")) continue;
+        if (count == cap) {
+            cap *= 2;
+            arr = (PlatDirEntry *)realloc(arr, sizeof(PlatDirEntry) * (size_t)cap);
+        }
+        PlatDirEntry *e = &arr[count++];
+        e->name = to_utf8(fd.cFileName);
+        e->isDir = (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+        e->isLink = (fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0;
+        e->size = e->isDir ? 0 : (((uint64_t)fd.nFileSizeHigh << 32) | fd.nFileSizeLow);
+        e->mtime = filetime_to_unix(fd.ftLastWriteTime);
+    } while (FindNextFileW(h, &fd));
+    FindClose(h);
+    *outEntries = arr;
+    return count;
+}
+
+void plat_free_dir_entries(PlatDirEntry *entries, int count) {
+    if (!entries) return;
+    for (int i = 0; i < count; i++) free(entries[i].name);
+    free(entries);
+}
+
+bool plat_stat(const char *path, bool *isDir, uint64_t *size, int64_t *mtime) {
+    wchar_t *w = to_wide(path);
+    WIN32_FILE_ATTRIBUTE_DATA a;
+    BOOL ok = GetFileAttributesExW(w, GetFileExInfoStandard, &a);
+    free(w);
+    if (!ok) return false;
+    if (isDir) *isDir = (a.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0;
+    if (size) *size = ((uint64_t)a.nFileSizeHigh << 32) | a.nFileSizeLow;
+    if (mtime) *mtime = filetime_to_unix(a.ftLastWriteTime);
+    return true;
+}
+
+bool plat_exists(const char *path) {
+    wchar_t *w = to_wide(path);
+    DWORD attr = GetFileAttributesW(w);
+    free(w);
+    return attr != INVALID_FILE_ATTRIBUTES;
+}
+
+FILE *plat_fopen(const char *path, const char *mode) {
+    wchar_t *w = to_wide(path);
+    wchar_t *wm = to_wide(mode);
+    FILE *f = _wfopen(w, wm);
+    free(w);
+    free(wm);
+    return f;
+}
+
+bool plat_mkdir(const char *path) {
+    wchar_t *w = to_wide(path);
+    BOOL ok = CreateDirectoryW(w, NULL);
+    DWORD err = GetLastError();
+    free(w);
+    return ok || err == ERROR_ALREADY_EXISTS;
+}
+
+bool plat_mkdirs(const char *path) {
+    char tmp[PLAT_PATH_MAX];
+    snprintf(tmp, sizeof(tmp), "%s", path);
+    for (char *p = tmp; *p; p++) if (*p == '/') *p = '\\';
+    size_t len = strlen(tmp);
+    if (len == 0) return false;
+    if (tmp[len - 1] == '\\') tmp[--len] = 0;
+    char *start = tmp;
+    if (len >= 2 && tmp[1] == ':') start = tmp + 2;              // C:
+    else if (tmp[0] == '\\' && tmp[1] == '\\') {                  // \\server\share
+        char *p = strchr(tmp + 2, '\\');
+        if (p) p = strchr(p + 1, '\\');
+        if (!p) return true;
+        start = p;
+    }
+    for (char *p = start + 1; *p; p++) {
+        if (*p == '\\') {
+            *p = 0;
+            if (!plat_mkdir(tmp)) return false;
+            *p = '\\';
+        }
+    }
+    return plat_mkdir(tmp);
+}
+
+bool plat_remove_file(const char *path) {
+    wchar_t *w = to_wide(path);
+    BOOL ok = DeleteFileW(w);
+    free(w);
+    return ok != 0;
+}
+
+bool plat_remove_tree(const char *path) {
+    wchar_t *w = to_wide(path);
+    DWORD attr = GetFileAttributesW(w);
+    if (attr == INVALID_FILE_ATTRIBUTES) { free(w); return true; }
+    if ((attr & FILE_ATTRIBUTE_DIRECTORY) && !(attr & FILE_ATTRIBUTE_REPARSE_POINT)) {
+        PlatDirEntry *entries = NULL;
+        int n = plat_list_dir(path, &entries);
+        for (int i = 0; i < n; i++) {
+            char full[PLAT_PATH_MAX];
+            snprintf(full, sizeof(full), "%s\\%s", path, entries[i].name);
+            plat_remove_tree(full);
+        }
+        plat_free_dir_entries(entries, n);
+        BOOL ok = RemoveDirectoryW(w);
+        free(w);
+        return ok != 0;
+    }
+    if (attr & FILE_ATTRIBUTE_DIRECTORY) { BOOL ok = RemoveDirectoryW(w); free(w); return ok != 0; }
+    SetFileAttributesW(w, FILE_ATTRIBUTE_NORMAL);
+    BOOL ok = DeleteFileW(w);
+    free(w);
+    return ok != 0;
+}
+
+bool plat_set_mtime(const char *path, int64_t mtime) {
+    wchar_t *w = to_wide(path);
+    HANDLE h = CreateFileW(w, FILE_WRITE_ATTRIBUTES, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, NULL);
+    free(w);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    FILETIME ft = unix_to_filetime(mtime);
+    BOOL ok = SetFileTime(h, NULL, &ft, &ft);
+    CloseHandle(h);
+    return ok != 0;
+}
+
+int64_t plat_ftell64(FILE *f) { return (int64_t)_ftelli64(f); }
+int plat_fseek64(FILE *f, int64_t off, int whence) { return _fseeki64(f, off, whence); }
+
+const char *plat_home_dir(void) {
+    static char home[PLAT_PATH_MAX];
+    if (home[0]) return home;
+    wchar_t w[MAX_PATH];
+    if (SUCCEEDED(SHGetFolderPathW(NULL, CSIDL_PROFILE, NULL, 0, w))) {
+        to_utf8_buf(w, home, sizeof(home));
+    } else {
+        const wchar_t *up = _wgetenv(L"USERPROFILE");
+        if (up) to_utf8_buf(up, home, sizeof(home));
+        else snprintf(home, sizeof(home), "C:\\");
+    }
+    return home;
+}
+
+const char *plat_app_temp_dir(void) {
+    static char dir[PLAT_PATH_MAX];
+    if (dir[0]) return dir;
+    wchar_t w[MAX_PATH + 1];
+    DWORD n = GetTempPathW(MAX_PATH, w);
+    char base[PLAT_PATH_MAX];
+    if (n == 0) snprintf(base, sizeof(base), "C:\\Windows\\Temp\\");
+    else to_utf8_buf(w, base, sizeof(base));
+    size_t bl = strlen(base);
+    snprintf(dir, sizeof(dir), "%s%sadbuddy-%lu", base, (bl && base[bl - 1] == '\\') ? "" : "\\", (unsigned long)GetCurrentProcessId());
+    plat_mkdirs(dir);
+    return dir;
+}
+
+const char *plat_exe_dir(void) {
+    static char dir[PLAT_PATH_MAX];
+    if (dir[0]) return dir;
+    wchar_t w[MAX_PATH * 2];
+    DWORD n = GetModuleFileNameW(NULL, w, MAX_PATH * 2);
+    if (n == 0) { snprintf(dir, sizeof(dir), "."); return dir; }
+    to_utf8_buf(w, dir, sizeof(dir));
+    char *slash = strrchr(dir, '\\');
+    if (slash) *slash = 0;
+    return dir;
+}
+
+bool plat_is_root_path(const char *path) { return !path[0]; }
+
+void plat_open_path(const char *path) {
+    wchar_t *w = to_wide(path);
+    ShellExecuteW(NULL, L"open", w, NULL, NULL, SW_SHOWNORMAL);
+    free(w);
+}
+
+// ---------------------------------------------------------------------------
+// Processes
+// ---------------------------------------------------------------------------
+// Appends one argument to a Windows command line using the MSVCRT quoting rules.
+static void append_quoted(wchar_t *cmd, size_t cap, const wchar_t *arg) {
+    size_t len = wcslen(cmd);
+    if (len) { if (len + 1 < cap) { cmd[len++] = L' '; cmd[len] = 0; } }
+    bool needQuote = !arg[0] || wcspbrk(arg, L" \t\"") != NULL;
+    if (!needQuote) { wcsncat(cmd, arg, cap - len - 1); return; }
+    if (len + 1 < cap) { cmd[len++] = L'"'; }
+    for (const wchar_t *p = arg;; p++) {
+        int backslashes = 0;
+        while (*p == L'\\') { backslashes++; p++; }
+        if (!*p) {
+            for (int i = 0; i < backslashes * 2 && len + 1 < cap; i++) cmd[len++] = L'\\';
+            break;
+        } else if (*p == L'"') {
+            for (int i = 0; i < backslashes * 2 + 1 && len + 1 < cap; i++) cmd[len++] = L'\\';
+            if (len + 1 < cap) cmd[len++] = L'"';
+        } else {
+            for (int i = 0; i < backslashes && len + 1 < cap; i++) cmd[len++] = L'\\';
+            if (len + 1 < cap) cmd[len++] = *p;
+        }
+    }
+    if (len + 1 < cap) cmd[len++] = L'"';
+    cmd[len] = 0;
+}
+
+int plat_run_process(const char *exe, const char *const *args, char *out, size_t outCap, int timeoutMs) {
+    static wchar_t cmd[32768];
+    cmd[0] = 0;
+    wchar_t *wexe = to_wide(exe);
+    append_quoted(cmd, 32768, wexe);
+    for (int i = 0; args && args[i]; i++) {
+        wchar_t *wa = to_wide(args[i]);
+        append_quoted(cmd, 32768, wa);
+        free(wa);
+    }
+
+    SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, TRUE };
+    HANDLE rd = NULL, wr = NULL;
+    if (out && outCap) {
+        out[0] = 0;
+        if (!CreatePipe(&rd, &wr, &sa, 0)) { free(wexe); return -1; }
+        SetHandleInformation(rd, HANDLE_FLAG_INHERIT, 0);
+    }
+    STARTUPINFOW si;
+    memset(&si, 0, sizeof(si));
+    si.cb = sizeof(si);
+    si.dwFlags = STARTF_USESTDHANDLES | STARTF_USESHOWWINDOW;
+    si.wShowWindow = SW_HIDE;
+    si.hStdInput = NULL;
+    si.hStdOutput = wr;
+    si.hStdError = wr;
+    PROCESS_INFORMATION pi;
+    memset(&pi, 0, sizeof(pi));
+    BOOL ok = CreateProcessW(wexe, cmd, NULL, NULL, wr ? TRUE : FALSE, CREATE_NO_WINDOW, NULL, NULL, &si, &pi);
+    free(wexe);
+    if (wr) CloseHandle(wr);
+    if (!ok) { if (rd) CloseHandle(rd); return -1; }
+
+    size_t used = 0;
+    uint64_t start = plat_time_ms();
+    bool timedOut = false;
+    for (;;) {
+        if (rd) {
+            DWORD avail = 0;
+            while (PeekNamedPipe(rd, NULL, 0, NULL, &avail, NULL) && avail > 0) {
+                char buf[4096];
+                DWORD got = 0;
+                if (!ReadFile(rd, buf, sizeof(buf) < avail ? sizeof(buf) : avail, &got, NULL) || got == 0) break;
+                size_t copy = got;
+                if (used + copy >= outCap) copy = outCap - 1 - used;
+                memcpy(out + used, buf, copy);
+                used += copy;
+                out[used] = 0;
+            }
+        }
+        DWORD w = WaitForSingleObject(pi.hProcess, 30);
+        if (w == WAIT_OBJECT_0) break;
+        if (timeoutMs > 0 && plat_time_ms() - start > (uint64_t)timeoutMs) {
+            TerminateProcess(pi.hProcess, 1);
+            timedOut = true;
+            break;
+        }
+    }
+    if (rd) {
+        DWORD avail = 0;
+        while (PeekNamedPipe(rd, NULL, 0, NULL, &avail, NULL) && avail > 0) {
+            char buf[4096];
+            DWORD got = 0;
+            if (!ReadFile(rd, buf, sizeof(buf) < avail ? sizeof(buf) : avail, &got, NULL) || got == 0) break;
+            size_t copy = got;
+            if (used + copy >= outCap) copy = outCap - 1 - used;
+            memcpy(out + used, buf, copy);
+            used += copy;
+            out[used] = 0;
+        }
+        CloseHandle(rd);
+    }
+    DWORD code = 0;
+    GetExitCodeProcess(pi.hProcess, &code);
+    CloseHandle(pi.hProcess);
+    CloseHandle(pi.hThread);
+    return timedOut ? -2 : (int)code;
+}
+
+static bool file_exists_w(const wchar_t *p) {
+    DWORD a = GetFileAttributesW(p);
+    return a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY);
+}
+
+static bool try_candidate(const char *cand, char *out, size_t cap) {
+    wchar_t *w = to_wide(cand);
+    bool ok = file_exists_w(w);
+    free(w);
+    if (ok) snprintf(out, cap, "%s", cand);
+    return ok;
+}
+
+bool plat_find_adb(char *out, size_t cap) {
+    char cand[PLAT_PATH_MAX];
+    const wchar_t *env = _wgetenv(L"ADB");
+    if (env && env[0]) {
+        to_utf8_buf(env, cand, sizeof(cand));
+        if (try_candidate(cand, out, cap)) return true;
+    }
+    snprintf(cand, sizeof(cand), "%s\\adb.exe", plat_exe_dir());
+    if (try_candidate(cand, out, cap)) return true;
+    snprintf(cand, sizeof(cand), "%s\\platform-tools\\adb.exe", plat_exe_dir());
+    if (try_candidate(cand, out, cap)) return true;
+
+    wchar_t found[MAX_PATH * 2];
+    if (SearchPathW(NULL, L"adb.exe", NULL, MAX_PATH * 2, found, NULL) > 0) {
+        to_utf8_buf(found, out, cap);
+        return true;
+    }
+    const wchar_t *vars[] = { L"ANDROID_HOME", L"ANDROID_SDK_ROOT" };
+    for (int i = 0; i < 2; i++) {
+        const wchar_t *v = _wgetenv(vars[i]);
+        if (v && v[0]) {
+            char base[PLAT_PATH_MAX];
+            to_utf8_buf(v, base, sizeof(base));
+            snprintf(cand, sizeof(cand), "%s\\platform-tools\\adb.exe", base);
+            if (try_candidate(cand, out, cap)) return true;
+        }
+    }
+    const wchar_t *lad = _wgetenv(L"LOCALAPPDATA");
+    if (lad) {
+        char base[PLAT_PATH_MAX];
+        to_utf8_buf(lad, base, sizeof(base));
+        snprintf(cand, sizeof(cand), "%s\\Android\\Sdk\\platform-tools\\adb.exe", base);
+        if (try_candidate(cand, out, cap)) return true;
+        snprintf(cand, sizeof(cand), "%s\\Microsoft\\WinGet\\Links\\adb.exe", base);
+        if (try_candidate(cand, out, cap)) return true;
+    }
+    const char *fixed[] = {
+        "C:\\platform-tools\\adb.exe",
+        "C:\\adb\\adb.exe",
+        "C:\\Android\\platform-tools\\adb.exe",
+        "C:\\Program Files (x86)\\Android\\android-sdk\\platform-tools\\adb.exe",
+        "C:\\ProgramData\\chocolatey\\bin\\adb.exe",
+    };
+    for (size_t i = 0; i < sizeof(fixed) / sizeof(fixed[0]); i++) {
+        if (try_candidate(fixed[i], out, cap)) return true;
+    }
+    snprintf(cand, sizeof(cand), "%s\\scoop\\shims\\adb.exe", plat_home_dir());
+    if (try_candidate(cand, out, cap)) return true;
+    return false;
+}
+
+#endif // _WIN32

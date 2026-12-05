@@ -1,0 +1,4 @@
+#!/bin/sh
+. "$(dirname "$0")/zig-common.sh"
+case " $* " in *" -target "*|*"--target="*) exec $ZIGCMD cc "$@";; esac
+exec $ZIGCMD cc -target x86_64-windows-gnu "$@"
