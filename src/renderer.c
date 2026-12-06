@@ -695,6 +695,16 @@ static void paint_icon(IconId icon, IconBox b, Color c) {
         L(b, 0.46f, 0.18f, 0.46f, 0.20f, c);
         L(b, 0.54f, 0.18f, 0.54f, 0.20f, c);
         break;
+    case ICON_SD_CARD:   // card with the top-right corner cut off and three contacts
+        L(b, 0.24f, 0.10f, 0.58f, 0.10f, c);
+        L(b, 0.58f, 0.10f, 0.76f, 0.28f, c);
+        L(b, 0.76f, 0.28f, 0.76f, 0.90f, c);
+        L(b, 0.76f, 0.90f, 0.24f, 0.90f, c);
+        L(b, 0.24f, 0.90f, 0.24f, 0.10f, c);
+        L(b, 0.38f, 0.22f, 0.38f, 0.36f, c);
+        L(b, 0.50f, 0.22f, 0.50f, 0.36f, c);
+        L(b, 0.62f, 0.30f, 0.62f, 0.36f, c);
+        break;
     case ICON_DISC: {
         Vector2 ctr = P(b, 0.5f, 0.5f);
         cv_ring(ctr, 0.40f * s - b.t * 0.5f, 0.40f * s + b.t * 0.5f, 0, 360, 36, c);

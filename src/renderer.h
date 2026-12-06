@@ -80,6 +80,7 @@ typedef enum IconId {
     ICON_DOCK,           // attach to the main window
     ICON_SCREEN_OFF,
     ICON_CAMERA,         // screenshot
+    ICON_SD_CARD,        // phone memory card
     ICON_COUNT
 } IconId;
 

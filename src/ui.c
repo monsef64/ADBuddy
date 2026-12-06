@@ -81,6 +81,8 @@ typedef struct TextField {
     bool selAll;   // whole text selected (typing replaces it)
 } TextField;
 
+#define PANE_HISTORY_MAX 64
+
 typedef struct Pane {
     int       kind;
     char      path[PLAT_PATH_MAX];
@@ -118,11 +120,18 @@ typedef struct Pane {
     // click tracking
     double    lastClickTime;
     int       lastClickRow;
+
+    // back / forward history (heap strings, oldest first)
+    char     *back[PANE_HISTORY_MAX];
+    int       backCount;
+    char     *fwd[PANE_HISTORY_MAX];
+    int       fwdCount;
+    int       histMove;     // -1 / +1 while a back / forward navigation is loading
 } Pane;
 
 typedef enum Tab { TAB_FILES, TAB_INSTALL, TAB_SETTINGS } Tab;
 
-typedef enum ModalKind { MODAL_NONE, MODAL_INPUT, MODAL_CONFIRM } ModalKind;
+typedef enum ModalKind { MODAL_NONE, MODAL_INPUT, MODAL_CONFIRM, MODAL_CONFLICT } ModalKind;
 typedef enum InputPurpose {
     INPUT_NEW_FOLDER_REMOTE,
     INPUT_NEW_FOLDER_LOCAL,
@@ -200,6 +209,8 @@ static struct {
     int            confirmCount;
     char           renameFrom[PLAT_PATH_MAX];
     bool           modalJustOpened;
+    TaskView       conflict;          // MODAL_CONFLICT: the transfer waiting for an answer
+    bool           conflictAll;       // "apply to the remaining items"
 
     // context menu
     bool   ctxOpen;
@@ -745,12 +756,61 @@ static void pane_set_items(Pane *p, FileItem *items, int count, bool keepSelecti
     }
 }
 
+// History -------------------------------------------------------------------------
+static void hist_push(char **stack, int *count, const char *path) {
+    if (*count > 0 && !strcmp(stack[*count - 1], path)) return;
+    if (*count == PANE_HISTORY_MAX) {   // drop the oldest
+        free(stack[0]);
+        memmove(stack, stack + 1, sizeof(char *) * (PANE_HISTORY_MAX - 1));
+        (*count)--;
+    }
+    size_t n = strlen(path) + 1;
+    stack[*count] = (char *)malloc(n);
+    if (!stack[*count]) return;
+    memcpy(stack[*count], path, n);
+    (*count)++;
+}
+
+static void hist_pop(char **stack, int *count) {
+    if (*count > 0) free(stack[--(*count)]);
+}
+
+static void pane_history_clear(Pane *p) {
+    while (p->backCount) hist_pop(p->back, &p->backCount);
+    while (p->fwdCount) hist_pop(p->fwd, &p->fwdCount);
+    p->histMove = 0;
+}
+
+// The pane moved from `from` to its current path.
+static void pane_history_moved(Pane *p, const char *from) {
+    if (p->histMove < 0) {
+        hist_pop(p->back, &p->backCount);
+        hist_push(p->fwd, &p->fwdCount, from);
+    } else if (p->histMove > 0) {
+        hist_pop(p->fwd, &p->fwdCount);
+        hist_push(p->back, &p->backCount, from);
+    } else {
+        hist_push(p->back, &p->backCount, from);
+        while (p->fwdCount) hist_pop(p->fwd, &p->fwdCount);
+    }
+    p->histMove = 0;
+}
+
+// A back / forward target could not be opened (deleted, phone unplugged): forget it
+// so the button does not keep pointing at it.
+static void pane_history_failed(Pane *p) {
+    if (p->histMove < 0) hist_pop(p->back, &p->backCount);
+    else if (p->histMove > 0) hist_pop(p->fwd, &p->fwdCount);
+    p->histMove = 0;
+}
+
 static void pane_load_local(Pane *p, const char *path, bool keepSelection) {
     PlatDirEntry *entries = NULL;
     int n = plat_list_dir(path, &entries);
     if (n < 0) {
         set_status(true, "Cannot open folder: %s", path[0] ? path : "This PC");
         if (!p->loaded) { str_copy(p->path, sizeof(p->path), plat_home_dir()); }
+        pane_history_failed(p);
         return;
     }
     FileItem *items = (FileItem *)calloc((size_t)(n > 0 ? n : 1), sizeof(FileItem));
@@ -764,6 +824,8 @@ static void pane_load_local(Pane *p, const char *path, bool keepSelection) {
     }
     plat_free_dir_entries(entries, n);
     bool changed = strcmp(p->path, path) != 0;
+    if (changed && p->loaded) pane_history_moved(p, p->path);
+    else p->histMove = 0;
     str_copy(p->path, sizeof(p->path), path);
     pane_set_items(p, items, n, keepSelection && !changed);
     p->loaded = true;
@@ -789,6 +851,7 @@ static void pane_poll_remote(Pane *p) {
             str_copy(p->path, sizeof(p->path), r.path);
         }
         set_status(true, "%s", r.error);
+        pane_history_failed(p);
         return;
     }
     FileItem *items = (FileItem *)calloc((size_t)(r.count > 0 ? r.count : 1), sizeof(FileItem));
@@ -802,6 +865,8 @@ static void pane_poll_remote(Pane *p) {
     }
     adb_free_entries(r.entries, r.count);
     bool changed = strcmp(p->path, r.path) != 0;
+    if (changed && p->loaded) pane_history_moved(p, p->path);
+    else p->histMove = 0;
     str_copy(p->path, sizeof(p->path), r.path);
     pane_set_items(p, items, r.count, p->pendingKeepSel && !changed);
     p->loaded = true;
@@ -816,6 +881,15 @@ static void pane_navigate(Pane *p, const char *path) {
 }
 
 static void pane_refresh(Pane *p) { p->refreshRequested = true; }
+
+static bool pane_can_go(const Pane *p, int dir) { return dir < 0 ? p->backCount > 0 : p->fwdCount > 0; }
+
+// Back (dir -1) / forward (+1) through the folders this pane showed.
+static void pane_go(Pane *p, int dir) {
+    if (!pane_can_go(p, dir)) return;
+    pane_navigate(p, dir < 0 ? p->back[p->backCount - 1] : p->fwd[p->fwdCount - 1]);
+    p->histMove = dir;
+}
 
 static void pane_full_path(Pane *p, int itemIndex, char *out, size_t cap) {
     if (p->kind == PANE_LOCAL) path_join_local(out, cap, p->path, p->items[itemIndex].name);
@@ -941,6 +1015,43 @@ static void open_confirm_modal(ConfirmPurpose purpose, const char *title, const 
     U.modalJustOpened = true;
     U.ctxOpen = false;
     U.deviceMenuOpen = false;
+}
+
+static void open_conflict_modal(const TaskView *t) {
+    U.modal = MODAL_CONFLICT;
+    U.conflict = *t;
+    U.conflictAll = false;
+    tf_set_selected(&U.modalField, t->conflictSuggest[0] ? t->conflictSuggest : t->conflictName);
+    U.modalJustOpened = true;
+    U.ctxOpen = false;
+    U.deviceMenuOpen = false;
+}
+
+static void answer_conflict(ConflictChoice choice) {
+    char name[256];
+    str_copy(name, sizeof(name), U.modalField.buf);
+    str_trim(name);
+    if (choice == CONFLICT_RENAME) {
+        if (!is_valid_filename(name)) { set_status(true, "Invalid name."); return; }
+        if (!strcmp(name, U.conflict.conflictName)) { set_status(true, "That name is taken - type a different one."); return; }
+    }
+    core_resolve_conflict(U.conflict.id, choice, name, U.conflictAll);
+    U.modal = MODAL_NONE;
+}
+
+// Opens the name-clash dialog for the first transfer that is waiting for one, and
+// closes it when its transfer stopped waiting (cancelled from elsewhere).
+static void update_conflicts(void) {
+    if (U.modal == MODAL_CONFLICT) {
+        bool waiting = false;
+        for (int i = 0; i < U.taskCount; i++) if (U.tasks[i].id == U.conflict.id && U.tasks[i].conflict) waiting = true;
+        if (!waiting) U.modal = MODAL_NONE;
+        return;
+    }
+    if (U.modal != MODAL_NONE || U.drag.active) return;
+    for (int i = 0; i < U.taskCount; i++) {
+        if (U.tasks[i].conflict) { open_conflict_modal(&U.tasks[i]); return; }
+    }
 }
 
 static void close_modal(void) {
@@ -1312,6 +1423,7 @@ static void select_device(const char *serial) {
     r->editingPath = false;
     r->navRequested = r->refreshRequested = false;
     r->selectName[0] = 0;
+    pane_history_clear(r);   // history belongs to the phone it was made on
     int slot = serial[0] ? device_path_slot(serial) : -1;
     str_copy(r->path, sizeof(r->path), slot >= 0 ? U.devPaths[slot].path : remote_home());
     memset(&U.info, 0, sizeof(U.info));
@@ -1342,6 +1454,7 @@ static void update_devices(void) {
         U.deviceReady = true;
         Pane *r = P_remote();
         if (!r->loaded && !r->loading) pane_load_remote(r, r->path[0] ? r->path : remote_home(), false);
+        core_request_volumes(U.serial);   // internal storage + SD card for the storage picker
     }
     U.deviceReady = ready;
     if (ready && !U.info.valid) core_get_device_info(U.serial, &U.info);
@@ -2169,7 +2282,8 @@ static PlatDrive g_drives[32];
 static int       g_driveCount;
 static bool      g_drivesOpen;
 
-static bool drives_menu_open(void) { return g_drivesOpen; }
+static bool g_storageOpen;   // phone storage picker
+static bool drives_menu_open(void) { return g_drivesOpen || g_storageOpen; }
 
 static IconId drive_icon(int kind) {
     switch (kind) {
@@ -2266,11 +2380,116 @@ static void DrivesChip(int paneIdx) {
     }
 }
 
+// ---- Storage picker (phone panel): internal storage, SD cards, USB drives
+static IconId volume_icon(int kind) { return kind == VOL_SDCARD ? ICON_SD_CARD : kind == VOL_USB ? ICON_USB_DRIVE : ICON_PHONE; }
+
+// The volume holding `path` (internal storage unless it is on a card / drive).
+static int volume_for_path(const PhoneVolume *v, int n, const char *path) {
+    for (int i = 1; i < n; i++) if (path_is_inside(path, v[i].path)) return i;
+    return 0;
+}
+
+static void StorageMenu(const PhoneVolume *vols, int n, int current) {
+    Pane *p = P_remote();
+    CLAY(CLAY_ID("StorageMenu"), {
+        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_FIXED(SF(360)) }, .padding = CLAY_PADDING_ALL(S(6)), .childGap = S(2) },
+        .backgroundColor = C_PANEL2,
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(10)),
+        .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
+        .floating = { .attachTo = CLAY_ATTACH_TO_PARENT, .attachPoints = { CLAY_ATTACH_POINT_LEFT_TOP, CLAY_ATTACH_POINT_LEFT_BOTTOM },
+                      .offset = { 0, SF(6) }, .zIndex = 60, .clipTo = CLAY_CLIP_TO_NONE },
+    }) {
+        CLAY_AUTO_ID({ .layout = { .padding = { S(10), S(10), S(6), S(4) } } }) {
+            CLAY_TEXT(CLAY_STRING("Storage on the phone"), T(FONT_SMALL, C_TEXT_MUTE));
+        }
+        for (int i = 0; i < n; i++) {
+            const PhoneVolume *v = &vols[i];
+            bool sel = i == current;
+            CLAY(CLAY_IDI("Volume", (uint32_t)i), {
+                .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(10), S(10), S(8), S(8) }, .childGap = S(12),
+                            .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                .backgroundColor = Clay_Hovered() ? C_HOVER : (sel ? C_PANEL3 : C_TRANSPARENT),
+                .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
+            }) {
+                if (Clay_Hovered()) {
+                    U.cursor = MOUSE_CURSOR_POINTING_HAND;
+                    if (U.in->mousePressed) {
+                        U.activePane = PANE_REMOTE;
+                        pane_navigate(p, v->path);
+                        g_storageOpen = false;
+                    }
+                }
+                Icon(volume_icon(v->kind), sel ? C_ACCENT : C_TEXT_DIM, SF(22));
+                CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(3) },
+                               .clip = { .horizontal = true } }) {
+                    CLAY_TEXT(STR(v->label), T(FONT_MEDIUM, C_TEXT));
+                    char sizeTxt[96] = "";
+                    if (v->total > 0) {
+                        char a[32], t[32];
+                        fmt_size(v->avail, a, sizeof(a));
+                        fmt_size(v->total, t, sizeof(t));
+                        snprintf(sizeTxt, sizeof(sizeTxt), "  ·  %s free of %s", a, t);
+                    }
+                    CLAY_TEXT(FMT("%s%s", v->path, sizeTxt), T(FONT_SMALL, C_TEXT_MUTE));
+                    if (v->total > 0) {
+                        double used = 1.0 - (double)v->avail / (double)v->total;
+                        ProgressBar(used, used > 0.9 ? C_DANGER : C_ACCENT, SF(4));
+                    }
+                }
+                if (sel) Icon(ICON_CHECK, C_ACCENT, SF(16));
+            }
+        }
+        if (n <= 1) {
+            CLAY_AUTO_ID({ .layout = { .padding = { S(10), S(10), S(4), S(6) } } }) {
+                CLAY_TEXT(CLAY_STRING("No SD card or USB drive found"), T(FONT_SMALL, C_TEXT_MUTE));
+            }
+        }
+    }
+}
+
+static void StorageChip(void) {
+    PhoneVolume vols[PHONE_VOLUMES_MAX];
+    int n = U.serial[0] ? core_get_volumes(U.serial, vols, PHONE_VOLUMES_MAX) : 0;
+    if (n == 0) {   // not asked yet / no answer: internal storage only
+        memset(&vols[0], 0, sizeof(vols[0]));
+        str_copy(vols[0].path, sizeof(vols[0].path), "/sdcard");
+        str_copy(vols[0].label, sizeof(vols[0].label), "Internal storage");
+        n = 1;
+    }
+    Pane *p = P_remote();
+    int current = volume_for_path(vols, n, p->path);
+    bool atRoot = !strcmp(p->path, vols[current].path) || (current == 0 && !strcmp(p->path, "/storage/emulated/0"));
+    CLAY(CLAY_ID("StorageButton"), {
+        .layout = { .padding = { S(8), S(7), S(4), S(5) }, .childGap = S(5), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = (g_storageOpen || Clay_Hovered()) ? C_PANEL3 : (atRoot ? g_theme.accentSoft : C_PANEL2),
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(11)),
+    }) {
+        if (Clay_Hovered()) {
+            U.cursor = MOUSE_CURSOR_POINTING_HAND;
+            note_tooltip(n > 1 ? "Choose the phone storage: internal storage or SD card" : "Phone storage");
+            if (U.in->mousePressed && U.deviceReady) {
+                g_storageOpen = !g_storageOpen;
+                if (g_storageOpen) { core_request_volumes(U.serial); U.deviceMenuOpen = false; U.ctxOpen = false; g_drivesOpen = false; }
+            }
+        }
+        Clay_Color fg = atRoot ? C_ACCENT : C_TEXT_DIM;
+        Icon(volume_icon(vols[current].kind), fg, SF(14));
+        CLAY_TEXT(STR(vols[current].label), T(FONT_SMALL, fg));
+        if (n > 1) {
+            CLAY_AUTO_ID({ .layout = { .padding = { S(5), S(5), S(0), S(1) } }, .backgroundColor = C_PANEL3, .cornerRadius = CLAY_CORNER_RADIUS(SF(6)) }) {
+                CLAY_TEXT(FMT("%d", n), T(FONT_SMALL, C_TEXT_MUTE));
+            }
+        }
+        Icon(ICON_CHEVRON_DOWN, C_TEXT_MUTE, SF(12));
+        if (g_storageOpen) StorageMenu(vols, n, current);
+    }
+}
+
 static void PlacesRow(int paneIdx) {
     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(12), S(12), 0, S(8) }, .childGap = S(6) },
                    .clip = { .horizontal = true } }) {
         if (paneIdx == PANE_REMOTE) {
-            PlaceChip("Internal storage", "/sdcard", paneIdx);
+            StorageChip();
             PlaceChip("Download", "/sdcard/Download", paneIdx);
             PlaceChip("DCIM", "/sdcard/DCIM", paneIdx);
             PlaceChip("Pictures", "/sdcard/Pictures", paneIdx);
@@ -2489,6 +2708,10 @@ static void FilePane(int paneIdx) {
         .border = { .color = isDropTarget ? C_ACCENT : (U.activePane == paneIdx ? g_theme.borderActive : C_BORDER), .width = CLAY_BORDER_OUTSIDE((uint16_t)(isDropTarget ? 2 : 1)) },
     }) {
         if (Clay_Hovered() && (U.in->mousePressed || U.in->rightPressed)) U.activePane = paneIdx;
+        if (Clay_Hovered() && (U.in->backPressed || U.in->forwardPressed) && U.modal == MODAL_NONE && (!remote || U.deviceReady)) {
+            U.activePane = paneIdx;
+            pane_go(p, U.in->backPressed ? -1 : 1);
+        }
         if (remote && U.deviceCount >= 2) DeviceTabs();
 
         // Header ------------------------------------------------------------
@@ -2508,6 +2731,8 @@ static void FilePane(int paneIdx) {
             }
             bool en = remote ? U.deviceReady : true;
             g_toolPane = paneIdx;
+            if (IconButton(ICON_ARROW_LEFT, "Back (Alt+Left)", en && pane_can_go(p, -1), false)) pane_go(p, -1);
+            if (IconButton(ICON_ARROW_RIGHT, "Forward (Alt+Right)", en && pane_can_go(p, 1), false)) pane_go(p, 1);
             if (IconButton(ICON_UP, "Up one level (Backspace)", en, false)) act_up(paneIdx);
             if (IconButton(ICON_HOME, remote ? "Internal storage" : "Home folder", en, false)) pane_navigate(p, remote ? remote_home() : plat_home_dir());
             if (IconButton(ICON_REFRESH, "Refresh (F5)", en, false)) pane_refresh(p);
@@ -3264,7 +3489,100 @@ static void ContextMenu(void) {
     }
 }
 
+// One side of the comparison in the name-clash dialog.
+static void ConflictFileRow(const char *label, bool isDir, uint64_t size, int64_t mtime, bool newer) {
+    CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+        IconId ic; Clay_Color col;
+        file_icon_for(U.conflict.conflictName, isDir, &ic, &col);
+        Icon(ic, col, SF(20));
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIXED(SF(118)) } } }) {
+            CLAY_TEXT(STR(label), T(FONT_MEDIUM, C_TEXT));
+        }
+        char sz[32], tm[64];
+        fmt_size(size, sz, sizeof(sz));
+        fmt_time(mtime, tm, sizeof(tm));
+        CLAY_TEXT(isDir ? FMT("Folder  -  modified %s", tm) : FMT("%s  -  modified %s", sz, tm), T(FONT_BODY, C_TEXT_DIM));
+        if (newer) {
+            CLAY_AUTO_ID({ .layout = { .padding = { S(6), S(6), S(2), S(2) } }, .backgroundColor = g_theme.accentSoft, .cornerRadius = CLAY_CORNER_RADIUS(SF(5)) }) {
+                CLAY_TEXT(CLAY_STRING("newer"), T(FONT_SMALL, C_ACCENT));
+            }
+        }
+    }
+}
+
+// Wraps a button in a named box so scripted tests can find it ("Conflict" 0..4).
+#define CONFLICT_BTN(i) CLAY(CLAY_IDI("Conflict", (i)), { .layout = { .sizing = { .height = CLAY_SIZING_FIT(0) } } })
+
+// "photo.jpg already exists": replace, rename (typed), auto-rename or skip.
+static void ConflictModal(void) {
+    const TaskView *c = &U.conflict;
+    bool upload = c->kind == TASK_PUSH;
+    bool typeClash = c->conflictSrcDir != c->conflictDstDir;
+    bool merge = c->conflictSrcDir && c->conflictDstDir;
+    ConflictChoice pick = CONFLICT_ASK;
+    CLAY(CLAY_ID("ModalBackdrop"), {
+        .layout = { .sizing = { CLAY_SIZING_FIXED(U.in->windowW), CLAY_SIZING_FIXED(U.in->windowH) } },
+        .backgroundColor = g_theme.scrim,
+        .floating = { .attachTo = CLAY_ATTACH_TO_ROOT, .zIndex = 90 },
+    }) {}
+    CLAY(CLAY_ID("ModalCard"), {
+        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_FIXED(fminf(SF(580), U.in->windowW - SF(24))) },
+                    .padding = CLAY_PADDING_ALL(S(20)), .childGap = S(14) },
+        .backgroundColor = C_PANEL2,
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(14)),
+        .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
+        .floating = { .attachTo = CLAY_ATTACH_TO_ROOT, .attachPoints = { CLAY_ATTACH_POINT_CENTER_CENTER, CLAY_ATTACH_POINT_CENTER_CENTER }, .zIndex = 91 },
+    }) {
+        CLAY_AUTO_ID({ .layout = { .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER }, .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
+            Icon(ICON_WARNING, C_WARN, SF(22));
+            CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } }, .clip = { .horizontal = true } }) {
+                CLAY_TEXT(FMT("\"%s\" already exists", c->conflictName), T(FONT_TITLE, C_TEXT));
+            }
+        }
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
+            CLAY_TEXT(FMT("The %s folder %s already has a %s with this name.", upload ? "phone" : "computer", c->conflictDir,
+                          c->conflictDstDir ? "folder" : "file"), TW(FONT_BODY, C_TEXT_DIM));
+        }
+        CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(12)),
+                                   .childGap = S(10) },
+                       .backgroundColor = C_PANEL, .cornerRadius = CLAY_CORNER_RADIUS(SF(10)),
+                       .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) } }) {
+            bool srcNewer = !c->conflictSrcDir && !c->conflictDstDir && c->conflictSrcMtime > c->conflictDstMtime + 1;
+            bool dstNewer = !c->conflictSrcDir && !c->conflictDstDir && c->conflictDstMtime > c->conflictSrcMtime + 1;
+            ConflictFileRow(upload ? "From computer" : "From phone", c->conflictSrcDir, c->conflictSrcSize, c->conflictSrcMtime, srcNewer);
+            ConflictFileRow("Already there", c->conflictDstDir, c->conflictDstSize, c->conflictDstMtime, dstNewer);
+        }
+        // rename: the field starts with a free name, so Enter keeps both
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(8), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+            CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) { tf_render(&U.modalField, true, SF(34)); }
+            CONFLICT_BTN(1) { if (Button("Rename", ICON_PENCIL, BTN_SECONDARY, U.modalField.buf[0] != 0)) pick = CONFLICT_RENAME; }
+        }
+        if (c->conflictLeft > 0) {
+            if (Checkbox(U.conflictAll, FMT("Do the same for the other %d item%s", c->conflictLeft, c->conflictLeft == 1 ? "" : "s").chars,
+                         "Replace, auto-rename or skip every other name that is taken in this transfer"))
+                U.conflictAll = !U.conflictAll;
+        }
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(8), .padding = { 0, 0, S(4), 0 } } }) {
+            CONFLICT_BTN(0) { if (Button("Cancel transfer", ICON_NONE, BTN_GHOST, true)) { core_cancel_task(c->id); U.modal = MODAL_NONE; } }
+            Spacer();
+            CONFLICT_BTN(4) { if (Button("Skip", ICON_NONE, BTN_SECONDARY, true)) pick = CONFLICT_SKIP; }
+            CONFLICT_BTN(3) { if (Button("Auto-rename", ICON_NONE, BTN_SECONDARY, c->conflictSuggest[0] != 0)) pick = CONFLICT_AUTO_RENAME; }
+            CONFLICT_BTN(2) { if (Button(merge ? "Merge" : "Replace", ICON_NONE, BTN_PRIMARY, !typeClash)) pick = CONFLICT_REPLACE; }
+        }
+        if (c->conflictSuggest[0]) {
+            CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childAlignment = { .x = CLAY_ALIGN_X_RIGHT } } }) {
+                CLAY_TEXT(typeClash ? FMT("A file and a folder can't replace each other. Auto-rename saves it as \"%s\".", c->conflictSuggest)
+                                    : merge ? FMT("Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\".", c->conflictSuggest)
+                                            : FMT("Auto-rename saves it as \"%s\".", c->conflictSuggest),
+                          TW(FONT_SMALL, C_TEXT_MUTE));
+            }
+        }
+    }
+    if (pick != CONFLICT_ASK && !U.modalJustOpened) answer_conflict(pick);
+}
+
 static void Modal(void) {
+    if (U.modal == MODAL_CONFLICT) { ConflictModal(); return; }
     if (U.modal == MODAL_NONE) return;
     CLAY(CLAY_ID("ModalBackdrop"), {
         .layout = { .sizing = { CLAY_SIZING_FIXED(U.in->windowW), CLAY_SIZING_FIXED(U.in->windowH) } },
@@ -3409,13 +3727,18 @@ static void handle_keyboard(void) {
         return;
     }
     if (U.modal != MODAL_NONE) {
-        if (U.modal == MODAL_INPUT && !U.modalJustOpened) tf_handle(&U.modalField, in);
-        if (in->kEnter && !U.modalJustOpened) submit_modal();
+        if ((U.modal == MODAL_INPUT || U.modal == MODAL_CONFLICT) && !U.modalJustOpened) tf_handle(&U.modalField, in);
+        if (U.modal == MODAL_CONFLICT) {
+            if (in->kEnter && !U.modalJustOpened) answer_conflict(CONFLICT_RENAME);
+            else if (in->kEscape) answer_conflict(CONFLICT_SKIP);
+        }
+        else if (in->kEnter && !U.modalJustOpened) submit_modal();
         else if (in->kEscape) close_modal();
         U.modalJustOpened = false;
         return;
     }
     if (g_drivesOpen && in->kEscape) { g_drivesOpen = false; return; }
+    if (g_storageOpen && in->kEscape) { g_storageOpen = false; return; }
     if (mirror_ui_keys(in)) return;
     if (U.ctxOpen && in->kEscape) { U.ctxOpen = false; return; }
     if (U.deviceMenuOpen && in->kEscape) { U.deviceMenuOpen = false; return; }
@@ -3463,6 +3786,7 @@ static void handle_keyboard(void) {
         return;
     }
     if (in->kBackspace || (in->alt && in->kUp)) { act_up(pi); return; }
+    if (in->alt && (in->kLeft || in->kRight)) { pane_go(p, in->kLeft ? -1 : 1); return; }
     if (in->kDelete && pi == PANE_REMOTE) { act_delete_remote(); return; }
     if (in->kDelete && pi == PANE_LOCAL) { act_delete_local(in->shift); return; }
     if (in->kF2 && pi == PANE_REMOTE) { act_rename_remote(); return; }
@@ -3771,12 +4095,13 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     U.taskCount = core_snapshot_tasks(U.tasks, CORE_MAX_TASKS);
     U.activeTasks = 0;
     for (int i = 0; i < U.taskCount; i++) if (U.tasks[i].state == TS_RUNNING || U.tasks[i].state == TS_QUEUED) U.activeTasks++;
+    update_conflicts();
 
     // Clay input
     Clay_SetLayoutDimensions((Clay_Dimensions){ in->windowW, in->windowH });
     Clay_SetPointerState((Clay_Vector2){ in->mouseX, in->mouseY }, in->mouseDown);
     Clay_UpdateScrollContainers(false, (Clay_Vector2){ 0, 0 }, in->dt);   // wheel: see smooth_scroll_update
-    smooth_scroll_update(in, U.modal == MODAL_NONE && !U.ctxOpen && !U.deviceMenuOpen && !g_drivesOpen && !mirror_pointer_over_screen());
+    smooth_scroll_update(in, U.modal == MODAL_NONE && !U.ctxOpen && !U.deviceMenuOpen && !g_drivesOpen && !g_storageOpen && !mirror_pointer_over_screen());
 
     handle_keyboard();
     open_update();
@@ -3788,6 +4113,8 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     // Close menus when clicking elsewhere (before layout so the click isn't eaten)
     if (U.deviceMenuOpen && in->mousePressed && !Clay_PointerOver(CLAY_ID("DeviceMenu")) && !Clay_PointerOver(CLAY_ID("DeviceButton"))) U.deviceMenuOpen = false;
     if (g_drivesOpen && in->mousePressed && !Clay_PointerOver(CLAY_ID("DrivesMenu")) && !Clay_PointerOver(CLAY_ID("DrivesButton"))) g_drivesOpen = false;
+    if (g_storageOpen && in->mousePressed && !Clay_PointerOver(CLAY_ID("StorageMenu")) && !Clay_PointerOver(CLAY_ID("StorageButton"))) g_storageOpen = false;
+    if (g_storageOpen && !U.deviceReady) g_storageOpen = false;
 
     Clay_BeginLayout();
     if (M.windowOnly) {

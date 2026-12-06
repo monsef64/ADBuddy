@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "adb.h"
+#include "util.h"
 
 #define CORE_MAX_DEVICES 32
 #define CORE_MAX_TASKS   256
@@ -32,6 +33,15 @@ enum {
     INSTALL_TEST      = 1 << 3,  // -t
 };
 
+// What to do when a copied item's name is already taken in the destination folder.
+typedef enum ConflictChoice {
+    CONFLICT_ASK = 0,       // pause the transfer and ask (TaskView.conflict)
+    CONFLICT_REPLACE,       // overwrite the file / merge into the folder
+    CONFLICT_RENAME,        // use the name the user typed
+    CONFLICT_AUTO_RENAME,   // keep both: "name (1).ext"
+    CONFLICT_SKIP,
+} ConflictChoice;
+
 typedef struct TaskView {
     int       id;
     TaskKind  kind;
@@ -43,6 +53,16 @@ typedef struct TaskView {
     uint64_t  total;
     uint64_t  done;
     double    bytesPerSec;
+
+    // Name clash waiting for core_resolve_conflict (uploads and downloads)
+    bool      conflict;
+    bool      conflictSrcDir, conflictDstDir;
+    char      conflictName[256];      // the name that is taken
+    char      conflictSuggest[256];   // a free "name (n)" for auto-rename
+    char      conflictDir[512];       // destination folder
+    uint64_t  conflictSrcSize, conflictDstSize;
+    int64_t   conflictSrcMtime, conflictDstMtime;
+    int       conflictLeft;           // top-level items still to come after this one
 } TaskView;
 
 typedef struct DeviceInfo {
@@ -83,6 +103,10 @@ void core_get_adb_path(char *out, size_t cap);
 int  core_request_list(const char *serial, const char *path);
 bool core_take_list_result(int requestId, ListResult *out);
 void core_request_mkdir(const char *serial, const char *path);
+// Storage volumes of a phone (internal storage, SD cards, USB drives), queried in the
+// background; core_get_volumes returns 0 until the first answer arrived.
+void core_request_volumes(const char *serial);
+int  core_get_volumes(const char *serial, PhoneVolume *out, int max);
 void core_request_delete(const char *serial, const char *const *paths, int count);
 void core_request_rename(const char *serial, const char *from, const char *to);
 bool core_take_quick_result(QuickResult *out);
@@ -98,6 +122,9 @@ int  core_add_open_export(const char *serial, const char *remotePath, const char
 int  core_snapshot_tasks(TaskView *out, int max);     // newest last
 bool core_get_task(int id, TaskView *out);
 void core_cancel_task(int id);
+// Answers a name clash (TaskView.conflict). newName is used by CONFLICT_RENAME;
+// applyToAll repeats REPLACE / AUTO_RENAME / SKIP for the rest of the transfer.
+void core_resolve_conflict(int id, ConflictChoice choice, const char *newName, bool applyToAll);
 void core_clear_finished(void);
 // Increments every time a task finishes (used by the UI to refresh listings).
 uint32_t core_finished_counter(void);

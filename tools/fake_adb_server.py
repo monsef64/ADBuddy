@@ -23,6 +23,7 @@ Usage:
 This is a test tool only; it is not used by the application itself.
 """
 import argparse
+import fnmatch
 import os
 import random
 import re
@@ -176,6 +177,65 @@ def find_device(serial):
 RC_WRAPPER = re.compile(r'^\{ (.*) ; \} 2>&1; echo "__ADBUDDY_RC=\$\?"$', re.S)
 
 
+SD_CARD_ID = "3A21-1F0B"
+
+
+def add_sdcard(root):
+    """A removable SD card volume at /storage/3A21-1F0B (like a phone with a memory card)."""
+    card = os.path.join(root, "storage", SD_CARD_ID)
+    if os.path.isdir(card):
+        return
+    base = 1764000000
+    for rel, data in [("DCIM/Camera/IMG_20261105_101010.jpg", b"\xff\xd8card photo"), ("Music/card-song.mp3", b"ID3card"),
+                      ("Movies/trip.mp4", b"\x00\x00\x00\x18ftyp"), ("backup-notes.txt", b"from the SD card\n")]:
+        full = os.path.join(card, rel)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "wb") as f:
+            f.write(data)
+        os.utime(full, (base, base))
+    log("added SD card volume", card)
+
+
+def storage_volumes(dev):
+    """Removable volume ids under /storage (everything but emulated / self)."""
+    sd = os.path.join(dev["root"], "storage")
+    try:
+        return sorted(n for n in os.listdir(sd) if n not in ("emulated", "self") and os.path.isdir(os.path.join(sd, n)))
+    except OSError:
+        return []
+
+
+def run_df(dev, args):
+    paths = []
+    for a in args:
+        if a.startswith("-") or a.startswith("2>"):
+            continue
+        if "*" in a:   # the device shell expands globs
+            d = os.path.dirname(a)
+            try:
+                names = sorted(os.listdir(host_path(dev, d)))
+            except OSError:
+                names = []
+            paths += [d.rstrip("/") + "/" + n for n in names if fnmatch.fnmatch(n, os.path.basename(a))]
+        else:
+            paths.append(a)
+    out = ["Filesystem      1K-blocks     Used Available Use% Mounted on"]
+    vols = storage_volumes(dev)
+    for p in paths:
+        norm = "/" + "/".join(x for x in p.split("/") if x)
+        if not os.path.exists(host_path(dev, p)):
+            continue
+        if norm == "/sdcard" or norm.startswith("/sdcard/") or norm.startswith("/storage/emulated"):
+            out.append("/dev/fuse       115350608 37613852  77605684  33% /storage/emulated")
+        elif norm.startswith("/storage/") and norm.split("/")[2] in vols:
+            out.append(f"/dev/fuse        62498784  1123456  61375328   2% /storage/{norm.split('/')[2]}")
+        elif norm.startswith("/storage"):
+            out.append("tmpfs             1894260        0   1894260   0% /storage")
+        else:
+            out.append("/dev/block/dm-5 115350608 37613852  77605684  33% /data")
+    return "\n".join(out) + "\n", 0
+
+
 def run_shell(dev, cmdline):
     m = RC_WRAPPER.match(cmdline)
     wrapped = bool(m)
@@ -273,6 +333,12 @@ def run_simple(dev, cmd):
             return "\n".join(sorted(os.listdir(p))) + "\n", 0
         except OSError as e:
             return f"ls: {e.strerror}\n", 1
+    if prog == "df":
+        return run_df(dev, args)
+    if prog == "sm":
+        if args[:1] == ["list-volumes"]:
+            return "".join(f"public:179,65 mounted {v}\n" for v in storage_volumes(dev)), 0
+        return "usage: sm ...\n", 1
     if prog == "sleep":
         time.sleep(float(args[0]) if args else 1)
         return "", 0
@@ -804,6 +870,7 @@ def main():
     ap.add_argument("--port", type=int, default=5037)
     ap.add_argument("--unauthorized-device", action="store_true", help="also show a device waiting for authorization")
     ap.add_argument("--second-device", action="store_true", help="add a second (emulator) device")
+    ap.add_argument("--sdcard", action="store_true", help="the main device has an SD card (/storage/" + SD_CARD_ID + ")")
     ap.add_argument("--no-v2", action="store_true", help="advertise no stat_v2/ls_v2 (old devices)")
     ap.add_argument("--throttle", type=float, default=0, help="limit transfers to N MB/s (to watch progress bars)")
     ap.add_argument("--install-delay", type=float, default=1.5)
@@ -816,6 +883,8 @@ def main():
     MIRROR_LOG[0] = a.mirror_log
     if a.init or not os.path.exists(a.root):
         init_root(a.root)
+    if a.sdcard:
+        add_sdcard(a.root)
     feats = "shell_v2,cmd,stat_v2,ls_v2,fixed_push_mkdir,apex,abb,fixed_push_symlink_timestamp,abb_exec,remount_shell,track_app,sendrecv_v2"
     if a.no_v2:
         feats = "shell_v2,cmd"

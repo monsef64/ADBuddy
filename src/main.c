@@ -48,6 +48,9 @@ static void collect_input(UiInput *in, double startTime, char **droppedStorage, 
     in->mousePressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
     in->mouseReleased = IsMouseButtonReleased(MOUSE_BUTTON_LEFT);
     in->rightPressed = IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);
+    // GLFW buttons 4 / 5 (raylib SIDE / EXTRA) are the usual thumb buttons: back and forward
+    in->backPressed = IsMouseButtonPressed(MOUSE_BUTTON_SIDE) || IsMouseButtonPressed(MOUSE_BUTTON_BACK);
+    in->forwardPressed = IsMouseButtonPressed(MOUSE_BUTTON_EXTRA) || IsMouseButtonPressed(MOUSE_BUTTON_FORWARD);
     Vector2 w = GetMouseWheelMoveV();
     in->wheelX = w.x;
     in->wheelY = w.y;
@@ -175,6 +178,8 @@ static bool sim_apply(UiInput *in, int frame, char ***dropStore, int *dropCount)
         else if (!strcmp(c->cmd, "up")) down = false;
         else if (!strcmp(c->cmd, "click")) { in->mousePressed = true; in->mouseDown = true; down = false; in->mouseReleased = false; g_simState.prevDown = true; g_simState.down = false; }
         else if (!strcmp(c->cmd, "rclick")) in->rightPressed = true;
+        else if (!strcmp(c->cmd, "xback")) in->backPressed = true;          // mouse thumb buttons
+        else if (!strcmp(c->cmd, "xforward")) in->forwardPressed = true;
         else if (!strcmp(c->cmd, "wheel")) in->wheelY = (float)atof(c->arg);
         else if (!strcmp(c->cmd, "text")) {
             // queued: typed over the following frames (UiInput holds a limited number of chars per frame)
@@ -186,6 +191,7 @@ static bool sim_apply(UiInput *in, int frame, char ***dropStore, int *dropCount)
             sscanf(c->arg, "%31s %15s", name, mod);
             if (!strcmp(mod, "ctrl")) in->ctrl = true;
             if (!strcmp(mod, "shift")) in->shift = true;
+            if (!strcmp(mod, "alt")) in->alt = true;
             switch (sim_key_code(name)) {
             case KEY_ENTER: in->kEnter = true; break;      case KEY_ESCAPE: in->kEscape = true; break;
             case KEY_BACKSPACE: in->kBackspace = true; break; case KEY_DELETE: in->kDelete = true; break;

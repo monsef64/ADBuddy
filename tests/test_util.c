@@ -243,6 +243,53 @@ static void test_yuv(void) {
     }
 }
 
+static void test_name_numbered(void) {
+    char b[256];
+    name_numbered("photo.jpg", false, 1, b, sizeof(b)); CHECK_STR(b, "photo (1).jpg");
+    name_numbered("photo (1).jpg", false, 2, b, sizeof(b)); CHECK_STR(b, "photo (2).jpg");
+    name_numbered("photo (12).jpg", false, 3, b, sizeof(b)); CHECK_STR(b, "photo (3).jpg");
+    name_numbered("archive.tar.gz", false, 1, b, sizeof(b)); CHECK_STR(b, "archive.tar (1).gz");
+    name_numbered(".bashrc", false, 1, b, sizeof(b)); CHECK_STR(b, ".bashrc (1)");
+    name_numbered("README", false, 4, b, sizeof(b)); CHECK_STR(b, "README (4)");
+    name_numbered("My.Folder", true, 1, b, sizeof(b)); CHECK_STR(b, "My.Folder (1)");
+    name_numbered("(1).txt", false, 2, b, sizeof(b)); CHECK_STR(b, "(1) (2).txt");
+    name_numbered("a (x).txt", false, 1, b, sizeof(b)); CHECK_STR(b, "a (x) (1).txt");
+    name_numbered("صورة.jpg", false, 1, b, sizeof(b)); CHECK_STR(b, "صورة (1).jpg");
+}
+
+static void test_phone_volumes(void) {
+    PhoneVolume v[PHONE_VOLUMES_MAX];
+    const char *out =
+        "Filesystem      1K-blocks     Used Available Use% Mounted on\n"
+        "/dev/fuse       115350608 37613852  77605684  33% /storage/emulated\n"
+        "/dev/fuse        62498784   123456  62375328   1% /storage/3A21-1F0B\n"
+        "/dev/fuse       115350608 37613852  77605684  33% /storage/emulated\n"
+        "tmpfs             1894260        0   1894260   0% /storage\n"
+        "/dev/fuse         7812096   100000   7712096   2% /storage/1234-ABCD\n"
+        "__SM__\n"
+        "public:179,65 mounted 3A21-1F0B\n"
+        "public:8,1 mounted 1234-ABCD\n";
+    int n = parse_phone_volumes(out, v, PHONE_VOLUMES_MAX);
+    CHECK(n == 3);
+    CHECK_STR(v[0].path, "/sdcard");
+    CHECK_STR(v[0].label, "Internal storage");
+    CHECK(v[0].total == 115350608ull * 1024 && v[0].avail == 77605684ull * 1024);
+    CHECK_STR(v[1].path, "/storage/3A21-1F0B");
+    CHECK_STR(v[1].label, "SD card");
+    CHECK(v[1].kind == VOL_SDCARD && v[1].avail == 62375328ull * 1024);
+    CHECK_STR(v[2].label, "USB drive");
+    CHECK(v[2].kind == VOL_USB);
+    // two cards without sm output; failed df still gives internal storage
+    n = parse_phone_volumes("Filesystem 1K-blocks Used Available Use% Mounted on\n/dev/block/dm-5 100 50 50 50% /data\n"
+                            "/dev/fuse 10 1 9 10% /storage/AAAA-0001\n/dev/fuse 20 2 18 10% /storage/BBBB-0002\n__SM__\n", v, PHONE_VOLUMES_MAX);
+    CHECK(n == 3);
+    CHECK_STR(v[1].label, "SD card 1");
+    CHECK_STR(v[2].label, "SD card 2");
+    n = parse_phone_volumes("", v, PHONE_VOLUMES_MAX);
+    CHECK(n == 1 && v[0].total == 0);
+    CHECK_STR(v[0].path, "/sdcard");
+}
+
 static void test_themes(void) {
     CHECK(theme_mode_from_key("mocha") == THEME_MOCHA);
     CHECK(theme_mode_from_key("dracula") == THEME_DRACULA);
@@ -315,6 +362,8 @@ int main(void) {
     test_settings();
     test_yuv();
     test_themes();
+    test_name_numbered();
+    test_phone_volumes();
     test_iconraster();
     printf("%d checks, %d failed\n", g_run, g_failed);
     return g_failed ? 1 : 0;

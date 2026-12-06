@@ -11,6 +11,7 @@ typedef struct UiInput {
     float  mouseX, mouseY;
     bool   mouseDown, mousePressed, mouseReleased;
     bool   rightPressed;
+    bool   backPressed, forwardPressed;   // mouse side buttons
     float  wheelX, wheelY;
     float  dt;
     double time;
