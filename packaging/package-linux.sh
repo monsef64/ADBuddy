@@ -46,7 +46,7 @@ chmod 755 "$work/adbuddy"
 
 # --- portable archive -------------------------------------------------------
 mkdir -p "$work/$base"
-cp "$work/adbuddy" assets/adbuddy.desktop assets/adbuddy.png README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt \
+cp "$work/adbuddy" assets/adbuddy.desktop assets/adbuddy.png README.md LICENSE assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt \
    assets/LICENSE-Noto-OFL.txt assets/LICENSE-HarfBuzz.txt "$work/$base/"
 if [ -n "$h264" ]; then
     install -m755 "$h264" "$work/$base/libadbuddy-h264.so"   # found next to the executable
@@ -80,6 +80,7 @@ cp assets/adbuddy.desktop "$app/adbuddy.desktop"
 cp assets/adbuddy.png "$app/adbuddy.png"
 ln -s adbuddy.png "$app/.DirIcon"
 ln -s usr/bin/adbuddy "$app/AppRun"
+install -Dm644 LICENSE "$app/usr/share/doc/adbuddy/LICENSE"
 install -Dm644 assets/LICENSE-Noto-OFL.txt "$app/usr/share/doc/adbuddy/LICENSE-Noto-OFL.txt"
 install -Dm644 assets/LICENSE-HarfBuzz.txt "$app/usr/share/doc/adbuddy/LICENSE-HarfBuzz.txt"
 if [ -n "$h264" ]; then   # usr/bin/../lib/adbuddy, like the deb/rpm layout

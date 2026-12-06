@@ -194,6 +194,7 @@ jobs:
           v=$(/usr/bin/adbuddy --version); [ "$v" = "ADBuddy $VERSION" ]
           d=$(/usr/bin/adbuddy --decoder); [[ "$d" == *"(built in)"* ]]
           test -f /usr/share/doc/adbuddy/NOTICE-ffmpeg.txt
+          test -f /usr/share/doc/adbuddy/LICENSE
           test -f /usr/share/applications/adbuddy.desktop
           test -f /usr/share/icons/hicolor/256x256/apps/adbuddy.png
           sudo apt-get remove -y adbuddy
@@ -363,7 +364,7 @@ jobs:
       - name: Package
         run: |
           mkdir -p "dist/$PKG"
-          cp build/ADBuddy.exe build/adbuddy-h264.dll README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt \
+          cp build/ADBuddy.exe build/adbuddy-h264.dll README.md LICENSE assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt \
              assets/NOTICE-ffmpeg.txt assets/LICENSE-LGPL-2.1.txt assets/LICENSE-Noto-OFL.txt \
              assets/LICENSE-HarfBuzz.txt "dist/$PKG/"
           (cd dist && zip -9r "../$PKG.zip" "$PKG")

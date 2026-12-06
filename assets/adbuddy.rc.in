@@ -19,6 +19,7 @@ BEGIN
             VALUE "FileVersion", "@ADBUDDY_VERSION_STRING@"
             VALUE "ProductVersion", "@ADBUDDY_VERSION_STRING@"
             VALUE "OriginalFilename", "ADBuddy.exe"
+            VALUE "LegalCopyright", "Copyright (c) 2026 monsef64. MIT License."
         END
     END
     BLOCK "VarFileInfo"

@@ -526,6 +526,8 @@ packaging/           Linux packages: nfpm.yaml (deb/rpm/pacman), package-linux.s
 
 ## License
 
+ADBuddy is released under the [MIT License](LICENSE), © 2026 monsef64.
+
 Third-party components: Clay (zlib), raylib (zlib), miniz (MIT), Roboto
 (Apache-2.0, see `assets/LICENSE-Roboto.txt`), Noto Sans Arabic UI / Hebrew / Devanagari UI / Bengali UI / Tamil UI / Thai and
 Noto Sans CJK (SIL OFL 1.1, see
