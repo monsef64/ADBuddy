@@ -91,10 +91,14 @@ bool  plat_remove_tree(const char *path);     // permanent, recursive; symlinks 
 // spec: ~/.local/share/Trash, or .Trash-UID at the top of other drives). Never
 // deletes permanently: fails with a message when the location has no trash.
 bool  plat_trash(const char *path, char *err, size_t cap);
+// TRASHS(windowsText, otherText): picks the message that names this platform's trash
+// (both are translated, so the translations can use the right grammar for each).
 #if defined(_WIN32)
 #define PLAT_TRASH_NAME "Recycle Bin"
+#define TRASHS(win, other) (win)
 #else
 #define PLAT_TRASH_NAME "Trash"
+#define TRASHS(win, other) (other)
 #endif
 bool  plat_set_mtime(const char *path, int64_t mtime);
 int64_t plat_ftell64(FILE *f);

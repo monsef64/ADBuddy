@@ -1,0 +1,1508 @@
+# ADBuddy - Russian translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Не удаётся подключиться к серверу adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "Сервер adb не запущен, а программа adb не найдена. Установите Android platform-tools или положите adb рядом с ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Не удалось запустить сервер adb (%s), код завершения %d"
+
+msgid "adb server did not come up"
+msgstr "Сервер adb не запустился"
+
+msgid "Failed to read device list"
+msgstr "Не удалось прочитать список устройств"
+
+msgid "connection lost"
+msgstr "соединение потеряно"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "не удаётся открыть %s"
+
+msgid "Cancelled"
+msgstr "Отменено"
+
+#, c-format
+msgid "read error on %s"
+msgstr "ошибка чтения %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "не удаётся создать %s"
+
+msgid "write error (disk full?)"
+msgstr "ошибка записи (диск заполнен?)"
+
+msgid "adb server is not running"
+msgstr "сервер adb не запущен"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Не папка: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Папка не существует (или нет доступа): %s"
+
+msgid "Failed to list directory"
+msgstr "Не удалось получить содержимое папки"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Не удалось создать папку: %s"
+
+msgid "unknown error"
+msgstr "неизвестная ошибка"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Создана папка %s"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Не удалось переименовать: %s"
+
+msgid "Renamed"
+msgstr "Переименовано"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Не удалось удалить: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "Удалён %d элемент"
+msgstr[1] "Удалено %d элемента"
+msgstr[2] "Удалено %d элементов"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Ожидается ваш выбор: это имя уже занято"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", пропущен %d существующий элемент"
+msgstr[1] ", пропущено %d существующих элемента"
+msgstr[2] ", пропущено %d существующих элементов"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Ничего не скопировано: пропущен %d существующий элемент"
+msgstr[1] "Ничего не скопировано: пропущено %d существующих элемента"
+msgstr[2] "Ничего не скопировано: пропущено %d существующих элементов"
+
+msgid "Scanning files..."
+msgstr "Поиск файлов..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "Ошибка: %d из %d файла - %s"
+msgstr[1] "Ошибка: %d из %d файлов - %s"
+msgstr[2] "Ошибка: %d из %d файлов - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "Скопирован %d файл (%s) в %s"
+msgstr[1] "Скопировано %d файла (%s) в %s"
+msgstr[2] "Скопировано %d файлов (%s) в %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Готово к переносу: %d файл (%s)"
+msgstr[1] "Готово к переносу: %d файла (%s)"
+msgstr[2] "Готово к переносу: %d файлов (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Отправить %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Отправить %d элемент"
+msgstr[1] "Отправить %d элемента"
+msgstr[2] "Отправить %d элементов"
+
+#, c-format
+msgid "Download %s"
+msgstr "Скачать %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Скачать %d элемент"
+msgstr[1] "Скачать %d элемента"
+msgstr[2] "Скачать %d элементов"
+
+#, c-format
+msgid "Install %s"
+msgstr "Установить %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Открыть %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Подготовить %s к перетаскиванию"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Подготовить %d элемент к перетаскиванию"
+msgstr[1] "Подготовить %d элемента к перетаскиванию"
+msgstr[2] "Подготовить %d элементов к перетаскиванию"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "видеодекодер отключён (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "установленная libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "отсутствует %s; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "%s отсутствует рядом с программой, а libavcodec из FFmpeg не установлена"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "%s отсутствует рядом с ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation недоступен (для выпусков Windows N нужен Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "эта версия Windows Media Foundation слишком старая"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Не удалось запустить Windows Media Foundation"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Ошибка подключения: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Ошибка отправки: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Отправка APK на устройство..."
+
+msgid "Installing (pm install)..."
+msgstr "Установка (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Ошибка установки: %s"
+
+msgid "Installed successfully"
+msgstr "Успешно установлено"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Не удаётся создать временный файл %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Не удалось извлечь %s (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Не удаётся открыть %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Недопустимый архив XAPK/APKS: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Этот архив зашифрован (например, новые файлы .apkm) и не может быть установлен"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "В %s не найдено файлов APK"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Извлечение %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Слишком много разделённых APK (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Отправка %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Установка разделённых APK (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Запись части %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Завершение сеанса установки..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Успешно установлено (разделённых APK: %d)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Копирование OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d файл OBB"
+msgstr[1] " + %d/%d файла OBB"
+msgstr[2] " + %d/%d файлов OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Файл не найден: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Экран телефона - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Телефон закрыл видеопоток"
+
+msgid "The phone refused to capture its screen"
+msgstr "Телефон отказался захватывать экран"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Не удалось запустить видеокодер телефона%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Видеодекодер: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Видеодекодер постоянно выдаёт ошибки"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Трансляция остановлена: %s"
+
+msgid "The phone disconnected"
+msgstr "Телефон отключился"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Не удалось сделать снимки экрана телефона%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Не удалось скопировать службу трансляции на телефон: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Не удалось запустить службу трансляции: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Телефон не запустил службу трансляции%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (требуется Android 5.0 или новее)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Не удалось открыть канал управления: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Служба трансляции не ответила"
+
+msgid "Starting..."
+msgstr "Запуск..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Трансляция экрана недоступна: %s"
+
+msgid "Could not start a thread"
+msgstr "Не удалось запустить поток"
+
+msgid "the phone did not return a screenshot"
+msgstr "телефон не вернул снимок экрана"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "не удаётся создать %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "не удаётся записать в %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "в корзине слишком много элементов с таким именем"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "не удаётся записать в %s"
+
+msgid "it is on another drive"
+msgstr "он находится на другом диске"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "нельзя переместить корневую папку в корзину"
+
+msgid "it contains the Trash"
+msgstr "он содержит корзину"
+
+msgid "it is already in the Trash"
+msgstr "он уже в корзине"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "на этом диске нет корзины (%s)"
+
+msgid "File system"
+msgstr "Файловая система"
+
+msgid "invalid path"
+msgstr "недопустимый путь"
+
+msgid "the file does not exist"
+msgstr "файл не существует"
+
+msgid "cannot find the drive of this file"
+msgstr "не удаётся найти диск этого файла"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "нельзя переместить в корзину весь диск"
+
+msgid "this drive has no Recycle Bin"
+msgstr "на этом диске нет корзины"
+
+msgid "access denied"
+msgstr "доступ запрещён"
+
+msgid "it is open in another program"
+msgstr "он открыт в другой программе"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "корзина отклонила его (ошибка 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "он всё ещё на месте (используется?)"
+
+msgid "Local Disk"
+msgstr "Локальный диск"
+
+msgid "USB Drive"
+msgstr "USB-накопитель"
+
+msgid "Network Drive"
+msgstr "Сетевой диск"
+
+msgid "DVD Drive"
+msgstr "DVD-дисковод"
+
+msgid "System"
+msgstr "Системная"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Не удаётся открыть папку: %s"
+
+msgid "This PC"
+msgstr "Этот компьютер"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Устройство не выбрано. Подключите телефон с включённой отладкой по USB."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Выбранное устройство не готово (проверьте запрос на отладку по USB на телефоне)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Отправка %d элемента в %s"
+msgstr[1] "Отправка %d элементов в %s"
+msgstr[2] "Отправка %d элементов в %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Сначала выберите папку на компьютере (не список дисков)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Скачивание %d элемента в %s"
+msgstr[1] "Скачивание %d элементов в %s"
+msgstr[2] "Скачивание %d элементов в %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "В очередь на установку добавлен %d пакет (файлы, не являющиеся APK, пропущены)"
+msgstr[1] "В очередь на установку добавлено %d пакета (файлы, не являющиеся APK, пропущены)"
+msgstr[2] "В очередь на установку добавлено %d пакетов (файлы, не являющиеся APK, пропущены)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "В очередь на установку добавлен %d пакет"
+msgstr[1] "В очередь на установку добавлено %d пакета"
+msgstr[2] "В очередь на установку добавлено %d пакетов"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Устанавливать можно только файлы .apk, .xapk, .apks и .apkm."
+
+msgid "Select files first."
+msgstr "Сначала выберите файлы."
+
+msgid "Invalid name."
+msgstr "Недопустимое имя."
+
+msgid "That name is taken - type a different one."
+msgstr "Это имя занято - введите другое."
+
+msgid "New folder on phone"
+msgstr "Новая папка на телефоне"
+
+msgid "New folder"
+msgstr "Новая папка"
+
+msgid "Create"
+msgstr "Создать"
+
+msgid "Open a drive first."
+msgstr "Сначала откройте диск."
+
+msgid "New folder on computer"
+msgstr "Новая папка на компьютере"
+
+msgid "Select exactly one item to rename."
+msgstr "Выберите ровно один элемент для переименования."
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Select files to delete."
+msgstr "Выберите файлы для удаления."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Удалить «%s» с телефона навсегда? Это действие нельзя отменить."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Удалить %d элемент с телефона навсегда? Это действие нельзя отменить."
+msgstr[1] "Удалить %d элемента с телефона навсегда? Это действие нельзя отменить."
+msgstr[2] "Удалить %d элементов с телефона навсегда? Это действие нельзя отменить."
+
+msgid "Delete from phone"
+msgstr "Удалить с телефона"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "it is in use or you lack permission"
+msgstr "он используется, или у вас нет прав"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Удаление %d элемента..."
+msgstr[1] "Удаление %d элементов..."
+msgstr[2] "Удаление %d элементов..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Перемещение %d элемента в корзину..."
+msgstr[1] "Перемещение %d элементов в корзину..."
+msgstr[2] "Перемещение %d элементов в корзину..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Перемещение %d элемента в корзину..."
+msgstr[1] "Перемещение %d элементов в корзину..."
+msgstr[2] "Перемещение %d элементов в корзину..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " и ещё %d"
+msgstr[1] " и ещё %d"
+msgstr[2] " и ещё %d"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "В корзину перемещён %d элемент"
+msgstr[1] "В корзину перемещено %d элемента"
+msgstr[2] "В корзину перемещено %d элементов"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "В корзину перемещён %d элемент"
+msgstr[1] "В корзину перемещено %d элемента"
+msgstr[2] "В корзину перемещено %d элементов"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Не удалось удалить «%s»%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Не удалось переместить «%s»%s в корзину: %s. Shift+Delete удаляет навсегда."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Не удалось переместить «%s»%s в корзину: %s. Shift+Delete удаляет навсегда."
+
+msgid "Still deleting the previous items..."
+msgstr "Предыдущие элементы ещё удаляются..."
+
+msgid "Drives cannot be deleted."
+msgstr "Диски нельзя удалить."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Удалить «%s» с этого компьютера навсегда? Он не попадёт в корзину, и это действие нельзя отменить."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Удалить «%s» с этого компьютера навсегда? Он не попадёт в корзину, и это действие нельзя отменить."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Удалить %d элемент с этого компьютера навсегда? Он не попадёт в корзину, и это действие нельзя отменить."
+msgstr[1] "Удалить %d элемента с этого компьютера навсегда? Они не попадут в корзину, и это действие нельзя отменить."
+msgstr[2] "Удалить %d элементов с этого компьютера навсегда? Они не попадут в корзину, и это действие нельзя отменить."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Удалить %d элемент с этого компьютера навсегда? Он не попадёт в корзину, и это действие нельзя отменить."
+msgstr[1] "Удалить %d элемента с этого компьютера навсегда? Они не попадут в корзину, и это действие нельзя отменить."
+msgstr[2] "Удалить %d элементов с этого компьютера навсегда? Они не попадут в корзину, и это действие нельзя отменить."
+
+msgid "Delete permanently"
+msgstr "Удалить навсегда"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Переместить «%s» в корзину? Его можно будет восстановить оттуда."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Переместить «%s» в корзину? Его можно будет восстановить оттуда."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Переместить %d элемент в корзину? Его можно будет восстановить оттуда."
+msgstr[1] "Переместить %d элемента в корзину? Их можно будет восстановить оттуда."
+msgstr[2] "Переместить %d элементов в корзину? Их можно будет восстановить оттуда."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Переместить %d элемент в корзину? Его можно будет восстановить оттуда."
+msgstr[1] "Переместить %d элемента в корзину? Их можно будет восстановить оттуда."
+msgstr[2] "Переместить %d элементов в корзину? Их можно будет восстановить оттуда."
+
+msgid "Move to Recycle Bin"
+msgstr "Переместить в корзину"
+
+msgid "Move to Trash"
+msgstr "Переместить в корзину"
+
+msgid "Still copying other files to open..."
+msgstr "Другие файлы для открытия ещё копируются..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Не удалось скопировать %s с телефона."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Открытие %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s открыт в приложении по умолчанию"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Не удалось скопировать %s с телефона: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Не удалось создать папку %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Используется adb: %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Подключено к %s"
+
+msgid "Device disconnected"
+msgstr "Устройство отключено"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Экран телефона уже открыт в отдельном окне"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Не удалось открыть отдельное окно - экран телефона показан здесь"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Экран %s открыт в отдельном окне"
+
+msgid "Stopped showing the phone screen"
+msgstr "Показ экрана телефона остановлен"
+
+msgid "Closed the phone screen window"
+msgstr "Окно экрана телефона закрыто"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Не удалось создать папку %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Снимок экрана %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Не удалось сделать снимок экрана"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Ошибка снимка экрана: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Снимок экрана (в разрешении трансляции) сохранён в %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Снимок экрана сохранён в %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Показан экран %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Показ экрана предыдущего телефона остановлен"
+
+msgid "The phone screen is back in the main window"
+msgstr "Экран телефона вернулся в главное окно"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Показан экран %s - щёлкните по нему, чтобы управлять телефоном"
+
+msgid "Copied from the phone"
+msgstr "Скопировано с телефона"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d кадр/с  ·  %s"
+
+msgid "Connecting..."
+msgstr "Подключение..."
+
+msgid "Not connected"
+msgstr "Не подключено"
+
+msgid "Saving the screenshot..."
+msgstr "Сохранение снимка экрана..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Сохранить снимок экрана в Изображения/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Повернуть телефон"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Выключить экран телефона (трансляция продолжится)"
+
+msgid "Turn the phone's display back on"
+msgstr "Снова включить экран телефона"
+
+msgid "Attach to the main window"
+msgstr "Прикрепить к главному окну"
+
+msgid "Open in a separate window"
+msgstr "Открыть в отдельном окне"
+
+msgid "Stop showing the phone screen"
+msgstr "Скрыть экран телефона"
+
+msgid "Starting screen mirroring..."
+msgstr "Запуск трансляции экрана..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Разблокируйте телефон, если он запросит разрешение."
+
+msgid "The phone screen is not available"
+msgstr "Экран телефона недоступен"
+
+msgid "Try again"
+msgstr "Повторить"
+
+msgid "Back (right click, Esc)"
+msgstr "Назад (правый щелчок, Esc)"
+
+msgid "Home"
+msgstr "Главный экран"
+
+msgid "Recent apps"
+msgstr "Недавние приложения"
+
+msgid "Volume down"
+msgstr "Тише"
+
+msgid "Volume up"
+msgstr "Громче"
+
+msgid "Power (lock / wake)"
+msgstr "Питание (заблокировать / разбудить)"
+
+msgid "Notifications"
+msgstr "Уведомления"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Ввод идёт на телефон  ·  Ctrl+V вставляет  ·  Esc = Назад"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Щёлкните по экрану, чтобы управлять телефоном  ·  перетащите файлы, чтобы скопировать их"
+
+msgid "Show and control the phone screen"
+msgstr "Показать экран телефона и управлять им"
+
+msgid "Connect a phone to show its screen"
+msgstr "Подключите телефон, чтобы показать его экран"
+
+msgid "Screen"
+msgstr "Экран"
+
+msgid "No devices found"
+msgstr "Устройства не найдены"
+
+msgid "Switch to light theme"
+msgstr "Включить светлую тему"
+
+msgid "Switch to dark theme"
+msgstr "Включить тёмную тему"
+
+msgid "Files"
+msgstr "Файлы"
+
+msgid "Install APK"
+msgstr "Установка APK"
+
+msgid "Settings"
+msgstr "Настройки"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Нет устройства"
+
+msgid "Connect a phone via USB"
+msgstr "Подключите телефон по USB"
+
+msgid "adb server not running"
+msgstr "сервер adb не запущен"
+
+msgid "Loading..."
+msgstr "Загрузка..."
+
+msgid "Drives on this computer"
+msgstr "Диски этого компьютера"
+
+msgid "No drives found"
+msgstr "Диски не найдены"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  свободно %s из %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Выберите диск: жёсткие диски, флешки и сетевые ресурсы"
+
+msgid "Drives"
+msgstr "Диски"
+
+msgid "Storage on the phone"
+msgstr "Память телефона"
+
+msgid "No SD card or USB drive found"
+msgstr "SD-карта или USB-накопитель не найдены"
+
+msgid "Internal storage"
+msgstr "Внутренняя память"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Выберите память телефона: внутреннюю или SD-карту"
+
+msgid "Phone storage"
+msgstr "Память телефона"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Загрузки"
+
+msgid "Pictures"
+msgstr "Изображения"
+
+msgid "Documents"
+msgstr "Документы"
+
+msgid "Music"
+msgstr "Музыка"
+
+msgid "Desktop"
+msgstr "Рабочий стол"
+
+msgid "Downloads"
+msgstr "Загрузки"
+
+msgid "Set adb path..."
+msgstr "Указать путь к adb..."
+
+msgid "Path to adb executable"
+msgstr "Путь к программе adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Полный путь к adb (adb.exe в Windows) из Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Использовать этот adb"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Показаны файлы %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: следующий телефон)"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "This computer"
+msgstr "Этот компьютер"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Локальные файлы"
+
+msgid "Back (Alt+Left)"
+msgstr "Назад (Alt+Влево)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Вперёд (Alt+Вправо)"
+
+msgid "Up one level (Backspace)"
+msgstr "На уровень вверх (Backspace)"
+
+msgid "Home folder"
+msgstr "Домашняя папка"
+
+msgid "Refresh (F5)"
+msgstr "Обновить (F5)"
+
+msgid "Rename (F2)"
+msgstr "Переименовать (F2)"
+
+msgid "Delete (Del)"
+msgstr "Удалить (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "В корзину (Del)  -  Shift+Del удаляет навсегда"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "В корзину (Del)  -  Shift+Del удаляет навсегда"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Upload"
+msgstr "Отправить"
+
+msgid "adb is not available"
+msgstr "adb недоступен"
+
+msgid "Could not reach the adb server."
+msgstr "Не удалось связаться с сервером adb."
+
+msgid "Waiting for authorization"
+msgstr "Ожидание авторизации"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Разблокируйте телефон и нажмите «Разрешить» в запросе на отладку по USB. Отметьте «Всегда разрешать с этого компьютера», чтобы больше не подтверждать."
+
+msgid "Device not ready"
+msgstr "Устройство не готово"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Устройство сообщает состояние «%s». Попробуйте переподключить кабель или перезапустить adb."
+
+msgid "No phone connected"
+msgstr "Телефон не подключён"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Подключите телефон Android кабелем USB и включите отладку по USB (Настройки > О телефоне > 7 раз нажмите «Номер сборки», затем Для разработчиков > Отладка по USB)."
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Modified"
+msgstr "Изменён"
+
+msgid "This folder is empty"
+msgstr "Эта папка пуста"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "Выбрано %d из %d  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "Выбрано %d из %d"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d элемент"
+msgstr[1] "%d элемента"
+msgstr[2] "%d элементов"
+
+msgid "Drop files here to upload"
+msgstr "Перетащите сюда файлы для отправки"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Перетащите на панель телефона для отправки"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Отправка в %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Скачивание в %s"
+
+msgid "Queued"
+msgstr "В очереди"
+
+msgid "Running"
+msgstr "Выполняется"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Failed"
+msgstr "Ошибка"
+
+msgid "Waiting..."
+msgstr "Ожидание..."
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Transfers"
+msgstr "Передачи"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d активная"
+msgstr[1] "%d активные"
+msgstr[2] "%d активных"
+
+msgid "Clear finished"
+msgstr "Очистить завершённые"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Перетащите сюда файлы APK / XAPK"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Они будут установлены на %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Подключите телефон с включённой отладкой по USB для установки"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Поддерживаются .apk, .xapk (с данными OBB), .apks и незашифрованные пакеты .apkm"
+
+msgid "Install from path..."
+msgstr "Установить по пути..."
+
+msgid "Install from path"
+msgstr "Установить по пути"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Вставьте полный путь к файлу .apk / .xapk / .apks на этом компьютере."
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "Browse in Files tab"
+msgstr "Выбрать на вкладке «Файлы»"
+
+msgid "Install options"
+msgstr "Параметры установки"
+
+msgid "Replace existing app (-r)"
+msgstr "Заменить существующее приложение (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Обновить установленное приложение, сохранив его данные"
+
+msgid "Allow downgrade (-d)"
+msgstr "Разрешить понижение версии (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Установить старую версию поверх новой"
+
+msgid "Grant all permissions (-g)"
+msgstr "Выдать все разрешения (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Выдать все разрешения при установке"
+
+msgid "Allow test packages (-t)"
+msgstr "Разрешить тестовые пакеты (-t)"
+
+msgid "Target device"
+msgstr "Целевое устройство"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Installations"
+msgstr "Установки"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Пока ничего не установлено. Перетащенные пакеты появятся здесь."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Не удалось загрузить перевод: %s"
+
+msgid "System language"
+msgstr "Язык системы"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Сохраняется автоматически в %s"
+
+msgid "Appearance"
+msgstr "Внешний вид"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Не удалось определить тему системы, поэтому «Системная» использует светлую тему"
+
+msgid "System is currently using a dark theme"
+msgstr "Сейчас в системе тёмная тема"
+
+msgid "System is currently using a light theme"
+msgstr "Сейчас в системе светлая тема"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Theme transition"
+msgstr "Смена темы"
+
+msgid "Animation played when the theme changes"
+msgstr "Анимация при смене темы"
+
+msgid "Reveal"
+msgstr "Раскрытие"
+
+msgid "Fade"
+msgstr "Затухание"
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Interface size"
+msgstr "Размер интерфейса"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + и Ctrl - работают везде, Ctrl 0 сбрасывает"
+
+msgid "Smaller"
+msgstr "Меньше"
+
+msgid "Larger"
+msgstr "Больше"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Interface language"
+msgstr "Язык интерфейса"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Переводы могут быть неполными; недостающий текст показывается на английском."
+
+msgid "Files & media"
+msgstr "Файлы и медиа"
+
+msgid "Show hidden files"
+msgstr "Показывать скрытые файлы"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Файлы и папки, имя которых начинается с точки (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Двойной щелчок открывает файлы в приложениях системы по умолчанию (фото, видео, PDF, текст, ...). Файлы с телефона сначала копируются во временную папку."
+
+msgid "Phone screen"
+msgstr "Экран телефона"
+
+msgid "Show the phone screen"
+msgstr "Показывать экран телефона"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Где его открывает кнопка «Экран». Отдельное окно можно в любой момент прикрепить обратно."
+
+msgid "In this window"
+msgstr "В этом окне"
+
+msgid "Separate window"
+msgstr "В отдельном окне"
+
+msgid "Quality"
+msgstr "Качество"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Разрешение и битрейт. Низкое работает плавнее через медленные USB-кабели. Применяется при следующем открытии экрана."
+
+msgid "Low"
+msgstr "Низкое"
+
+msgid "Balanced"
+msgstr "Среднее"
+
+msgid "High"
+msgstr "Высокое"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Выключать экран телефона во время трансляции"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Экономит заряд телефона; экран по-прежнему виден здесь. Он включится снова, когда трансляция остановится."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Видео декодируется с помощью %s. На телефоне используется scrcpy %s (Android 5.0 или новее)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Нет декодера H.264 (%s): экран обновляется снимками несколько раз в секунду. Переустановите ADBuddy (декодер входит в комплект), чтобы получить плавное видео."
+
+msgid "Install defaults"
+msgstr "Установка по умолчанию"
+
+msgid "Custom adb executable"
+msgstr "Своя программа adb"
+
+msgid "adb executable (auto-detected)"
+msgstr "Программа adb (найдена автоматически)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Не найдено - установите Android platform-tools или выберите файл"
+
+msgid "Change..."
+msgstr "Изменить..."
+
+msgid "Auto-detect"
+msgstr "Автоопределение"
+
+msgid "adb will be detected automatically"
+msgstr "adb будет найден автоматически"
+
+msgid "About"
+msgstr "О программе"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Файловый менеджер Android и установщик APK - Linux и Windows"
+
+msgid "Open settings folder"
+msgstr "Открыть папку настроек"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Install on phone"
+msgstr "Установить на телефон"
+
+msgid "Open with default app"
+msgstr "Открыть в приложении по умолчанию"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Скачать на компьютер (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Отправить на телефон (%d)"
+
+msgid "Copy path"
+msgstr "Копировать путь"
+
+#, c-format
+msgid "Copied %s"
+msgstr "Скопировано: %s"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Open in file manager"
+msgstr "Открыть в файловом менеджере"
+
+msgid "Hide hidden files"
+msgstr "Скрыть скрытые файлы"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Удалить выбранное"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Папка  -  изменена %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  изменён %s"
+
+msgid "newer"
+msgstr "новее"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "«%s» уже существует"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "В папке телефона %s уже есть папка с таким именем."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "В папке телефона %s уже есть файл с таким именем."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "В папке компьютера %s уже есть папка с таким именем."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "В папке компьютера %s уже есть файл с таким именем."
+
+msgid "From computer"
+msgstr "С компьютера"
+
+msgid "From phone"
+msgstr "С телефона"
+
+msgid "Already there"
+msgstr "Уже есть"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Сделать так же для остальных (%d)"
+msgstr[1] "Сделать так же для остальных (%d)"
+msgstr[2] "Сделать так же для остальных (%d)"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Заменить, автоматически переименовать или пропустить все остальные занятые имена в этой передаче"
+
+msgid "Cancel transfer"
+msgstr "Отменить передачу"
+
+msgid "Skip"
+msgstr "Пропустить"
+
+msgid "Auto-rename"
+msgstr "Автопереименование"
+
+msgid "Merge"
+msgstr "Объединить"
+
+msgid "Replace"
+msgstr "Заменить"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Файл и папка не могут заменить друг друга. Автопереименование сохранит его как «%s»."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Объединение копирует в существующую папку и заменяет файлы с теми же именами. Автопереименование: «%s»."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Автопереименование сохранит его как «%s»."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Подготовка к переносу... %d%%"
+
+msgid "Release to copy here"
+msgstr "Отпустите, чтобы скопировать сюда"
+
+msgid "Drag to another app"
+msgstr "Перетащите в другое приложение"
+
+msgid "Release to upload to the phone"
+msgstr "Отпустите, чтобы отправить на телефон"
+
+msgid "Release to download to this computer"
+msgstr "Отпустите, чтобы скачать на этот компьютер"
+
+msgid "Drop on the phone to upload"
+msgstr "Перетащите на телефон для отправки"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Перетащите на компьютер или за пределы окна"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb подключён  -  %d устройство"
+msgstr[1] "adb подключён  -  %d устройства"
+msgstr[2] "adb подключён  -  %d устройств"
+
+msgid "adb offline"
+msgstr "adb не в сети"
+
+msgid "Phone paths must start with /"
+msgstr "Пути на телефоне должны начинаться с /"
+
+msgid "Showing hidden files"
+msgstr "Скрытые файлы показаны"
+
+msgid "Hiding hidden files"
+msgstr "Скрытые файлы скрыты"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Показана папка %s - перетащите на панель телефона для отправки"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Отправка в %s  (совет: для установки пакетов используйте вкладку «Установка APK»)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Не удалось подготовить файлы к перетаскиванию: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Добро пожаловать в ADBuddy - поиск устройств..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Масштаб %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Не удалось сохранить настройки в %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "Скопирован %d элемент в место назначения"
+msgstr[1] "Скопировано %d элемента в место назначения"
+msgstr[2] "Скопировано %d элементов в место назначения"
+
+msgid "Drag cancelled"
+msgstr "Перетаскивание отменено"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Перетаскивание за пределы окна не поддерживается этим графическим сервером - используйте панель компьютера"
+
+msgid "Drag and drop failed"
+msgstr "Ошибка перетаскивания"
+
+msgid "KB"
+msgstr "КБ"
+
+msgid "MB"
+msgstr "МБ"
+
+msgid "GB"
+msgstr "ГБ"
+
+msgid "TB"
+msgstr "ТБ"
+
+msgid "USB drive"
+msgstr "USB-накопитель"
+
+msgid "SD card"
+msgstr "SD-карта"

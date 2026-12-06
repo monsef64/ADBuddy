@@ -1,0 +1,1508 @@
+# ADBuddy - Slovak translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n>=2 && n<=4 ? 1 : 2;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Nedá sa pripojiť k serveru adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "Server adb nebeží a program adb sa nenašiel. Nainštalujte Android platform-tools alebo umiestnite adb vedľa ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Server adb sa nepodarilo spustiť (%s), návratový kód %d"
+
+msgid "adb server did not come up"
+msgstr "Server adb sa nespustil"
+
+msgid "Failed to read device list"
+msgstr "Zoznam zariadení sa nepodarilo načítať"
+
+msgid "connection lost"
+msgstr "spojenie prerušené"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "nedá sa otvoriť %s"
+
+msgid "Cancelled"
+msgstr "Zrušené"
+
+#, c-format
+msgid "read error on %s"
+msgstr "chyba čítania %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "nedá sa vytvoriť %s"
+
+msgid "write error (disk full?)"
+msgstr "chyba zápisu (plný disk?)"
+
+msgid "adb server is not running"
+msgstr "Server adb nebeží"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Nie je priečinok: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Priečinok neexistuje (alebo chýba povolenie): %s"
+
+msgid "Failed to list directory"
+msgstr "Obsah priečinka sa nepodarilo načítať"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Priečinok sa nepodarilo vytvoriť: %s"
+
+msgid "unknown error"
+msgstr "neznáma chyba"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Priečinok %s bol vytvorený"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Premenovanie zlyhalo: %s"
+
+msgid "Renamed"
+msgstr "Premenované"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Odstránenie zlyhalo: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "Odstránená %d položka"
+msgstr[1] "Odstránené %d položky"
+msgstr[2] "Odstránených %d položiek"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Čaká sa na vašu voľbu: názov je už obsadený"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", preskočená %d existujúca položka"
+msgstr[1] ", preskočené %d existujúce položky"
+msgstr[2] ", preskočených %d existujúcich položiek"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Nič sa neskopírovalo: preskočená %d existujúca položka"
+msgstr[1] "Nič sa neskopírovalo: preskočené %d existujúce položky"
+msgstr[2] "Nič sa neskopírovalo: preskočených %d existujúcich položiek"
+
+msgid "Scanning files..."
+msgstr "Prehľadávanie súborov..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "Zlyhal %d z %d súborov - %s"
+msgstr[1] "Zlyhali %d z %d súborov - %s"
+msgstr[2] "Zlyhalo %d z %d súborov - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "Skopírovaný %d súbor (%s) do %s"
+msgstr[1] "Skopírované %d súbory (%s) do %s"
+msgstr[2] "Skopírovaných %d súborov (%s) do %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Pripravené na pustenie: %d súbor (%s)"
+msgstr[1] "Pripravené na pustenie: %d súbory (%s)"
+msgstr[2] "Pripravené na pustenie: %d súborov (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Nahrať %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Nahrať %d položku"
+msgstr[1] "Nahrať %d položky"
+msgstr[2] "Nahrať %d položiek"
+
+#, c-format
+msgid "Download %s"
+msgstr "Stiahnuť %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Stiahnuť %d položku"
+msgstr[1] "Stiahnuť %d položky"
+msgstr[2] "Stiahnuť %d položiek"
+
+#, c-format
+msgid "Install %s"
+msgstr "Nainštalovať %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Otvoriť %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Pripraviť %s na presunutie"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Pripraviť %d položku na presunutie"
+msgstr[1] "Pripraviť %d položky na presunutie"
+msgstr[2] "Pripraviť %d položiek na presunutie"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "videodekodér je vypnutý (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "nainštalovaná knižnica libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "chýba %s; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "vedľa programu chýba %s a knižnica libavcodec z FFmpeg nie je nainštalovaná"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "vedľa ADBuddy.exe chýba %s"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation nie je k dispozícii (edície N systému Windows potrebujú Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "táto verzia Windows Media Foundation je príliš stará"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation sa nepodarilo spustiť"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Pripojenie zlyhalo: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Nahrávanie zlyhalo: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Nahrávanie APK do zariadenia..."
+
+msgid "Installing (pm install)..."
+msgstr "Inštalácia (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Inštalácia zlyhala: %s"
+
+msgid "Installed successfully"
+msgstr "Úspešne nainštalované"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Nedá sa vytvoriť dočasný súbor %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Rozbalenie %s zlyhalo (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Nedá sa otvoriť %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Nie je platný archív XAPK/APKS: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Tento archív je šifrovaný (napr. novšie súbory .apkm) a nedá sa nainštalovať"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "V %s sa nenašli žiadne súbory APK"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Rozbaľovanie %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Príliš veľa delených APK (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Nahrávanie %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Inštalácia delených APK (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Zápis časti %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Dokončovanie inštalačnej relácie..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Úspešne nainštalované (delené APK: %d)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Kopírovanie OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d súbor OBB"
+msgstr[1] " + %d/%d súbory OBB"
+msgstr[2] " + %d/%d súborov OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Súbor sa nenašiel: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Obrazovka telefónu - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Telefón ukončil video stream"
+
+msgid "The phone refused to capture its screen"
+msgstr "Telefón odmietol snímať svoju obrazovku"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Videokodér telefónu sa nepodarilo spustiť%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Videodekodér: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Videodekodér opakovane zlyháva"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Zrkadlenie zastavené: %s"
+
+msgid "The phone disconnected"
+msgstr "Telefón bol odpojený"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Nepodarilo sa urobiť snímky obrazovky telefónu%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Službu zrkadlenia sa nepodarilo skopírovať do telefónu: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Službu zrkadlenia sa nepodarilo spustiť: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Telefón nespustil službu zrkadlenia%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (vyžaduje sa Android 5.0 alebo novší)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Riadiaci kanál sa nepodarilo otvoriť: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Služba zrkadlenia neodpovedala"
+
+msgid "Starting..."
+msgstr "Spúšťanie..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Zrkadlenie obrazovky nie je k dispozícii: %s"
+
+msgid "Could not start a thread"
+msgstr "Nepodarilo sa spustiť vlákno"
+
+msgid "the phone did not return a screenshot"
+msgstr "telefón nevrátil snímku obrazovky"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "nedá sa vytvoriť %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "nedá sa zapisovať do %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "v koši je príliš veľa položiek s týmto názvom"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "nedá sa zapisovať do %s"
+
+msgid "it is on another drive"
+msgstr "je na inej jednotke"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "koreňový priečinok sa nedá presunúť do koša"
+
+msgid "it contains the Trash"
+msgstr "obsahuje kôš"
+
+msgid "it is already in the Trash"
+msgstr "už je v koši"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "táto jednotka nemá kôš (%s)"
+
+msgid "File system"
+msgstr "Systém súborov"
+
+msgid "invalid path"
+msgstr "neplatná cesta"
+
+msgid "the file does not exist"
+msgstr "súbor neexistuje"
+
+msgid "cannot find the drive of this file"
+msgstr "jednotku tohto súboru sa nepodarilo nájsť"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "celú jednotku nemožno presunúť do Koša"
+
+msgid "this drive has no Recycle Bin"
+msgstr "táto jednotka nemá Kôš"
+
+msgid "access denied"
+msgstr "prístup odmietnutý"
+
+msgid "it is open in another program"
+msgstr "je otvorený v inom programe"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "Kôš ho odmietol (chyba 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "stále tam je (používa sa?)"
+
+msgid "Local Disk"
+msgstr "Lokálny disk"
+
+msgid "USB Drive"
+msgstr "Jednotka USB"
+
+msgid "Network Drive"
+msgstr "Sieťová jednotka"
+
+msgid "DVD Drive"
+msgstr "Jednotka DVD"
+
+msgid "System"
+msgstr "Systém"
+
+msgid "Light"
+msgstr "Svetlý"
+
+msgid "Dark"
+msgstr "Tmavý"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Priečinok sa nedá otvoriť: %s"
+
+msgid "This PC"
+msgstr "Tento počítač"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Nie je vybraté žiadne zariadenie. Pripojte telefón so zapnutým ladením cez USB."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Vybraté zariadenie nie je pripravené (skontrolujte výzvu na ladenie cez USB v telefóne)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Nahrávanie %d položky do %s"
+msgstr[1] "Nahrávanie %d položiek do %s"
+msgstr[2] "Nahrávanie %d položiek do %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Najprv vyberte priečinok v počítači (nie zoznam jednotiek)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Sťahovanie %d položky do %s"
+msgstr[1] "Sťahovanie %d položiek do %s"
+msgstr[2] "Sťahovanie %d položiek do %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "Do frontu inštalácie pridaný %d balík (iné súbory ako APK boli vynechané)"
+msgstr[1] "Do frontu inštalácie pridané %d balíky (iné súbory ako APK boli vynechané)"
+msgstr[2] "Do frontu inštalácie pridaných %d balíkov (iné súbory ako APK boli vynechané)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "Do frontu inštalácie pridaný %d balík"
+msgstr[1] "Do frontu inštalácie pridané %d balíky"
+msgstr[2] "Do frontu inštalácie pridaných %d balíkov"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Inštalovať možno iba súbory .apk, .xapk, .apks a .apkm."
+
+msgid "Select files first."
+msgstr "Najprv vyberte súbory."
+
+msgid "Invalid name."
+msgstr "Neplatný názov."
+
+msgid "That name is taken - type a different one."
+msgstr "Tento názov je obsadený - zadajte iný."
+
+msgid "New folder on phone"
+msgstr "Nový priečinok v telefóne"
+
+msgid "New folder"
+msgstr "Nový priečinok"
+
+msgid "Create"
+msgstr "Vytvoriť"
+
+msgid "Open a drive first."
+msgstr "Najprv otvorte jednotku."
+
+msgid "New folder on computer"
+msgstr "Nový priečinok v počítači"
+
+msgid "Select exactly one item to rename."
+msgstr "Na premenovanie vyberte práve jednu položku."
+
+msgid "Rename"
+msgstr "Premenovať"
+
+msgid "Select files to delete."
+msgstr "Vyberte súbory na odstránenie."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Natrvalo odstrániť „%s“ z telefónu? Túto akciu nemožno vrátiť späť."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Natrvalo odstrániť %d položku z telefónu? Túto akciu nemožno vrátiť späť."
+msgstr[1] "Natrvalo odstrániť %d položky z telefónu? Túto akciu nemožno vrátiť späť."
+msgstr[2] "Natrvalo odstrániť %d položiek z telefónu? Túto akciu nemožno vrátiť späť."
+
+msgid "Delete from phone"
+msgstr "Odstrániť z telefónu"
+
+msgid "Delete"
+msgstr "Odstrániť"
+
+msgid "it is in use or you lack permission"
+msgstr "používa sa alebo nemáte povolenie"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Odstraňovanie %d položky..."
+msgstr[1] "Odstraňovanie %d položiek..."
+msgstr[2] "Odstraňovanie %d položiek..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Presúvanie %d položky do Koša..."
+msgstr[1] "Presúvanie %d položiek do Koša..."
+msgstr[2] "Presúvanie %d položiek do Koša..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Presúvanie %d položky do koša..."
+msgstr[1] "Presúvanie %d položiek do koša..."
+msgstr[2] "Presúvanie %d položiek do koša..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " a %d ďalšia"
+msgstr[1] " a %d ďalšie"
+msgstr[2] " a %d ďalších"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d položka presunutá do Koša"
+msgstr[1] "%d položky presunuté do Koša"
+msgstr[2] "%d položiek presunutých do Koša"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d položka presunutá do koša"
+msgstr[1] "%d položky presunuté do koša"
+msgstr[2] "%d položiek presunutých do koša"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "„%s“%s sa nepodarilo odstrániť: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "„%s“%s sa nepodarilo presunúť do Koša: %s. Shift+Delete odstraňuje natrvalo."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "„%s“%s sa nepodarilo presunúť do koša: %s. Shift+Delete odstraňuje natrvalo."
+
+msgid "Still deleting the previous items..."
+msgstr "Predchádzajúce položky sa stále odstraňujú..."
+
+msgid "Drives cannot be deleted."
+msgstr "Jednotky nemožno odstrániť."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Natrvalo odstrániť „%s“ z tohto počítača? Nepresunie sa do Koša a akciu nemožno vrátiť späť."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Natrvalo odstrániť „%s“ z tohto počítača? Nepresunie sa do koša a akciu nemožno vrátiť späť."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Natrvalo odstrániť %d položku z tohto počítača? Nepresunie sa do Koša a akciu nemožno vrátiť späť."
+msgstr[1] "Natrvalo odstrániť %d položky z tohto počítača? Nepresunú sa do Koša a akciu nemožno vrátiť späť."
+msgstr[2] "Natrvalo odstrániť %d položiek z tohto počítača? Nepresunú sa do Koša a akciu nemožno vrátiť späť."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Natrvalo odstrániť %d položku z tohto počítača? Nepresunie sa do koša a akciu nemožno vrátiť späť."
+msgstr[1] "Natrvalo odstrániť %d položky z tohto počítača? Nepresunú sa do koša a akciu nemožno vrátiť späť."
+msgstr[2] "Natrvalo odstrániť %d položiek z tohto počítača? Nepresunú sa do koša a akciu nemožno vrátiť späť."
+
+msgid "Delete permanently"
+msgstr "Odstrániť natrvalo"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Presunúť „%s“ do Koša? Odtiaľ ho môžete obnoviť."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Presunúť „%s“ do koša? Odtiaľ ho môžete obnoviť."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Presunúť %d položku do Koša? Odtiaľ ju môžete obnoviť."
+msgstr[1] "Presunúť %d položky do Koša? Odtiaľ ich môžete obnoviť."
+msgstr[2] "Presunúť %d položiek do Koša? Odtiaľ ich môžete obnoviť."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Presunúť %d položku do koša? Odtiaľ ju môžete obnoviť."
+msgstr[1] "Presunúť %d položky do koša? Odtiaľ ich môžete obnoviť."
+msgstr[2] "Presunúť %d položiek do koša? Odtiaľ ich môžete obnoviť."
+
+msgid "Move to Recycle Bin"
+msgstr "Presunúť do Koša"
+
+msgid "Move to Trash"
+msgstr "Presunúť do koša"
+
+msgid "Still copying other files to open..."
+msgstr "Ďalšie súbory na otvorenie sa stále kopírujú..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "%s sa nepodarilo skopírovať z telefónu."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Otvára sa %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s otvorený v predvolenej aplikácii"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "%s sa nepodarilo skopírovať z telefónu: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Priečinok %s sa nepodarilo vytvoriť"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Používa sa adb: %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Pripojené k %s"
+
+msgid "Device disconnected"
+msgstr "Zariadenie odpojené"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Obrazovka telefónu je už otvorená v samostatnom okne"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Samostatné okno sa nepodarilo otvoriť - obrazovka telefónu sa zobrazuje tu"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Obrazovka %s otvorená v samostatnom okne"
+
+msgid "Stopped showing the phone screen"
+msgstr "Zobrazovanie obrazovky telefónu zastavené"
+
+msgid "Closed the phone screen window"
+msgstr "Okno s obrazovkou telefónu zatvorené"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Priečinok %s sa nepodarilo vytvoriť"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Snímanie obrazovky %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Snímku obrazovky sa nepodarilo urobiť"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Snímka obrazovky zlyhala: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Snímka obrazovky (v rozlíšení zrkadlenia) uložená do %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Snímka obrazovky uložená do %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Zobrazuje sa obrazovka %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Zobrazovanie obrazovky predchádzajúceho telefónu zastavené"
+
+msgid "The phone screen is back in the main window"
+msgstr "Obrazovka telefónu je späť v hlavnom okne"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Zobrazuje sa obrazovka %s - kliknutím ovládate telefón"
+
+msgid "Copied from the phone"
+msgstr "Skopírované z telefónu"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d sn./s  ·  %s"
+
+msgid "Connecting..."
+msgstr "Pripájanie..."
+
+msgid "Not connected"
+msgstr "Nepripojené"
+
+msgid "Saving the screenshot..."
+msgstr "Ukladanie snímky obrazovky..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Uložiť snímku obrazovky do Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Otočiť telefón"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Vypnúť displej telefónu (zrkadlenie pokračuje)"
+
+msgid "Turn the phone's display back on"
+msgstr "Znova zapnúť displej telefónu"
+
+msgid "Attach to the main window"
+msgstr "Pripojiť k hlavnému oknu"
+
+msgid "Open in a separate window"
+msgstr "Otvoriť v samostatnom okne"
+
+msgid "Stop showing the phone screen"
+msgstr "Zastaviť zobrazovanie obrazovky telefónu"
+
+msgid "Starting screen mirroring..."
+msgstr "Spúšťanie zrkadlenia obrazovky..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Ak telefón požiada o povolenie, odomknite ho."
+
+msgid "The phone screen is not available"
+msgstr "Obrazovka telefónu nie je k dispozícii"
+
+msgid "Try again"
+msgstr "Skúsiť znova"
+
+msgid "Back (right click, Esc)"
+msgstr "Späť (pravé tlačidlo, Esc)"
+
+msgid "Home"
+msgstr "Domov"
+
+msgid "Recent apps"
+msgstr "Nedávne aplikácie"
+
+msgid "Volume down"
+msgstr "Znížiť hlasitosť"
+
+msgid "Volume up"
+msgstr "Zvýšiť hlasitosť"
+
+msgid "Power (lock / wake)"
+msgstr "Napájanie (zamknúť / prebudiť)"
+
+msgid "Notifications"
+msgstr "Upozornenia"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Písanie ide do telefónu  ·  Ctrl+V prilepí  ·  Esc = Späť"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Kliknutím na obrazovku ovládate telefón  ·  pustením súborov ich skopírujete"
+
+msgid "Show and control the phone screen"
+msgstr "Zobraziť a ovládať obrazovku telefónu"
+
+msgid "Connect a phone to show its screen"
+msgstr "Pripojte telefón, aby sa zobrazila jeho obrazovka"
+
+msgid "Screen"
+msgstr "Obrazovka"
+
+msgid "No devices found"
+msgstr "Nenašli sa žiadne zariadenia"
+
+msgid "Switch to light theme"
+msgstr "Prepnúť na svetlý motív"
+
+msgid "Switch to dark theme"
+msgstr "Prepnúť na tmavý motív"
+
+msgid "Files"
+msgstr "Súbory"
+
+msgid "Install APK"
+msgstr "Inštalácia APK"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Žiadne zariadenie"
+
+msgid "Connect a phone via USB"
+msgstr "Pripojte telefón cez USB"
+
+msgid "adb server not running"
+msgstr "Server adb nebeží"
+
+msgid "Loading..."
+msgstr "Načítava sa..."
+
+msgid "Drives on this computer"
+msgstr "Jednotky v tomto počítači"
+
+msgid "No drives found"
+msgstr "Nenašli sa žiadne jednotky"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  voľných %s z %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Vyberte jednotku: disky, USB kľúče a sieťové zdieľané priečinky"
+
+msgid "Drives"
+msgstr "Jednotky"
+
+msgid "Storage on the phone"
+msgstr "Úložisko v telefóne"
+
+msgid "No SD card or USB drive found"
+msgstr "Nenašla sa SD karta ani jednotka USB"
+
+msgid "Internal storage"
+msgstr "Interné úložisko"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Vyberte úložisko telefónu: interné úložisko alebo SD karta"
+
+msgid "Phone storage"
+msgstr "Úložisko telefónu"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Stiahnuté"
+
+msgid "Pictures"
+msgstr "Obrázky"
+
+msgid "Documents"
+msgstr "Dokumenty"
+
+msgid "Music"
+msgstr "Hudba"
+
+msgid "Desktop"
+msgstr "Pracovná plocha"
+
+msgid "Downloads"
+msgstr "Stiahnuté súbory"
+
+msgid "Set adb path..."
+msgstr "Nastaviť cestu k adb..."
+
+msgid "Path to adb executable"
+msgstr "Cesta k programu adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Úplná cesta k adb (vo Windows adb.exe) z Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Použiť tento adb"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Zobrazujú sa súbory %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: ďalší telefón)"
+
+msgid "Phone"
+msgstr "Telefón"
+
+msgid "This computer"
+msgstr "Tento počítač"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Lokálne súbory"
+
+msgid "Back (Alt+Left)"
+msgstr "Späť (Alt+Vľavo)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Dopredu (Alt+Vpravo)"
+
+msgid "Up one level (Backspace)"
+msgstr "O úroveň vyššie (Backspace)"
+
+msgid "Home folder"
+msgstr "Domovský priečinok"
+
+msgid "Refresh (F5)"
+msgstr "Obnoviť (F5)"
+
+msgid "Rename (F2)"
+msgstr "Premenovať (F2)"
+
+msgid "Delete (Del)"
+msgstr "Odstrániť (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Presunúť do Koša (Del)  -  Shift+Del odstraňuje natrvalo"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Presunúť do koša (Del)  -  Shift+Del odstraňuje natrvalo"
+
+msgid "Download"
+msgstr "Stiahnuť"
+
+msgid "Upload"
+msgstr "Nahrať"
+
+msgid "adb is not available"
+msgstr "adb nie je k dispozícii"
+
+msgid "Could not reach the adb server."
+msgstr "Server adb nie je dostupný."
+
+msgid "Waiting for authorization"
+msgstr "Čaká sa na autorizáciu"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Odomknite telefón a vo výzve na ladenie cez USB klepnite na „Povoliť“. Začiarknite „Vždy povoliť z tohto počítača“, aby sa nabudúce nezobrazovala."
+
+msgid "Device not ready"
+msgstr "Zariadenie nie je pripravené"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Zariadenie hlási stav „%s“. Skúste znova pripojiť kábel alebo reštartovať adb."
+
+msgid "No phone connected"
+msgstr "Nie je pripojený žiadny telefón"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Pripojte telefón s Androidom káblom USB a zapnite ladenie cez USB (Nastavenia > Informácie o telefóne > 7× klepnite na Číslo zostavy, potom Pre vývojárov > Ladenie cez USB)."
+
+msgid "Name"
+msgstr "Názov"
+
+msgid "Size"
+msgstr "Veľkosť"
+
+msgid "Modified"
+msgstr "Zmenené"
+
+msgid "This folder is empty"
+msgstr "Tento priečinok je prázdny"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "Vybraté %d z %d  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "Vybraté %d z %d"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d položka"
+msgstr[1] "%d položky"
+msgstr[2] "%d položiek"
+
+msgid "Drop files here to upload"
+msgstr "Pustite sem súbory na nahranie"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Presuňte na panel telefónu na nahranie"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Nahrať do %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Stiahnuť do %s"
+
+msgid "Queued"
+msgstr "V poradí"
+
+msgid "Running"
+msgstr "Prebieha"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "Failed"
+msgstr "Zlyhalo"
+
+msgid "Waiting..."
+msgstr "Čaká sa..."
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Transfers"
+msgstr "Prenosy"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d aktívny"
+msgstr[1] "%d aktívne"
+msgstr[2] "%d aktívnych"
+
+msgid "Clear finished"
+msgstr "Vymazať dokončené"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Pustite sem súbory APK / XAPK"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Nainštalujú sa do %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Na inštaláciu pripojte telefón so zapnutým ladením cez USB"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Podporuje .apk, .xapk (s údajmi OBB), .apks a nešifrované balíky .apkm"
+
+msgid "Install from path..."
+msgstr "Inštalovať z cesty..."
+
+msgid "Install from path"
+msgstr "Inštalovať z cesty"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Prilepte úplnú cestu k súboru .apk / .xapk / .apks v tomto počítači."
+
+msgid "Install"
+msgstr "Inštalovať"
+
+msgid "Browse in Files tab"
+msgstr "Prehľadávať na karte Súbory"
+
+msgid "Install options"
+msgstr "Možnosti inštalácie"
+
+msgid "Replace existing app (-r)"
+msgstr "Nahradiť existujúcu aplikáciu (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Aktualizovať nainštalovanú aplikáciu so zachovaním jej údajov"
+
+msgid "Allow downgrade (-d)"
+msgstr "Povoliť staršiu verziu (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Nainštalovať staršiu verziu cez novšiu"
+
+msgid "Grant all permissions (-g)"
+msgstr "Udeliť všetky povolenia (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Pri inštalácii udeliť všetky povolenia za behu"
+
+msgid "Allow test packages (-t)"
+msgstr "Povoliť testovacie balíky (-t)"
+
+msgid "Target device"
+msgstr "Cieľové zariadenie"
+
+msgid "None"
+msgstr "Žiadne"
+
+msgid "Installations"
+msgstr "Inštalácie"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Zatiaľ nič nenainštalované. Pustené balíky sa zobrazia tu."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Preklad %s sa nepodarilo načítať"
+
+msgid "System language"
+msgstr "Jazyk systému"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Ukladá sa automaticky do %s"
+
+msgid "Appearance"
+msgstr "Vzhľad"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Motív systému sa nepodarilo zistiť, preto Systém používa svetlý motív"
+
+msgid "System is currently using a dark theme"
+msgstr "Systém teraz používa tmavý motív"
+
+msgid "System is currently using a light theme"
+msgstr "Systém teraz používa svetlý motív"
+
+msgid "Theme"
+msgstr "Motív"
+
+msgid "Theme transition"
+msgstr "Prechod motívu"
+
+msgid "Animation played when the theme changes"
+msgstr "Animácia prehrávaná pri zmene motívu"
+
+msgid "Reveal"
+msgstr "Odhalenie"
+
+msgid "Fade"
+msgstr "Prelínanie"
+
+msgid "Off"
+msgstr "Vypnuté"
+
+msgid "Interface size"
+msgstr "Veľkosť rozhrania"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + a Ctrl - fungujú kdekoľvek, Ctrl 0 obnoví predvolené"
+
+msgid "Smaller"
+msgstr "Menšie"
+
+msgid "Larger"
+msgstr "Väčšie"
+
+msgid "Reset"
+msgstr "Obnoviť"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Interface language"
+msgstr "Jazyk rozhrania"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Preklady môžu byť neúplné; chýbajúci text sa zobrazí v angličtine."
+
+msgid "Files & media"
+msgstr "Súbory a médiá"
+
+msgid "Show hidden files"
+msgstr "Zobraziť skryté súbory"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Súbory a priečinky, ktorých názov začína bodkou (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Dvojklik otvorí súbory v predvolených aplikáciách systému (fotky, videá, PDF, text, ...). Súbory z telefónu sa najprv skopírujú do dočasného priečinka."
+
+msgid "Phone screen"
+msgstr "Obrazovka telefónu"
+
+msgid "Show the phone screen"
+msgstr "Zobraziť obrazovku telefónu"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Kde ju otvorí tlačidlo Obrazovka. Samostatné okno sa dá kedykoľvek znova pripojiť."
+
+msgid "In this window"
+msgstr "V tomto okne"
+
+msgid "Separate window"
+msgstr "Samostatné okno"
+
+msgid "Quality"
+msgstr "Kvalita"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Rozlíšenie a dátový tok. Nízka je plynulejšia cez pomalé káble USB. Použije sa pri ďalšom otvorení obrazovky."
+
+msgid "Low"
+msgstr "Nízka"
+
+msgid "Balanced"
+msgstr "Vyvážená"
+
+msgid "High"
+msgstr "Vysoká"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Počas zrkadlenia vypnúť displej telefónu"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Šetrí batériu telefónu; obrazovka sa tu naďalej zobrazuje. Po zastavení zrkadlenia sa displej znova zapne."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Video dekóduje %s. V telefóne sa používa scrcpy %s (Android 5.0 alebo novší)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Žiadny dekodér H.264 (%s): obrazovka sa niekoľkokrát za sekundu aktualizuje zo snímok obrazovky. Pre plynulé video preinštalujte ADBuddy (dekodér je jeho súčasťou)."
+
+msgid "Install defaults"
+msgstr "Predvolené nastavenia inštalácie"
+
+msgid "Custom adb executable"
+msgstr "Vlastný program adb"
+
+msgid "adb executable (auto-detected)"
+msgstr "Program adb (zistený automaticky)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Nenašiel sa - nainštalujte Android platform-tools alebo vyberte súbor"
+
+msgid "Change..."
+msgstr "Zmeniť..."
+
+msgid "Auto-detect"
+msgstr "Zistiť automaticky"
+
+msgid "adb will be detected automatically"
+msgstr "adb sa zistí automaticky"
+
+msgid "About"
+msgstr "O aplikácii"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Správca súborov pre Android a inštalátor APK - Linux a Windows"
+
+msgid "Open settings folder"
+msgstr "Otvoriť priečinok nastavení"
+
+msgid "Open"
+msgstr "Otvoriť"
+
+msgid "Install on phone"
+msgstr "Nainštalovať do telefónu"
+
+msgid "Open with default app"
+msgstr "Otvoriť v predvolenej aplikácii"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Stiahnuť do počítača (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Nahrať do telefónu (%d)"
+
+msgid "Copy path"
+msgstr "Kopírovať cestu"
+
+#, c-format
+msgid "Copied %s"
+msgstr "Skopírované: %s"
+
+msgid "Refresh"
+msgstr "Obnoviť"
+
+msgid "Open in file manager"
+msgstr "Otvoriť v správcovi súborov"
+
+msgid "Hide hidden files"
+msgstr "Skryť skryté súbory"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Odstrániť vybraté"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Priečinok  -  zmenené %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  zmenené %s"
+
+msgid "newer"
+msgstr "novší"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "„%s“ už existuje"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "Priečinok telefónu %s už obsahuje priečinok s týmto názvom."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "Priečinok telefónu %s už obsahuje súbor s týmto názvom."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "Priečinok počítača %s už obsahuje priečinok s týmto názvom."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "Priečinok počítača %s už obsahuje súbor s týmto názvom."
+
+msgid "From computer"
+msgstr "Z počítača"
+
+msgid "From phone"
+msgstr "Z telefónu"
+
+msgid "Already there"
+msgstr "Už existuje"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "To isté urobiť aj pre zvyšnú %d položku"
+msgstr[1] "To isté urobiť aj pre zvyšné %d položky"
+msgstr[2] "To isté urobiť aj pre zvyšných %d položiek"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Nahradiť, automaticky premenovať alebo preskočiť každý ďalší obsadený názov v tomto prenose"
+
+msgid "Cancel transfer"
+msgstr "Zrušiť prenos"
+
+msgid "Skip"
+msgstr "Preskočiť"
+
+msgid "Auto-rename"
+msgstr "Automaticky premenovať"
+
+msgid "Merge"
+msgstr "Zlúčiť"
+
+msgid "Replace"
+msgstr "Nahradiť"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Súbor a priečinok sa nemôžu navzájom nahradiť. Automatické premenovanie ho uloží ako „%s“."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Zlúčenie kopíruje do existujúceho priečinka a nahradí súbory s rovnakým názvom. Automatické premenovanie: „%s“."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Automatické premenovanie ho uloží ako „%s“."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Príprava na pustenie... %d %%"
+
+msgid "Release to copy here"
+msgstr "Pustite na skopírovanie sem"
+
+msgid "Drag to another app"
+msgstr "Presuňte do inej aplikácie"
+
+msgid "Release to upload to the phone"
+msgstr "Pustite na nahranie do telefónu"
+
+msgid "Release to download to this computer"
+msgstr "Pustite na stiahnutie do tohto počítača"
+
+msgid "Drop on the phone to upload"
+msgstr "Pustite na telefón na nahranie"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Pustite na počítač alebo mimo okna"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb pripojené  -  %d zariadenie"
+msgstr[1] "adb pripojené  -  %d zariadenia"
+msgstr[2] "adb pripojené  -  %d zariadení"
+
+msgid "adb offline"
+msgstr "adb offline"
+
+msgid "Phone paths must start with /"
+msgstr "Cesty v telefóne musia začínať znakom /"
+
+msgid "Showing hidden files"
+msgstr "Zobrazujú sa skryté súbory"
+
+msgid "Hiding hidden files"
+msgstr "Skryté súbory sú skryté"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Zobrazuje sa %s - pustite na panel telefónu na nahranie"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Nahrávanie do %s  (tip: na inštaláciu balíkov použite kartu Inštalácia APK)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Súbory sa nepodarilo pripraviť na presunutie: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Vitajte v ADBuddy - hľadanie zariadení..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Lupa %d %%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Nastavenia sa nepodarilo uložiť do %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d položka skopírovaná do cieľa"
+msgstr[1] "%d položky skopírované do cieľa"
+msgstr[2] "%d položiek skopírovaných do cieľa"
+
+msgid "Drag cancelled"
+msgstr "Presúvanie zrušené"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Presúvanie mimo okna nie je na tomto zobrazovacom serveri podporované - použite panel počítača"
+
+msgid "Drag and drop failed"
+msgstr "Presunutie zlyhalo"
+
+msgid "KB"
+msgstr "kB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "Jednotka USB"
+
+msgid "SD card"
+msgstr "SD karta"

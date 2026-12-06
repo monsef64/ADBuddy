@@ -10,6 +10,7 @@ scenario are written to the output directory.
   python3 tests/run_e2e.py build-headless/adbuddy [--out screenshots]
 """
 import argparse
+import re
 import os
 import shutil
 import socket
@@ -961,6 +962,54 @@ def main():
         except (OSError, ValueError):
             dark = 0
         check(dark > 40, f"the Arabic file name is drawn ({dark} text pixels)")
+
+        # 18 ------------------------------------------------------------------
+        print("[18] languages: pick French in Settings; Arabic mirrors the whole window; back to the system language")
+        codes = re.findall(r'^\s*\{ \{ "([A-Za-z-]+)",', open(os.path.join(ROOT, "src", "i18n.c"), encoding="utf-8").read(), re.M)
+        check(len(codes) >= 41 and codes[0] == "en", f"language table read ({len(codes)} languages)")
+        lang_env = {"ADBUDDY_THEME": "light", "LANG": "C", "LC_ALL": "C", "LANGUAGE": "", "ADBUDDY_LANG": ""}
+        settings_scroll = """
+10 key 3 ctrl
++10 move 640 500
++1 wheel -10
++40 moveto Lang %d
++1 click
++20 shot $OUT/%s.png
++1 quit
+"""
+        run_app(binary, home, settings_scroll % (codes.index("fr") + 1, "18-french"), out, "18-french", env_extra=lang_env)
+        ini = open(os.path.join(out, "18-french.ini"), encoding="utf-8").read()
+        check("language=fr\n" in ini, "choosing Français in Settings saves language=fr")
+
+        def logo_side(png):
+            # the green Android logo tile: top-left when left to right, top-right when mirrored
+            try:
+                w, h, px = read_png(png)
+            except (OSError, ValueError):
+                return None
+            def green(x0, x1):
+                return sum(1 for x in range(x0, x1) for y in range(14, 42) if (lambda c: c[1] > c[0] + 40 and c[1] > c[2] + 20)(px(x, y)))
+            l, r = green(10, 60), green(w - 60, w - 10)
+            return "left" if l > 30 and r < 10 else "right" if r > 30 and l < 10 else f"unclear ({l}/{r})"
+
+        ar_ini = os.path.join(out, "18-arabic.ini")
+        with open(ar_ini, "w", encoding="utf-8") as f:
+            f.write("language=ar\n")
+        run_app(binary, home, """
+40 shot $OUT/18-arabic.png
++1 key 3 ctrl
++10 move 640 500
++1 wheel -10
++40 moveto Lang 0
++1 click
++30 shot $OUT/18-system.png
++1 quit
+""", out, "18-arabic", env_extra=dict(lang_env, ADBUDDY_CONFIG=ar_ini))
+        side = logo_side(os.path.join(out, "18-arabic.png"))
+        check(side == "right", f"Arabic mirrors the layout (logo on the {side})")
+        side = logo_side(os.path.join(out, "18-system.png"))
+        check(side == "left", f"back to the system language (English here) is left to right again (logo on the {side})")
+        check("language=system\n" in open(ar_ini, encoding="utf-8").read(), "choosing System language saves language=system")
     finally:
         srv.terminate()
         srv_log.close()

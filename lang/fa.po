@@ -1,0 +1,1478 @@
+# ADBuddy - Persian translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "اتصال به سرور adb ممکن نیست"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "سرور adb در حال اجرا نیست و برنامهٔ adb پیدا نشد. Android platform-tools را نصب کنید یا adb را کنار ADBuddy قرار دهید."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "اجرای سرور adb ناموفق بود (%s)، کد خروج %d"
+
+msgid "adb server did not come up"
+msgstr "سرور adb بالا نیامد"
+
+msgid "Failed to read device list"
+msgstr "خواندن فهرست دستگاه‌ها ناموفق بود"
+
+msgid "connection lost"
+msgstr "اتصال قطع شد"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "باز کردن %s ممکن نیست"
+
+msgid "Cancelled"
+msgstr "لغو شد"
+
+#, c-format
+msgid "read error on %s"
+msgstr "خطای خواندن در %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "ساختن %s ممکن نیست"
+
+msgid "write error (disk full?)"
+msgstr "خطای نوشتن (دیسک پر است؟)"
+
+msgid "adb server is not running"
+msgstr "سرور adb در حال اجرا نیست"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "پوشه نیست: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "چنین پوشه‌ای وجود ندارد (یا دسترسی رد شد): %s"
+
+msgid "Failed to list directory"
+msgstr "فهرست کردن پوشه ناموفق بود"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "ساختن پوشه ناموفق بود: %s"
+
+msgid "unknown error"
+msgstr "خطای ناشناخته"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "پوشهٔ %s ساخته شد"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "تغییر نام ناموفق بود: %s"
+
+msgid "Renamed"
+msgstr "نام تغییر کرد"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "حذف ناموفق بود: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "%d مورد حذف شد"
+msgstr[1] "%d مورد حذف شد"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "در انتظار انتخاب شما: این نام قبلاً استفاده شده است"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] "، %d مورد موجود رد شد"
+msgstr[1] "، %d مورد موجود رد شد"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "چیزی کپی نشد: %d مورد موجود رد شد"
+msgstr[1] "چیزی کپی نشد: %d مورد موجود رد شد"
+
+msgid "Scanning files..."
+msgstr "در حال بررسی فایل‌ها..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d از %d فایل ناموفق بود - %s"
+msgstr[1] "%d از %d فایل ناموفق بود - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "%d فایل (%s) در %s کپی شد"
+msgstr[1] "%d فایل (%s) در %s کپی شد"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "آمادهٔ رها کردن: %d فایل (%s)"
+msgstr[1] "آمادهٔ رها کردن: %d فایل (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "بارگذاری %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "بارگذاری %d مورد"
+msgstr[1] "بارگذاری %d مورد"
+
+#, c-format
+msgid "Download %s"
+msgstr "بارگیری %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "بارگیری %d مورد"
+msgstr[1] "بارگیری %d مورد"
+
+#, c-format
+msgid "Install %s"
+msgstr "نصب %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "باز کردن %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "آماده‌سازی %s برای کشیدن"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "آماده‌سازی %d مورد برای کشیدن"
+msgstr[1] "آماده‌سازی %d مورد برای کشیدن"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "رمزگشای ویدیو غیرفعال است (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "libavcodec نصب‌شده"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s موجود نیست؛ %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "%s کنار برنامه نیست و libavcodec از FFmpeg نصب نشده است"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "%s کنار ADBuddy.exe نیست"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation در دسترس نیست (نسخه‌های N ویندوز به Media Feature Pack نیاز دارند)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "این نسخه از Windows Media Foundation خیلی قدیمی است"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation شروع نشد"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "اتصال ناموفق بود: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "بارگذاری ناموفق بود: %s"
+
+msgid "Uploading APK to device..."
+msgstr "در حال بارگذاری APK روی دستگاه..."
+
+msgid "Installing (pm install)..."
+msgstr "در حال نصب (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "نصب ناموفق بود: %s"
+
+msgid "Installed successfully"
+msgstr "با موفقیت نصب شد"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "ساختن فایل موقت %s ممکن نیست"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "استخراج %s ناموفق بود (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "باز کردن %s ممکن نیست"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "بایگانی XAPK/APKS معتبر نیست: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "این بایگانی رمزگذاری شده است (مثلاً فایل‌های جدیدتر .apkm) و نصب نمی‌شود"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "هیچ فایل APK در %s پیدا نشد"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "در حال استخراج %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "تعداد APKهای تقسیم‌شده زیاد است (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "در حال بارگذاری %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "در حال نصب APKهای تقسیم‌شده (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "در حال نوشتن بخش %d/%d..."
+
+msgid "Committing install session..."
+msgstr "در حال نهایی کردن نصب..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "با موفقیت نصب شد (%d APK تقسیم‌شده)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "در حال کپی OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d فایل OBB"
+msgstr[1] " + %d/%d فایل OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "فایل پیدا نشد: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "صفحهٔ گوشی - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "گوشی جریان ویدیو را بست"
+
+msgid "The phone refused to capture its screen"
+msgstr "گوشی از ضبط صفحه خودداری کرد"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "رمزگذار ویدیوی گوشی شروع نشد%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "رمزگشای ویدیو: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "رمزگشای ویدیو مدام خطا می‌دهد"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "نمایش صفحه متوقف شد: %s"
+
+msgid "The phone disconnected"
+msgstr "اتصال گوشی قطع شد"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "گرفتن تصویر از صفحهٔ گوشی ممکن نشد%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "کپی سرویس نمایش صفحه روی گوشی ممکن نشد: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "شروع سرویس نمایش صفحه ممکن نشد: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "گوشی سرویس نمایش صفحه را شروع نکرد%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (اندروید 5.0 یا جدیدتر لازم است)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "باز کردن کانال کنترل ممکن نشد: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "سرویس نمایش صفحه پاسخ نداد"
+
+msgid "Starting..."
+msgstr "در حال شروع..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "نمایش صفحه در دسترس نیست: %s"
+
+msgid "Could not start a thread"
+msgstr "شروع رشتهٔ پردازشی ممکن نشد"
+
+msgid "the phone did not return a screenshot"
+msgstr "گوشی تصویری از صفحه برنگرداند"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "ساختن %s ممکن نیست: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "نوشتن در %s ممکن نیست: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "موارد زیادی با این نام در سطل زباله هست"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "نوشتن در %s ممکن نیست"
+
+msgid "it is on another drive"
+msgstr "روی درایو دیگری است"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "پوشهٔ ریشه را نمی‌توان به سطل زباله برد"
+
+msgid "it contains the Trash"
+msgstr "سطل زباله را در بر دارد"
+
+msgid "it is already in the Trash"
+msgstr "از قبل در سطل زباله است"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "این درایو سطل زباله ندارد (%s)"
+
+msgid "File system"
+msgstr "سیستم فایل"
+
+msgid "invalid path"
+msgstr "مسیر نامعتبر"
+
+msgid "the file does not exist"
+msgstr "فایل وجود ندارد"
+
+msgid "cannot find the drive of this file"
+msgstr "درایو این فایل پیدا نشد"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "یک درایو کامل را نمی‌توان به سطل بازیافت برد"
+
+msgid "this drive has no Recycle Bin"
+msgstr "این درایو سطل بازیافت ندارد"
+
+msgid "access denied"
+msgstr "دسترسی رد شد"
+
+msgid "it is open in another program"
+msgstr "در برنامهٔ دیگری باز است"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "سطل بازیافت آن را نپذیرفت (خطای 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "هنوز آنجاست (در حال استفاده؟)"
+
+msgid "Local Disk"
+msgstr "دیسک محلی"
+
+msgid "USB Drive"
+msgstr "درایو USB"
+
+msgid "Network Drive"
+msgstr "درایو شبکه"
+
+msgid "DVD Drive"
+msgstr "درایو DVD"
+
+msgid "System"
+msgstr "سیستم"
+
+msgid "Light"
+msgstr "روشن"
+
+msgid "Dark"
+msgstr "تیره"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "باز کردن پوشه ممکن نیست: %s"
+
+msgid "This PC"
+msgstr "این رایانه"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "دستگاهی انتخاب نشده است. گوشی‌ای با اشکال‌زدایی USB فعال وصل کنید."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "دستگاه انتخاب‌شده آماده نیست (درخواست اشکال‌زدایی USB را روی گوشی بررسی کنید)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "در حال بارگذاری %d مورد در %s"
+msgstr[1] "در حال بارگذاری %d مورد در %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "ابتدا پوشه‌ای روی رایانه انتخاب کنید (نه فهرست درایوها)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "در حال بارگیری %d مورد در %s"
+msgstr[1] "در حال بارگیری %d مورد در %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d بسته در صف نصب قرار گرفت (فایل‌های غیر APK نادیده گرفته شدند)"
+msgstr[1] "%d بسته در صف نصب قرار گرفت (فایل‌های غیر APK نادیده گرفته شدند)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d بسته در صف نصب قرار گرفت"
+msgstr[1] "%d بسته در صف نصب قرار گرفت"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "فقط فایل‌های .apk، .xapk، .apks و .apkm قابل نصب‌اند."
+
+msgid "Select files first."
+msgstr "ابتدا فایل‌ها را انتخاب کنید."
+
+msgid "Invalid name."
+msgstr "نام نامعتبر."
+
+msgid "That name is taken - type a different one."
+msgstr "این نام استفاده شده است - نام دیگری بنویسید."
+
+msgid "New folder on phone"
+msgstr "پوشهٔ جدید روی گوشی"
+
+msgid "New folder"
+msgstr "پوشهٔ جدید"
+
+msgid "Create"
+msgstr "ساختن"
+
+msgid "Open a drive first."
+msgstr "ابتدا یک درایو را باز کنید."
+
+msgid "New folder on computer"
+msgstr "پوشهٔ جدید روی رایانه"
+
+msgid "Select exactly one item to rename."
+msgstr "دقیقاً یک مورد را برای تغییر نام انتخاب کنید."
+
+msgid "Rename"
+msgstr "تغییر نام"
+
+msgid "Select files to delete."
+msgstr "فایل‌هایی را که می‌خواهید حذف کنید انتخاب کنید."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "«%s» برای همیشه از گوشی حذف شود؟ این کار برگشت‌پذیر نیست."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "%d مورد برای همیشه از گوشی حذف شود؟ این کار برگشت‌پذیر نیست."
+msgstr[1] "%d مورد برای همیشه از گوشی حذف شود؟ این کار برگشت‌پذیر نیست."
+
+msgid "Delete from phone"
+msgstr "حذف از گوشی"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "it is in use or you lack permission"
+msgstr "در حال استفاده است یا اجازهٔ لازم را ندارید"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "در حال حذف %d مورد..."
+msgstr[1] "در حال حذف %d مورد..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "در حال انتقال %d مورد به سطل بازیافت..."
+msgstr[1] "در حال انتقال %d مورد به سطل بازیافت..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "در حال انتقال %d مورد به سطل زباله..."
+msgstr[1] "در حال انتقال %d مورد به سطل زباله..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " و %d مورد دیگر"
+msgstr[1] " و %d مورد دیگر"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d مورد به سطل بازیافت منتقل شد"
+msgstr[1] "%d مورد به سطل بازیافت منتقل شد"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d مورد به سطل زباله منتقل شد"
+msgstr[1] "%d مورد به سطل زباله منتقل شد"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "حذف «%s»%s ممکن نشد: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "انتقال «%s»%s به سطل بازیافت ممکن نشد: %s. Shift+Delete برای همیشه حذف می‌کند."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "انتقال «%s»%s به سطل زباله ممکن نشد: %s. Shift+Delete برای همیشه حذف می‌کند."
+
+msgid "Still deleting the previous items..."
+msgstr "هنوز موارد قبلی در حال حذف‌اند..."
+
+msgid "Drives cannot be deleted."
+msgstr "درایوها را نمی‌توان حذف کرد."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "«%s» برای همیشه از این رایانه حذف شود؟ به سطل بازیافت نمی‌رود و برگشت‌پذیر نیست."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "«%s» برای همیشه از این رایانه حذف شود؟ به سطل زباله نمی‌رود و برگشت‌پذیر نیست."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "%d مورد برای همیشه از این رایانه حذف شود؟ به سطل بازیافت نمی‌روند و برگشت‌پذیر نیست."
+msgstr[1] "%d مورد برای همیشه از این رایانه حذف شود؟ به سطل بازیافت نمی‌روند و برگشت‌پذیر نیست."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "%d مورد برای همیشه از این رایانه حذف شود؟ به سطل زباله نمی‌روند و برگشت‌پذیر نیست."
+msgstr[1] "%d مورد برای همیشه از این رایانه حذف شود؟ به سطل زباله نمی‌روند و برگشت‌پذیر نیست."
+
+msgid "Delete permanently"
+msgstr "حذف همیشگی"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "«%s» به سطل بازیافت منتقل شود؟ می‌توانید از آنجا بازیابی‌اش کنید."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "«%s» به سطل زباله منتقل شود؟ می‌توانید از آنجا بازیابی‌اش کنید."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "%d مورد به سطل بازیافت منتقل شود؟ می‌توانید از آنجا بازیابی‌شان کنید."
+msgstr[1] "%d مورد به سطل بازیافت منتقل شود؟ می‌توانید از آنجا بازیابی‌شان کنید."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "%d مورد به سطل زباله منتقل شود؟ می‌توانید از آنجا بازیابی‌شان کنید."
+msgstr[1] "%d مورد به سطل زباله منتقل شود؟ می‌توانید از آنجا بازیابی‌شان کنید."
+
+msgid "Move to Recycle Bin"
+msgstr "انتقال به سطل بازیافت"
+
+msgid "Move to Trash"
+msgstr "انتقال به سطل زباله"
+
+msgid "Still copying other files to open..."
+msgstr "هنوز فایل‌های دیگری برای باز شدن در حال کپی‌اند..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "کپی %s از گوشی ممکن نشد."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "در حال باز کردن %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s با برنامهٔ پیش‌فرض باز شد"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "کپی %s از گوشی ممکن نشد: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "ساختن پوشهٔ %s ممکن نشد"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "استفاده از adb در %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "به %s وصل شد"
+
+msgid "Device disconnected"
+msgstr "اتصال دستگاه قطع شد"
+
+msgid "The phone screen is already open in its own window"
+msgstr "صفحهٔ گوشی از قبل در پنجرهٔ جداگانه باز است"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "باز کردن پنجرهٔ جداگانه ممکن نشد - صفحهٔ گوشی همین‌جا نمایش داده می‌شود"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "صفحهٔ %s در پنجرهٔ جداگانه باز شد"
+
+msgid "Stopped showing the phone screen"
+msgstr "نمایش صفحهٔ گوشی متوقف شد"
+
+msgid "Closed the phone screen window"
+msgstr "پنجرهٔ صفحهٔ گوشی بسته شد"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "ساختن پوشهٔ %s ممکن نشد"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "در حال گرفتن تصویر از صفحهٔ %s..."
+
+msgid "Could not take a screenshot"
+msgstr "گرفتن تصویر صفحه ممکن نشد"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "گرفتن تصویر صفحه ناموفق بود: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "تصویر صفحه (با وضوح نمایش) در %s ذخیره شد"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "تصویر صفحه در %s ذخیره شد"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "نمایش صفحهٔ %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "نمایش صفحهٔ گوشی قبلی متوقف شد"
+
+msgid "The phone screen is back in the main window"
+msgstr "صفحهٔ گوشی به پنجرهٔ اصلی برگشت"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "نمایش صفحهٔ %s - برای کنترل گوشی روی آن کلیک کنید"
+
+msgid "Copied from the phone"
+msgstr "از گوشی کپی شد"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d فریم/ثانیه  ·  %s"
+
+msgid "Connecting..."
+msgstr "در حال اتصال..."
+
+msgid "Not connected"
+msgstr "وصل نیست"
+
+msgid "Saving the screenshot..."
+msgstr "در حال ذخیرهٔ تصویر صفحه..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "ذخیرهٔ تصویر صفحه در Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "چرخاندن گوشی"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "خاموش کردن صفحهٔ گوشی (نمایش ادامه دارد)"
+
+msgid "Turn the phone's display back on"
+msgstr "روشن کردن دوبارهٔ صفحهٔ گوشی"
+
+msgid "Attach to the main window"
+msgstr "الصاق به پنجرهٔ اصلی"
+
+msgid "Open in a separate window"
+msgstr "باز کردن در پنجرهٔ جداگانه"
+
+msgid "Stop showing the phone screen"
+msgstr "توقف نمایش صفحهٔ گوشی"
+
+msgid "Starting screen mirroring..."
+msgstr "در حال شروع نمایش صفحه..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "اگر گوشی اجازه خواست، قفل آن را باز کنید."
+
+msgid "The phone screen is not available"
+msgstr "صفحهٔ گوشی در دسترس نیست"
+
+msgid "Try again"
+msgstr "تلاش دوباره"
+
+msgid "Back (right click, Esc)"
+msgstr "بازگشت (کلیک راست، Esc)"
+
+msgid "Home"
+msgstr "صفحهٔ اصلی"
+
+msgid "Recent apps"
+msgstr "برنامه‌های اخیر"
+
+msgid "Volume down"
+msgstr "کاهش صدا"
+
+msgid "Volume up"
+msgstr "افزایش صدا"
+
+msgid "Power (lock / wake)"
+msgstr "روشن/خاموش (قفل / بیدار کردن)"
+
+msgid "Notifications"
+msgstr "اعلان‌ها"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "تایپ به گوشی می‌رود  ·  Ctrl+V جای‌گذاری می‌کند  ·  Esc = بازگشت"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "برای استفاده از گوشی روی صفحه کلیک کنید  ·  برای کپی، فایل‌ها را رها کنید"
+
+msgid "Show and control the phone screen"
+msgstr "نمایش و کنترل صفحهٔ گوشی"
+
+msgid "Connect a phone to show its screen"
+msgstr "برای نمایش صفحه، گوشی را وصل کنید"
+
+msgid "Screen"
+msgstr "صفحه"
+
+msgid "No devices found"
+msgstr "دستگاهی پیدا نشد"
+
+msgid "Switch to light theme"
+msgstr "رفتن به پوستهٔ روشن"
+
+msgid "Switch to dark theme"
+msgstr "رفتن به پوستهٔ تیره"
+
+msgid "Files"
+msgstr "فایل‌ها"
+
+msgid "Install APK"
+msgstr "نصب APK"
+
+msgid "Settings"
+msgstr "تنظیمات"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "بدون دستگاه"
+
+msgid "Connect a phone via USB"
+msgstr "گوشی را با USB وصل کنید"
+
+msgid "adb server not running"
+msgstr "سرور adb اجرا نیست"
+
+msgid "Loading..."
+msgstr "در حال بارگیری..."
+
+msgid "Drives on this computer"
+msgstr "درایوهای این رایانه"
+
+msgid "No drives found"
+msgstr "درایوی پیدا نشد"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s آزاد از %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "انتخاب درایو: دیسک‌ها، حافظه‌های USB و اشتراک‌های شبکه"
+
+msgid "Drives"
+msgstr "درایوها"
+
+msgid "Storage on the phone"
+msgstr "حافظهٔ گوشی"
+
+msgid "No SD card or USB drive found"
+msgstr "کارت SD یا درایو USB پیدا نشد"
+
+msgid "Internal storage"
+msgstr "حافظهٔ داخلی"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "انتخاب حافظهٔ گوشی: حافظهٔ داخلی یا کارت SD"
+
+msgid "Phone storage"
+msgstr "حافظهٔ گوشی"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "بارگیری‌ها"
+
+msgid "Pictures"
+msgstr "تصاویر"
+
+msgid "Documents"
+msgstr "اسناد"
+
+msgid "Music"
+msgstr "موسیقی"
+
+msgid "Desktop"
+msgstr "میز کار"
+
+msgid "Downloads"
+msgstr "بارگیری‌ها"
+
+msgid "Set adb path..."
+msgstr "تعیین مسیر adb..."
+
+msgid "Path to adb executable"
+msgstr "مسیر برنامهٔ adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "مسیر کامل adb (در ویندوز adb.exe) از Android platform-tools."
+
+msgid "Use this adb"
+msgstr "استفاده از این adb"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "نمایش فایل‌های %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: گوشی بعدی)"
+
+msgid "Phone"
+msgstr "گوشی"
+
+msgid "This computer"
+msgstr "این رایانه"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "فایل‌های محلی"
+
+msgid "Back (Alt+Left)"
+msgstr "بازگشت (Alt+چپ)"
+
+msgid "Forward (Alt+Right)"
+msgstr "جلو (Alt+راست)"
+
+msgid "Up one level (Backspace)"
+msgstr "یک سطح بالاتر (Backspace)"
+
+msgid "Home folder"
+msgstr "پوشهٔ خانگی"
+
+msgid "Refresh (F5)"
+msgstr "بازخوانی (F5)"
+
+msgid "Rename (F2)"
+msgstr "تغییر نام (F2)"
+
+msgid "Delete (Del)"
+msgstr "حذف (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "انتقال به سطل بازیافت (Del)  -  Shift+Del برای همیشه حذف می‌کند"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "انتقال به سطل زباله (Del)  -  Shift+Del برای همیشه حذف می‌کند"
+
+msgid "Download"
+msgstr "بارگیری"
+
+msgid "Upload"
+msgstr "بارگذاری"
+
+msgid "adb is not available"
+msgstr "adb در دسترس نیست"
+
+msgid "Could not reach the adb server."
+msgstr "دسترسی به سرور adb ممکن نشد."
+
+msgid "Waiting for authorization"
+msgstr "در انتظار اجازه"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "قفل گوشی را باز کنید و در درخواست اشکال‌زدایی USB روی «اجازه» بزنید. «همیشه از این رایانه اجازه داده شود» را علامت بزنید تا دفعهٔ بعد لازم نباشد."
+
+msgid "Device not ready"
+msgstr "دستگاه آماده نیست"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "دستگاه وضعیت «%s» را گزارش می‌کند. کابل را دوباره وصل کنید یا adb را دوباره اجرا کنید."
+
+msgid "No phone connected"
+msgstr "گوشی‌ای وصل نیست"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "گوشی اندرویدی خود را با کابل USB وصل کنید و اشکال‌زدایی USB را فعال کنید (تنظیمات > درباره تلفن > ۷ بار روی شمارهٔ ساخت بزنید، سپس گزینه‌های برنامه‌نویس > اشکال‌زدایی USB)."
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Size"
+msgstr "اندازه"
+
+msgid "Modified"
+msgstr "تغییر"
+
+msgid "This folder is empty"
+msgstr "این پوشه خالی است"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d از %d انتخاب شده  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d از %d انتخاب شده"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d مورد"
+msgstr[1] "%d مورد"
+
+msgid "Drop files here to upload"
+msgstr "برای بارگذاری، فایل‌ها را اینجا رها کنید"
+
+msgid "Drag to the phone panel to upload"
+msgstr "برای بارگذاری به بخش گوشی بکشید"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "بارگذاری در %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "بارگیری در %s"
+
+msgid "Queued"
+msgstr "در صف"
+
+msgid "Running"
+msgstr "در حال اجرا"
+
+msgid "Done"
+msgstr "انجام شد"
+
+msgid "Failed"
+msgstr "ناموفق"
+
+msgid "Waiting..."
+msgstr "در انتظار..."
+
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Transfers"
+msgstr "انتقال‌ها"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d فعال"
+msgstr[1] "%d فعال"
+
+msgid "Clear finished"
+msgstr "پاک کردن تمام‌شده‌ها"
+
+msgid "Drop APK / XAPK files here"
+msgstr "فایل‌های APK / XAPK را اینجا رها کنید"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "روی %s نصب خواهند شد"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "برای نصب، گوشی‌ای با اشکال‌زدایی USB فعال وصل کنید"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "از .apk، .xapk (با دادهٔ OBB)، .apks و بسته‌های .apkm رمزگذاری‌نشده پشتیبانی می‌کند"
+
+msgid "Install from path..."
+msgstr "نصب از مسیر..."
+
+msgid "Install from path"
+msgstr "نصب از مسیر"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "مسیر کامل یک فایل .apk / .xapk / .apks روی این رایانه را جای‌گذاری کنید."
+
+msgid "Install"
+msgstr "نصب"
+
+msgid "Browse in Files tab"
+msgstr "مرور در زبانهٔ فایل‌ها"
+
+msgid "Install options"
+msgstr "گزینه‌های نصب"
+
+msgid "Replace existing app (-r)"
+msgstr "جایگزینی برنامهٔ موجود (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "به‌روزرسانی برنامهٔ نصب‌شده با حفظ داده‌ها"
+
+msgid "Allow downgrade (-d)"
+msgstr "اجازهٔ نسخهٔ قدیمی‌تر (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "نصب نسخهٔ قدیمی‌تر روی نسخهٔ جدیدتر"
+
+msgid "Grant all permissions (-g)"
+msgstr "اعطای همهٔ مجوزها (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "اعطای همهٔ مجوزهای زمان اجرا هنگام نصب"
+
+msgid "Allow test packages (-t)"
+msgstr "اجازهٔ بسته‌های آزمایشی (-t)"
+
+msgid "Target device"
+msgstr "دستگاه مقصد"
+
+msgid "None"
+msgstr "هیچ"
+
+msgid "Installations"
+msgstr "نصب‌ها"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "هنوز چیزی نصب نشده است. بسته‌های رهاشده اینجا نمایش داده می‌شوند."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "ترجمهٔ %s بارگیری نشد"
+
+msgid "System language"
+msgstr "زبان سیستم"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "به‌طور خودکار در %s ذخیره می‌شود"
+
+msgid "Appearance"
+msgstr "ظاهر"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "پوستهٔ سیستم تشخیص داده نشد، بنابراین سیستم از پوستهٔ روشن استفاده می‌کند"
+
+msgid "System is currently using a dark theme"
+msgstr "سیستم اکنون از پوستهٔ تیره استفاده می‌کند"
+
+msgid "System is currently using a light theme"
+msgstr "سیستم اکنون از پوستهٔ روشن استفاده می‌کند"
+
+msgid "Theme"
+msgstr "پوسته"
+
+msgid "Theme transition"
+msgstr "جلوهٔ تغییر پوسته"
+
+msgid "Animation played when the theme changes"
+msgstr "پویانمایی هنگام تغییر پوسته"
+
+msgid "Reveal"
+msgstr "آشکارسازی"
+
+msgid "Fade"
+msgstr "محو شدن"
+
+msgid "Off"
+msgstr "خاموش"
+
+msgid "Interface size"
+msgstr "اندازهٔ رابط"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + و Ctrl - همه‌جا کار می‌کنند، Ctrl 0 بازنشانی می‌کند"
+
+msgid "Smaller"
+msgstr "کوچک‌تر"
+
+msgid "Larger"
+msgstr "بزرگ‌تر"
+
+msgid "Reset"
+msgstr "بازنشانی"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Interface language"
+msgstr "زبان رابط"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "ممکن است ترجمه‌ها کامل نباشند؛ متن‌های ترجمه‌نشده به انگلیسی نمایش داده می‌شوند."
+
+msgid "Files & media"
+msgstr "فایل‌ها و رسانه"
+
+msgid "Show hidden files"
+msgstr "نمایش فایل‌های پنهان"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "فایل‌ها و پوشه‌هایی که نامشان با نقطه شروع می‌شود (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "دوبار کلیک فایل‌ها را با برنامه‌های پیش‌فرض سیستم باز می‌کند (عکس، ویدیو، PDF، متن، ...). فایل‌های گوشی ابتدا در یک پوشهٔ موقت کپی می‌شوند."
+
+msgid "Phone screen"
+msgstr "صفحهٔ گوشی"
+
+msgid "Show the phone screen"
+msgstr "نمایش صفحهٔ گوشی"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "جایی که دکمهٔ صفحه آن را باز می‌کند. پنجرهٔ جداگانه را هر زمان می‌توان دوباره الصاق کرد."
+
+msgid "In this window"
+msgstr "در همین پنجره"
+
+msgid "Separate window"
+msgstr "پنجرهٔ جداگانه"
+
+msgid "Quality"
+msgstr "کیفیت"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "وضوح و نرخ بیت. کم با کابل‌های USB کند روان‌تر است. دفعهٔ بعد که صفحه باز شود اعمال می‌شود."
+
+msgid "Low"
+msgstr "کم"
+
+msgid "Balanced"
+msgstr "متعادل"
+
+msgid "High"
+msgstr "زیاد"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "خاموش کردن صفحهٔ گوشی هنگام نمایش"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "باتری گوشی را حفظ می‌کند؛ صفحه همچنان اینجا نمایش داده می‌شود. با توقف نمایش دوباره روشن می‌شود."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "ویدیو با %s رمزگشایی می‌شود. روی گوشی از scrcpy %s استفاده می‌شود (اندروید 5.0 یا جدیدتر)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "رمزگشای H.264 وجود ندارد (%s): صفحه چند بار در ثانیه با تصویر به‌روز می‌شود. برای ویدیوی روان، ADBuddy را دوباره نصب کنید (رمزگشا همراه آن است)."
+
+msgid "Install defaults"
+msgstr "پیش‌فرض‌های نصب"
+
+msgid "Custom adb executable"
+msgstr "برنامهٔ adb سفارشی"
+
+msgid "adb executable (auto-detected)"
+msgstr "برنامهٔ adb (شناسایی خودکار)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "پیدا نشد - Android platform-tools را نصب کنید یا فایل را انتخاب کنید"
+
+msgid "Change..."
+msgstr "تغییر..."
+
+msgid "Auto-detect"
+msgstr "شناسایی خودکار"
+
+msgid "adb will be detected automatically"
+msgstr "adb به‌طور خودکار شناسایی می‌شود"
+
+msgid "About"
+msgstr "درباره"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "مدیر فایل اندروید و نصب‌کنندهٔ APK - لینوکس و ویندوز"
+
+msgid "Open settings folder"
+msgstr "باز کردن پوشهٔ تنظیمات"
+
+msgid "Open"
+msgstr "باز کردن"
+
+msgid "Install on phone"
+msgstr "نصب روی گوشی"
+
+msgid "Open with default app"
+msgstr "باز کردن با برنامهٔ پیش‌فرض"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "بارگیری در رایانه (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "بارگذاری در گوشی (%d)"
+
+msgid "Copy path"
+msgstr "کپی مسیر"
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s کپی شد"
+
+msgid "Refresh"
+msgstr "بازخوانی"
+
+msgid "Open in file manager"
+msgstr "باز کردن در مدیر فایل"
+
+msgid "Hide hidden files"
+msgstr "پنهان کردن فایل‌های پنهان"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "حذف موارد انتخاب‌شده"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "پوشه  -  تغییر در %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  تغییر در %s"
+
+msgid "newer"
+msgstr "جدیدتر"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "«%s» از قبل وجود دارد"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "پوشهٔ گوشی %s از قبل پوشه‌ای با این نام دارد."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "پوشهٔ گوشی %s از قبل فایلی با این نام دارد."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "پوشهٔ رایانه %s از قبل پوشه‌ای با این نام دارد."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "پوشهٔ رایانه %s از قبل فایلی با این نام دارد."
+
+msgid "From computer"
+msgstr "از رایانه"
+
+msgid "From phone"
+msgstr "از گوشی"
+
+msgid "Already there"
+msgstr "موجود"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "همین کار برای %d مورد دیگر"
+msgstr[1] "همین کار برای %d مورد دیگر"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "جایگزینی، تغییر نام خودکار یا رد کردن همهٔ نام‌های تکراری دیگر در این انتقال"
+
+msgid "Cancel transfer"
+msgstr "لغو انتقال"
+
+msgid "Skip"
+msgstr "رد کردن"
+
+msgid "Auto-rename"
+msgstr "تغییر نام خودکار"
+
+msgid "Merge"
+msgstr "ادغام"
+
+msgid "Replace"
+msgstr "جایگزینی"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "فایل و پوشه نمی‌توانند جایگزین هم شوند. تغییر نام خودکار آن را با نام «%s» ذخیره می‌کند."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "ادغام در پوشهٔ موجود کپی می‌کند و فایل‌های هم‌نام را جایگزین می‌کند. تغییر نام خودکار: «%s»."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "تغییر نام خودکار آن را با نام «%s» ذخیره می‌کند."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "در حال آماده‌سازی برای رها کردن... %d%%"
+
+msgid "Release to copy here"
+msgstr "برای کپی در اینجا رها کنید"
+
+msgid "Drag to another app"
+msgstr "به برنامهٔ دیگری بکشید"
+
+msgid "Release to upload to the phone"
+msgstr "برای بارگذاری در گوشی رها کنید"
+
+msgid "Release to download to this computer"
+msgstr "برای بارگیری در این رایانه رها کنید"
+
+msgid "Drop on the phone to upload"
+msgstr "برای بارگذاری روی گوشی رها کنید"
+
+msgid "Drop on the computer or outside the window"
+msgstr "روی رایانه یا بیرون از پنجره رها کنید"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb وصل است  -  %d دستگاه"
+msgstr[1] "adb وصل است  -  %d دستگاه"
+
+msgid "adb offline"
+msgstr "adb آفلاین"
+
+msgid "Phone paths must start with /"
+msgstr "مسیرهای گوشی باید با / شروع شوند"
+
+msgid "Showing hidden files"
+msgstr "فایل‌های پنهان نمایش داده می‌شوند"
+
+msgid "Hiding hidden files"
+msgstr "فایل‌های پنهان مخفی شدند"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "نمایش %s - برای بارگذاری روی بخش گوشی رها کنید"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "در حال بارگذاری در %s  (نکته: برای نصب بسته‌ها از زبانهٔ نصب APK استفاده کنید)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "آماده‌سازی فایل‌ها برای کشیدن ممکن نشد: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "به ADBuddy خوش آمدید - در جست‌وجوی دستگاه‌ها..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "بزرگ‌نمایی %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "ذخیرهٔ تنظیمات در %s ممکن نشد"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d مورد در مقصد کپی شد"
+msgstr[1] "%d مورد در مقصد کپی شد"
+
+msgid "Drag cancelled"
+msgstr "کشیدن لغو شد"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "کشیدن به بیرون پنجره روی این سرور نمایش پشتیبانی نمی‌شود - به جای آن از بخش رایانه استفاده کنید"
+
+msgid "Drag and drop failed"
+msgstr "کشیدن و رها کردن ناموفق بود"
+
+msgid "KB"
+msgstr "ک‌ب"
+
+msgid "MB"
+msgstr "م‌ب"
+
+msgid "GB"
+msgstr "گ‌ب"
+
+msgid "TB"
+msgstr "ت‌ب"
+
+msgid "USB drive"
+msgstr "درایو USB"
+
+msgid "SD card"
+msgstr "کارت SD"

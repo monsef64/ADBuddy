@@ -20,6 +20,7 @@ typedef struct Settings {
     int   mirrorQuality;   // MirrorQuality: resolution / bit rate of the phone screen
     bool  mirrorScreenOff; // turn the phone's display off while mirroring
     int   mirrorPanelWidth;   // docked panel width in unscaled pixels (0 = default)
+    char  language[16];    // interface language code ("" = the system language)
 } Settings;
 
 extern Settings g_settings;

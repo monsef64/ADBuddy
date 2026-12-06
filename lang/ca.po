@@ -1,0 +1,1478 @@
+# ADBuddy - Catalan translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "No es pot connectar amb el servidor adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "El servidor adb no s'està executant i no s'ha trobat el programa adb. Instal·leu les Android platform-tools o poseu adb al costat d'ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "No s'ha pogut iniciar el servidor adb (%s), codi de sortida %d"
+
+msgid "adb server did not come up"
+msgstr "El servidor adb no s'ha iniciat"
+
+msgid "Failed to read device list"
+msgstr "No s'ha pogut llegir la llista de dispositius"
+
+msgid "connection lost"
+msgstr "s'ha perdut la connexió"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "no es pot obrir %s"
+
+msgid "Cancelled"
+msgstr "Cancel·lat"
+
+#, c-format
+msgid "read error on %s"
+msgstr "error de lectura a %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "no es pot crear %s"
+
+msgid "write error (disk full?)"
+msgstr "error d'escriptura (disc ple?)"
+
+msgid "adb server is not running"
+msgstr "El servidor adb no s'està executant"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "No és una carpeta: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "La carpeta no existeix (o no teniu permís): %s"
+
+msgid "Failed to list directory"
+msgstr "No s'ha pogut llistar la carpeta"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "No s'ha pogut crear la carpeta: %s"
+
+msgid "unknown error"
+msgstr "error desconegut"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "S'ha creat la carpeta %s"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "No s'ha pogut canviar el nom: %s"
+
+msgid "Renamed"
+msgstr "S'ha canviat el nom"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "No s'ha pogut suprimir: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "S'ha suprimit %d element"
+msgstr[1] "S'han suprimit %d elements"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "S'espera la vostra elecció: el nom ja està en ús"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", s'ha omès %d element existent"
+msgstr[1] ", s'han omès %d elements existents"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "No s'ha copiat res: s'ha omès %d element existent"
+msgstr[1] "No s'ha copiat res: s'han omès %d elements existents"
+
+msgid "Scanning files..."
+msgstr "S'estan analitzant els fitxers..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "Ha fallat %d de %d fitxer - %s"
+msgstr[1] "Han fallat %d de %d fitxers - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "S'ha copiat %d fitxer (%s) a %s"
+msgstr[1] "S'han copiat %d fitxers (%s) a %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "A punt per deixar anar: %d fitxer (%s)"
+msgstr[1] "A punt per deixar anar: %d fitxers (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Puja %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Puja %d element"
+msgstr[1] "Puja %d elements"
+
+#, c-format
+msgid "Download %s"
+msgstr "Baixa %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Baixa %d element"
+msgstr[1] "Baixa %d elements"
+
+#, c-format
+msgid "Install %s"
+msgstr "Instal·la %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Obre %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Prepara %s per arrossegar"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Prepara %d element per arrossegar"
+msgstr[1] "Prepara %d elements per arrossegar"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "el descodificador de vídeo està desactivat (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "la libavcodec instal·lada"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "falta %s; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "falta %s al costat del programa i la libavcodec de FFmpeg no està instal·lada"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "falta %s al costat d'ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation no està disponible (les edicions N de Windows necessiten el Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "aquesta versió de Windows Media Foundation és massa antiga"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation no s'ha pogut iniciar"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "La connexió ha fallat: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "La pujada ha fallat: %s"
+
+msgid "Uploading APK to device..."
+msgstr "S'està pujant l'APK al dispositiu..."
+
+msgid "Installing (pm install)..."
+msgstr "S'està instal·lant (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "La instal·lació ha fallat: %s"
+
+msgid "Installed successfully"
+msgstr "S'ha instal·lat correctament"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "No es pot crear el fitxer temporal %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "No s'ha pogut extreure %s (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "No es pot obrir %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "No és un arxiu XAPK/APKS vàlid: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Aquest arxiu està xifrat (p. ex. els fitxers .apkm més nous) i no es pot instal·lar"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "No s'han trobat fitxers APK a %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "S'està extraient %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Massa APK dividits (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "S'està pujant %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "S'estan instal·lant els APK dividits (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "S'està escrivint la part %d/%d..."
+
+msgid "Committing install session..."
+msgstr "S'està finalitzant la sessió d'instal·lació..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "S'ha instal·lat correctament (%d APK dividits)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "S'està copiant l'OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d fitxer OBB"
+msgstr[1] " + %d/%d fitxers OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "No s'ha trobat el fitxer: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Pantalla del telèfon - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "El telèfon ha tancat el flux de vídeo"
+
+msgid "The phone refused to capture its screen"
+msgstr "El telèfon s'ha negat a capturar la pantalla"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "No s'ha pogut iniciar el codificador de vídeo del telèfon%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Descodificador de vídeo: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "El descodificador de vídeo continua fallant"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "La rèplica s'ha aturat: %s"
+
+msgid "The phone disconnected"
+msgstr "El telèfon s'ha desconnectat"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "No es poden fer captures de pantalla del telèfon%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "No s'ha pogut copiar el servei de rèplica al telèfon: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "No s'ha pogut iniciar el servei de rèplica: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "El telèfon no ha iniciat el servei de rèplica%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (cal Android 5.0 o posterior)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "No s'ha pogut obrir el canal de control: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "El servei de rèplica no ha respost"
+
+msgid "Starting..."
+msgstr "S'està iniciant..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "La rèplica de pantalla no està disponible: %s"
+
+msgid "Could not start a thread"
+msgstr "No s'ha pogut iniciar un fil"
+
+msgid "the phone did not return a screenshot"
+msgstr "el telèfon no ha retornat cap captura de pantalla"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "no es pot crear %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "no es pot escriure a %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "massa elements amb aquest nom a la paperera"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "no es pot escriure a %s"
+
+msgid "it is on another drive"
+msgstr "és en una altra unitat"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "la carpeta arrel no es pot moure a la paperera"
+
+msgid "it contains the Trash"
+msgstr "conté la paperera"
+
+msgid "it is already in the Trash"
+msgstr "ja és a la paperera"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "aquesta unitat no té paperera (%s)"
+
+msgid "File system"
+msgstr "Sistema de fitxers"
+
+msgid "invalid path"
+msgstr "camí no vàlid"
+
+msgid "the file does not exist"
+msgstr "el fitxer no existeix"
+
+msgid "cannot find the drive of this file"
+msgstr "no es troba la unitat d'aquest fitxer"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "no es pot moure una unitat sencera a la Paperera de reciclatge"
+
+msgid "this drive has no Recycle Bin"
+msgstr "aquesta unitat no té Paperera de reciclatge"
+
+msgid "access denied"
+msgstr "accés denegat"
+
+msgid "it is open in another program"
+msgstr "està obert en un altre programa"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "la Paperera de reciclatge ho ha rebutjat (error 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "encara hi és (en ús?)"
+
+msgid "Local Disk"
+msgstr "Disc local"
+
+msgid "USB Drive"
+msgstr "Unitat USB"
+
+msgid "Network Drive"
+msgstr "Unitat de xarxa"
+
+msgid "DVD Drive"
+msgstr "Unitat de DVD"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Light"
+msgstr "Clar"
+
+msgid "Dark"
+msgstr "Fosc"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "No es pot obrir la carpeta: %s"
+
+msgid "This PC"
+msgstr "Aquest ordinador"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "No hi ha cap dispositiu seleccionat. Connecteu un telèfon amb la depuració USB activada."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "El dispositiu seleccionat no està a punt (comproveu la sol·licitud de depuració USB al telèfon)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "S'està pujant %d element a %s"
+msgstr[1] "S'estan pujant %d elements a %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Primer seleccioneu una carpeta a l'ordinador (no la llista d'unitats)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "S'està baixant %d element a %s"
+msgstr[1] "S'estan baixant %d elements a %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "S'ha afegit %d paquet a la cua d'instal·lació (s'han ignorat els fitxers que no són APK)"
+msgstr[1] "S'han afegit %d paquets a la cua d'instal·lació (s'han ignorat els fitxers que no són APK)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "S'ha afegit %d paquet a la cua d'instal·lació"
+msgstr[1] "S'han afegit %d paquets a la cua d'instal·lació"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Només es poden instal·lar fitxers .apk, .xapk, .apks i .apkm."
+
+msgid "Select files first."
+msgstr "Primer seleccioneu fitxers."
+
+msgid "Invalid name."
+msgstr "Nom no vàlid."
+
+msgid "That name is taken - type a different one."
+msgstr "Aquest nom ja està agafat - escriviu-ne un altre."
+
+msgid "New folder on phone"
+msgstr "Carpeta nova al telèfon"
+
+msgid "New folder"
+msgstr "Carpeta nova"
+
+msgid "Create"
+msgstr "Crea"
+
+msgid "Open a drive first."
+msgstr "Primer obriu una unitat."
+
+msgid "New folder on computer"
+msgstr "Carpeta nova a l'ordinador"
+
+msgid "Select exactly one item to rename."
+msgstr "Seleccioneu exactament un element per canviar-ne el nom."
+
+msgid "Rename"
+msgstr "Canvia el nom"
+
+msgid "Select files to delete."
+msgstr "Seleccioneu fitxers per suprimir."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Voleu suprimir permanentment «%s» del telèfon? No es pot desfer."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Voleu suprimir permanentment %d element del telèfon? No es pot desfer."
+msgstr[1] "Voleu suprimir permanentment %d elements del telèfon? No es pot desfer."
+
+msgid "Delete from phone"
+msgstr "Suprimeix del telèfon"
+
+msgid "Delete"
+msgstr "Suprimeix"
+
+msgid "it is in use or you lack permission"
+msgstr "està en ús o no teniu permís"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "S'està suprimint %d element..."
+msgstr[1] "S'estan suprimint %d elements..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "S'està movent %d element a la Paperera de reciclatge..."
+msgstr[1] "S'estan movent %d elements a la Paperera de reciclatge..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "S'està movent %d element a la paperera..."
+msgstr[1] "S'estan movent %d elements a la paperera..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " i %d més"
+msgstr[1] " i %d més"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "S'ha mogut %d element a la Paperera de reciclatge"
+msgstr[1] "S'han mogut %d elements a la Paperera de reciclatge"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "S'ha mogut %d element a la paperera"
+msgstr[1] "S'han mogut %d elements a la paperera"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "No s'ha pogut suprimir «%s»%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "No s'ha pogut moure «%s»%s a la Paperera de reciclatge: %s. Maj+Supr suprimeix permanentment."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "No s'ha pogut moure «%s»%s a la paperera: %s. Maj+Supr suprimeix permanentment."
+
+msgid "Still deleting the previous items..."
+msgstr "Encara s'estan suprimint els elements anteriors..."
+
+msgid "Drives cannot be deleted."
+msgstr "Les unitats no es poden suprimir."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Voleu suprimir permanentment «%s» d'aquest ordinador? No anirà a la Paperera de reciclatge i no es pot desfer."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Voleu suprimir permanentment «%s» d'aquest ordinador? No anirà a la paperera i no es pot desfer."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Voleu suprimir permanentment %d element d'aquest ordinador? No anirà a la Paperera de reciclatge i no es pot desfer."
+msgstr[1] "Voleu suprimir permanentment %d elements d'aquest ordinador? No aniran a la Paperera de reciclatge i no es pot desfer."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Voleu suprimir permanentment %d element d'aquest ordinador? No anirà a la paperera i no es pot desfer."
+msgstr[1] "Voleu suprimir permanentment %d elements d'aquest ordinador? No aniran a la paperera i no es pot desfer."
+
+msgid "Delete permanently"
+msgstr "Suprimeix permanentment"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Voleu moure «%s» a la Paperera de reciclatge? El podeu restaurar des d'allà."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Voleu moure «%s» a la paperera? El podeu restaurar des d'allà."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Voleu moure %d element a la Paperera de reciclatge? El podeu restaurar des d'allà."
+msgstr[1] "Voleu moure %d elements a la Paperera de reciclatge? Els podeu restaurar des d'allà."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Voleu moure %d element a la paperera? El podeu restaurar des d'allà."
+msgstr[1] "Voleu moure %d elements a la paperera? Els podeu restaurar des d'allà."
+
+msgid "Move to Recycle Bin"
+msgstr "Mou a la Paperera de reciclatge"
+
+msgid "Move to Trash"
+msgstr "Mou a la paperera"
+
+msgid "Still copying other files to open..."
+msgstr "Encara s'estan copiant altres fitxers per obrir..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "No s'ha pogut copiar %s del telèfon."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "S'està obrint %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "S'ha obert %s amb l'aplicació predeterminada"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "No s'ha pogut copiar %s del telèfon: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "No s'ha pogut crear la carpeta %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "S'utilitza adb de %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Connectat a %s"
+
+msgid "Device disconnected"
+msgstr "Dispositiu desconnectat"
+
+msgid "The phone screen is already open in its own window"
+msgstr "La pantalla del telèfon ja està oberta en una finestra separada"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "No s'ha pogut obrir una finestra separada - la pantalla del telèfon es mostra aquí"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "S'ha obert la pantalla de %s en una finestra separada"
+
+msgid "Stopped showing the phone screen"
+msgstr "S'ha deixat de mostrar la pantalla del telèfon"
+
+msgid "Closed the phone screen window"
+msgstr "S'ha tancat la finestra de la pantalla del telèfon"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "No s'ha pogut crear la carpeta %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "S'està fent una captura de pantalla de %s..."
+
+msgid "Could not take a screenshot"
+msgstr "No s'ha pogut fer una captura de pantalla"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "La captura de pantalla ha fallat: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "S'ha desat la captura de pantalla (a la resolució de la rèplica) a %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "S'ha desat la captura de pantalla a %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Es mostra la pantalla de %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "S'ha deixat de mostrar la pantalla del telèfon anterior"
+
+msgid "The phone screen is back in the main window"
+msgstr "La pantalla del telèfon torna a ser a la finestra principal"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Es mostra la pantalla de %s - feu-hi clic per controlar el telèfon"
+
+msgid "Copied from the phone"
+msgstr "Copiat del telèfon"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d fps  ·  %s"
+
+msgid "Connecting..."
+msgstr "S'està connectant..."
+
+msgid "Not connected"
+msgstr "No connectat"
+
+msgid "Saving the screenshot..."
+msgstr "S'està desant la captura de pantalla..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Desa una captura de pantalla a Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Gira el telèfon"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Apaga la pantalla del telèfon (la rèplica continua)"
+
+msgid "Turn the phone's display back on"
+msgstr "Torna a encendre la pantalla del telèfon"
+
+msgid "Attach to the main window"
+msgstr "Acobla a la finestra principal"
+
+msgid "Open in a separate window"
+msgstr "Obre en una finestra separada"
+
+msgid "Stop showing the phone screen"
+msgstr "Deixa de mostrar la pantalla del telèfon"
+
+msgid "Starting screen mirroring..."
+msgstr "S'està iniciant la rèplica de pantalla..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Desbloquegeu el telèfon si demana permís."
+
+msgid "The phone screen is not available"
+msgstr "La pantalla del telèfon no està disponible"
+
+msgid "Try again"
+msgstr "Torna-ho a provar"
+
+msgid "Back (right click, Esc)"
+msgstr "Enrere (clic dret, Esc)"
+
+msgid "Home"
+msgstr "Inici"
+
+msgid "Recent apps"
+msgstr "Aplicacions recents"
+
+msgid "Volume down"
+msgstr "Baixa el volum"
+
+msgid "Volume up"
+msgstr "Apuja el volum"
+
+msgid "Power (lock / wake)"
+msgstr "Engegada (bloqueja / desperta)"
+
+msgid "Notifications"
+msgstr "Notificacions"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "El que escriviu va al telèfon  ·  Ctrl+V enganxa  ·  Esc = Enrere"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Feu clic a la pantalla per utilitzar el telèfon  ·  deixeu anar fitxers per copiar-los"
+
+msgid "Show and control the phone screen"
+msgstr "Mostra i controla la pantalla del telèfon"
+
+msgid "Connect a phone to show its screen"
+msgstr "Connecteu un telèfon per mostrar-ne la pantalla"
+
+msgid "Screen"
+msgstr "Pantalla"
+
+msgid "No devices found"
+msgstr "No s'han trobat dispositius"
+
+msgid "Switch to light theme"
+msgstr "Canvia al tema clar"
+
+msgid "Switch to dark theme"
+msgstr "Canvia al tema fosc"
+
+msgid "Files"
+msgstr "Fitxers"
+
+msgid "Install APK"
+msgstr "Instal·la APK"
+
+msgid "Settings"
+msgstr "Configuració"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Cap dispositiu"
+
+msgid "Connect a phone via USB"
+msgstr "Connecteu un telèfon per USB"
+
+msgid "adb server not running"
+msgstr "El servidor adb no s'està executant"
+
+msgid "Loading..."
+msgstr "S'està carregant..."
+
+msgid "Drives on this computer"
+msgstr "Unitats d'aquest ordinador"
+
+msgid "No drives found"
+msgstr "No s'han trobat unitats"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s lliures de %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Trieu una unitat: discos, memòries USB i recursos compartits de xarxa"
+
+msgid "Drives"
+msgstr "Unitats"
+
+msgid "Storage on the phone"
+msgstr "Emmagatzematge del telèfon"
+
+msgid "No SD card or USB drive found"
+msgstr "No s'ha trobat cap targeta SD ni unitat USB"
+
+msgid "Internal storage"
+msgstr "Emmagatzematge intern"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Trieu l'emmagatzematge del telèfon: intern o targeta SD"
+
+msgid "Phone storage"
+msgstr "Emmagatzematge del telèfon"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Baixades"
+
+msgid "Pictures"
+msgstr "Imatges"
+
+msgid "Documents"
+msgstr "Documents"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Desktop"
+msgstr "Escriptori"
+
+msgid "Downloads"
+msgstr "Baixades"
+
+msgid "Set adb path..."
+msgstr "Defineix el camí d'adb..."
+
+msgid "Path to adb executable"
+msgstr "Camí al programa adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Camí complet a adb (adb.exe a Windows) de les Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Utilitza aquest adb"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Es mostren els fitxers de %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: telèfon següent)"
+
+msgid "Phone"
+msgstr "Telèfon"
+
+msgid "This computer"
+msgstr "Aquest ordinador"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Fitxers locals"
+
+msgid "Back (Alt+Left)"
+msgstr "Enrere (Alt+Esquerra)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Endavant (Alt+Dreta)"
+
+msgid "Up one level (Backspace)"
+msgstr "Un nivell amunt (Retrocés)"
+
+msgid "Home folder"
+msgstr "Carpeta personal"
+
+msgid "Refresh (F5)"
+msgstr "Actualitza (F5)"
+
+msgid "Rename (F2)"
+msgstr "Canvia el nom (F2)"
+
+msgid "Delete (Del)"
+msgstr "Suprimeix (Supr)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Mou a la Paperera de reciclatge (Supr)  -  Maj+Supr suprimeix permanentment"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Mou a la paperera (Supr)  -  Maj+Supr suprimeix permanentment"
+
+msgid "Download"
+msgstr "Baixa"
+
+msgid "Upload"
+msgstr "Puja"
+
+msgid "adb is not available"
+msgstr "adb no disponible"
+
+msgid "Could not reach the adb server."
+msgstr "No es pot accedir al servidor adb."
+
+msgid "Waiting for authorization"
+msgstr "S'espera l'autorització"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Desbloquegeu el telèfon i toqueu «Permet» a la sol·licitud de depuració USB. Marqueu «Permet sempre des d'aquest ordinador» per ometre-ho la propera vegada."
+
+msgid "Device not ready"
+msgstr "El dispositiu no està a punt"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "El dispositiu informa de l'estat «%s». Proveu de tornar a connectar el cable o de reiniciar adb."
+
+msgid "No phone connected"
+msgstr "No hi ha cap telèfon connectat"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Connecteu el telèfon Android amb un cable USB i activeu la depuració USB (Configuració > Informació del telèfon > toqueu 7 vegades el Número de compilació, després Opcions per a desenvolupadors > Depuració USB)."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Size"
+msgstr "Mida"
+
+msgid "Modified"
+msgstr "Modificat"
+
+msgid "This folder is empty"
+msgstr "Aquesta carpeta és buida"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d de %d seleccionats  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d de %d seleccionats"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d element"
+msgstr[1] "%d elements"
+
+msgid "Drop files here to upload"
+msgstr "Deixeu anar fitxers aquí per pujar-los"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Arrossegueu al tauler del telèfon per pujar"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Puja a %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Baixa a %s"
+
+msgid "Queued"
+msgstr "A la cua"
+
+msgid "Running"
+msgstr "En curs"
+
+msgid "Done"
+msgstr "Fet"
+
+msgid "Failed"
+msgstr "Ha fallat"
+
+msgid "Waiting..."
+msgstr "S'està esperant..."
+
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgid "Transfers"
+msgstr "Transferències"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d activa"
+msgstr[1] "%d actives"
+
+msgid "Clear finished"
+msgstr "Esborra les acabades"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Deixeu anar fitxers APK / XAPK aquí"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "S'instal·laran a %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Connecteu un telèfon amb la depuració USB activada per instal·lar"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Admet paquets .apk, .xapk (amb dades OBB), .apks i .apkm sense xifrar"
+
+msgid "Install from path..."
+msgstr "Instal·la des d'un camí..."
+
+msgid "Install from path"
+msgstr "Instal·la des d'un camí"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Enganxeu el camí complet d'un fitxer .apk / .xapk / .apks d'aquest ordinador."
+
+msgid "Install"
+msgstr "Instal·la"
+
+msgid "Browse in Files tab"
+msgstr "Navega a la pestanya Fitxers"
+
+msgid "Install options"
+msgstr "Opcions d'instal·lació"
+
+msgid "Replace existing app (-r)"
+msgstr "Substitueix l'aplicació existent (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Actualitza una aplicació instal·lada mantenint-ne les dades"
+
+msgid "Allow downgrade (-d)"
+msgstr "Permet una versió anterior (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Instal·la una versió anterior sobre una de més nova"
+
+msgid "Grant all permissions (-g)"
+msgstr "Concedeix tots els permisos (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Concedeix tots els permisos d'execució en instal·lar"
+
+msgid "Allow test packages (-t)"
+msgstr "Permet paquets de prova (-t)"
+
+msgid "Target device"
+msgstr "Dispositiu de destinació"
+
+msgid "None"
+msgstr "Cap"
+
+msgid "Installations"
+msgstr "Instal·lacions"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Encara no s'ha instal·lat res. Els paquets que deixeu anar apareixeran aquí."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "No s'ha pogut carregar la traducció %s"
+
+msgid "System language"
+msgstr "Idioma del sistema"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Es desa automàticament a %s"
+
+msgid "Appearance"
+msgstr "Aparença"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "No s'ha detectat el tema del sistema, així que Sistema utilitza el tema clar"
+
+msgid "System is currently using a dark theme"
+msgstr "Ara el sistema utilitza un tema fosc"
+
+msgid "System is currently using a light theme"
+msgstr "Ara el sistema utilitza un tema clar"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Theme transition"
+msgstr "Transició del tema"
+
+msgid "Animation played when the theme changes"
+msgstr "Animació que es reprodueix quan canvia el tema"
+
+msgid "Reveal"
+msgstr "Revelació"
+
+msgid "Fade"
+msgstr "Esvaïment"
+
+msgid "Off"
+msgstr "Desactivat"
+
+msgid "Interface size"
+msgstr "Mida de la interfície"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + i Ctrl - funcionen a tot arreu, Ctrl 0 restableix"
+
+msgid "Smaller"
+msgstr "Més petit"
+
+msgid "Larger"
+msgstr "Més gran"
+
+msgid "Reset"
+msgstr "Restableix"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Interface language"
+msgstr "Idioma de la interfície"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Les traduccions poden estar incompletes; el text que falta es mostra en anglès."
+
+msgid "Files & media"
+msgstr "Fitxers i multimèdia"
+
+msgid "Show hidden files"
+msgstr "Mostra els fitxers ocults"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Fitxers i carpetes el nom dels quals comença amb un punt (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "El doble clic obre els fitxers amb les aplicacions predeterminades del sistema (fotos, vídeos, PDF, text, ...). Els fitxers del telèfon es copien primer a una carpeta temporal."
+
+msgid "Phone screen"
+msgstr "Pantalla del telèfon"
+
+msgid "Show the phone screen"
+msgstr "Mostra la pantalla del telèfon"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "On l'obre el botó Pantalla. Una finestra separada es pot tornar a acoblar en qualsevol moment."
+
+msgid "In this window"
+msgstr "En aquesta finestra"
+
+msgid "Separate window"
+msgstr "Finestra separada"
+
+msgid "Quality"
+msgstr "Qualitat"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Resolució i taxa de bits. Baixa és més fluida amb cables USB lents. S'aplica la propera vegada que s'obri la pantalla."
+
+msgid "Low"
+msgstr "Baixa"
+
+msgid "Balanced"
+msgstr "Equilibrada"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Apaga la pantalla del telèfon durant la rèplica"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Estalvia bateria del telèfon; la pantalla es continua mostrant aquí. Es torna a encendre quan s'atura la rèplica."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "El vídeo es descodifica amb %s. Al telèfon s'utilitza scrcpy %s (Android 5.0 o posterior)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "No hi ha descodificador H.264 (%s): la pantalla s'actualitza amb captures unes quantes vegades per segon. Reinstal·leu ADBuddy (el descodificador hi és inclòs) per tenir vídeo fluid."
+
+msgid "Install defaults"
+msgstr "Opcions d'instal·lació predeterminades"
+
+msgid "Custom adb executable"
+msgstr "Programa adb personalitzat"
+
+msgid "adb executable (auto-detected)"
+msgstr "Programa adb (detectat automàticament)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "No s'ha trobat - instal·leu les Android platform-tools o trieu el fitxer"
+
+msgid "Change..."
+msgstr "Canvia..."
+
+msgid "Auto-detect"
+msgstr "Detecció automàtica"
+
+msgid "adb will be detected automatically"
+msgstr "adb es detectarà automàticament"
+
+msgid "About"
+msgstr "Quant a"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Gestor de fitxers d'Android i instal·lador d'APK - Linux i Windows"
+
+msgid "Open settings folder"
+msgstr "Obre la carpeta de configuració"
+
+msgid "Open"
+msgstr "Obre"
+
+msgid "Install on phone"
+msgstr "Instal·la al telèfon"
+
+msgid "Open with default app"
+msgstr "Obre amb l'aplicació predeterminada"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Retorn"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Baixa a l'ordinador (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Puja al telèfon (%d)"
+
+msgid "Copy path"
+msgstr "Copia el camí"
+
+#, c-format
+msgid "Copied %s"
+msgstr "Copiat: %s"
+
+msgid "Refresh"
+msgstr "Actualitza"
+
+msgid "Open in file manager"
+msgstr "Obre al gestor de fitxers"
+
+msgid "Hide hidden files"
+msgstr "Amaga els fitxers ocults"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Suprimeix la selecció"
+
+msgid "Del"
+msgstr "Supr"
+
+msgid "Shift+Del"
+msgstr "Maj+Supr"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Carpeta  -  modificada %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  modificat %s"
+
+msgid "newer"
+msgstr "més nou"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "«%s» ja existeix"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "La carpeta del telèfon %s ja té una carpeta amb aquest nom."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "La carpeta del telèfon %s ja té un fitxer amb aquest nom."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "La carpeta de l'ordinador %s ja té una carpeta amb aquest nom."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "La carpeta de l'ordinador %s ja té un fitxer amb aquest nom."
+
+msgid "From computer"
+msgstr "De l'ordinador"
+
+msgid "From phone"
+msgstr "Del telèfon"
+
+msgid "Already there"
+msgstr "Ja existeix"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Fes el mateix per a l'altre %d element"
+msgstr[1] "Fes el mateix per als altres %d elements"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Substitueix, canvia el nom automàticament o omet qualsevol altre nom ocupat en aquesta transferència"
+
+msgid "Cancel transfer"
+msgstr "Cancel·la la transferència"
+
+msgid "Skip"
+msgstr "Omet"
+
+msgid "Auto-rename"
+msgstr "Canvia el nom automàticament"
+
+msgid "Merge"
+msgstr "Combina"
+
+msgid "Replace"
+msgstr "Substitueix"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Un fitxer i una carpeta no es poden substituir mútuament. El canvi de nom automàtic el desa com a «%s»."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Combinar copia a la carpeta existent i substitueix els fitxers amb el mateix nom. Canvi de nom automàtic: «%s»."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "El canvi de nom automàtic el desa com a «%s»."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "S'està preparant per deixar anar... %d %%"
+
+msgid "Release to copy here"
+msgstr "Deixeu anar per copiar aquí"
+
+msgid "Drag to another app"
+msgstr "Arrossegueu a una altra aplicació"
+
+msgid "Release to upload to the phone"
+msgstr "Deixeu anar per pujar al telèfon"
+
+msgid "Release to download to this computer"
+msgstr "Deixeu anar per baixar a aquest ordinador"
+
+msgid "Drop on the phone to upload"
+msgstr "Deixeu anar al telèfon per pujar"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Deixeu anar a l'ordinador o fora de la finestra"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb connectat  -  %d dispositiu"
+msgstr[1] "adb connectat  -  %d dispositius"
+
+msgid "adb offline"
+msgstr "adb fora de línia"
+
+msgid "Phone paths must start with /"
+msgstr "Els camins del telèfon han de començar amb /"
+
+msgid "Showing hidden files"
+msgstr "Es mostren els fitxers ocults"
+
+msgid "Hiding hidden files"
+msgstr "S'amaguen els fitxers ocults"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Es mostra %s - deixeu anar al tauler del telèfon per pujar"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "S'està pujant a %s  (consell: utilitzeu la pestanya Instal·la APK per instal·lar paquets)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "No s'han pogut preparar els fitxers per arrossegar: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Benvinguts a ADBuddy - s'estan cercant dispositius..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Zoom %d %%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "No s'ha pogut desar la configuració a %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "S'ha copiat %d element a la destinació"
+msgstr[1] "S'han copiat %d elements a la destinació"
+
+msgid "Drag cancelled"
+msgstr "S'ha cancel·lat l'arrossegament"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Arrossegar fora de la finestra no és compatible amb aquest servidor de pantalla - utilitzeu el tauler de l'ordinador"
+
+msgid "Drag and drop failed"
+msgstr "L'arrossegament ha fallat"
+
+msgid "KB"
+msgstr "kB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "Unitat USB"
+
+msgid "SD card"
+msgstr "Targeta SD"

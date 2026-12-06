@@ -6,6 +6,8 @@
 #include <stdbool.h>
 #include <stddef.h>
 
+#include "i18n.h"
+
 #define ARRAY_COUNT(a) (sizeof(a) / sizeof((a)[0]))
 
 void        str_copy(char *dst, size_t cap, const char *src);

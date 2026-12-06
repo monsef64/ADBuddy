@@ -113,10 +113,29 @@ Runs on **Linux** (X11) and **Windows**.
 - The **Settings** page (header tab or Ctrl+3) has theme, transition,
   interface size, hidden files, phone screen, default install options and the
   adb path, plus version and settings-file information.
-- **Arabic** file names and text are shown properly: letters are joined and
-  shaped with **HarfBuzz**, drawn with **Noto Sans Arabic UI**, and mixed
-  Arabic / Latin text is put in the right order (bidirectional text, with numbers
-  and brackets handled). Typing Arabic works too, in names and paths.
+- **41 interface languages**: English, العربية, Български, বাংলা, Català, Čeština,
+  Dansk, Deutsch, Ελληνικά, Español, فارسی, Suomi, Filipino, Français, עברית, हिन्दी,
+  Hrvatski, Magyar, Bahasa Indonesia, Italiano, 日本語, 한국어, Bahasa Melayu, Norsk
+  bokmål, Nederlands, Polski, Português (Brasil), Português (Portugal), Română,
+  Русский, Slovenčina, Svenska, Kiswahili, தமிழ், ไทย, Türkçe, Українська, اردو,
+  Tiếng Việt, 简体中文 and 繁體中文. ADBuddy starts in the **system language**
+  (English when it isn't one of these), and **Settings → Language** switches it
+  instantly, no restart needed. `--lang CODE` / `ADBUDDY_LANG` pick one for a single
+  session.
+- **Right-to-left languages** (Arabic, Persian, Urdu, Hebrew) mirror the whole
+  window, the way Android and Windows do: the phone pane is on the left, and
+  toolbars, menus, dialogs and text start from the right. Back/Forward arrows point
+  the right way.
+- **Text in any script** (file names, too) is shaped with **HarfBuzz** and put
+  in the right order: joined Arabic letters, Indic vowel signs, Thai, and mixed
+  right-to-left / left-to-right text with numbers and brackets handled. Small
+  Noto fonts for Arabic, Hebrew, Devanagari, Bengali, Tamil and Thai are built in.
+  Other scripts (Chinese, Japanese, Korean, Cyrillic extensions, Georgian, ...) use
+  the computer's fonts: Microsoft YaHei / JhengHei, Yu Gothic / Meiryo, Malgun
+  Gothic, Nirmala UI, Segoe UI on Windows, and fontconfig (Noto, Source Han, ...)
+  on Linux. The Linux build also carries the CJK characters of its own interface,
+  so Chinese, Japanese and Korean menus work even on a desktop without CJK fonts.
+  Typing works in every language, in names and paths.
 - Settings are saved automatically to `%APPDATA%\ADBuddy\settings.ini` on Windows
   and `~/.config/adbuddy/settings.ini` on Linux (or `$XDG_CONFIG_HOME`).
 
@@ -159,8 +178,8 @@ You need CMake ≥ 3.16 and a C99 compiler. ADBuddy itself is C; a C++11 compile
 from the same toolchain (`build-essential`, MinGW, MSVC and zig all include one)
 builds only the bundled HarfBuzz text shaper. raylib 6.2 and HarfBuzz 15.2.0 are
 downloaded automatically with `FetchContent`. Clay and miniz are vendored in
-`vendor/`, and the Roboto and Noto Sans Arabic UI fonts and the app icon are
-embedded into the executable at build time.
+`vendor/`. The fonts in `assets/`, the translations in `lang/` and the app icon
+are embedded into the executable at build time (no Python or gettext needed).
 
 ### Linux
 
@@ -253,6 +272,7 @@ libavcodec (Linux; `h264` or `libopenh264` decoder), then Media Foundation
 | `ADBUDDY_BUILD_NUMBER` | 0 | 4th field of the Windows file version |
 | `ADBUDDY_H264_DECODER_LIB` | – | prebuilt H.264 decoder library (see above) to copy next to the executable and install |
 | `ADBUDDY_HARFBUZZ_VERSION` | 15.2.0 | HarfBuzz release to fetch (checked against `ADBUDDY_HARFBUZZ_SHA256`); only its single-file `harfbuzz.cc` is compiled, as C++ without exceptions/RTTI, so the app still links as C with no C++ runtime |
+| `ADBUDDY_BUNDLE_CJK` | ON (Linux), OFF (Windows) | embed `NotoSansCJK-UI-Subset.otf` (≈ 390 KB, only the CJK characters of the translations). Windows always has CJK fonts |
 | `FETCHCONTENT_SOURCE_DIR_RAYLIB` | – | use a local raylib checkout (offline builds) |
 | `FETCHCONTENT_SOURCE_DIR_HARFBUZZ` | – | use a local HarfBuzz source tree (offline builds) |
 
@@ -316,8 +336,13 @@ later (Ubuntu 22.04, Debian 12, Fedora 36 or newer).
 ## Running
 
 ```
-adbuddy [--adb PATH] [--theme THEME] [--size WxH] [--mirror SERIAL] [--version] [--help]
+adbuddy [--adb PATH] [--theme THEME] [--lang CODE] [--size WxH] [--mirror SERIAL] [--version] [--help]
 ```
+
+`--lang` takes a language code (`en`, `fr`, `ar`, `pt-BR`, `zh-TW`, ...) or
+`system`, for that session only. Otherwise the language set in Settings is used,
+then the system language (`LANGUAGE` / `LC_ALL` / `LC_MESSAGES` / `LANG` on
+Linux, the user's UI languages on Windows), then English.
 
 `--theme` takes `system`, `light`, `dark`, `mocha`, `dracula` or `solarized` and
 applies to that session only.
@@ -330,6 +355,7 @@ the main window takes over.
 | --- | --- |
 | `ADB` | path to the adb executable |
 | `ADBUDDY_THEME` | `system`, `light`, `dark`, `mocha`, `dracula` or `solarized` for this session (like `--theme`; not saved) |
+| `ADBUDDY_LANG` | interface language for this session (like `--lang`; not saved) |
 | `ADBUDDY_CONFIG` | use this settings file instead of the default location |
 | `ADBUDDY_SCALE` | UI scale factor, e.g. `1.25` (the default comes from the monitor DPI) |
 | `ANDROID_ADB_SERVER_PORT` | adb server port (default 5037) |
@@ -385,11 +411,19 @@ ctest --test-dir build-headless --output-on-failure
      existing computer file;
   15. Back / Forward with the toolbar buttons, Alt+← / Alt+→ and the mouse's side
      buttons;
-  16. storage menu: open the SD card of a phone that has one and copy from it.
+  16. storage menu: open the SD card of a phone that has one and copy from it;
+  17. Arabic file names: shaped on screen and copied both ways byte-exact;
+  18. languages: choose Français in Settings (saved), Arabic mirrors the window,
+     and back to the system language.
+- **`i18n`** (`tests/test_i18n.c`) tests the `.po` parser (escapes, contexts,
+  plurals, fuzzy entries), the plural formulas, locale matching (`pt_BR.UTF-8`,
+  `zh_Hant`, `nb`/`no`, ...) and every embedded catalog: each string translated,
+  printf conversions kept in order, the right number of plural forms.
 - **`textlayout`** (`tests/test_textlayout.c`) checks the bidirectional ordering
   (paragraph direction, numbers, neutrals, bracket pairs) and the HarfBuzz shaping
   of Arabic with the bundled font: joined letter forms, the lam-alef ligature,
-  mirrored brackets and caret positions.
+  mirrored brackets and caret positions; plus Hebrew, Devanagari, Thai and CJK
+  through the face list and the system-font fallback.
 - **`h264dec`, `h264dec_landscape`** (`tests/test_h264dec.c`) decode the H.264
   fixtures in `tests/fixtures/` (made by `tools/make_mirror_fixture.py`) and check
   the colours and the bar position. They are skipped (code 77) when no decoder is
@@ -438,6 +472,27 @@ absolute, or `+N` frames after the previous line.
 +1  quit
 ```
 
+## Translations
+
+The interface strings are English in the source, marked with `_("...")`,
+`_n("one", "other", n)` (plurals) and `_c("context", "...")`. The catalogs are
+standard gettext files: `lang/adbuddy.pot` and one `lang/<code>.po` per language,
+so Poedit, Weblate or any `.po` editor works. ADBuddy reads them itself (no
+libintl), with each language's plural rules.
+
+```sh
+python3 tools/i18n.py extract        # after changing strings in src/*.c
+python3 tools/i18n.py update         # merge new / removed strings into every .po
+python3 tools/i18n.py check --strict # untranslated strings, printf mismatches
+python3 tools/i18n.py stats
+```
+
+To add a language: copy `adbuddy.pot` to `lang/<code>.po`, translate it, add a
+line to the table in `src/i18n.c` (code, native name, English name,
+right-to-left) and rebuild. If it uses CJK characters, re-run
+`tools/make_cjk_subset.py`. Keep printf conversions (`%s`, `%d`) in the same order:
+the Windows C runtime has no positional `%1$s`.
+
 ## Project layout
 
 ```
@@ -454,13 +509,17 @@ src/
   util.c             strings, paths, formatting
   theme.c            palettes (light, dark, Mocha, Dracula, Solarized), system theme watcher
   settings.c         settings.ini load/save
+  i18n.c             languages, .po catalogs, plural rules, system language
+  textlayout.c       bidirectional text + HarfBuzz shaping over several fonts
+  fontfind.c         system fonts for scripts the bundled ones don't cover
   mirror.c           phone screen mirroring (scrcpy protocol client)
   h264dec*.c         H.264 decoding: bundled/system libavcodec (runtime-loaded), Media Foundation (Windows)
   yuv.c              YUV to RGBA conversion (auto-vectorised)
 vendor/              clay.h (v0.14), miniz 3.0.2
-assets/              Roboto (Apache-2.0), Noto Sans Arabic UI (OFL), icon, .rc, .desktop
+lang/                adbuddy.pot + one .po per language
+assets/              Roboto (Apache-2.0), Noto Sans subsets (OFL), icon, .rc, .desktop
 cmake/               asset embedding, zig toolchain
-tools/               fake adb server, icon generator
+tools/               fake adb server, icon generator, i18n.py, CJK font subsetter
 tests/               unit + end-to-end tests
 packaging/           Linux packages: nfpm.yaml (deb/rpm/pacman), package-linux.sh (+ AppImage)
 ```
@@ -468,8 +527,9 @@ packaging/           Linux packages: nfpm.yaml (deb/rpm/pacman), package-linux.s
 ## License
 
 Third-party components: Clay (zlib), raylib (zlib), miniz (MIT), Roboto
-(Apache-2.0, see `assets/LICENSE-Roboto.txt`), Noto Sans Arabic UI (SIL OFL 1.1, see
-`assets/LICENSE-NotoSansArabic-OFL.txt`), HarfBuzz ("Old MIT", see
+(Apache-2.0, see `assets/LICENSE-Roboto.txt`), Noto Sans Arabic UI / Hebrew / Devanagari UI / Bengali UI / Tamil UI / Thai and
+Noto Sans CJK (SIL OFL 1.1, see
+`assets/LICENSE-Noto-OFL.txt`), HarfBuzz ("Old MIT", see
 `assets/LICENSE-HarfBuzz.txt`), stb_truetype (public domain / MIT, from raylib), scrcpy server (Apache-2.0, see
 `assets/NOTICE-scrcpy.txt`), FFmpeg's H.264 decoder (LGPL-2.1-or-later, a separate
 replaceable library, see `assets/NOTICE-ffmpeg.txt` and `assets/LICENSE-LGPL-2.1.txt`).

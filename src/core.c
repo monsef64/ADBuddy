@@ -189,7 +189,7 @@ static void device_thread(void *arg) {
                 lastServerAttempt = now;
                 serverOk = adb_ensure_server(err, sizeof(err));
             } else {
-                str_copy(err, sizeof(err), "adb server is not running");
+                str_copy(err, sizeof(err), _("adb server is not running"));
             }
         }
         if (serverOk) n = adb_list_devices(devs, CORE_MAX_DEVICES, err, sizeof(err));
@@ -266,9 +266,9 @@ static void do_list(QuickOp *op) {
         str_copy(listPath, sizeof(listPath), op->path);
         if (adb_sync_stat(&c, op->path, &mode, NULL, NULL, &exists) && exists &&
             (mode & ADB_MODE_FMT) != ADB_MODE_DIR && (mode & ADB_MODE_FMT) != ADB_MODE_LNK) {
-            snprintf(res.error, sizeof(res.error), "Not a directory: %s", op->path);
+            snprintf(res.error, sizeof(res.error), _("Not a directory: %s"), op->path);
         } else if (c.sock != PLAT_INVALID_SOCKET && c.statV2 && !exists) {
-            snprintf(res.error, sizeof(res.error), "No such directory (or permission denied): %s", op->path);
+            snprintf(res.error, sizeof(res.error), _("No such directory (or permission denied): %s"), op->path);
         } else {
             // symlinked dirs (e.g. /sdcard) must be listed with a trailing slash
             size_t L = strlen(listPath);
@@ -305,7 +305,7 @@ static void do_list(QuickOp *op) {
         }
         adb_sync_close(&c);
     }
-    if (!res.ok && !res.error[0]) str_copy(res.error, sizeof(res.error), "Failed to list directory");
+    if (!res.ok && !res.error[0]) str_copy(res.error, sizeof(res.error), _("Failed to list directory"));
 
     plat_mutex_lock(G.mu);
     if (G.listResultCount == MAX_LIST_RESULTS) {
@@ -339,16 +339,16 @@ static void do_quick(QuickOp *op) {
         str_copy(cmd, sizeof(cmd), "mkdir -p");
         shell_append_arg(cmd, sizeof(cmd), op->path);
         if (!adb_shell_rc(op->serial, cmd, out, sizeof(out), &rc, err, sizeof(err))) { push_quick_result(false, false, err); return; }
-        if (rc != 0) { char m[ADB_ERR_MAX]; snprintf(m, sizeof(m), "Create folder failed: %s", out[0] ? out : "unknown error"); push_quick_result(false, true, m); return; }
-        { char m[ADB_ERR_MAX]; snprintf(m, sizeof(m), "Created folder %s", path_basename(op->path)); push_quick_result(true, true, m); }
+        if (rc != 0) { char m[ADB_ERR_MAX]; snprintf(m, sizeof(m), _("Create folder failed: %s"), out[0] ? out : _("unknown error")); push_quick_result(false, true, m); return; }
+        { char m[ADB_ERR_MAX]; snprintf(m, sizeof(m), _("Created folder %s"), path_basename(op->path)); push_quick_result(true, true, m); }
         return;
     case QOP_RENAME:
         str_copy(cmd, sizeof(cmd), "mv");
         shell_append_arg(cmd, sizeof(cmd), op->path);
         shell_append_arg(cmd, sizeof(cmd), op->path2);
         if (!adb_shell_rc(op->serial, cmd, out, sizeof(out), &rc, err, sizeof(err))) { push_quick_result(false, false, err); return; }
-        if (rc != 0) { char m[ADB_ERR_MAX]; snprintf(m, sizeof(m), "Rename failed: %s", out[0] ? out : "unknown error"); push_quick_result(false, true, m); return; }
-        push_quick_result(true, true, "Renamed");
+        if (rc != 0) { char m[ADB_ERR_MAX]; snprintf(m, sizeof(m), _("Rename failed: %s"), out[0] ? out : _("unknown error")); push_quick_result(false, true, m); return; }
+        push_quick_result(true, true, _("Renamed"));
         return;
     case QOP_DELETE: {
         int failed = 0;
@@ -366,8 +366,8 @@ static void do_quick(QuickOp *op) {
             if (rc != 0) { str_copy(lastErr, sizeof(lastErr), out); failed += batch; }
         }
         char m[ADB_ERR_MAX];
-        if (failed) snprintf(m, sizeof(m), "Delete failed: %s", lastErr[0] ? lastErr : "unknown error");
-        else snprintf(m, sizeof(m), "Deleted %d item%s", op->pathCount, op->pathCount == 1 ? "" : "s");
+        if (failed) snprintf(m, sizeof(m), _("Delete failed: %s"), lastErr[0] ? lastErr : _("unknown error"));
+        else snprintf(m, sizeof(m), _n("Deleted %d item", "Deleted %d items", op->pathCount), op->pathCount);
         push_quick_result(failed == 0, true, m);
         return;
     }
@@ -571,7 +571,7 @@ static bool settle_name(Task *t, DstProbe *pr, const char *dir, const char *name
             v->conflictSrcSize = srcSize; v->conflictDstSize = dSize;
             v->conflictSrcMtime = srcMtime; v->conflictDstMtime = dMtime;
             v->conflictLeft = left;
-            str_copy(v->detail, sizeof(v->detail), "Waiting for your choice: the name is already taken");
+            str_copy(v->detail, sizeof(v->detail), _("Waiting for your choice: the name is already taken"));
             t->decision = 0;
             plat_mutex_unlock(G.mu);
             while (!t->cancel && !G.quit && t->decision == 0) plat_sleep_ms(20);
@@ -603,13 +603,14 @@ static bool settle_name(Task *t, DstProbe *pr, const char *dir, const char *name
 static void append_skipped(char *msg, size_t cap, int skipped) {
     if (!skipped) return;
     size_t n = strlen(msg);
-    snprintf(msg + n, cap - n, "%sskipped %d existing item%s", n ? ", " : "Nothing copied: ", skipped, skipped == 1 ? "" : "s");
+    if (n) snprintf(msg + n, cap - n, _n(", skipped %d existing item", ", skipped %d existing items", skipped), skipped);
+    else snprintf(msg, cap, _n("Nothing copied: skipped %d existing item", "Nothing copied: skipped %d existing items", skipped), skipped);
 }
 
 static void run_push(Task *t) {
     char feats[1024];
     get_features(t->v.serial, feats, sizeof(feats));
-    task_set_detail(t, "Scanning files...");
+    task_set_detail(t, _("Scanning files..."));
     XferList l;
     memset(&l, 0, sizeof(l));
     AdbConn sc;   // checks for names that are already taken on the phone
@@ -679,13 +680,13 @@ static void run_push(Task *t) {
     adb_sync_close(&c);
 
     char msg[512];
-    if (t->cancel) finish_task(t, TS_CANCELLED, "Cancelled");
-    else if (failed) { snprintf(msg, sizeof(msg), "%d of %d file(s) failed - %s", failed, l.fileCount, firstErr); finish_task(t, TS_FAILED, msg); }
+    if (t->cancel) finish_task(t, TS_CANCELLED, _("Cancelled"));
+    else if (failed) { snprintf(msg, sizeof(msg), _n("%d of %d file failed - %s", "%d of %d files failed - %s", l.fileCount), failed, l.fileCount, firstErr); finish_task(t, TS_FAILED, msg); }
     else {
         char sz[32];
         fmt_size(l.totalBytes, sz, sizeof(sz));
         msg[0] = 0;
-        if (l.count || !skipped) snprintf(msg, sizeof(msg), "Copied %d file%s (%s) to %s", l.fileCount, l.fileCount == 1 ? "" : "s", sz, t->dst);
+        if (l.count || !skipped) snprintf(msg, sizeof(msg), _n("Copied %d file (%s) to %s", "Copied %d files (%s) to %s", l.fileCount), l.fileCount, sz, t->dst);
         append_skipped(msg, sizeof(msg), skipped);
         finish_task(t, TS_DONE, msg);
     }
@@ -722,7 +723,7 @@ static void collect_remote(AdbConn *c, XferList *l, const char *remote, const ch
 static void run_pull(Task *t, bool exportForDrag) {
     char feats[1024];
     get_features(t->v.serial, feats, sizeof(feats));
-    task_set_detail(t, "Scanning files...");
+    task_set_detail(t, _("Scanning files..."));
 
     char dstDir[PLAT_PATH_MAX];
     if (exportForDrag && t->dst[0]) {
@@ -807,19 +808,19 @@ static void run_pull(Task *t, bool exportForDrag) {
 
     char msg[512];
     if (t->cancel) {
-        finish_task(t, TS_CANCELLED, "Cancelled");
+        finish_task(t, TS_CANCELLED, _("Cancelled"));
         free_paths(tops, topCount);
     } else if (failed) {
-        snprintf(msg, sizeof(msg), "%d of %d file(s) failed - %s", failed, l.fileCount, firstErr);
+        snprintf(msg, sizeof(msg), _n("%d of %d file failed - %s", "%d of %d files failed - %s", l.fileCount), failed, l.fileCount, firstErr);
         finish_task(t, TS_FAILED, msg);
         free_paths(tops, topCount);
     } else {
         char sz[32];
         fmt_size(l.totalBytes, sz, sizeof(sz));
-        if (exportForDrag) snprintf(msg, sizeof(msg), "Ready to drop: %d file%s (%s)", l.fileCount, l.fileCount == 1 ? "" : "s", sz);
+        if (exportForDrag) snprintf(msg, sizeof(msg), _n("Ready to drop: %d file (%s)", "Ready to drop: %d files (%s)", l.fileCount), l.fileCount, sz);
         else {
             msg[0] = 0;
-            if (l.count || !skipped) snprintf(msg, sizeof(msg), "Copied %d file%s (%s) to %s", l.fileCount, l.fileCount == 1 ? "" : "s", sz, dstDir);
+            if (l.count || !skipped) snprintf(msg, sizeof(msg), _n("Copied %d file (%s) to %s", "Copied %d files (%s) to %s", l.fileCount), l.fileCount, sz, dstDir);
             append_skipped(msg, sizeof(msg), skipped);
         }
         plat_mutex_lock(G.mu);
@@ -850,7 +851,7 @@ static void run_install(Task *t) {
     ctx.is_cancelled = inst_cancelled;
     ctx.ud = t;
     bool ok = install_run(&ctx);
-    if (t->cancel) finish_task(t, TS_CANCELLED, ctx.message[0] ? ctx.message : "Cancelled");
+    if (t->cancel) finish_task(t, TS_CANCELLED, ctx.message[0] ? ctx.message : _("Cancelled"));
     else finish_task(t, ok ? TS_DONE : TS_FAILED, ctx.message);
 }
 
@@ -869,7 +870,7 @@ static void transfer_thread(void *arg) {
         }
         if (t->cancel) {
             t->v.state = TS_CANCELLED;
-            str_copy(t->v.message, sizeof(t->v.message), "Cancelled");
+            str_copy(t->v.message, sizeof(t->v.message), _("Cancelled"));
             G.finishedCounter++;
             plat_mutex_unlock(G.mu);
             continue;
@@ -1079,21 +1080,21 @@ static int add_task(TaskKind kind, const char *serial, const char *const *srcs, 
 
 int core_add_push(const char *serial, const char *const *localPaths, int count, const char *remoteDir) {
     char title[256];
-    if (count == 1) snprintf(title, sizeof(title), "Upload %s", path_basename(localPaths[0]));
-    else snprintf(title, sizeof(title), "Upload %d items", count);
+    if (count == 1) snprintf(title, sizeof(title), _("Upload %s"), path_basename(localPaths[0]));
+    else snprintf(title, sizeof(title), _n("Upload %d item", "Upload %d items", count), count);
     return add_task(TASK_PUSH, serial, localPaths, count, remoteDir, 0, title);
 }
 
 int core_add_pull(const char *serial, const char *const *remotePaths, int count, const char *localDir) {
     char title[256];
-    if (count == 1) snprintf(title, sizeof(title), "Download %s", path_basename(remotePaths[0]));
-    else snprintf(title, sizeof(title), "Download %d items", count);
+    if (count == 1) snprintf(title, sizeof(title), _("Download %s"), path_basename(remotePaths[0]));
+    else snprintf(title, sizeof(title), _n("Download %d item", "Download %d items", count), count);
     return add_task(TASK_PULL, serial, remotePaths, count, localDir, 0, title);
 }
 
 int core_add_install(const char *serial, const char *packagePath, int flags) {
     char title[256];
-    snprintf(title, sizeof(title), "Install %s", path_basename(packagePath));
+    snprintf(title, sizeof(title), _("Install %s"), path_basename(packagePath));
     const char *srcs[1] = { packagePath };
     return add_task(TASK_INSTALL, serial, srcs, 1, NULL, flags, title);
 }
@@ -1102,15 +1103,15 @@ static int add_export(const char *serial, const char *const *remotePaths, int co
 
 int core_add_open_export(const char *serial, const char *remotePath, const char *dstDir) {
     char title[256];
-    snprintf(title, sizeof(title), "Open %s", path_basename(remotePath));
+    snprintf(title, sizeof(title), _("Open %s"), path_basename(remotePath));
     const char *paths[1] = { remotePath };
     return add_export(serial, paths, 1, dstDir, title);
 }
 
 int core_add_drag_export(const char *serial, const char *const *remotePaths, int count) {
     char title[256];
-    if (count == 1) snprintf(title, sizeof(title), "Prepare %s for drag", path_basename(remotePaths[0]));
-    else snprintf(title, sizeof(title), "Prepare %d items for drag", count);
+    if (count == 1) snprintf(title, sizeof(title), _("Prepare %s for drag"), path_basename(remotePaths[0]));
+    else snprintf(title, sizeof(title), _n("Prepare %d item for drag", "Prepare %d items for drag", count), count);
     return add_export(serial, remotePaths, count, NULL, title);
 }
 
@@ -1161,7 +1162,7 @@ void core_cancel_task(int id) {
             G.tasks[i]->cancel = true;
             if (G.tasks[i]->v.state == TS_QUEUED) {
                 G.tasks[i]->v.state = TS_CANCELLED;
-                str_copy(G.tasks[i]->v.message, sizeof(G.tasks[i]->v.message), "Cancelled");
+                str_copy(G.tasks[i]->v.message, sizeof(G.tasks[i]->v.message), _("Cancelled"));
                 G.finishedCounter++;
             }
         }

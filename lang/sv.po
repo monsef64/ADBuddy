@@ -1,0 +1,1478 @@
+# ADBuddy - Swedish translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Kan inte ansluta till adb-servern"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "adb-servern körs inte och adb-programmet hittades inte. Installera Android platform-tools eller lägg adb bredvid ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Det gick inte att starta adb-servern (%s), slutkod %d"
+
+msgid "adb server did not come up"
+msgstr "adb-servern startade inte"
+
+msgid "Failed to read device list"
+msgstr "Det gick inte att läsa enhetslistan"
+
+msgid "connection lost"
+msgstr "anslutningen bröts"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "kan inte öppna %s"
+
+msgid "Cancelled"
+msgstr "Avbrutet"
+
+#, c-format
+msgid "read error on %s"
+msgstr "läsfel i %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "kan inte skapa %s"
+
+msgid "write error (disk full?)"
+msgstr "skrivfel (disken full?)"
+
+msgid "adb server is not running"
+msgstr "adb-servern körs inte"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Inte en mapp: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Mappen finns inte (eller behörighet saknas): %s"
+
+msgid "Failed to list directory"
+msgstr "Det gick inte att lista mappen"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Det gick inte att skapa mappen: %s"
+
+msgid "unknown error"
+msgstr "okänt fel"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Mappen %s skapades"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Det gick inte att byta namn: %s"
+
+msgid "Renamed"
+msgstr "Namnet ändrades"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Det gick inte att ta bort: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "%d objekt togs bort"
+msgstr[1] "%d objekt togs bort"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Väntar på ditt val: namnet är redan upptaget"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", %d befintligt objekt hoppades över"
+msgstr[1] ", %d befintliga objekt hoppades över"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Inget kopierades: %d befintligt objekt hoppades över"
+msgstr[1] "Inget kopierades: %d befintliga objekt hoppades över"
+
+msgid "Scanning files..."
+msgstr "Söker igenom filer..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d av %d fil misslyckades - %s"
+msgstr[1] "%d av %d filer misslyckades - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "%d fil (%s) kopierades till %s"
+msgstr[1] "%d filer (%s) kopierades till %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Redo att släppa: %d fil (%s)"
+msgstr[1] "Redo att släppa: %d filer (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Ladda upp %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Ladda upp %d objekt"
+msgstr[1] "Ladda upp %d objekt"
+
+#, c-format
+msgid "Download %s"
+msgstr "Ladda ned %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Ladda ned %d objekt"
+msgstr[1] "Ladda ned %d objekt"
+
+#, c-format
+msgid "Install %s"
+msgstr "Installera %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Öppna %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Förbered %s för dragning"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Förbered %d objekt för dragning"
+msgstr[1] "Förbered %d objekt för dragning"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "videoavkodaren är inaktiverad (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "den installerade libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s saknas; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "%s saknas bredvid programmet och FFmpegs libavcodec är inte installerat"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "%s saknas bredvid ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation är inte tillgängligt (N-utgåvor av Windows behöver Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "den här versionen av Windows Media Foundation är för gammal"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation kunde inte starta"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Anslutningen misslyckades: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Uppladdningen misslyckades: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Laddar upp APK till enheten..."
+
+msgid "Installing (pm install)..."
+msgstr "Installerar (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Installationen misslyckades: %s"
+
+msgid "Installed successfully"
+msgstr "Installationen lyckades"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Kan inte skapa den tillfälliga filen %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Det gick inte att packa upp %s (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Kan inte öppna %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Inte ett giltigt XAPK/APKS-arkiv: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Arkivet är krypterat (t.ex. nyare .apkm-filer) och kan inte installeras"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "Inga APK-filer hittades i %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Packar upp %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "För många delade APK-filer (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Laddar upp %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Installerar delade APK-filer (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Skriver del %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Slutför installationssessionen..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Installationen lyckades (%d delade APK-filer)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Kopierar OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d OBB-fil"
+msgstr[1] " + %d/%d OBB-filer"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Filen hittades inte: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Telefonens skärm - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Telefonen stängde videoströmmen"
+
+msgid "The phone refused to capture its screen"
+msgstr "Telefonen vägrade spela in sin skärm"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Telefonens videokodare kunde inte startas%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Videoavkodare: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Videoavkodaren misslyckas hela tiden"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Speglingen stoppades: %s"
+
+msgid "The phone disconnected"
+msgstr "Telefonen kopplades från"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Det gick inte att ta skärmbilder av telefonen%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Det gick inte att kopiera speglingstjänsten till telefonen: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Det gick inte att starta speglingstjänsten: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Telefonen startade inte speglingstjänsten%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (Android 5.0 eller senare krävs)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Det gick inte att öppna kontrollkanalen: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Speglingstjänsten svarade inte"
+
+msgid "Starting..."
+msgstr "Startar..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Skärmspegling är inte tillgänglig: %s"
+
+msgid "Could not start a thread"
+msgstr "Det gick inte att starta en tråd"
+
+msgid "the phone did not return a screenshot"
+msgstr "telefonen returnerade ingen skärmbild"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "kan inte skapa %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "kan inte skriva till %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "för många objekt med det här namnet i papperskorgen"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "kan inte skriva till %s"
+
+msgid "it is on another drive"
+msgstr "den finns på en annan enhet"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "kan inte flytta rotmappen till papperskorgen"
+
+msgid "it contains the Trash"
+msgstr "den innehåller papperskorgen"
+
+msgid "it is already in the Trash"
+msgstr "den finns redan i papperskorgen"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "den här enheten har ingen papperskorg (%s)"
+
+msgid "File system"
+msgstr "Filsystem"
+
+msgid "invalid path"
+msgstr "ogiltig sökväg"
+
+msgid "the file does not exist"
+msgstr "filen finns inte"
+
+msgid "cannot find the drive of this file"
+msgstr "kan inte hitta enheten för den här filen"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "kan inte flytta en hel enhet till Papperskorgen"
+
+msgid "this drive has no Recycle Bin"
+msgstr "den här enheten har ingen Papperskorg"
+
+msgid "access denied"
+msgstr "åtkomst nekad"
+
+msgid "it is open in another program"
+msgstr "den är öppen i ett annat program"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "Papperskorgen vägrade (fel 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "den finns kvar (används den?)"
+
+msgid "Local Disk"
+msgstr "Lokal disk"
+
+msgid "USB Drive"
+msgstr "USB-enhet"
+
+msgid "Network Drive"
+msgstr "Nätverksenhet"
+
+msgid "DVD Drive"
+msgstr "DVD-enhet"
+
+msgid "System"
+msgstr "System"
+
+msgid "Light"
+msgstr "Ljust"
+
+msgid "Dark"
+msgstr "Mörkt"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Kan inte öppna mappen: %s"
+
+msgid "This PC"
+msgstr "Den här datorn"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Ingen enhet vald. Anslut en telefon med USB-felsökning aktiverad."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Den valda enheten är inte redo (kontrollera frågan om USB-felsökning på telefonen)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Laddar upp %d objekt till %s"
+msgstr[1] "Laddar upp %d objekt till %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Välj först en mapp på datorn (inte enhetslistan)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Laddar ned %d objekt till %s"
+msgstr[1] "Laddar ned %d objekt till %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d paket köades för installation (filer som inte är APK ignorerades)"
+msgstr[1] "%d paket köades för installation (filer som inte är APK ignorerades)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d paket köades för installation"
+msgstr[1] "%d paket köades för installation"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Endast .apk-, .xapk-, .apks- och .apkm-filer kan installeras."
+
+msgid "Select files first."
+msgstr "Markera filer först."
+
+msgid "Invalid name."
+msgstr "Ogiltigt namn."
+
+msgid "That name is taken - type a different one."
+msgstr "Namnet är upptaget - skriv ett annat."
+
+msgid "New folder on phone"
+msgstr "Ny mapp på telefonen"
+
+msgid "New folder"
+msgstr "Ny mapp"
+
+msgid "Create"
+msgstr "Skapa"
+
+msgid "Open a drive first."
+msgstr "Öppna en enhet först."
+
+msgid "New folder on computer"
+msgstr "Ny mapp på datorn"
+
+msgid "Select exactly one item to rename."
+msgstr "Markera exakt ett objekt för att byta namn."
+
+msgid "Rename"
+msgstr "Byt namn"
+
+msgid "Select files to delete."
+msgstr "Markera filer att ta bort."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Ta bort ”%s” permanent från telefonen? Det går inte att ångra."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Ta bort %d objekt permanent från telefonen? Det går inte att ångra."
+msgstr[1] "Ta bort %d objekt permanent från telefonen? Det går inte att ångra."
+
+msgid "Delete from phone"
+msgstr "Ta bort från telefonen"
+
+msgid "Delete"
+msgstr "Ta bort"
+
+msgid "it is in use or you lack permission"
+msgstr "den används eller så saknar du behörighet"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Tar bort %d objekt..."
+msgstr[1] "Tar bort %d objekt..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Flyttar %d objekt till Papperskorgen..."
+msgstr[1] "Flyttar %d objekt till Papperskorgen..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Flyttar %d objekt till papperskorgen..."
+msgstr[1] "Flyttar %d objekt till papperskorgen..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " och %d till"
+msgstr[1] " och %d till"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d objekt flyttades till Papperskorgen"
+msgstr[1] "%d objekt flyttades till Papperskorgen"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d objekt flyttades till papperskorgen"
+msgstr[1] "%d objekt flyttades till papperskorgen"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Det gick inte att ta bort ”%s”%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Det gick inte att flytta ”%s”%s till Papperskorgen: %s. Skift+Delete tar bort permanent."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Det gick inte att flytta ”%s”%s till papperskorgen: %s. Skift+Delete tar bort permanent."
+
+msgid "Still deleting the previous items..."
+msgstr "Tar fortfarande bort de tidigare objekten..."
+
+msgid "Drives cannot be deleted."
+msgstr "Enheter kan inte tas bort."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Ta bort ”%s” permanent från den här datorn? Det hamnar inte i Papperskorgen och kan inte ångras."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Ta bort ”%s” permanent från den här datorn? Det hamnar inte i papperskorgen och kan inte ångras."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Ta bort %d objekt permanent från den här datorn? Det hamnar inte i Papperskorgen och kan inte ångras."
+msgstr[1] "Ta bort %d objekt permanent från den här datorn? De hamnar inte i Papperskorgen och det kan inte ångras."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Ta bort %d objekt permanent från den här datorn? Det hamnar inte i papperskorgen och kan inte ångras."
+msgstr[1] "Ta bort %d objekt permanent från den här datorn? De hamnar inte i papperskorgen och det kan inte ångras."
+
+msgid "Delete permanently"
+msgstr "Ta bort permanent"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Flytta ”%s” till Papperskorgen? Du kan återställa det därifrån."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Flytta ”%s” till papperskorgen? Du kan återställa det därifrån."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Flytta %d objekt till Papperskorgen? Du kan återställa det därifrån."
+msgstr[1] "Flytta %d objekt till Papperskorgen? Du kan återställa dem därifrån."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Flytta %d objekt till papperskorgen? Du kan återställa det därifrån."
+msgstr[1] "Flytta %d objekt till papperskorgen? Du kan återställa dem därifrån."
+
+msgid "Move to Recycle Bin"
+msgstr "Flytta till Papperskorgen"
+
+msgid "Move to Trash"
+msgstr "Flytta till papperskorgen"
+
+msgid "Still copying other files to open..."
+msgstr "Kopierar fortfarande andra filer som ska öppnas..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Det gick inte att kopiera %s från telefonen."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Öppnar %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s öppnades med standardappen"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Det gick inte att kopiera %s från telefonen: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Det gick inte att skapa mappen %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Använder adb i %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Ansluten till %s"
+
+msgid "Device disconnected"
+msgstr "Enheten kopplades från"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Telefonens skärm är redan öppen i ett eget fönster"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Det gick inte att öppna ett separat fönster - telefonens skärm visas här i stället"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Skärmen för %s öppnades i ett eget fönster"
+
+msgid "Stopped showing the phone screen"
+msgstr "Slutade visa telefonens skärm"
+
+msgid "Closed the phone screen window"
+msgstr "Fönstret med telefonens skärm stängdes"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Det gick inte att skapa mappen %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Tar en skärmbild av %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Det gick inte att ta en skärmbild"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Skärmbilden misslyckades: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Skärmbilden (speglingsupplösning) sparades i %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Skärmbilden sparades i %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Visar skärmen för %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Slutade visa skärmen för den föregående telefonen"
+
+msgid "The phone screen is back in the main window"
+msgstr "Telefonens skärm är tillbaka i huvudfönstret"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Visar skärmen för %s - klicka på den för att styra telefonen"
+
+msgid "Copied from the phone"
+msgstr "Kopierades från telefonen"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d bild/s  ·  %s"
+
+msgid "Connecting..."
+msgstr "Ansluter..."
+
+msgid "Not connected"
+msgstr "Inte ansluten"
+
+msgid "Saving the screenshot..."
+msgstr "Sparar skärmbilden..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Spara en skärmbild i Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Rotera telefonen"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Stäng av telefonens skärm (speglingen fortsätter)"
+
+msgid "Turn the phone's display back on"
+msgstr "Slå på telefonens skärm igen"
+
+msgid "Attach to the main window"
+msgstr "Fäst i huvudfönstret"
+
+msgid "Open in a separate window"
+msgstr "Öppna i ett separat fönster"
+
+msgid "Stop showing the phone screen"
+msgstr "Sluta visa telefonens skärm"
+
+msgid "Starting screen mirroring..."
+msgstr "Startar skärmspegling..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Lås upp telefonen om den ber om behörighet."
+
+msgid "The phone screen is not available"
+msgstr "Telefonens skärm är inte tillgänglig"
+
+msgid "Try again"
+msgstr "Försök igen"
+
+msgid "Back (right click, Esc)"
+msgstr "Tillbaka (högerklick, Esc)"
+
+msgid "Home"
+msgstr "Hem"
+
+msgid "Recent apps"
+msgstr "Senaste appar"
+
+msgid "Volume down"
+msgstr "Volym ned"
+
+msgid "Volume up"
+msgstr "Volym upp"
+
+msgid "Power (lock / wake)"
+msgstr "Ström (lås / väck)"
+
+msgid "Notifications"
+msgstr "Aviseringar"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Det du skriver går till telefonen  ·  Ctrl+V klistrar in  ·  Esc = Tillbaka"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Klicka på skärmen för att använda telefonen  ·  släpp filer för att kopiera dem"
+
+msgid "Show and control the phone screen"
+msgstr "Visa och styr telefonens skärm"
+
+msgid "Connect a phone to show its screen"
+msgstr "Anslut en telefon för att visa dess skärm"
+
+msgid "Screen"
+msgstr "Skärm"
+
+msgid "No devices found"
+msgstr "Inga enheter hittades"
+
+msgid "Switch to light theme"
+msgstr "Byt till ljust tema"
+
+msgid "Switch to dark theme"
+msgstr "Byt till mörkt tema"
+
+msgid "Files"
+msgstr "Filer"
+
+msgid "Install APK"
+msgstr "Installera APK"
+
+msgid "Settings"
+msgstr "Inställningar"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Ingen enhet"
+
+msgid "Connect a phone via USB"
+msgstr "Anslut en telefon via USB"
+
+msgid "adb server not running"
+msgstr "adb-servern körs inte"
+
+msgid "Loading..."
+msgstr "Läser in..."
+
+msgid "Drives on this computer"
+msgstr "Enheter på den här datorn"
+
+msgid "No drives found"
+msgstr "Inga enheter hittades"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s ledigt av %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Välj en enhet: diskar, USB-minnen och nätverksresurser"
+
+msgid "Drives"
+msgstr "Enheter"
+
+msgid "Storage on the phone"
+msgstr "Lagring på telefonen"
+
+msgid "No SD card or USB drive found"
+msgstr "Inget SD-kort eller USB-enhet hittades"
+
+msgid "Internal storage"
+msgstr "Intern lagring"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Välj telefonens lagring: intern lagring eller SD-kort"
+
+msgid "Phone storage"
+msgstr "Telefonens lagring"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Nedladdningar"
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "Documents"
+msgstr "Dokument"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Desktop"
+msgstr "Skrivbord"
+
+msgid "Downloads"
+msgstr "Hämtade filer"
+
+msgid "Set adb path..."
+msgstr "Ange sökväg till adb..."
+
+msgid "Path to adb executable"
+msgstr "Sökväg till adb-programmet"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Fullständig sökväg till adb (adb.exe på Windows) från Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Använd den här adb"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Visar filerna på %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: nästa telefon)"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "This computer"
+msgstr "Den här datorn"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Lokala filer"
+
+msgid "Back (Alt+Left)"
+msgstr "Bakåt (Alt+Vänster)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Framåt (Alt+Höger)"
+
+msgid "Up one level (Backspace)"
+msgstr "Upp en nivå (Backsteg)"
+
+msgid "Home folder"
+msgstr "Hemmapp"
+
+msgid "Refresh (F5)"
+msgstr "Uppdatera (F5)"
+
+msgid "Rename (F2)"
+msgstr "Byt namn (F2)"
+
+msgid "Delete (Del)"
+msgstr "Ta bort (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Flytta till Papperskorgen (Del)  -  Skift+Del tar bort permanent"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Flytta till papperskorgen (Del)  -  Skift+Del tar bort permanent"
+
+msgid "Download"
+msgstr "Ladda ned"
+
+msgid "Upload"
+msgstr "Ladda upp"
+
+msgid "adb is not available"
+msgstr "adb är inte tillgängligt"
+
+msgid "Could not reach the adb server."
+msgstr "Det gick inte att nå adb-servern."
+
+msgid "Waiting for authorization"
+msgstr "Väntar på auktorisering"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Lås upp telefonen och tryck på ”Tillåt” i frågan om USB-felsökning. Markera ”Tillåt alltid från den här datorn” för att slippa detta nästa gång."
+
+msgid "Device not ready"
+msgstr "Enheten är inte redo"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Enheten rapporterar tillståndet ”%s”. Försök ansluta kabeln igen eller starta om adb."
+
+msgid "No phone connected"
+msgstr "Ingen telefon ansluten"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Anslut din Android-telefon med en USB-kabel och aktivera USB-felsökning (Inställningar > Om telefonen > tryck 7 gånger på Versionsnummer, sedan Utvecklaralternativ > USB-felsökning)."
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Size"
+msgstr "Storlek"
+
+msgid "Modified"
+msgstr "Ändrad"
+
+msgid "This folder is empty"
+msgstr "Mappen är tom"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d av %d markerade  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d av %d markerade"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d objekt"
+msgstr[1] "%d objekt"
+
+msgid "Drop files here to upload"
+msgstr "Släpp filer här för att ladda upp"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Dra till telefonpanelen för att ladda upp"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Ladda upp till %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Ladda ned till %s"
+
+msgid "Queued"
+msgstr "I kö"
+
+msgid "Running"
+msgstr "Pågår"
+
+msgid "Done"
+msgstr "Klar"
+
+msgid "Failed"
+msgstr "Misslyckades"
+
+msgid "Waiting..."
+msgstr "Väntar..."
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Transfers"
+msgstr "Överföringar"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d aktiv"
+msgstr[1] "%d aktiva"
+
+msgid "Clear finished"
+msgstr "Rensa klara"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Släpp APK-/XAPK-filer här"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "De installeras på %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Anslut en telefon med USB-felsökning aktiverad för att installera"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Stöder .apk, .xapk (med OBB-data), .apks och okrypterade .apkm-paket"
+
+msgid "Install from path..."
+msgstr "Installera från sökväg..."
+
+msgid "Install from path"
+msgstr "Installera från sökväg"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Klistra in den fullständiga sökvägen till en .apk-/.xapk-/.apks-fil på den här datorn."
+
+msgid "Install"
+msgstr "Installera"
+
+msgid "Browse in Files tab"
+msgstr "Bläddra på fliken Filer"
+
+msgid "Install options"
+msgstr "Installationsalternativ"
+
+msgid "Replace existing app (-r)"
+msgstr "Ersätt befintlig app (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Uppdatera en installerad app och behåll dess data"
+
+msgid "Allow downgrade (-d)"
+msgstr "Tillåt nedgradering (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Installera en äldre version över en nyare"
+
+msgid "Grant all permissions (-g)"
+msgstr "Bevilja alla behörigheter (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Bevilja alla körningsbehörigheter vid installation"
+
+msgid "Allow test packages (-t)"
+msgstr "Tillåt testpaket (-t)"
+
+msgid "Target device"
+msgstr "Målenhet"
+
+msgid "None"
+msgstr "Ingen"
+
+msgid "Installations"
+msgstr "Installationer"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Inget installerat än. Släppta paket visas här."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Översättningen %s kunde inte läsas in"
+
+msgid "System language"
+msgstr "Systemspråk"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Sparas automatiskt i %s"
+
+msgid "Appearance"
+msgstr "Utseende"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Systemets tema kunde inte identifieras, så System använder det ljusa temat"
+
+msgid "System is currently using a dark theme"
+msgstr "Systemet använder just nu ett mörkt tema"
+
+msgid "System is currently using a light theme"
+msgstr "Systemet använder just nu ett ljust tema"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Theme transition"
+msgstr "Temaövergång"
+
+msgid "Animation played when the theme changes"
+msgstr "Animering som spelas när temat ändras"
+
+msgid "Reveal"
+msgstr "Avslöja"
+
+msgid "Fade"
+msgstr "Tona"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "Interface size"
+msgstr "Gränssnittets storlek"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + och Ctrl - fungerar överallt, Ctrl 0 återställer"
+
+msgid "Smaller"
+msgstr "Mindre"
+
+msgid "Larger"
+msgstr "Större"
+
+msgid "Reset"
+msgstr "Återställ"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Interface language"
+msgstr "Gränssnittets språk"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Översättningar kan vara ofullständiga; saknad text visas på engelska."
+
+msgid "Files & media"
+msgstr "Filer och media"
+
+msgid "Show hidden files"
+msgstr "Visa dolda filer"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Filer och mappar vars namn börjar med en punkt (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Dubbelklick öppnar filer med systemets standardappar (foton, videor, PDF, text, ...). Telefonfiler kopieras först till en tillfällig mapp."
+
+msgid "Phone screen"
+msgstr "Telefonens skärm"
+
+msgid "Show the phone screen"
+msgstr "Visa telefonens skärm"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Var skärmknappen öppnar den. Ett separat fönster kan fästas tillbaka när som helst."
+
+msgid "In this window"
+msgstr "I det här fönstret"
+
+msgid "Separate window"
+msgstr "Separat fönster"
+
+msgid "Quality"
+msgstr "Kvalitet"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Upplösning och bithastighet. Låg är jämnare över långsamma USB-kablar. Används nästa gång skärmen öppnas."
+
+msgid "Low"
+msgstr "Låg"
+
+msgid "Balanced"
+msgstr "Balanserad"
+
+msgid "High"
+msgstr "Hög"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Stäng av telefonens skärm under spegling"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Sparar telefonens batteri; skärmen visas fortfarande här. Den slås på igen när speglingen stoppas."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Video avkodas med %s. Använder scrcpy %s på telefonen (Android 5.0 eller senare)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Ingen H.264-avkodare (%s): skärmen uppdateras från skärmbilder några gånger per sekund. Installera om ADBuddy (avkodaren ingår) för jämn video."
+
+msgid "Install defaults"
+msgstr "Standardval för installation"
+
+msgid "Custom adb executable"
+msgstr "Anpassat adb-program"
+
+msgid "adb executable (auto-detected)"
+msgstr "adb-program (identifierat automatiskt)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Hittades inte - installera Android platform-tools eller välj filen"
+
+msgid "Change..."
+msgstr "Ändra..."
+
+msgid "Auto-detect"
+msgstr "Identifiera automatiskt"
+
+msgid "adb will be detected automatically"
+msgstr "adb identifieras automatiskt"
+
+msgid "About"
+msgstr "Om"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Filhanterare och APK-installerare för Android - Linux och Windows"
+
+msgid "Open settings folder"
+msgstr "Öppna inställningsmappen"
+
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Install on phone"
+msgstr "Installera på telefonen"
+
+msgid "Open with default app"
+msgstr "Öppna med standardappen"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Ladda ned till datorn (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Ladda upp till telefonen (%d)"
+
+msgid "Copy path"
+msgstr "Kopiera sökväg"
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s kopierades"
+
+msgid "Refresh"
+msgstr "Uppdatera"
+
+msgid "Open in file manager"
+msgstr "Öppna i filhanteraren"
+
+msgid "Hide hidden files"
+msgstr "Dölj dolda filer"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Ta bort markerade"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Skift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Mapp  -  ändrad %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  ändrad %s"
+
+msgid "newer"
+msgstr "nyare"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "”%s” finns redan"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "Telefonmappen %s har redan en mapp med det här namnet."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "Telefonmappen %s har redan en fil med det här namnet."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "Datormappen %s har redan en mapp med det här namnet."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "Datormappen %s har redan en fil med det här namnet."
+
+msgid "From computer"
+msgstr "Från datorn"
+
+msgid "From phone"
+msgstr "Från telefonen"
+
+msgid "Already there"
+msgstr "Finns redan"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Gör samma sak för det andra %d objektet"
+msgstr[1] "Gör samma sak för de andra %d objekten"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Ersätt, byt namn automatiskt eller hoppa över alla andra upptagna namn i den här överföringen"
+
+msgid "Cancel transfer"
+msgstr "Avbryt överföringen"
+
+msgid "Skip"
+msgstr "Hoppa över"
+
+msgid "Auto-rename"
+msgstr "Byt namn automatiskt"
+
+msgid "Merge"
+msgstr "Sammanfoga"
+
+msgid "Replace"
+msgstr "Ersätt"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "En fil och en mapp kan inte ersätta varandra. Automatiskt namnbyte sparar den som ”%s”."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Sammanfoga kopierar in i den befintliga mappen och ersätter filer med samma namn. Automatiskt namnbyte: ”%s”."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Automatiskt namnbyte sparar den som ”%s”."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Förbereder för släpp... %d %%"
+
+msgid "Release to copy here"
+msgstr "Släpp för att kopiera hit"
+
+msgid "Drag to another app"
+msgstr "Dra till en annan app"
+
+msgid "Release to upload to the phone"
+msgstr "Släpp för att ladda upp till telefonen"
+
+msgid "Release to download to this computer"
+msgstr "Släpp för att ladda ned till den här datorn"
+
+msgid "Drop on the phone to upload"
+msgstr "Släpp på telefonen för att ladda upp"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Släpp på datorn eller utanför fönstret"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb ansluten  -  %d enhet"
+msgstr[1] "adb ansluten  -  %d enheter"
+
+msgid "adb offline"
+msgstr "adb offline"
+
+msgid "Phone paths must start with /"
+msgstr "Sökvägar på telefonen måste börja med /"
+
+msgid "Showing hidden files"
+msgstr "Visar dolda filer"
+
+msgid "Hiding hidden files"
+msgstr "Döljer dolda filer"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Visar %s - släpp på telefonpanelen för att ladda upp"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Laddar upp till %s  (tips: använd fliken Installera APK för att installera paket)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Det gick inte att förbereda filer för dragning: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Välkommen till ADBuddy - söker efter enheter..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Zoom %d %%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Det gick inte att spara inställningarna i %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d objekt kopierades till målet"
+msgstr[1] "%d objekt kopierades till målet"
+
+msgid "Drag cancelled"
+msgstr "Dragningen avbröts"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Att dra utanför fönstret stöds inte på den här visningsservern - använd datorpanelen i stället"
+
+msgid "Drag and drop failed"
+msgstr "Dra och släpp misslyckades"
+
+msgid "KB"
+msgstr "kB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "USB-enhet"
+
+msgid "SD card"
+msgstr "SD-kort"

@@ -1,0 +1,1478 @@
+# ADBuddy - Dutch translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Kan geen verbinding maken met de adb-server"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "De adb-server draait niet en het adb-programma is niet gevonden. Installeer Android platform-tools of zet adb naast ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Starten van de adb-server mislukt (%s), afsluitcode %d"
+
+msgid "adb server did not come up"
+msgstr "De adb-server is niet opgestart"
+
+msgid "Failed to read device list"
+msgstr "Lezen van de apparatenlijst mislukt"
+
+msgid "connection lost"
+msgstr "verbinding verbroken"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "kan %s niet openen"
+
+msgid "Cancelled"
+msgstr "Geannuleerd"
+
+#, c-format
+msgid "read error on %s"
+msgstr "leesfout bij %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "kan %s niet aanmaken"
+
+msgid "write error (disk full?)"
+msgstr "schrijffout (schijf vol?)"
+
+msgid "adb server is not running"
+msgstr "De adb-server draait niet"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Geen map: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Map bestaat niet (of geen toestemming): %s"
+
+msgid "Failed to list directory"
+msgstr "Map weergeven mislukt"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Map aanmaken mislukt: %s"
+
+msgid "unknown error"
+msgstr "onbekende fout"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Map %s aangemaakt"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Naam wijzigen mislukt: %s"
+
+msgid "Renamed"
+msgstr "Naam gewijzigd"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Verwijderen mislukt: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "%d item verwijderd"
+msgstr[1] "%d items verwijderd"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Wacht op je keuze: de naam is al in gebruik"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", %d bestaand item overgeslagen"
+msgstr[1] ", %d bestaande items overgeslagen"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Niets gekopieerd: %d bestaand item overgeslagen"
+msgstr[1] "Niets gekopieerd: %d bestaande items overgeslagen"
+
+msgid "Scanning files..."
+msgstr "Bestanden scannen..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d van %d bestand mislukt - %s"
+msgstr[1] "%d van %d bestanden mislukt - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "%d bestand (%s) gekopieerd naar %s"
+msgstr[1] "%d bestanden (%s) gekopieerd naar %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Klaar om neer te zetten: %d bestand (%s)"
+msgstr[1] "Klaar om neer te zetten: %d bestanden (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "%s uploaden"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "%d item uploaden"
+msgstr[1] "%d items uploaden"
+
+#, c-format
+msgid "Download %s"
+msgstr "%s downloaden"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "%d item downloaden"
+msgstr[1] "%d items downloaden"
+
+#, c-format
+msgid "Install %s"
+msgstr "%s installeren"
+
+#, c-format
+msgid "Open %s"
+msgstr "%s openen"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "%s voorbereiden om te slepen"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "%d item voorbereiden om te slepen"
+msgstr[1] "%d items voorbereiden om te slepen"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "de videodecoder is uitgeschakeld (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "de geïnstalleerde libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s ontbreekt; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "%s ontbreekt naast het programma en libavcodec van FFmpeg is niet geïnstalleerd"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "%s ontbreekt naast ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation is niet beschikbaar (N-edities van Windows hebben het Media Feature Pack nodig)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "deze versie van Windows Media Foundation is te oud"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation kon niet starten"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Verbinding mislukt: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Uploaden mislukt: %s"
+
+msgid "Uploading APK to device..."
+msgstr "APK naar apparaat uploaden..."
+
+msgid "Installing (pm install)..."
+msgstr "Installeren (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Installatie mislukt: %s"
+
+msgid "Installed successfully"
+msgstr "Installatie geslaagd"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Kan tijdelijk bestand %s niet aanmaken"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Uitpakken van %s mislukt (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Kan %s niet openen"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Geen geldig XAPK/APKS-archief: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Dit archief is versleuteld (bijv. nieuwere .apkm-bestanden) en kan niet worden geïnstalleerd"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "Geen APK-bestanden gevonden in %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "%s uitpakken (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Te veel gesplitste APK's (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "%s uploaden (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Gesplitste APK's installeren (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Deel %d/%d schrijven..."
+
+msgid "Committing install session..."
+msgstr "Installatiesessie afronden..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Installatie geslaagd (%d gesplitste APK's)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "OBB %s kopiëren (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d OBB-bestand"
+msgstr[1] " + %d/%d OBB-bestanden"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Bestand niet gevonden: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Telefoonscherm - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "De telefoon heeft de videostream gesloten"
+
+msgid "The phone refused to capture its screen"
+msgstr "De telefoon weigerde het scherm op te nemen"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "De video-encoder van de telefoon kon niet worden gestart%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Videodecoder: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "De videodecoder blijft falen"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Spiegelen gestopt: %s"
+
+msgid "The phone disconnected"
+msgstr "De telefoon is losgekoppeld"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Kon geen schermafbeeldingen van de telefoon maken%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Kon de spiegelservice niet naar de telefoon kopiëren: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Kon de spiegelservice niet starten: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "De telefoon heeft de spiegelservice niet gestart%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (Android 5.0 of nieuwer is vereist)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Kon het besturingskanaal niet openen: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "De spiegelservice reageerde niet"
+
+msgid "Starting..."
+msgstr "Starten..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Scherm spiegelen is niet beschikbaar: %s"
+
+msgid "Could not start a thread"
+msgstr "Kon geen thread starten"
+
+msgid "the phone did not return a screenshot"
+msgstr "de telefoon gaf geen schermafbeelding terug"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "kan %s niet aanmaken: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "kan niet schrijven naar %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "te veel items met deze naam in de prullenbak"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "kan niet schrijven naar %s"
+
+msgid "it is on another drive"
+msgstr "het staat op een ander station"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "kan de hoofdmap niet naar de prullenbak verplaatsen"
+
+msgid "it contains the Trash"
+msgstr "het bevat de prullenbak"
+
+msgid "it is already in the Trash"
+msgstr "het staat al in de prullenbak"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "dit station heeft geen prullenbak (%s)"
+
+msgid "File system"
+msgstr "Bestandssysteem"
+
+msgid "invalid path"
+msgstr "ongeldig pad"
+
+msgid "the file does not exist"
+msgstr "het bestand bestaat niet"
+
+msgid "cannot find the drive of this file"
+msgstr "kan het station van dit bestand niet vinden"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "kan geen heel station naar de Prullenbak verplaatsen"
+
+msgid "this drive has no Recycle Bin"
+msgstr "dit station heeft geen Prullenbak"
+
+msgid "access denied"
+msgstr "toegang geweigerd"
+
+msgid "it is open in another program"
+msgstr "het is geopend in een ander programma"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "de Prullenbak weigerde het (fout 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "het is er nog (in gebruik?)"
+
+msgid "Local Disk"
+msgstr "Lokale schijf"
+
+msgid "USB Drive"
+msgstr "USB-station"
+
+msgid "Network Drive"
+msgstr "Netwerkstation"
+
+msgid "DVD Drive"
+msgstr "Dvd-station"
+
+msgid "System"
+msgstr "Systeem"
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Dark"
+msgstr "Donker"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Kan map niet openen: %s"
+
+msgid "This PC"
+msgstr "Deze pc"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Geen apparaat geselecteerd. Sluit een telefoon aan met USB-foutopsporing ingeschakeld."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Het geselecteerde apparaat is niet gereed (controleer de telefoon op de melding voor USB-foutopsporing)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "%d item uploaden naar %s"
+msgstr[1] "%d items uploaden naar %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Kies eerst een map op de computer (niet de lijst met stations)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "%d item downloaden naar %s"
+msgstr[1] "%d items downloaden naar %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d pakket in de wachtrij gezet voor installatie (niet-APK-bestanden genegeerd)"
+msgstr[1] "%d pakketten in de wachtrij gezet voor installatie (niet-APK-bestanden genegeerd)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d pakket in de wachtrij gezet voor installatie"
+msgstr[1] "%d pakketten in de wachtrij gezet voor installatie"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Alleen .apk-, .xapk-, .apks- en .apkm-bestanden kunnen worden geïnstalleerd."
+
+msgid "Select files first."
+msgstr "Selecteer eerst bestanden."
+
+msgid "Invalid name."
+msgstr "Ongeldige naam."
+
+msgid "That name is taken - type a different one."
+msgstr "Die naam is al in gebruik - typ een andere."
+
+msgid "New folder on phone"
+msgstr "Nieuwe map op telefoon"
+
+msgid "New folder"
+msgstr "Nieuwe map"
+
+msgid "Create"
+msgstr "Aanmaken"
+
+msgid "Open a drive first."
+msgstr "Open eerst een station."
+
+msgid "New folder on computer"
+msgstr "Nieuwe map op computer"
+
+msgid "Select exactly one item to rename."
+msgstr "Selecteer precies één item om de naam te wijzigen."
+
+msgid "Rename"
+msgstr "Naam wijzigen"
+
+msgid "Select files to delete."
+msgstr "Selecteer bestanden om te verwijderen."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "\"%s\" definitief van de telefoon verwijderen? Dit kan niet ongedaan worden gemaakt."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "%d item definitief van de telefoon verwijderen? Dit kan niet ongedaan worden gemaakt."
+msgstr[1] "%d items definitief van de telefoon verwijderen? Dit kan niet ongedaan worden gemaakt."
+
+msgid "Delete from phone"
+msgstr "Van telefoon verwijderen"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "it is in use or you lack permission"
+msgstr "het is in gebruik of je hebt geen toestemming"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "%d item verwijderen..."
+msgstr[1] "%d items verwijderen..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "%d item naar de Prullenbak verplaatsen..."
+msgstr[1] "%d items naar de Prullenbak verplaatsen..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "%d item naar de prullenbak verplaatsen..."
+msgstr[1] "%d items naar de prullenbak verplaatsen..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " en nog %d"
+msgstr[1] " en nog %d"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d item naar de Prullenbak verplaatst"
+msgstr[1] "%d items naar de Prullenbak verplaatst"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d item naar de prullenbak verplaatst"
+msgstr[1] "%d items naar de prullenbak verplaatst"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Kon \"%s\"%s niet verwijderen: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Kon \"%s\"%s niet naar de Prullenbak verplaatsen: %s. Shift+Delete verwijdert definitief."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Kon \"%s\"%s niet naar de prullenbak verplaatsen: %s. Shift+Delete verwijdert definitief."
+
+msgid "Still deleting the previous items..."
+msgstr "De vorige items worden nog verwijderd..."
+
+msgid "Drives cannot be deleted."
+msgstr "Stations kunnen niet worden verwijderd."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "\"%s\" definitief van deze computer verwijderen? Het gaat niet naar de Prullenbak en dit kan niet ongedaan worden gemaakt."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "\"%s\" definitief van deze computer verwijderen? Het gaat niet naar de prullenbak en dit kan niet ongedaan worden gemaakt."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "%d item definitief van deze computer verwijderen? Het gaat niet naar de Prullenbak en dit kan niet ongedaan worden gemaakt."
+msgstr[1] "%d items definitief van deze computer verwijderen? Ze gaan niet naar de Prullenbak en dit kan niet ongedaan worden gemaakt."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "%d item definitief van deze computer verwijderen? Het gaat niet naar de prullenbak en dit kan niet ongedaan worden gemaakt."
+msgstr[1] "%d items definitief van deze computer verwijderen? Ze gaan niet naar de prullenbak en dit kan niet ongedaan worden gemaakt."
+
+msgid "Delete permanently"
+msgstr "Definitief verwijderen"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "\"%s\" naar de Prullenbak verplaatsen? Je kunt het daar terugzetten."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "\"%s\" naar de prullenbak verplaatsen? Je kunt het daar terugzetten."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "%d item naar de Prullenbak verplaatsen? Je kunt het daar terugzetten."
+msgstr[1] "%d items naar de Prullenbak verplaatsen? Je kunt ze daar terugzetten."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "%d item naar de prullenbak verplaatsen? Je kunt het daar terugzetten."
+msgstr[1] "%d items naar de prullenbak verplaatsen? Je kunt ze daar terugzetten."
+
+msgid "Move to Recycle Bin"
+msgstr "Naar Prullenbak verplaatsen"
+
+msgid "Move to Trash"
+msgstr "Naar prullenbak verplaatsen"
+
+msgid "Still copying other files to open..."
+msgstr "Andere bestanden om te openen worden nog gekopieerd..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Kon %s niet van de telefoon kopiëren."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "%s openen..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s geopend met de standaardapp"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Kon %s niet van de telefoon kopiëren: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Kon map %s niet aanmaken"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "adb wordt gebruikt vanuit %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Verbonden met %s"
+
+msgid "Device disconnected"
+msgstr "Apparaat losgekoppeld"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Het telefoonscherm is al geopend in een eigen venster"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Kon geen apart venster openen - het telefoonscherm wordt hier getoond"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Scherm van %s geopend in een eigen venster"
+
+msgid "Stopped showing the phone screen"
+msgstr "Telefoonscherm niet meer getoond"
+
+msgid "Closed the phone screen window"
+msgstr "Venster met telefoonscherm gesloten"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Kon de map %s niet aanmaken"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Schermafbeelding van %s maken..."
+
+msgid "Could not take a screenshot"
+msgstr "Kon geen schermafbeelding maken"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Schermafbeelding mislukt: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Schermafbeelding (spiegelresolutie) opgeslagen in %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Schermafbeelding opgeslagen in %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Scherm van %s wordt getoond"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Scherm van de vorige telefoon niet meer getoond"
+
+msgid "The phone screen is back in the main window"
+msgstr "Het telefoonscherm staat weer in het hoofdvenster"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Scherm van %s wordt getoond - klik erop om de telefoon te bedienen"
+
+msgid "Copied from the phone"
+msgstr "Gekopieerd van de telefoon"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d fps  ·  %s"
+
+msgid "Connecting..."
+msgstr "Verbinden..."
+
+msgid "Not connected"
+msgstr "Niet verbonden"
+
+msgid "Saving the screenshot..."
+msgstr "Schermafbeelding opslaan..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Schermafbeelding opslaan in Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Telefoon draaien"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Scherm van de telefoon uitzetten (spiegelen gaat door)"
+
+msgid "Turn the phone's display back on"
+msgstr "Scherm van de telefoon weer aanzetten"
+
+msgid "Attach to the main window"
+msgstr "Aan het hoofdvenster koppelen"
+
+msgid "Open in a separate window"
+msgstr "In apart venster openen"
+
+msgid "Stop showing the phone screen"
+msgstr "Telefoonscherm niet meer tonen"
+
+msgid "Starting screen mirroring..."
+msgstr "Scherm spiegelen starten..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Ontgrendel de telefoon als om toestemming wordt gevraagd."
+
+msgid "The phone screen is not available"
+msgstr "Het telefoonscherm is niet beschikbaar"
+
+msgid "Try again"
+msgstr "Opnieuw proberen"
+
+msgid "Back (right click, Esc)"
+msgstr "Terug (rechtsklik, Esc)"
+
+msgid "Home"
+msgstr "Startscherm"
+
+msgid "Recent apps"
+msgstr "Recente apps"
+
+msgid "Volume down"
+msgstr "Volume omlaag"
+
+msgid "Volume up"
+msgstr "Volume omhoog"
+
+msgid "Power (lock / wake)"
+msgstr "Aan/uit (vergrendelen / activeren)"
+
+msgid "Notifications"
+msgstr "Meldingen"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Typen gaat naar de telefoon  ·  Ctrl+V plakt  ·  Esc = Terug"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Klik op het scherm om de telefoon te gebruiken  ·  zet bestanden neer om ze te kopiëren"
+
+msgid "Show and control the phone screen"
+msgstr "Telefoonscherm tonen en bedienen"
+
+msgid "Connect a phone to show its screen"
+msgstr "Sluit een telefoon aan om het scherm te tonen"
+
+msgid "Screen"
+msgstr "Scherm"
+
+msgid "No devices found"
+msgstr "Geen apparaten gevonden"
+
+msgid "Switch to light theme"
+msgstr "Overschakelen naar licht thema"
+
+msgid "Switch to dark theme"
+msgstr "Overschakelen naar donker thema"
+
+msgid "Files"
+msgstr "Bestanden"
+
+msgid "Install APK"
+msgstr "APK installeren"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Geen apparaat"
+
+msgid "Connect a phone via USB"
+msgstr "Sluit een telefoon aan via USB"
+
+msgid "adb server not running"
+msgstr "adb-server draait niet"
+
+msgid "Loading..."
+msgstr "Laden..."
+
+msgid "Drives on this computer"
+msgstr "Stations op deze computer"
+
+msgid "No drives found"
+msgstr "Geen stations gevonden"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s vrij van %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Kies een station: schijven, USB-sticks en netwerkshares"
+
+msgid "Drives"
+msgstr "Stations"
+
+msgid "Storage on the phone"
+msgstr "Opslag op de telefoon"
+
+msgid "No SD card or USB drive found"
+msgstr "Geen SD-kaart of USB-station gevonden"
+
+msgid "Internal storage"
+msgstr "Interne opslag"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Kies de telefoonopslag: interne opslag of SD-kaart"
+
+msgid "Phone storage"
+msgstr "Telefoonopslag"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Downloads"
+
+msgid "Pictures"
+msgstr "Afbeeldingen"
+
+msgid "Documents"
+msgstr "Documenten"
+
+msgid "Music"
+msgstr "Muziek"
+
+msgid "Desktop"
+msgstr "Bureaublad"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Set adb path..."
+msgstr "adb-pad instellen..."
+
+msgid "Path to adb executable"
+msgstr "Pad naar het adb-programma"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Volledig pad naar adb (adb.exe op Windows) uit Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Deze adb gebruiken"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Bestanden van %s worden getoond"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: volgende telefoon)"
+
+msgid "Phone"
+msgstr "Telefoon"
+
+msgid "This computer"
+msgstr "Deze computer"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Lokale bestanden"
+
+msgid "Back (Alt+Left)"
+msgstr "Terug (Alt+Links)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Vooruit (Alt+Rechts)"
+
+msgid "Up one level (Backspace)"
+msgstr "Eén niveau omhoog (Backspace)"
+
+msgid "Home folder"
+msgstr "Thuismap"
+
+msgid "Refresh (F5)"
+msgstr "Vernieuwen (F5)"
+
+msgid "Rename (F2)"
+msgstr "Naam wijzigen (F2)"
+
+msgid "Delete (Del)"
+msgstr "Verwijderen (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Naar de Prullenbak verplaatsen (Del)  -  Shift+Del verwijdert definitief"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Naar de prullenbak verplaatsen (Del)  -  Shift+Del verwijdert definitief"
+
+msgid "Download"
+msgstr "Downloaden"
+
+msgid "Upload"
+msgstr "Uploaden"
+
+msgid "adb is not available"
+msgstr "adb is niet beschikbaar"
+
+msgid "Could not reach the adb server."
+msgstr "Kon de adb-server niet bereiken."
+
+msgid "Waiting for authorization"
+msgstr "Wachten op autorisatie"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Ontgrendel je telefoon en tik op \"Toestaan\" bij de melding voor USB-foutopsporing. Vink \"Altijd toestaan vanaf deze computer\" aan om dit de volgende keer over te slaan."
+
+msgid "Device not ready"
+msgstr "Apparaat niet gereed"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Het apparaat meldt de status \"%s\". Sluit de kabel opnieuw aan of herstart adb."
+
+msgid "No phone connected"
+msgstr "Geen telefoon aangesloten"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Sluit je Android-telefoon aan met een USB-kabel en schakel USB-foutopsporing in (Instellingen > Over de telefoon > tik 7 keer op Buildnummer, daarna Ontwikkelaarsopties > USB-foutopsporing)."
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Modified"
+msgstr "Gewijzigd"
+
+msgid "This folder is empty"
+msgstr "Deze map is leeg"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d van %d geselecteerd  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d van %d geselecteerd"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d item"
+msgstr[1] "%d items"
+
+msgid "Drop files here to upload"
+msgstr "Zet bestanden hier neer om te uploaden"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Sleep naar het telefoonpaneel om te uploaden"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Uploaden naar %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Downloaden naar %s"
+
+msgid "Queued"
+msgstr "In wachtrij"
+
+msgid "Running"
+msgstr "Bezig"
+
+msgid "Done"
+msgstr "Klaar"
+
+msgid "Failed"
+msgstr "Mislukt"
+
+msgid "Waiting..."
+msgstr "Wachten..."
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Transfers"
+msgstr "Overdrachten"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d actief"
+msgstr[1] "%d actief"
+
+msgid "Clear finished"
+msgstr "Voltooide wissen"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Zet APK- / XAPK-bestanden hier neer"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Ze worden geïnstalleerd op %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Sluit een telefoon aan met USB-foutopsporing ingeschakeld om te installeren"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Ondersteunt .apk, .xapk (met OBB-gegevens), .apks en onversleutelde .apkm-bundels"
+
+msgid "Install from path..."
+msgstr "Installeren vanaf pad..."
+
+msgid "Install from path"
+msgstr "Installeren vanaf pad"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Plak het volledige pad van een .apk- / .xapk- / .apks-bestand op deze computer."
+
+msgid "Install"
+msgstr "Installeren"
+
+msgid "Browse in Files tab"
+msgstr "Bladeren in tabblad Bestanden"
+
+msgid "Install options"
+msgstr "Installatieopties"
+
+msgid "Replace existing app (-r)"
+msgstr "Bestaande app vervangen (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Een geïnstalleerde app bijwerken met behoud van de gegevens"
+
+msgid "Allow downgrade (-d)"
+msgstr "Downgrade toestaan (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Een oudere versie over een nieuwere installeren"
+
+msgid "Grant all permissions (-g)"
+msgstr "Alle machtigingen verlenen (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Elke runtime-machtiging verlenen bij installatie"
+
+msgid "Allow test packages (-t)"
+msgstr "Testpakketten toestaan (-t)"
+
+msgid "Target device"
+msgstr "Doelapparaat"
+
+msgid "None"
+msgstr "Geen"
+
+msgid "Installations"
+msgstr "Installaties"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Nog niets geïnstalleerd. Neergezette pakketten verschijnen hier."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "De vertaling %s kon niet worden geladen"
+
+msgid "System language"
+msgstr "Systeemtaal"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Automatisch opgeslagen in %s"
+
+msgid "Appearance"
+msgstr "Weergave"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Je systeemthema kon niet worden gedetecteerd, dus Systeem gebruikt het lichte thema"
+
+msgid "System is currently using a dark theme"
+msgstr "Het systeem gebruikt momenteel een donker thema"
+
+msgid "System is currently using a light theme"
+msgstr "Het systeem gebruikt momenteel een licht thema"
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "Theme transition"
+msgstr "Themaovergang"
+
+msgid "Animation played when the theme changes"
+msgstr "Animatie die wordt afgespeeld als het thema verandert"
+
+msgid "Reveal"
+msgstr "Onthullen"
+
+msgid "Fade"
+msgstr "Vervagen"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "Interface size"
+msgstr "Grootte van de interface"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + en Ctrl - werken overal, Ctrl 0 herstelt"
+
+msgid "Smaller"
+msgstr "Kleiner"
+
+msgid "Larger"
+msgstr "Groter"
+
+msgid "Reset"
+msgstr "Herstellen"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Interface language"
+msgstr "Taal van de interface"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Vertalingen kunnen onvolledig zijn; ontbrekende tekst wordt in het Engels getoond."
+
+msgid "Files & media"
+msgstr "Bestanden en media"
+
+msgid "Show hidden files"
+msgstr "Verborgen bestanden tonen"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Bestanden en mappen waarvan de naam met een punt begint (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Dubbelklikken opent bestanden met de standaardapps van je systeem (foto's, video's, pdf, tekst, ...). Telefoonbestanden worden eerst naar een tijdelijke map gekopieerd."
+
+msgid "Phone screen"
+msgstr "Telefoonscherm"
+
+msgid "Show the phone screen"
+msgstr "Telefoonscherm tonen"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Waar de knop Scherm het opent. Een apart venster kan altijd weer worden gekoppeld."
+
+msgid "In this window"
+msgstr "In dit venster"
+
+msgid "Separate window"
+msgstr "Apart venster"
+
+msgid "Quality"
+msgstr "Kwaliteit"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Resolutie en bitrate. Laag is vloeiender via trage USB-kabels. Wordt gebruikt de volgende keer dat het scherm opent."
+
+msgid "Low"
+msgstr "Laag"
+
+msgid "Balanced"
+msgstr "Gebalanceerd"
+
+msgid "High"
+msgstr "Hoog"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Scherm van de telefoon uitzetten tijdens spiegelen"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Spaart de batterij van de telefoon; het scherm blijft hier zichtbaar. Het gaat weer aan als het spiegelen stopt."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Video wordt gedecodeerd met %s. Gebruikt scrcpy %s op de telefoon (Android 5.0 of nieuwer)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Geen H.264-decoder (%s): het scherm wordt een paar keer per seconde bijgewerkt met schermafbeeldingen. Installeer ADBuddy opnieuw (de decoder wordt meegeleverd) voor vloeiende video."
+
+msgid "Install defaults"
+msgstr "Standaardinstellingen voor installatie"
+
+msgid "Custom adb executable"
+msgstr "Aangepast adb-programma"
+
+msgid "adb executable (auto-detected)"
+msgstr "adb-programma (automatisch gevonden)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Niet gevonden - installeer Android platform-tools of kies het bestand"
+
+msgid "Change..."
+msgstr "Wijzigen..."
+
+msgid "Auto-detect"
+msgstr "Automatisch zoeken"
+
+msgid "adb will be detected automatically"
+msgstr "adb wordt automatisch gezocht"
+
+msgid "About"
+msgstr "Over"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Android-bestandsbeheer en APK-installatieprogramma - Linux en Windows"
+
+msgid "Open settings folder"
+msgstr "Map met instellingen openen"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Install on phone"
+msgstr "Op telefoon installeren"
+
+msgid "Open with default app"
+msgstr "Openen met standaardapp"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Downloaden naar computer (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Uploaden naar telefoon (%d)"
+
+msgid "Copy path"
+msgstr "Pad kopiëren"
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s gekopieerd"
+
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+msgid "Open in file manager"
+msgstr "Openen in bestandsbeheer"
+
+msgid "Hide hidden files"
+msgstr "Verborgen bestanden verbergen"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Selectie verwijderen"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Map  -  gewijzigd %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  gewijzigd %s"
+
+msgid "newer"
+msgstr "nieuwer"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "\"%s\" bestaat al"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "De telefoonmap %s bevat al een map met deze naam."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "De telefoonmap %s bevat al een bestand met deze naam."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "De computermap %s bevat al een map met deze naam."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "De computermap %s bevat al een bestand met deze naam."
+
+msgid "From computer"
+msgstr "Van computer"
+
+msgid "From phone"
+msgstr "Van telefoon"
+
+msgid "Already there"
+msgstr "Al aanwezig"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Hetzelfde doen voor het andere %d item"
+msgstr[1] "Hetzelfde doen voor de andere %d items"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Elke andere bezette naam in deze overdracht vervangen, automatisch hernoemen of overslaan"
+
+msgid "Cancel transfer"
+msgstr "Overdracht annuleren"
+
+msgid "Skip"
+msgstr "Overslaan"
+
+msgid "Auto-rename"
+msgstr "Automatisch hernoemen"
+
+msgid "Merge"
+msgstr "Samenvoegen"
+
+msgid "Replace"
+msgstr "Vervangen"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Een bestand en een map kunnen elkaar niet vervangen. Automatisch hernoemen slaat het op als \"%s\"."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Samenvoegen kopieert naar de bestaande map en vervangt bestanden met dezelfde naam. Automatisch hernoemen: \"%s\"."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Automatisch hernoemen slaat het op als \"%s\"."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Voorbereiden om neer te zetten... %d%%"
+
+msgid "Release to copy here"
+msgstr "Loslaten om hierheen te kopiëren"
+
+msgid "Drag to another app"
+msgstr "Naar een andere app slepen"
+
+msgid "Release to upload to the phone"
+msgstr "Loslaten om naar de telefoon te uploaden"
+
+msgid "Release to download to this computer"
+msgstr "Loslaten om naar deze computer te downloaden"
+
+msgid "Drop on the phone to upload"
+msgstr "Op de telefoon neerzetten om te uploaden"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Op de computer of buiten het venster neerzetten"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb verbonden  -  %d apparaat"
+msgstr[1] "adb verbonden  -  %d apparaten"
+
+msgid "adb offline"
+msgstr "adb offline"
+
+msgid "Phone paths must start with /"
+msgstr "Telefoonpaden moeten met / beginnen"
+
+msgid "Showing hidden files"
+msgstr "Verborgen bestanden worden getoond"
+
+msgid "Hiding hidden files"
+msgstr "Verborgen bestanden worden verborgen"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "%s wordt getoond - zet neer op het telefoonpaneel om te uploaden"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Uploaden naar %s  (tip: gebruik het tabblad APK installeren om pakketten te installeren)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Kon bestanden niet voorbereiden om te slepen: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Welkom bij ADBuddy - apparaten zoeken..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Zoom %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Kon instellingen niet opslaan in %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d item gekopieerd naar het doel"
+msgstr[1] "%d items gekopieerd naar het doel"
+
+msgid "Drag cancelled"
+msgstr "Slepen geannuleerd"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Slepen buiten het venster wordt niet ondersteund op deze displayserver - gebruik in plaats daarvan het computerpaneel"
+
+msgid "Drag and drop failed"
+msgstr "Slepen en neerzetten mislukt"
+
+msgid "KB"
+msgstr "kB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "USB-station"
+
+msgid "SD card"
+msgstr "SD-kaart"

@@ -18,10 +18,43 @@ static bool is_arabic_mark(uint32_t c) {
            (c >= 0x0898 && c <= 0x089F) || (c >= 0x08CA && c <= 0x08E1) || (c >= 0x08E3 && c <= 0x08FF);
 }
 
-// Characters drawn with the Arabic font.
-static bool is_arabic_face(uint32_t c) {
-    return (c >= 0x0600 && c <= 0x06FF) || (c >= 0x0750 && c <= 0x077F) || (c >= 0x0870 && c <= 0x08FF) ||
-           (c >= 0xFB50 && c <= 0xFDFF) || (c >= 0xFE70 && c <= 0xFEFC);
+// Codepoints of the Latin UI font atlas (Roboto subset): Latin, Latin-1, Latin
+// Extended A/B and Additional (Vietnamese), Greek, Cyrillic, punctuation, currency.
+static const uint32_t kLatinRanges[][2] = {
+    { 0x0020, 0x007E }, { 0x00A0, 0x024F }, { 0x0370, 0x03FF }, { 0x0400, 0x04FF }, { 0x1E00, 0x1EFF },
+    { 0x2010, 0x2027 }, { 0x2030, 0x205E }, { 0x20A0, 0x20CF }, { 0x2100, 0x2122 }, { 0x2190, 0x2195 },
+};
+#define LATIN_RANGE_COUNT ((int)(sizeof(kLatinRanges) / sizeof(kLatinRanges[0])))
+
+int tl_latin_ranges(const uint32_t (**ranges)[2]) {
+    *ranges = kLatinRanges;
+    return LATIN_RANGE_COUNT;
+}
+
+// Characters of the ranges above the Latin font does not have (bit set = missing).
+static uint8_t g_latinMissing[0x2200 / 8];
+
+void tl_set_latin_coverage(bool (*has)(void *user, uint32_t codepoint), void *user) {
+    memset(g_latinMissing, 0, sizeof(g_latinMissing));
+    if (!has) return;
+    for (int i = 0; i < LATIN_RANGE_COUNT; i++)
+        for (uint32_t c = kLatinRanges[i][0]; c <= kLatinRanges[i][1]; c++)
+            if (!has(user, c)) g_latinMissing[c >> 3] |= (uint8_t)(1u << (c & 7));
+}
+
+bool tl_in_latin_font(uint32_t c) {
+    if (c == '\t') return true;
+    if (c >= 0x2200) return false;
+    bool in = false;
+    if (c < 0x0250) in = (c >= 0x20 && c <= 0x7E) || c >= 0xA0;
+    else for (int i = 2; i < LATIN_RANGE_COUNT && !in; i++) in = c >= kLatinRanges[i][0] && c <= kLatinRanges[i][1];
+    return in && !(g_latinMissing[c >> 3] & (1u << (c & 7)));
+}
+
+// Combining characters that stay in the font of the letter before them.
+static bool is_attached(uint32_t c) {
+    return (c >= 0x0300 && c <= 0x036F) || c == 0x200C || c == 0x200D || (c >= 0xFE00 && c <= 0xFE0F) ||
+           (c >= 0x1AB0 && c <= 0x1AFF) || (c >= 0x20D0 && c <= 0x20FF);
 }
 
 // Simplified Unicode bidi classes (UAX #9) for the characters a file manager meets.
@@ -97,9 +130,9 @@ static uint32_t utf8_next(const char *s, int len, int *i) {
 bool tl_needs_layout(const char *text, int len) {
     for (int i = 0; i < len;) {
         unsigned char b = (unsigned char)text[i];
-        if (b < 0xD6) { i++; continue; }   // fast skip: everything below U+0580 starts with a smaller byte
+        if (b < 0xC9) { i++; continue; }   // fast skip: everything below U+0240 starts with a smaller byte
         uint32_t c = utf8_next(text, len, &i);
-        if ((c >= 0x0590 && c <= 0x08FF) || (c >= 0xFB1D && c <= 0xFEFE) || c == 0x200F) return true;
+        if (!tl_in_latin_font(c) || c == 0x200F) return true;
     }
     return false;
 }
@@ -117,6 +150,18 @@ static int       g_glyphCap, g_glyphCount;
 typedef struct TlRun { int start, end; uint8_t level, face; } TlRun;   // character indices [start, end)
 static TlRun *g_runs;
 static int    g_runCap;
+static uint8_t *g_face;
+static int      g_faceCap;
+
+static bool reserve_faces(int n) {
+    if (n <= g_faceCap) return true;
+    int cap = n < 64 ? 64 : n * 2;
+    uint8_t *f = (uint8_t *)realloc(g_face, (size_t)cap);
+    if (!f) return false;
+    g_face = f;
+    g_faceCap = cap;
+    return true;
+}
 
 static bool reserve_chars(int n) {
     if (n <= g_charCap) return true;
@@ -290,16 +335,26 @@ int tl_bidi_levels(const char *text, int len, uint8_t *levels, int cap) {
 }
 
 // ---------------------------------------------------------------------------
-// HarfBuzz
+// HarfBuzz faces
 // ---------------------------------------------------------------------------
-static hb_font_t   *g_hbFont[2];
-static hb_buffer_t *g_hbBuf;
+typedef struct TlFaceInfo { hb_font_t *font[2]; bool lastResort; } TlFaceInfo;
+static TlFaceInfo    g_faces[TL_MAX_FACES + 1];   // [0] unused (Latin)
+static int           g_faceCount;
+static hb_buffer_t  *g_hbBuf;
 static hb_language_t g_lang;
+static TlFallbackFn  g_fallback;
+static void         *g_fallbackUser;
 
-static hb_font_t *make_font(const unsigned char *data, int len) {
+// codepoint -> face cache (0xFF = not cached); cleared when the faces change
+#define FACE_CACHE 2048
+static uint32_t g_cacheCp[FACE_CACHE];
+static uint8_t  g_cacheFace[FACE_CACHE];
+static void cache_clear(void) { memset(g_cacheCp, 0xFF, sizeof(g_cacheCp)); }
+
+static hb_font_t *make_font(const unsigned char *data, int len, int index) {
     if (!data || len <= 0) return NULL;
     hb_blob_t *blob = hb_blob_create((const char *)data, (unsigned int)len, HB_MEMORY_MODE_READONLY, NULL, NULL);
-    hb_face_t *face = hb_face_create(blob, 0);
+    hb_face_t *face = hb_face_create(blob, (unsigned int)(index < 0 ? 0 : index));
     hb_blob_destroy(blob);
     hb_font_t *font = NULL;
     if (hb_face_get_glyph_count(face) > 0) font = hb_font_create(face);
@@ -307,37 +362,93 @@ static hb_font_t *make_font(const unsigned char *data, int len) {
     return font;
 }
 
-bool tl_set_arabic_fonts(const unsigned char *regular, int regularLen, const unsigned char *medium, int mediumLen) {
-    tl_shutdown();
-    g_hbFont[0] = make_font(regular, regularLen);
-    g_hbFont[1] = make_font(medium, mediumLen);
-    if (!g_hbFont[1] && g_hbFont[0]) g_hbFont[1] = hb_font_reference(g_hbFont[0]);
-    if (!g_hbFont[0]) { tl_shutdown(); return false; }
-    g_hbBuf = hb_buffer_create();
-    g_lang = hb_language_from_string("ar", -1);
-    return hb_buffer_allocation_successful(g_hbBuf);
+int tl_add_face(const unsigned char *regular, int regularLen, int regularIndex,
+                const unsigned char *medium, int mediumLen, int mediumIndex, bool lastResort) {
+    if (g_faceCount >= TL_MAX_FACES) return 0;
+    hb_font_t *r = make_font(regular, regularLen, regularIndex);
+    if (!r) return 0;
+    hb_font_t *m = make_font(medium, mediumLen, mediumIndex);
+    if (!m) m = hb_font_reference(r);
+    if (!g_hbBuf) {
+        g_hbBuf = hb_buffer_create();
+        if (!g_lang) g_lang = hb_language_from_string("en", -1);
+    }
+    int i = ++g_faceCount;
+    g_faces[i].font[0] = r;
+    g_faces[i].font[1] = m;
+    g_faces[i].lastResort = lastResort;
+    cache_clear();
+    return i;
 }
 
-bool tl_have_arabic_fonts(void) { return g_hbFont[0] != NULL; }
+int tl_face_count(void) { return g_faceCount; }
+
+void tl_truncate_faces(int keep) {
+    if (keep < 0) keep = 0;
+    while (g_faceCount > keep) {
+        TlFaceInfo *f = &g_faces[g_faceCount--];
+        for (int k = 0; k < 2; k++) if (f->font[k]) hb_font_destroy(f->font[k]);
+        memset(f, 0, sizeof(*f));
+    }
+    cache_clear();
+}
+
+bool tl_face_has(int face, uint32_t cp) {
+    if (face < 1 || face > g_faceCount) return false;
+    hb_codepoint_t g;
+    return hb_font_get_nominal_glyph(g_faces[face].font[0], cp, &g) && g != 0;
+}
+
+void tl_set_fallback(TlFallbackFn fn, void *user) {
+    g_fallback = fn;
+    g_fallbackUser = user;
+    cache_clear();
+}
+
+void tl_set_language(const char *bcp47) {
+    g_lang = hb_language_from_string(bcp47 && bcp47[0] ? bcp47 : "en", -1);
+}
+
+bool tl_set_arabic_fonts(const unsigned char *regular, int regularLen, const unsigned char *medium, int mediumLen) {
+    tl_truncate_faces(0);
+    return tl_add_face(regular, regularLen, 0, medium, mediumLen, 0, false) == TL_FACE_ARABIC;
+}
+
+bool tl_have_arabic_fonts(void) { return g_faceCount >= TL_FACE_ARABIC; }
 
 void tl_shutdown(void) {
-    for (int i = 0; i < 2; i++) {
-        if (g_hbFont[i]) hb_font_destroy(g_hbFont[i]);
-        g_hbFont[i] = NULL;
-    }
+    tl_truncate_faces(0);
     if (g_hbBuf) hb_buffer_destroy(g_hbBuf);
     g_hbBuf = NULL;
 }
 
-static float shape_arabic(const char *text, int len, const TlRun *r, bool medium, float emPx, float pen) {
-    hb_font_t *font = g_hbFont[medium ? 1 : 0];
+// The face that draws `c` (0 = the Latin font, also when nothing has it).
+static uint8_t face_for(uint32_t c) {
+    uint32_t slot = (c * 2654435761u) >> 21 & (FACE_CACHE - 1);
+    if (g_cacheCp[slot] == c) return g_cacheFace[slot];
+    int face = 0;
+    for (int pass = 0; pass < 2 && !face; pass++) {
+        for (int f = 1; f <= g_faceCount; f++)
+            if (g_faces[f].lastResort == (pass == 1) && tl_face_has(f, c)) { face = f; break; }
+        if (!face && pass == 0 && g_fallback) {
+            int f = g_fallback(g_fallbackUser, c);
+            if (f > 0 && tl_face_has(f, c)) face = f;
+        }
+    }
+    g_cacheCp[slot] = c;
+    g_cacheFace[slot] = (uint8_t)face;
+    return (uint8_t)face;
+}
+
+static float shape_run(const char *text, int len, const TlRun *r, bool medium, float emPx, float pen) {
+    hb_font_t *font = g_faces[r->face].font[medium ? 1 : 0];
     int scale = (int)lroundf(emPx * 64.0f);
     hb_font_set_scale(font, scale, scale);
     hb_buffer_clear_contents(g_hbBuf);
     hb_buffer_add_utf8(g_hbBuf, text, len, (unsigned int)g_off[r->start], g_off[r->end] - g_off[r->start]);
     hb_buffer_set_direction(g_hbBuf, (r->level & 1) ? HB_DIRECTION_RTL : HB_DIRECTION_LTR);
-    hb_buffer_set_script(g_hbBuf, HB_SCRIPT_ARABIC);
     hb_buffer_set_language(g_hbBuf, g_lang);
+    hb_buffer_guess_segment_properties(g_hbBuf);   // script from the text
     hb_shape(font, g_hbBuf, NULL, 0);
     unsigned int count = 0;
     const hb_glyph_info_t *info = hb_buffer_get_glyph_infos(g_hbBuf, &count);
@@ -345,7 +456,7 @@ static float shape_arabic(const char *text, int len, const TlRun *r, bool medium
     for (unsigned int k = 0; k < count; k++) {
         TlGlyph *g = push_glyph();
         if (!g) break;
-        g->face = TL_FACE_ARABIC;
+        g->face = r->face;
         g->rtl = (uint8_t)(r->level & 1);
         g->id = info[k].codepoint;
         g->x = pen + (float)pos[k].x_offset / 64.0f;
@@ -360,7 +471,7 @@ static float shape_arabic(const char *text, int len, const TlRun *r, bool medium
 // ---------------------------------------------------------------------------
 // Layout
 // ---------------------------------------------------------------------------
-int tl_layout(const char *text, int len, bool medium, float arabicEmPx, float spacing,
+int tl_layout(const char *text, int len, bool medium, float emPx, float spacing,
               TlAdvanceFn advanceFn, void *user, const TlGlyph **out, float *width) {
     g_glyphCount = 0;
     int n = decode(text, len);
@@ -368,19 +479,25 @@ int tl_layout(const char *text, int len, bool medium, float arabicEmPx, float sp
     float pen = 0;
     if (n > 0) {
         resolve_levels(n);
-        bool shape = g_hbFont[0] && arabicEmPx > 0;
+        bool shape = g_faceCount > 0 && emPx > 0;
+        // the face of every character: combining marks and joiners stay with the letter before
+        if (!reserve_faces(n)) shape = false;
+        for (int i = 0; i < n; i++) {
+            uint32_t c = g_cp[i];
+            uint8_t f = TL_FACE_LATIN;
+            if (shape && !tl_in_latin_font(c)) {
+                if (i > 0 && g_face[i - 1] != TL_FACE_LATIN && (is_attached(c) || g_cls[i] == BC_NSM || tl_face_has(g_face[i - 1], c)))
+                    f = g_face[i - 1];
+                else f = face_for(c);
+            } else if (shape && i > 0 && g_face[i - 1] != TL_FACE_LATIN && is_attached(c)) f = g_face[i - 1];
+            if (shape) g_face[i] = f;
+        }
         // runs of one level and one font, in logical order
         int runs = 0, maxLevel = 0;
         for (int i = 0; i < n;) {
-            uint8_t face = (uint8_t)((shape && (is_arabic_face(g_cp[i]))) ? TL_FACE_ARABIC : TL_FACE_LATIN);
+            uint8_t face = shape ? g_face[i] : (uint8_t)TL_FACE_LATIN;
             int j = i + 1;
-            while (j < n && g_lev[j] == g_lev[i]) {
-                uint32_t c = g_cp[j];
-                uint8_t f = (uint8_t)((shape && (is_arabic_face(c) || ((c == 0x200C || c == 0x200D) && face == TL_FACE_ARABIC)))
-                                          ? TL_FACE_ARABIC : TL_FACE_LATIN);
-                if (f != face) break;
-                j++;
-            }
+            while (j < n && g_lev[j] == g_lev[i] && (shape ? g_face[j] : (uint8_t)TL_FACE_LATIN) == face) j++;
             g_runs[runs].start = i;
             g_runs[runs].end = j;
             g_runs[runs].level = g_lev[i];
@@ -402,7 +519,7 @@ int tl_layout(const char *text, int len, bool medium, float arabicEmPx, float sp
         for (int r = 0; r < runs; r++) {
             const TlRun *run = &g_runs[r];
             bool rtl = (run->level & 1) != 0;
-            if (run->face == TL_FACE_ARABIC) { pen = shape_arabic(text, len, run, medium, arabicEmPx, pen); continue; }
+            if (run->face != TL_FACE_LATIN) { pen = shape_run(text, len, run, medium, emPx, pen); continue; }
             for (int k = 0; k < run->end - run->start; k++) {
                 int i = rtl ? run->end - 1 - k : run->start + k;
                 TlGlyph *g = push_glyph();

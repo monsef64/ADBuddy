@@ -132,6 +132,105 @@ static void test_shaping(void) {
     CHECK(tl_caret_x(g, n, 3, 0, w) == 0 && tl_caret_x(g, n, 3, 3, w) == 30 && tl_caret_x(g, n, 3, 1, w) == 10);
 }
 
+// --- several faces ------------------------------------------------------------
+static uint32_t g_fallbackAsked[8];
+static int g_fallbackCount;
+static int fallback_none(void *user, uint32_t cp) {
+    (void)user;
+    if (g_fallbackCount < 8) g_fallbackAsked[g_fallbackCount] = cp;
+    g_fallbackCount++;
+    return 0;
+}
+
+static bool all_face(const TlGlyph *g, int n, int face) {
+    for (int i = 0; i < n; i++) if (g[i].face != face) return false;
+    return n > 0;
+}
+
+static unsigned char *load_asset(const char *dir, const char *name, int *len) {
+    char path[1024];
+    snprintf(path, sizeof(path), "%s/%s", dir, name);
+    unsigned char *d = read_file(path, len);
+    if (!d) printf("FAIL cannot read %s\n", path);
+    return d;
+}
+
+static void test_faces(const char *assets, unsigned char *arabic, int arabicLen) {
+    int lHe = 0, lDe = 0, lTh = 0, lCjk = 0;
+    unsigned char *he = load_asset(assets, "NotoSansHebrew-Regular.ttf", &lHe);
+    unsigned char *de = load_asset(assets, "NotoSansDevanagariUI-Regular.ttf", &lDe);
+    unsigned char *th = load_asset(assets, "NotoSansThai-Regular.ttf", &lTh);
+    unsigned char *cjk = load_asset(assets, "NotoSansCJK-UI-Subset.otf", &lCjk);
+    CHECK(he && de && th && cjk);
+    if (!he || !de || !th || !cjk) goto done;
+
+    CHECK(tl_set_arabic_fonts(arabic, arabicLen, NULL, 0));
+    int fHe = tl_add_face(he, lHe, 0, NULL, 0, 0, false);
+    int fDe = tl_add_face(de, lDe, 0, NULL, 0, 0, false);
+    int fTh = tl_add_face(th, lTh, 0, NULL, 0, 0, false);
+    int fCjk = tl_add_face(cjk, lCjk, 0, NULL, 0, 0, true);
+    CHECK(fHe == 2 && fDe == 3 && fTh == 4 && fCjk == 5 && tl_face_count() == 5);
+    CHECK(tl_add_face((const unsigned char *)"not a font", 10, 0, NULL, 0, 0, false) == 0);
+    CHECK(tl_face_has(fHe, 0x05D0) && tl_face_has(fDe, 0x0939) && !tl_face_has(fTh, 0x0939) && tl_face_has(fCjk, 0x8BBE));
+    tl_set_fallback(fallback_none, NULL);
+    g_fallbackCount = 0;
+
+    const TlGlyph *g;
+    float w;
+    int n;
+    // Hebrew: its own face, right to left (the first letter is drawn on the right)
+    const char *shalom = "\xd7\xa9\xd7\x9c\xd7\x95\xd7\x9d";   // שלום
+    CHECK(tl_needs_layout(shalom, (int)strlen(shalom)));
+    n = tl_layout(shalom, (int)strlen(shalom), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(n == 4 && all_face(g, n, fHe) && g[0].rtl && g[0].cluster == 6 && g[3].cluster == 0 && w > 0);
+
+    // Devanagari: conjuncts and the i-matra reordered before its consonant
+    const char *hindi = "\xe0\xa4\xb9\xe0\xa4\xbf\xe0\xa4\xa8\xe0\xa5\x8d\xe0\xa4\xa6\xe0\xa5\x80";   // हिन्दी: 6 codepoints
+    n = tl_layout(hindi, (int)strlen(hindi), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(n > 0 && n < 6 && all_face(g, n, fDe) && !g[0].rtl);
+    CHECK(n > 0 && g[0].cluster == 0);   // the matra glyph comes first but belongs to the first cluster
+
+    // Thai, left to right in its face
+    const char *thai = "\xe0\xb8\xa0\xe0\xb8\xb2\xe0\xb8\xa9\xe0\xb8\xb2";   // ภาษา
+    n = tl_layout(thai, (int)strlen(thai), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(n == 4 && all_face(g, n, fTh) && !g[0].rtl && g[0].x < g[3].x);
+
+    // CJK from the last-resort face, after the fallback was asked
+    const char *zh = "\xe8\xae\xbe\xe7\xbd\xae";   // 设置
+    n = tl_layout(zh, (int)strlen(zh), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(n == 2 && all_face(g, n, fCjk));
+    CHECK(g_fallbackCount >= 1 && g_fallbackAsked[0] == 0x8BBE);
+
+    // mixed scripts keep their faces and order: "ab שלום 设置"
+    const char *mix = "ab \xd7\xa9\xd7\x9c\xd7\x95\xd7\x9d \xe8\xae\xbe\xe7\xbd\xae";
+    n = tl_layout(mix, (int)strlen(mix), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(n == 10);
+    if (n == 10) {
+        CHECK(g[0].face == TL_FACE_LATIN && g[1].face == TL_FACE_LATIN);
+        CHECK(all_face(g + 3, 4, fHe) && g[3].cluster == 9);   // leftmost Hebrew glyph = last letter
+        CHECK(all_face(g + 8, 2, fCjk) && g[8].x > g[3].x);
+    }
+
+    // a character nobody has goes to the fallback once
+    g_fallbackCount = 0;
+    const char *ugaritic = "\xf0\x90\x8e\x80";   // U+10380
+    tl_layout(ugaritic, 4, false, 20, 0, adv10, NULL, &g, &w);
+    tl_layout(ugaritic, 4, false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(g_fallbackCount == 1 && g_fallbackAsked[0] == 0x10380);
+
+    // forgetting faces (another language picked other system fonts)
+    tl_truncate_faces(2);
+    CHECK(tl_face_count() == 2);
+    n = tl_layout(thai, (int)strlen(thai), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(n > 0 && g[0].face != fTh);
+    n = tl_layout(shalom, (int)strlen(shalom), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(n == 4 && all_face(g, n, fHe));
+    tl_set_fallback(NULL, NULL);
+    tl_shutdown();
+done:
+    free(he); free(de); free(th); free(cjk);
+}
+
 int main(int argc, char **argv) {
     test_detect();
     test_levels();
@@ -145,6 +244,8 @@ int main(int argc, char **argv) {
         CHECK(tl_have_arabic_fonts());
         test_shaping();
         tl_shutdown();
+        // optional: the assets directory, for the other bundled faces
+        if (argc >= 3) test_faces(argv[2], font, len);
         free(font);
     }
     printf("%d checks, %d failed\n", g_checks, g_failed);

@@ -1,0 +1,1478 @@
+# ADBuddy - Hungarian translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Nem lehet csatlakozni az adb-kiszolgálóhoz"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "Az adb-kiszolgáló nem fut, és az adb program nem található. Telepítse az Android platform-tools csomagot, vagy tegye az adb-t az ADBuddy mellé."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Nem sikerült elindítani az adb-kiszolgálót (%s), kilépési kód: %d"
+
+msgid "adb server did not come up"
+msgstr "Az adb-kiszolgáló nem indult el"
+
+msgid "Failed to read device list"
+msgstr "Nem sikerült beolvasni az eszközlistát"
+
+msgid "connection lost"
+msgstr "a kapcsolat megszakadt"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "nem nyitható meg: %s"
+
+msgid "Cancelled"
+msgstr "Megszakítva"
+
+#, c-format
+msgid "read error on %s"
+msgstr "olvasási hiba: %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "nem hozható létre: %s"
+
+msgid "write error (disk full?)"
+msgstr "írási hiba (megtelt a lemez?)"
+
+msgid "adb server is not running"
+msgstr "Az adb-kiszolgáló nem fut"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Nem mappa: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Nincs ilyen mappa (vagy nincs jogosultság): %s"
+
+msgid "Failed to list directory"
+msgstr "Nem sikerült listázni a mappát"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Nem sikerült létrehozni a mappát: %s"
+
+msgid "unknown error"
+msgstr "ismeretlen hiba"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "%s mappa létrehozva"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Az átnevezés sikertelen: %s"
+
+msgid "Renamed"
+msgstr "Átnevezve"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "A törlés sikertelen: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "%d elem törölve"
+msgstr[1] "%d elem törölve"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Várakozás a döntésére: a név már foglalt"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", %d meglévő elem kihagyva"
+msgstr[1] ", %d meglévő elem kihagyva"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Semmi sem lett másolva: %d meglévő elem kihagyva"
+msgstr[1] "Semmi sem lett másolva: %d meglévő elem kihagyva"
+
+msgid "Scanning files..."
+msgstr "Fájlok vizsgálata..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d/%d fájl sikertelen - %s"
+msgstr[1] "%d/%d fájl sikertelen - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "%d fájl (%s) átmásolva ide: %s"
+msgstr[1] "%d fájl (%s) átmásolva ide: %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Ejtésre kész: %d fájl (%s)"
+msgstr[1] "Ejtésre kész: %d fájl (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "%s feltöltése"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "%d elem feltöltése"
+msgstr[1] "%d elem feltöltése"
+
+#, c-format
+msgid "Download %s"
+msgstr "%s letöltése"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "%d elem letöltése"
+msgstr[1] "%d elem letöltése"
+
+#, c-format
+msgid "Install %s"
+msgstr "%s telepítése"
+
+#, c-format
+msgid "Open %s"
+msgstr "%s megnyitása"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "%s előkészítése húzáshoz"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "%d elem előkészítése húzáshoz"
+msgstr[1] "%d elem előkészítése húzáshoz"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "a videodekóder ki van kapcsolva (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "a telepített libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "hiányzik: %s; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "a program mellől hiányzik: %s, és az FFmpeg libavcodec könyvtára nincs telepítve"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "az ADBuddy.exe mellől hiányzik: %s"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "A Windows Media Foundation nem érhető el (a Windows N kiadásaihoz Media Feature Pack szükséges)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "a Windows Media Foundation ezen verziója túl régi"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "A Windows Media Foundation nem indult el"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "A kapcsolódás sikertelen: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "A feltöltés sikertelen: %s"
+
+msgid "Uploading APK to device..."
+msgstr "APK feltöltése az eszközre..."
+
+msgid "Installing (pm install)..."
+msgstr "Telepítés (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "A telepítés sikertelen: %s"
+
+msgid "Installed successfully"
+msgstr "Sikeresen telepítve"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Nem hozható létre a(z) %s ideiglenes fájl"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Nem sikerült kibontani: %s (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Nem nyitható meg: %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Nem érvényes XAPK/APKS archívum: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Ez az archívum titkosított (pl. újabb .apkm fájlok), és nem telepíthető"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "Nem található APK fájl ebben: %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "%s kibontása (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Túl sok felosztott APK (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "%s feltöltése (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Felosztott APK-k telepítése (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "%d/%d. rész írása..."
+
+msgid "Committing install session..."
+msgstr "Telepítési munkamenet véglegesítése..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Sikeresen telepítve (%d felosztott APK)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "OBB másolása: %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d OBB fájl"
+msgstr[1] " + %d/%d OBB fájl"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "A fájl nem található: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Telefon képernyője - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "A telefon lezárta a videofolyamot"
+
+msgid "The phone refused to capture its screen"
+msgstr "A telefon megtagadta a képernyő rögzítését"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Nem sikerült elindítani a telefon videokódolóját%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Videodekóder: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "A videodekóder folyamatosan hibázik"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "A tükrözés leállt: %s"
+
+msgid "The phone disconnected"
+msgstr "A telefon kapcsolata megszakadt"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Nem sikerült képernyőképet készíteni a telefonról%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Nem sikerült a tükrözési szolgáltatást a telefonra másolni: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Nem sikerült elindítani a tükrözési szolgáltatást: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "A telefon nem indította el a tükrözési szolgáltatást%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (Android 5.0 vagy újabb szükséges)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Nem sikerült megnyitni a vezérlőcsatornát: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "A tükrözési szolgáltatás nem válaszolt"
+
+msgid "Starting..."
+msgstr "Indítás..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "A képernyőtükrözés nem érhető el: %s"
+
+msgid "Could not start a thread"
+msgstr "Nem sikerült szálat indítani"
+
+msgid "the phone did not return a screenshot"
+msgstr "a telefon nem adott vissza képernyőképet"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "nem hozható létre: %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "nem írható: %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "túl sok ilyen nevű elem van a Kukában"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "nem írható: %s"
+
+msgid "it is on another drive"
+msgstr "egy másik meghajtón van"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "a gyökérmappa nem helyezhető a Kukába"
+
+msgid "it contains the Trash"
+msgstr "tartalmazza a Kukát"
+
+msgid "it is already in the Trash"
+msgstr "már a Kukában van"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "ezen a meghajtón nincs Kuka (%s)"
+
+msgid "File system"
+msgstr "Fájlrendszer"
+
+msgid "invalid path"
+msgstr "érvénytelen elérési út"
+
+msgid "the file does not exist"
+msgstr "a fájl nem létezik"
+
+msgid "cannot find the drive of this file"
+msgstr "nem található a fájl meghajtója"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "egy teljes meghajtó nem helyezhető a Lomtárba"
+
+msgid "this drive has no Recycle Bin"
+msgstr "ezen a meghajtón nincs Lomtár"
+
+msgid "access denied"
+msgstr "hozzáférés megtagadva"
+
+msgid "it is open in another program"
+msgstr "meg van nyitva egy másik programban"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "a Lomtár elutasította (hiba: 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "még mindig ott van (használatban?)"
+
+msgid "Local Disk"
+msgstr "Helyi lemez"
+
+msgid "USB Drive"
+msgstr "USB-meghajtó"
+
+msgid "Network Drive"
+msgstr "Hálózati meghajtó"
+
+msgid "DVD Drive"
+msgstr "DVD-meghajtó"
+
+msgid "System"
+msgstr "Rendszer"
+
+msgid "Light"
+msgstr "Világos"
+
+msgid "Dark"
+msgstr "Sötét"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "A mappa nem nyitható meg: %s"
+
+msgid "This PC"
+msgstr "Ez a gép"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Nincs kiválasztott eszköz. Csatlakoztasson egy telefont bekapcsolt USB-hibakereséssel."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "A kiválasztott eszköz nem áll készen (nézze meg az USB-hibakeresési kérést a telefonon)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "%d elem feltöltése ide: %s"
+msgstr[1] "%d elem feltöltése ide: %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Előbb válasszon egy mappát a számítógépen (ne a meghajtólistát)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "%d elem letöltése ide: %s"
+msgstr[1] "%d elem letöltése ide: %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d csomag a telepítési sorba téve (a nem APK fájlok kimaradtak)"
+msgstr[1] "%d csomag a telepítési sorba téve (a nem APK fájlok kimaradtak)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d csomag a telepítési sorba téve"
+msgstr[1] "%d csomag a telepítési sorba téve"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Csak .apk, .xapk, .apks és .apkm fájlok telepíthetők."
+
+msgid "Select files first."
+msgstr "Előbb jelöljön ki fájlokat."
+
+msgid "Invalid name."
+msgstr "Érvénytelen név."
+
+msgid "That name is taken - type a different one."
+msgstr "Ez a név foglalt - írjon be másikat."
+
+msgid "New folder on phone"
+msgstr "Új mappa a telefonon"
+
+msgid "New folder"
+msgstr "Új mappa"
+
+msgid "Create"
+msgstr "Létrehozás"
+
+msgid "Open a drive first."
+msgstr "Előbb nyisson meg egy meghajtót."
+
+msgid "New folder on computer"
+msgstr "Új mappa a számítógépen"
+
+msgid "Select exactly one item to rename."
+msgstr "Átnevezéshez pontosan egy elemet jelöljön ki."
+
+msgid "Rename"
+msgstr "Átnevezés"
+
+msgid "Select files to delete."
+msgstr "Jelölje ki a törlendő fájlokat."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Véglegesen törli a(z) „%s” elemet a telefonról? Ez nem vonható vissza."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Véglegesen töröl %d elemet a telefonról? Ez nem vonható vissza."
+msgstr[1] "Véglegesen töröl %d elemet a telefonról? Ez nem vonható vissza."
+
+msgid "Delete from phone"
+msgstr "Törlés a telefonról"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "it is in use or you lack permission"
+msgstr "használatban van, vagy nincs jogosultsága"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "%d elem törlése..."
+msgstr[1] "%d elem törlése..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "%d elem áthelyezése a Lomtárba..."
+msgstr[1] "%d elem áthelyezése a Lomtárba..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "%d elem áthelyezése a Kukába..."
+msgstr[1] "%d elem áthelyezése a Kukába..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " és még %d"
+msgstr[1] " és még %d"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d elem áthelyezve a Lomtárba"
+msgstr[1] "%d elem áthelyezve a Lomtárba"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d elem áthelyezve a Kukába"
+msgstr[1] "%d elem áthelyezve a Kukába"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Nem sikerült törölni: „%s”%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Nem sikerült a Lomtárba helyezni: „%s”%s: %s. A Shift+Delete véglegesen töröl."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Nem sikerült a Kukába helyezni: „%s”%s: %s. A Shift+Delete véglegesen töröl."
+
+msgid "Still deleting the previous items..."
+msgstr "Az előző elemek törlése még folyamatban..."
+
+msgid "Drives cannot be deleted."
+msgstr "Meghajtók nem törölhetők."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Véglegesen törli a(z) „%s” elemet erről a számítógépről? Nem kerül a Lomtárba, és nem vonható vissza."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Véglegesen törli a(z) „%s” elemet erről a számítógépről? Nem kerül a Kukába, és nem vonható vissza."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Véglegesen töröl %d elemet erről a számítógépről? Nem kerül a Lomtárba, és nem vonható vissza."
+msgstr[1] "Véglegesen töröl %d elemet erről a számítógépről? Nem kerülnek a Lomtárba, és ez nem vonható vissza."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Véglegesen töröl %d elemet erről a számítógépről? Nem kerül a Kukába, és nem vonható vissza."
+msgstr[1] "Véglegesen töröl %d elemet erről a számítógépről? Nem kerülnek a Kukába, és ez nem vonható vissza."
+
+msgid "Delete permanently"
+msgstr "Végleges törlés"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Áthelyezi a(z) „%s” elemet a Lomtárba? Onnan visszaállíthatja."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Áthelyezi a(z) „%s” elemet a Kukába? Onnan visszaállíthatja."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Áthelyez %d elemet a Lomtárba? Onnan visszaállíthatja."
+msgstr[1] "Áthelyez %d elemet a Lomtárba? Onnan visszaállíthatja őket."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Áthelyez %d elemet a Kukába? Onnan visszaállíthatja."
+msgstr[1] "Áthelyez %d elemet a Kukába? Onnan visszaállíthatja őket."
+
+msgid "Move to Recycle Bin"
+msgstr "Áthelyezés a Lomtárba"
+
+msgid "Move to Trash"
+msgstr "Áthelyezés a Kukába"
+
+msgid "Still copying other files to open..."
+msgstr "További megnyitandó fájlok másolása még folyamatban..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Nem sikerült átmásolni a telefonról: %s."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "%s megnyitása..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s megnyitva az alapértelmezett alkalmazással"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Nem sikerült átmásolni a telefonról: %s: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Nem sikerült létrehozni a(z) %s mappát"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Használt adb: %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Csatlakozva: %s"
+
+msgid "Device disconnected"
+msgstr "Az eszköz kapcsolata megszakadt"
+
+msgid "The phone screen is already open in its own window"
+msgstr "A telefon képernyője már meg van nyitva külön ablakban"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Nem sikerült külön ablakot nyitni - a telefon képernyője itt jelenik meg"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "%s képernyője megnyitva külön ablakban"
+
+msgid "Stopped showing the phone screen"
+msgstr "A telefon képernyőjének megjelenítése leállítva"
+
+msgid "Closed the phone screen window"
+msgstr "A telefon képernyőjének ablaka bezárva"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Nem sikerült létrehozni a(z) %s mappát"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Képernyőkép készítése: %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Nem sikerült képernyőképet készíteni"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "A képernyőkép sikertelen: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Képernyőkép (tükrözési felbontásban) mentve ide: %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Képernyőkép mentve ide: %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "%s képernyőjének megjelenítése"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Az előző telefon képernyőjének megjelenítése leállítva"
+
+msgid "The phone screen is back in the main window"
+msgstr "A telefon képernyője visszakerült a főablakba"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "%s képernyőjének megjelenítése - kattintson rá a telefon vezérléséhez"
+
+msgid "Copied from the phone"
+msgstr "Átmásolva a telefonról"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d kép/s  ·  %s"
+
+msgid "Connecting..."
+msgstr "Csatlakozás..."
+
+msgid "Not connected"
+msgstr "Nincs csatlakoztatva"
+
+msgid "Saving the screenshot..."
+msgstr "Képernyőkép mentése..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Képernyőkép mentése a Pictures/ADBuddy mappába"
+
+msgid "Rotate the phone"
+msgstr "Telefon elforgatása"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Telefon kijelzőjének kikapcsolása (a tükrözés folytatódik)"
+
+msgid "Turn the phone's display back on"
+msgstr "Telefon kijelzőjének visszakapcsolása"
+
+msgid "Attach to the main window"
+msgstr "Csatolás a főablakhoz"
+
+msgid "Open in a separate window"
+msgstr "Megnyitás külön ablakban"
+
+msgid "Stop showing the phone screen"
+msgstr "A telefon képernyőjének megjelenítése leáll"
+
+msgid "Starting screen mirroring..."
+msgstr "Képernyőtükrözés indítása..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Oldja fel a telefont, ha engedélyt kér."
+
+msgid "The phone screen is not available"
+msgstr "A telefon képernyője nem érhető el"
+
+msgid "Try again"
+msgstr "Újra"
+
+msgid "Back (right click, Esc)"
+msgstr "Vissza (jobb kattintás, Esc)"
+
+msgid "Home"
+msgstr "Kezdőképernyő"
+
+msgid "Recent apps"
+msgstr "Legutóbbi alkalmazások"
+
+msgid "Volume down"
+msgstr "Hangerő le"
+
+msgid "Volume up"
+msgstr "Hangerő fel"
+
+msgid "Power (lock / wake)"
+msgstr "Bekapcsoló (zárolás / ébresztés)"
+
+msgid "Notifications"
+msgstr "Értesítések"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "A gépelés a telefonra megy  ·  Ctrl+V beilleszt  ·  Esc = Vissza"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Kattintson a képernyőre a telefon használatához  ·  ejtsen rá fájlokat a másoláshoz"
+
+msgid "Show and control the phone screen"
+msgstr "A telefon képernyőjének megjelenítése és vezérlése"
+
+msgid "Connect a phone to show its screen"
+msgstr "Csatlakoztasson egy telefont a képernyője megjelenítéséhez"
+
+msgid "Screen"
+msgstr "Képernyő"
+
+msgid "No devices found"
+msgstr "Nem található eszköz"
+
+msgid "Switch to light theme"
+msgstr "Váltás világos témára"
+
+msgid "Switch to dark theme"
+msgstr "Váltás sötét témára"
+
+msgid "Files"
+msgstr "Fájlok"
+
+msgid "Install APK"
+msgstr "APK telepítése"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Nincs eszköz"
+
+msgid "Connect a phone via USB"
+msgstr "Csatlakoztasson egy telefont USB-n"
+
+msgid "adb server not running"
+msgstr "Az adb-kiszolgáló nem fut"
+
+msgid "Loading..."
+msgstr "Betöltés..."
+
+msgid "Drives on this computer"
+msgstr "A számítógép meghajtói"
+
+msgid "No drives found"
+msgstr "Nem található meghajtó"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s szabad / %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Meghajtó kiválasztása: lemezek, USB-kulcsok és hálózati megosztások"
+
+msgid "Drives"
+msgstr "Meghajtók"
+
+msgid "Storage on the phone"
+msgstr "Tárhely a telefonon"
+
+msgid "No SD card or USB drive found"
+msgstr "Nem található SD-kártya vagy USB-meghajtó"
+
+msgid "Internal storage"
+msgstr "Belső tárhely"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Telefon tárhelyének kiválasztása: belső tárhely vagy SD-kártya"
+
+msgid "Phone storage"
+msgstr "Telefon tárhelye"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Letöltések"
+
+msgid "Pictures"
+msgstr "Képek"
+
+msgid "Documents"
+msgstr "Dokumentumok"
+
+msgid "Music"
+msgstr "Zene"
+
+msgid "Desktop"
+msgstr "Asztal"
+
+msgid "Downloads"
+msgstr "Letöltések"
+
+msgid "Set adb path..."
+msgstr "adb elérési útjának megadása..."
+
+msgid "Path to adb executable"
+msgstr "Az adb program elérési útja"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Az Android platform-tools adb programjának (Windowson adb.exe) teljes elérési útja."
+
+msgid "Use this adb"
+msgstr "Ennek az adb-nek a használata"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "%s fájljainak megjelenítése"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: következő telefon)"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "This computer"
+msgstr "Ez a számítógép"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Helyi fájlok"
+
+msgid "Back (Alt+Left)"
+msgstr "Vissza (Alt+Balra)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Előre (Alt+Jobbra)"
+
+msgid "Up one level (Backspace)"
+msgstr "Egy szinttel feljebb (Backspace)"
+
+msgid "Home folder"
+msgstr "Saját mappa"
+
+msgid "Refresh (F5)"
+msgstr "Frissítés (F5)"
+
+msgid "Rename (F2)"
+msgstr "Átnevezés (F2)"
+
+msgid "Delete (Del)"
+msgstr "Törlés (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Áthelyezés a Lomtárba (Del)  -  a Shift+Del véglegesen töröl"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Áthelyezés a Kukába (Del)  -  a Shift+Del véglegesen töröl"
+
+msgid "Download"
+msgstr "Letöltés"
+
+msgid "Upload"
+msgstr "Feltöltés"
+
+msgid "adb is not available"
+msgstr "Az adb nem érhető el"
+
+msgid "Could not reach the adb server."
+msgstr "Nem érhető el az adb-kiszolgáló."
+
+msgid "Waiting for authorization"
+msgstr "Várakozás engedélyezésre"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Oldja fel a telefont, és koppintson az „Engedélyezés” gombra az USB-hibakeresési kérésnél. Jelölje be a „Mindig engedélyezés erről a számítógépről” lehetőséget, hogy legközelebb ne kérdezze."
+
+msgid "Device not ready"
+msgstr "Az eszköz nem áll készen"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Az eszköz állapota: „%s”. Próbálja újracsatlakoztatni a kábelt vagy újraindítani az adb-t."
+
+msgid "No phone connected"
+msgstr "Nincs csatlakoztatott telefon"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Csatlakoztassa Android telefonját USB-kábellel, és kapcsolja be az USB-hibakeresést (Beállítások > A telefonról > koppintson 7-szer a Buildszámra, majd Fejlesztői beállítások > USB-hibakeresés)."
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Modified"
+msgstr "Módosítva"
+
+msgid "This folder is empty"
+msgstr "Ez a mappa üres"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d/%d kijelölve  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d/%d kijelölve"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d elem"
+msgstr[1] "%d elem"
+
+msgid "Drop files here to upload"
+msgstr "Ejtse ide a fájlokat a feltöltéshez"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Húzza a telefon paneljére a feltöltéshez"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Feltöltés ide: %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Letöltés ide: %s"
+
+msgid "Queued"
+msgstr "Sorban áll"
+
+msgid "Running"
+msgstr "Folyamatban"
+
+msgid "Done"
+msgstr "Kész"
+
+msgid "Failed"
+msgstr "Sikertelen"
+
+msgid "Waiting..."
+msgstr "Várakozás..."
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Transfers"
+msgstr "Átvitelek"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d aktív"
+msgstr[1] "%d aktív"
+
+msgid "Clear finished"
+msgstr "Befejezettek törlése"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Ejtse ide az APK / XAPK fájlokat"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Ide lesznek telepítve: %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "A telepítéshez csatlakoztasson egy telefont bekapcsolt USB-hibakereséssel"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Támogatott: .apk, .xapk (OBB-adatokkal), .apks és titkosítatlan .apkm csomagok"
+
+msgid "Install from path..."
+msgstr "Telepítés elérési útról..."
+
+msgid "Install from path"
+msgstr "Telepítés elérési útról"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Illessze be egy .apk / .xapk / .apks fájl teljes elérési útját ezen a számítógépen."
+
+msgid "Install"
+msgstr "Telepítés"
+
+msgid "Browse in Files tab"
+msgstr "Tallózás a Fájlok lapon"
+
+msgid "Install options"
+msgstr "Telepítési beállítások"
+
+msgid "Replace existing app (-r)"
+msgstr "Meglévő alkalmazás cseréje (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Telepített alkalmazás frissítése az adatai megtartásával"
+
+msgid "Allow downgrade (-d)"
+msgstr "Visszaváltás engedélyezése (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Régebbi verzió telepítése egy újabbra"
+
+msgid "Grant all permissions (-g)"
+msgstr "Minden engedély megadása (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Minden futásidejű engedély megadása telepítéskor"
+
+msgid "Allow test packages (-t)"
+msgstr "Tesztcsomagok engedélyezése (-t)"
+
+msgid "Target device"
+msgstr "Céleszköz"
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "Installations"
+msgstr "Telepítések"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Még semmi sincs telepítve. Az ide ejtett csomagok itt jelennek meg."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "A(z) %s fordítás nem tölthető be"
+
+msgid "System language"
+msgstr "Rendszer nyelve"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Automatikusan mentve ide: %s"
+
+msgid "Appearance"
+msgstr "Megjelenés"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "A rendszer témája nem észlelhető, ezért a Rendszer a világos témát használja"
+
+msgid "System is currently using a dark theme"
+msgstr "A rendszer jelenleg sötét témát használ"
+
+msgid "System is currently using a light theme"
+msgstr "A rendszer jelenleg világos témát használ"
+
+msgid "Theme"
+msgstr "Téma"
+
+msgid "Theme transition"
+msgstr "Témaváltás"
+
+msgid "Animation played when the theme changes"
+msgstr "A téma váltásakor lejátszott animáció"
+
+msgid "Reveal"
+msgstr "Feltárás"
+
+msgid "Fade"
+msgstr "Áttűnés"
+
+msgid "Off"
+msgstr "Ki"
+
+msgid "Interface size"
+msgstr "Felület mérete"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "A Ctrl + és Ctrl - bárhol működik, a Ctrl 0 visszaállít"
+
+msgid "Smaller"
+msgstr "Kisebb"
+
+msgid "Larger"
+msgstr "Nagyobb"
+
+msgid "Reset"
+msgstr "Visszaállítás"
+
+msgid "Language"
+msgstr "Nyelv"
+
+msgid "Interface language"
+msgstr "Felület nyelve"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "A fordítások hiányosak lehetnek; a hiányzó szöveg angolul jelenik meg."
+
+msgid "Files & media"
+msgstr "Fájlok és média"
+
+msgid "Show hidden files"
+msgstr "Rejtett fájlok megjelenítése"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Ponttal kezdődő nevű fájlok és mappák (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "A dupla kattintás a rendszer alapértelmezett alkalmazásaival nyitja meg a fájlokat (fotók, videók, PDF, szöveg, ...). A telefon fájljai előbb egy ideiglenes mappába másolódnak."
+
+msgid "Phone screen"
+msgstr "Telefon képernyője"
+
+msgid "Show the phone screen"
+msgstr "Telefon képernyőjének megjelenítése"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Hol nyitja meg a Képernyő gomb. A külön ablak bármikor visszacsatolható."
+
+msgid "In this window"
+msgstr "Ebben az ablakban"
+
+msgid "Separate window"
+msgstr "Külön ablakban"
+
+msgid "Quality"
+msgstr "Minőség"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Felbontás és bitráta. Az Alacsony lassú USB-kábeleken folyamatosabb. A képernyő következő megnyitásakor lép életbe."
+
+msgid "Low"
+msgstr "Alacsony"
+
+msgid "Balanced"
+msgstr "Kiegyensúlyozott"
+
+msgid "High"
+msgstr "Magas"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "A telefon kijelzőjének kikapcsolása tükrözés közben"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Kíméli a telefon akkumulátorát; a képernyő továbbra is itt látható. A tükrözés leállításakor újra bekapcsol."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "A videót a(z) %s dekódolja. A telefonon a scrcpy %s fut (Android 5.0 vagy újabb)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Nincs H.264 dekóder (%s): a képernyő másodpercenként néhányszor frissül képernyőképekből. A folyamatos videóhoz telepítse újra az ADBuddy-t (a dekóder része)."
+
+msgid "Install defaults"
+msgstr "Telepítési alapértékek"
+
+msgid "Custom adb executable"
+msgstr "Egyéni adb program"
+
+msgid "adb executable (auto-detected)"
+msgstr "adb program (automatikusan észlelve)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Nem található - telepítse az Android platform-tools csomagot, vagy válassza ki a fájlt"
+
+msgid "Change..."
+msgstr "Módosítás..."
+
+msgid "Auto-detect"
+msgstr "Automatikus észlelés"
+
+msgid "adb will be detected automatically"
+msgstr "Az adb automatikusan lesz észlelve"
+
+msgid "About"
+msgstr "Névjegy"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Android fájlkezelő és APK-telepítő - Linux és Windows"
+
+msgid "Open settings folder"
+msgstr "Beállítások mappájának megnyitása"
+
+msgid "Open"
+msgstr "Megnyitás"
+
+msgid "Install on phone"
+msgstr "Telepítés a telefonra"
+
+msgid "Open with default app"
+msgstr "Megnyitás az alapértelmezett alkalmazással"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Letöltés a számítógépre (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Feltöltés a telefonra (%d)"
+
+msgid "Copy path"
+msgstr "Elérési út másolása"
+
+#, c-format
+msgid "Copied %s"
+msgstr "Másolva: %s"
+
+msgid "Refresh"
+msgstr "Frissítés"
+
+msgid "Open in file manager"
+msgstr "Megnyitás a fájlkezelőben"
+
+msgid "Hide hidden files"
+msgstr "Rejtett fájlok elrejtése"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Kijelöltek törlése"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Mappa  -  módosítva: %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  módosítva: %s"
+
+msgid "newer"
+msgstr "újabb"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "„%s” már létezik"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "A(z) %s telefonmappában már van ilyen nevű mappa."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "A(z) %s telefonmappában már van ilyen nevű fájl."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "A(z) %s számítógépes mappában már van ilyen nevű mappa."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "A(z) %s számítógépes mappában már van ilyen nevű fájl."
+
+msgid "From computer"
+msgstr "A számítógépről"
+
+msgid "From phone"
+msgstr "A telefonról"
+
+msgid "Already there"
+msgstr "Már ott van"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Ugyanez a többi %d elemre is"
+msgstr[1] "Ugyanez a többi %d elemre is"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Minden más foglalt név cseréje, automatikus átnevezése vagy kihagyása ebben az átvitelben"
+
+msgid "Cancel transfer"
+msgstr "Átvitel megszakítása"
+
+msgid "Skip"
+msgstr "Kihagyás"
+
+msgid "Auto-rename"
+msgstr "Automatikus átnevezés"
+
+msgid "Merge"
+msgstr "Egyesítés"
+
+msgid "Replace"
+msgstr "Csere"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Egy fájl és egy mappa nem cserélheti le egymást. Az automatikus átnevezés „%s” néven menti."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Az egyesítés a meglévő mappába másol, és lecseréli az azonos nevű fájlokat. Automatikus átnevezés: „%s”."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Az automatikus átnevezés „%s” néven menti."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Előkészítés ejtésre... %d%%"
+
+msgid "Release to copy here"
+msgstr "Engedje el az ide másoláshoz"
+
+msgid "Drag to another app"
+msgstr "Húzza egy másik alkalmazásba"
+
+msgid "Release to upload to the phone"
+msgstr "Engedje el a telefonra feltöltéshez"
+
+msgid "Release to download to this computer"
+msgstr "Engedje el a számítógépre letöltéshez"
+
+msgid "Drop on the phone to upload"
+msgstr "Ejtse a telefonra a feltöltéshez"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Ejtse a számítógépre vagy az ablakon kívülre"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb csatlakoztatva  -  %d eszköz"
+msgstr[1] "adb csatlakoztatva  -  %d eszköz"
+
+msgid "adb offline"
+msgstr "adb offline"
+
+msgid "Phone paths must start with /"
+msgstr "A telefonos elérési utaknak /-rel kell kezdődniük"
+
+msgid "Showing hidden files"
+msgstr "Rejtett fájlok megjelenítve"
+
+msgid "Hiding hidden files"
+msgstr "Rejtett fájlok elrejtve"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "%s megjelenítése - ejtse a telefon paneljére a feltöltéshez"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Feltöltés ide: %s  (tipp: csomagok telepítéséhez használja az APK telepítése lapot)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Nem sikerült előkészíteni a fájlokat húzáshoz: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Üdvözli az ADBuddy - eszközök keresése..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Nagyítás %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Nem sikerült menteni a beállításokat ide: %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d elem átmásolva a célhelyre"
+msgstr[1] "%d elem átmásolva a célhelyre"
+
+msgid "Drag cancelled"
+msgstr "Húzás megszakítva"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Az ablakon kívülre húzás nem támogatott ezen a megjelenítőkiszolgálón - használja inkább a számítógép paneljét"
+
+msgid "Drag and drop failed"
+msgstr "A húzás sikertelen"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "USB-meghajtó"
+
+msgid "SD card"
+msgstr "SD-kártya"

@@ -398,13 +398,13 @@ static void set_screen_size(Mirror *m, int w, int h) {
 static void video_loop(Mirror *m) {
     PlatSocket s = m->video;
     uint8_t hdr[12];
-    if (!plat_sock_recv_all(s, hdr, 4)) { set_state(m, MIRROR_ENDED, "The phone closed the video stream"); return; }
+    if (!plat_sock_recv_all(s, hdr, 4)) { set_state(m, MIRROR_ENDED, _("The phone closed the video stream")); return; }
     uint32_t codec = rd32(hdr);
-    if (codec == 0) { set_state(m, MIRROR_FAILED, "The phone refused to capture its screen"); return; }
+    if (codec == 0) { set_state(m, MIRROR_FAILED, _("The phone refused to capture its screen")); return; }
     if (codec == 1) {
         char e[256];
         server_error(m, e, sizeof(e));
-        set_state(m, MIRROR_FAILED, "The phone's video encoder could not be started%s%s", e[0] ? ": " : "", e);
+        set_state(m, MIRROR_FAILED, _("The phone's video encoder could not be started%s%s"), e[0] ? ": " : "", e);
         return;
     }
     if (codec != CODEC_H264) { set_state(m, MIRROR_FAILED, "Unexpected video codec 0x%08x", codec); return; }
@@ -422,7 +422,7 @@ static void video_loop(Mirror *m) {
             set_screen_size(m, w, h);
             h264dec_destroy(dec);
             dec = h264dec_create(err, sizeof(err));
-            if (!dec) { set_state(m, MIRROR_FAILED, "Video decoder: %s", err); break; }
+            if (!dec) { set_state(m, MIRROR_FAILED, _("Video decoder: %s"), err); break; }
             configLen = 0;
             errors = 0;
             if (debug_on()) fprintf(stderr, "[mirror] session %dx%d\n", w, h);
@@ -448,7 +448,7 @@ static void video_loop(Mirror *m) {
         int r = h264dec_decode(dec, pkt, need, (int64_t)(ptsFlags & PTS_MASK), &f);
         configLen = 0;
         if (r < 0) {
-            if (++errors == 50) set_state(m, MIRROR_FAILED, "The video decoder keeps failing");
+            if (++errors == 50) set_state(m, MIRROR_FAILED, _("The video decoder keeps failing"));
             continue;
         }
         if (r == 0) continue;
@@ -468,8 +468,8 @@ static void video_loop(Mirror *m) {
     if (!stopping(m)) {
         char e[256];
         server_error(m, e, sizeof(e));
-        if (e[0]) set_state(m, MIRROR_ENDED, "Mirroring stopped: %s", e);
-        else set_state(m, MIRROR_ENDED, "The phone disconnected");
+        if (e[0]) set_state(m, MIRROR_ENDED, _("Mirroring stopped: %s"), e);
+        else set_state(m, MIRROR_ENDED, _("The phone disconnected"));
     }
 }
 
@@ -506,7 +506,7 @@ static void screenshot_loop(Mirror *m) {
             }
             UnloadImage(img);
         } else if (++failures >= 4 && !stopping(m)) {
-            set_state(m, MIRROR_FAILED, "Could not take screenshots of the phone%s%s", s == PLAT_INVALID_SOCKET ? ": " : "",
+            set_state(m, MIRROR_FAILED, _("Could not take screenshots of the phone%s%s"), s == PLAT_INVALID_SOCKET ? ": " : "",
                       s == PLAT_INVALID_SOCKET ? err : "");
             break;
         }
@@ -523,7 +523,7 @@ static void worker(void *arg) {
     snprintf(remote, sizeof(remote), "/data/local/tmp/adbuddy-scrcpy-server-%s.jar", ADBUDDY_SCRCPY_VERSION);
 
     if (!push_server(m, remote, err, sizeof(err))) {
-        set_state(m, MIRROR_FAILED, "Could not copy the mirroring service to the phone: %s", err);
+        set_state(m, MIRROR_FAILED, _("Could not copy the mirroring service to the phone: %s"), err);
         goto out;
     }
     if (stopping(m)) goto out;
@@ -537,7 +537,7 @@ static void worker(void *arg) {
              remote, ADBUDDY_SCRCPY_VERSION, m->scid, m->fallback ? "false" : "true", maxSize,
              m->opt.bitRate > 0 ? m->opt.bitRate : 8000000, m->opt.maxFps > 0 ? m->opt.maxFps : 60, m->opt.stayAwake ? "true" : "false");
     PlatSocket sh = adb_open_service(m->serial, cmd, err, sizeof(err));
-    if (sh == PLAT_INVALID_SOCKET) { set_state(m, MIRROR_FAILED, "Could not start the mirroring service: %s", err); goto out; }
+    if (sh == PLAT_INVALID_SOCKET) { set_state(m, MIRROR_FAILED, _("Could not start the mirroring service: %s"), err); goto out; }
     plat_sock_set_timeout(sh, 0);
     if (!adopt_socket(m, &m->shell, sh)) goto out;
     retain(m);
@@ -565,7 +565,7 @@ static void worker(void *arg) {
             plat_sleep_ms(200);   // let the last server output arrive
             char e[256];
             server_error(m, e, sizeof(e));
-            set_state(m, MIRROR_FAILED, "The phone did not start the mirroring service%s%s", e[0] ? ": " : "", e[0] ? e : " (Android 5.0 or newer is needed)");
+            set_state(m, MIRROR_FAILED, _("The phone did not start the mirroring service%s%s"), e[0] ? ": " : "", e[0] ? e : _(" (Android 5.0 or newer is needed)"));
         }
         goto out;
     }
@@ -573,13 +573,13 @@ static void worker(void *arg) {
     if (!m->fallback) {
         if (!adopt_socket(m, &m->video, first)) goto out;
         control = adb_open_service(m->serial, name, err, sizeof(err));
-        if (control == PLAT_INVALID_SOCKET) { set_state(m, MIRROR_FAILED, "Could not open the control channel: %s", err); goto out; }
+        if (control == PLAT_INVALID_SOCKET) { set_state(m, MIRROR_FAILED, _("Could not open the control channel: %s"), err); goto out; }
     } else {
         control = first;
     }
     if (!adopt_socket(m, &m->control, control)) goto out;
     char devName[DEVICE_NAME_LEN];
-    if (!plat_sock_recv_all(first, devName, DEVICE_NAME_LEN)) { set_state(m, MIRROR_FAILED, "The mirroring service did not answer"); goto out; }
+    if (!plat_sock_recv_all(first, devName, DEVICE_NAME_LEN)) { set_state(m, MIRROR_FAILED, _("The mirroring service did not answer")); goto out; }
     devName[DEVICE_NAME_LEN - 1] = 0;
     plat_sock_set_timeout(first, 0);
     plat_sock_set_timeout(control, 0);
@@ -622,12 +622,12 @@ Mirror *mirror_start(const char *serial, const MirrorOptions *opt) {
     uint64_t seed = plat_time_ms() ^ ((uint64_t)(uintptr_t)m << 7) ^ (uint64_t)plat_unix_time();
     seed ^= seed >> 33; seed *= UINT64_C(0xff51afd7ed558ccd); seed ^= seed >> 33;
     m->scid = (uint32_t)seed & 0x7fffffffu;
-    snprintf(m->msg, sizeof(m->msg), "Starting...");
+    snprintf(m->msg, sizeof(m->msg), _("Starting..."));
 
     char why[256];
     if (!mirror_supported(why, sizeof(why))) {
         m->state = MIRROR_FAILED;
-        snprintf(m->msg, sizeof(m->msg), "Screen mirroring is unavailable: %s", why);
+        snprintf(m->msg, sizeof(m->msg), _("Screen mirroring is unavailable: %s"), why);
         return m;
     }
     m->fallback = !h264dec_available(why, sizeof(why));
@@ -641,7 +641,7 @@ Mirror *mirror_start(const char *serial, const MirrorOptions *opt) {
     if (!plat_thread_start(worker, m)) {
         release(m);
         m->state = MIRROR_FAILED;
-        snprintf(m->msg, sizeof(m->msg), "Could not start a thread");
+        snprintf(m->msg, sizeof(m->msg), _("Could not start a thread"));
     }
     return m;
 }
@@ -893,7 +893,7 @@ static void screenshot_thread(void *arg) {
         plat_sock_close(sock);
         static const uint8_t sig[8] = { 0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n' };
         if (buf && len > 64 && !memcmp(buf, sig, 8)) ok = write_whole_file(s->path, buf, len, err, sizeof(err));
-        else if (!err[0] || len) snprintf(err, sizeof(err), "the phone did not return a screenshot");
+        else if (!err[0] || len) snprintf(err, sizeof(err), _("the phone did not return a screenshot"));
         free(buf);
     }
     // 2) fallback: the picture currently shown by the mirror

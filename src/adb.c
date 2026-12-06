@@ -52,7 +52,7 @@ static void wr32(unsigned char *p, uint32_t v) {
 static PlatSocket server_connect(char *err, size_t cap) {
     PlatSocket s = plat_tcp_connect(g_adbHost, g_adbPort, CONNECT_TIMEOUT_MS);
     if (s == PLAT_INVALID_SOCKET) {
-        set_err(err, cap, "Cannot connect to the adb server%s", "");
+        set_err(err, cap, "%s", _("Cannot connect to the adb server"));
         return s;
     }
     plat_sock_set_timeout(s, IO_TIMEOUT_MS);
@@ -132,7 +132,7 @@ bool adb_ensure_server(char *err, size_t cap) {
     if (s != PLAT_INVALID_SOCKET) { plat_sock_close(s); return true; }
 
     if (!g_adbExe[0] && !plat_find_adb(g_adbExe, sizeof(g_adbExe))) {
-        set_err(err, cap, "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy.%s", "");
+        set_err(err, cap, "%s", _("adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."));
         return false;
     }
     const char *args[] = { "start-server", NULL };
@@ -140,7 +140,7 @@ bool adb_ensure_server(char *err, size_t cap) {
     int rc = plat_run_process(g_adbExe, args, out, sizeof(out), 20000);
     if (rc != 0) {
         char msg[ADB_ERR_MAX];
-        snprintf(msg, sizeof(msg), "Failed to start adb server (%s), exit code %d", g_adbExe, rc);
+        snprintf(msg, sizeof(msg), _("Failed to start adb server (%s), exit code %d"), g_adbExe, rc);
         set_err(err, cap, "%s", msg);
         return false;
     }
@@ -149,7 +149,7 @@ bool adb_ensure_server(char *err, size_t cap) {
         if (s != PLAT_INVALID_SOCKET) { plat_sock_close(s); return true; }
         plat_sleep_ms(250);
     }
-    set_err(err, cap, "adb server did not come up%s", "");
+    set_err(err, cap, "%s", _("adb server did not come up"));
     return false;
 }
 
@@ -158,7 +158,7 @@ int adb_list_devices(AdbDevice *out, int max, char *err, size_t cap) {
     if (s == PLAT_INVALID_SOCKET) return -1;
     char *payload = read_hex_payload(s);
     plat_sock_close(s);
-    if (!payload) { set_err(err, cap, "Failed to read device list%s", ""); return -1; }
+    if (!payload) { set_err(err, cap, "%s", _("Failed to read device list")); return -1; }
 
     int count = 0;
     char *save = NULL;
@@ -330,7 +330,7 @@ int adb_sync_list(AdbConn *c, const char *path, AdbEntry **outEntries) {
     *outEntries = NULL;
     if (c->sock == PLAT_INVALID_SOCKET) { snprintf(c->err, sizeof(c->err), "not connected"); return -1; }
     const char *id = c->lsV2 ? "LIS2" : "LIST";
-    if (!sync_send_req(c, id, path, (uint32_t)strlen(path))) { snprintf(c->err, sizeof(c->err), "connection lost"); return -1; }
+    if (!sync_send_req(c, id, path, (uint32_t)strlen(path))) { snprintf(c->err, sizeof(c->err), _("connection lost")); return -1; }
 
     int count = 0, cap = 64;
     AdbEntry *arr = (AdbEntry *)malloc(sizeof(AdbEntry) * (size_t)cap);
@@ -429,13 +429,13 @@ bool adb_sync_push(AdbConn *c, const char *localPath, const char *remotePath, ui
     if (c->sock == PLAT_INVALID_SOCKET) { snprintf(c->err, sizeof(c->err), "not connected"); return false; }
     if (strlen(remotePath) > 1000) { snprintf(c->err, sizeof(c->err), "remote path too long"); return false; }
     FILE *f = plat_fopen(localPath, "rb");
-    if (!f) { snprintf(c->err, sizeof(c->err), "cannot open %s", localPath); return false; }
+    if (!f) { snprintf(c->err, sizeof(c->err), _("cannot open %s"), localPath); return false; }
 
     char spec[1100];
     snprintf(spec, sizeof(spec), "%s,%u", remotePath, (unsigned)(mode ? mode : 0100644));
     if (!sync_send_req(c, "SEND", spec, (uint32_t)strlen(spec))) {
         fclose(f);
-        snprintf(c->err, sizeof(c->err), "connection lost");
+        snprintf(c->err, sizeof(c->err), _("connection lost"));
         return false;
     }
     unsigned char *buf = (unsigned char *)malloc(8 + SYNC_DATA_MAX);
@@ -453,12 +453,12 @@ bool adb_sync_push(AdbConn *c, const char *localPath, const char *remotePath, ui
         }
         sent += n;
         if (progress && !progress(ud, sent)) {
-            snprintf(c->err, sizeof(c->err), "Cancelled");
+            snprintf(c->err, sizeof(c->err), _("Cancelled"));
             ok = false;
             break;
         }
     }
-    if (ok && ferror(f)) { snprintf(c->err, sizeof(c->err), "read error on %s", localPath); ok = false; }
+    if (ok && ferror(f)) { snprintf(c->err, sizeof(c->err), _("read error on %s"), localPath); ok = false; }
     fclose(f);
     free(buf);
     if (!ok) {
@@ -470,7 +470,7 @@ bool adb_sync_push(AdbConn *c, const char *localPath, const char *remotePath, ui
     unsigned char done[8];
     memcpy(done, "DONE", 4);
     wr32(done + 4, (uint32_t)(mtime > 0 ? mtime : plat_unix_time()));
-    if (!plat_sock_send_all(c->sock, done, 8)) { snprintf(c->err, sizeof(c->err), "connection lost"); return false; }
+    if (!plat_sock_send_all(c->sock, done, 8)) { snprintf(c->err, sizeof(c->err), _("connection lost")); return false; }
     unsigned char r[8];
     if (!plat_sock_recv_all(c->sock, r, 8)) { snprintf(c->err, sizeof(c->err), "connection lost waiting for confirmation"); return false; }
     if (!memcmp(r, "OKAY", 4)) return true;
@@ -482,7 +482,7 @@ bool adb_sync_push(AdbConn *c, const char *localPath, const char *remotePath, ui
 bool adb_sync_pull(AdbConn *c, const char *remotePath, const char *localPath, AdbProgressFn progress, void *ud) {
     if (c->sock == PLAT_INVALID_SOCKET) { snprintf(c->err, sizeof(c->err), "not connected"); return false; }
     if (!sync_send_req(c, "RECV", remotePath, (uint32_t)strlen(remotePath))) {
-        snprintf(c->err, sizeof(c->err), "connection lost");
+        snprintf(c->err, sizeof(c->err), _("connection lost"));
         return false;
     }
     FILE *f = NULL;
@@ -498,15 +498,15 @@ bool adb_sync_pull(AdbConn *c, const char *remotePath, const char *localPath, Ad
             if (!plat_sock_recv_all(c->sock, buf, len)) { snprintf(c->err, sizeof(c->err), "connection lost while receiving"); broken = true; break; }
             if (!f) {
                 f = plat_fopen(localPath, "wb");
-                if (!f) { snprintf(c->err, sizeof(c->err), "cannot create %s", localPath); broken = true; break; }
+                if (!f) { snprintf(c->err, sizeof(c->err), _("cannot create %s"), localPath); broken = true; break; }
             }
-            if (fwrite(buf, 1, len, f) != len) { snprintf(c->err, sizeof(c->err), "write error (disk full?)"); broken = true; break; }
+            if (fwrite(buf, 1, len, f) != len) { snprintf(c->err, sizeof(c->err), _("write error (disk full?)")); broken = true; break; }
             got += len;
-            if (progress && !progress(ud, got)) { snprintf(c->err, sizeof(c->err), "Cancelled"); broken = true; break; }
+            if (progress && !progress(ud, got)) { snprintf(c->err, sizeof(c->err), _("Cancelled")); broken = true; break; }
         } else if (!memcmp(hdr, "DONE", 4)) {
             if (!f) f = plat_fopen(localPath, "wb");   // empty file
             ok = f != NULL;
-            if (!ok) snprintf(c->err, sizeof(c->err), "cannot create %s", localPath);
+            if (!ok) snprintf(c->err, sizeof(c->err), _("cannot create %s"), localPath);
             break;
         } else if (!memcmp(hdr, "FAIL", 4)) {
             sync_read_fail(c, len);

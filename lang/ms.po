@@ -1,0 +1,1448 @@
+# ADBuddy - Malay translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: ms\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Tidak dapat menyambung ke pelayan adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "Pelayan adb tidak berjalan dan program adb tidak ditemui. Pasang Android platform-tools atau letakkan adb di sebelah ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Gagal memulakan pelayan adb (%s), kod keluar %d"
+
+msgid "adb server did not come up"
+msgstr "Pelayan adb tidak dihidupkan"
+
+msgid "Failed to read device list"
+msgstr "Gagal membaca senarai peranti"
+
+msgid "connection lost"
+msgstr "sambungan terputus"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "tidak dapat membuka %s"
+
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#, c-format
+msgid "read error on %s"
+msgstr "ralat baca pada %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "tidak dapat mencipta %s"
+
+msgid "write error (disk full?)"
+msgstr "ralat tulis (cakera penuh?)"
+
+msgid "adb server is not running"
+msgstr "Pelayan adb tidak berjalan"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Bukan folder: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Folder tidak wujud (atau kebenaran ditolak): %s"
+
+msgid "Failed to list directory"
+msgstr "Gagal menyenaraikan folder"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Gagal mencipta folder: %s"
+
+msgid "unknown error"
+msgstr "ralat tidak diketahui"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Folder %s dicipta"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Gagal menamakan semula: %s"
+
+msgid "Renamed"
+msgstr "Dinamakan semula"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Gagal memadam: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "%d item dipadam"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Menunggu pilihan anda: nama sudah digunakan"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", %d item sedia ada dilangkau"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Tiada yang disalin: %d item sedia ada dilangkau"
+
+msgid "Scanning files..."
+msgstr "Mengimbas fail..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d daripada %d fail gagal - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "%d fail (%s) disalin ke %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Sedia untuk dilepaskan: %d fail (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Muat naik %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Muat naik %d item"
+
+#, c-format
+msgid "Download %s"
+msgstr "Muat turun %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Muat turun %d item"
+
+#, c-format
+msgid "Install %s"
+msgstr "Pasang %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Buka %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Sediakan %s untuk diseret"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Sediakan %d item untuk diseret"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "penyahkod video dilumpuhkan (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "libavcodec yang dipasang"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s tiada; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "%s tiada di sebelah program dan libavcodec FFmpeg tidak dipasang"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "%s tiada di sebelah ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation tidak tersedia (edisi N Windows memerlukan Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "versi Windows Media Foundation ini terlalu lama"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation gagal dimulakan"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Sambungan gagal: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Muat naik gagal: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Memuat naik APK ke peranti..."
+
+msgid "Installing (pm install)..."
+msgstr "Memasang (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Pemasangan gagal: %s"
+
+msgid "Installed successfully"
+msgstr "Berjaya dipasang"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Tidak dapat mencipta fail sementara %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Gagal mengekstrak %s (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Tidak dapat membuka %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Bukan arkib XAPK/APKS yang sah: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Arkib ini disulitkan (cth. fail .apkm yang lebih baharu) dan tidak boleh dipasang"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "Tiada fail APK ditemui dalam %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Mengekstrak %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Terlalu banyak APK pisahan (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Memuat naik %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Memasang APK pisahan (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Menulis bahagian %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Melengkapkan sesi pemasangan..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Berjaya dipasang (%d APK pisahan)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Menyalin OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d fail OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Fail tidak ditemui: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Skrin telefon - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Telefon menutup strim video"
+
+msgid "The phone refused to capture its screen"
+msgstr "Telefon enggan merakam skrinnya"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Pengekod video telefon tidak dapat dimulakan%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Penyahkod video: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Penyahkod video terus gagal"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Pencerminan dihentikan: %s"
+
+msgid "The phone disconnected"
+msgstr "Telefon terputus sambungan"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Tidak dapat mengambil tangkapan skrin telefon%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Tidak dapat menyalin perkhidmatan pencerminan ke telefon: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Tidak dapat memulakan perkhidmatan pencerminan: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Telefon tidak memulakan perkhidmatan pencerminan%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (Android 5.0 atau lebih baharu diperlukan)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Tidak dapat membuka saluran kawalan: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Perkhidmatan pencerminan tidak menjawab"
+
+msgid "Starting..."
+msgstr "Memulakan..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Pencerminan skrin tidak tersedia: %s"
+
+msgid "Could not start a thread"
+msgstr "Tidak dapat memulakan bebenang"
+
+msgid "the phone did not return a screenshot"
+msgstr "telefon tidak mengembalikan tangkapan skrin"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "tidak dapat mencipta %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "tidak dapat menulis ke %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "terlalu banyak item dengan nama ini dalam Tong Sampah"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "tidak dapat menulis ke %s"
+
+msgid "it is on another drive"
+msgstr "ia berada pada pemacu lain"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "tidak dapat memindahkan folder akar ke Tong Sampah"
+
+msgid "it contains the Trash"
+msgstr "ia mengandungi Tong Sampah"
+
+msgid "it is already in the Trash"
+msgstr "ia sudah berada dalam Tong Sampah"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "pemacu ini tiada Tong Sampah (%s)"
+
+msgid "File system"
+msgstr "Sistem fail"
+
+msgid "invalid path"
+msgstr "laluan tidak sah"
+
+msgid "the file does not exist"
+msgstr "fail tidak wujud"
+
+msgid "cannot find the drive of this file"
+msgstr "tidak dapat mencari pemacu fail ini"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "tidak dapat memindahkan keseluruhan pemacu ke Tong Kitar Semula"
+
+msgid "this drive has no Recycle Bin"
+msgstr "pemacu ini tiada Tong Kitar Semula"
+
+msgid "access denied"
+msgstr "akses ditolak"
+
+msgid "it is open in another program"
+msgstr "ia dibuka dalam program lain"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "Tong Kitar Semula menolaknya (ralat 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "ia masih di situ (sedang digunakan?)"
+
+msgid "Local Disk"
+msgstr "Cakera Setempat"
+
+msgid "USB Drive"
+msgstr "Pemacu USB"
+
+msgid "Network Drive"
+msgstr "Pemacu Rangkaian"
+
+msgid "DVD Drive"
+msgstr "Pemacu DVD"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Light"
+msgstr "Cerah"
+
+msgid "Dark"
+msgstr "Gelap"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Tidak dapat membuka folder: %s"
+
+msgid "This PC"
+msgstr "PC Ini"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Tiada peranti dipilih. Sambungkan telefon dengan penyahpepijatan USB didayakan."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Peranti yang dipilih belum sedia (semak gesaan penyahpepijatan USB pada telefon)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Memuat naik %d item ke %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Pilih folder pada komputer dahulu (bukan senarai pemacu)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Memuat turun %d item ke %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d pakej dimasukkan ke baris gilir pemasangan (fail bukan APK diabaikan)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d pakej dimasukkan ke baris gilir pemasangan"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Hanya fail .apk, .xapk, .apks dan .apkm boleh dipasang."
+
+msgid "Select files first."
+msgstr "Pilih fail dahulu."
+
+msgid "Invalid name."
+msgstr "Nama tidak sah."
+
+msgid "That name is taken - type a different one."
+msgstr "Nama itu sudah digunakan - taip nama lain."
+
+msgid "New folder on phone"
+msgstr "Folder baharu pada telefon"
+
+msgid "New folder"
+msgstr "Folder baharu"
+
+msgid "Create"
+msgstr "Cipta"
+
+msgid "Open a drive first."
+msgstr "Buka pemacu dahulu."
+
+msgid "New folder on computer"
+msgstr "Folder baharu pada komputer"
+
+msgid "Select exactly one item to rename."
+msgstr "Pilih tepat satu item untuk dinamakan semula."
+
+msgid "Rename"
+msgstr "Namakan semula"
+
+msgid "Select files to delete."
+msgstr "Pilih fail untuk dipadam."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Padam \"%s\" secara kekal daripada telefon? Tindakan ini tidak boleh dibuat asal."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Padam %d item secara kekal daripada telefon? Tindakan ini tidak boleh dibuat asal."
+
+msgid "Delete from phone"
+msgstr "Padam daripada telefon"
+
+msgid "Delete"
+msgstr "Padam"
+
+msgid "it is in use or you lack permission"
+msgstr "ia sedang digunakan atau anda tiada kebenaran"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Memadam %d item..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Memindahkan %d item ke Tong Kitar Semula..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Memindahkan %d item ke Tong Sampah..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " dan %d lagi"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d item dipindahkan ke Tong Kitar Semula"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d item dipindahkan ke Tong Sampah"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Tidak dapat memadam \"%s\"%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Tidak dapat memindahkan \"%s\"%s ke Tong Kitar Semula: %s. Shift+Delete memadam secara kekal."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Tidak dapat memindahkan \"%s\"%s ke Tong Sampah: %s. Shift+Delete memadam secara kekal."
+
+msgid "Still deleting the previous items..."
+msgstr "Masih memadam item sebelumnya..."
+
+msgid "Drives cannot be deleted."
+msgstr "Pemacu tidak boleh dipadam."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Padam \"%s\" secara kekal daripada komputer ini? Ia tidak masuk ke Tong Kitar Semula dan tidak boleh dibuat asal."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Padam \"%s\" secara kekal daripada komputer ini? Ia tidak masuk ke Tong Sampah dan tidak boleh dibuat asal."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Padam %d item secara kekal daripada komputer ini? Item tidak masuk ke Tong Kitar Semula dan tidak boleh dibuat asal."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Padam %d item secara kekal daripada komputer ini? Item tidak masuk ke Tong Sampah dan tidak boleh dibuat asal."
+
+msgid "Delete permanently"
+msgstr "Padam secara kekal"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Pindahkan \"%s\" ke Tong Kitar Semula? Anda boleh memulihkannya dari sana."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Pindahkan \"%s\" ke Tong Sampah? Anda boleh memulihkannya dari sana."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Pindahkan %d item ke Tong Kitar Semula? Anda boleh memulihkannya dari sana."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Pindahkan %d item ke Tong Sampah? Anda boleh memulihkannya dari sana."
+
+msgid "Move to Recycle Bin"
+msgstr "Pindahkan ke Tong Kitar Semula"
+
+msgid "Move to Trash"
+msgstr "Pindahkan ke Tong Sampah"
+
+msgid "Still copying other files to open..."
+msgstr "Masih menyalin fail lain untuk dibuka..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Tidak dapat menyalin %s daripada telefon."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Membuka %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s dibuka dengan aplikasi lalai"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Tidak dapat menyalin %s daripada telefon: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Tidak dapat mencipta folder %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Menggunakan adb di %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Disambungkan ke %s"
+
+msgid "Device disconnected"
+msgstr "Peranti terputus sambungan"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Skrin telefon sudah dibuka dalam tetingkapnya sendiri"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Tidak dapat membuka tetingkap berasingan - skrin telefon dipaparkan di sini"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Skrin %s dibuka dalam tetingkapnya sendiri"
+
+msgid "Stopped showing the phone screen"
+msgstr "Berhenti memaparkan skrin telefon"
+
+msgid "Closed the phone screen window"
+msgstr "Tetingkap skrin telefon ditutup"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Tidak dapat mencipta folder %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Mengambil tangkapan skrin %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Tidak dapat mengambil tangkapan skrin"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Tangkapan skrin gagal: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Tangkapan skrin (resolusi cermin) disimpan ke %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Tangkapan skrin disimpan ke %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Memaparkan skrin %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Berhenti memaparkan skrin telefon sebelumnya"
+
+msgid "The phone screen is back in the main window"
+msgstr "Skrin telefon kembali ke tetingkap utama"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Memaparkan skrin %s - klik untuk mengawal telefon"
+
+msgid "Copied from the phone"
+msgstr "Disalin daripada telefon"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d fps  ·  %s"
+
+msgid "Connecting..."
+msgstr "Menyambung..."
+
+msgid "Not connected"
+msgstr "Tidak disambungkan"
+
+msgid "Saving the screenshot..."
+msgstr "Menyimpan tangkapan skrin..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Simpan tangkapan skrin ke Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Putar telefon"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Matikan paparan telefon (pencerminan diteruskan)"
+
+msgid "Turn the phone's display back on"
+msgstr "Hidupkan semula paparan telefon"
+
+msgid "Attach to the main window"
+msgstr "Lampirkan ke tetingkap utama"
+
+msgid "Open in a separate window"
+msgstr "Buka dalam tetingkap berasingan"
+
+msgid "Stop showing the phone screen"
+msgstr "Berhenti memaparkan skrin telefon"
+
+msgid "Starting screen mirroring..."
+msgstr "Memulakan pencerminan skrin..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Buka kunci telefon jika ia meminta kebenaran."
+
+msgid "The phone screen is not available"
+msgstr "Skrin telefon tidak tersedia"
+
+msgid "Try again"
+msgstr "Cuba lagi"
+
+msgid "Back (right click, Esc)"
+msgstr "Kembali (klik kanan, Esc)"
+
+msgid "Home"
+msgstr "Laman utama"
+
+msgid "Recent apps"
+msgstr "Apl terbaharu"
+
+msgid "Volume down"
+msgstr "Kurangkan kelantangan"
+
+msgid "Volume up"
+msgstr "Kuatkan kelantangan"
+
+msgid "Power (lock / wake)"
+msgstr "Kuasa (kunci / bangunkan)"
+
+msgid "Notifications"
+msgstr "Pemberitahuan"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Taipan dihantar ke telefon  ·  Ctrl+V menampal  ·  Esc = Kembali"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Klik skrin untuk menggunakan telefon  ·  lepaskan fail untuk menyalinnya"
+
+msgid "Show and control the phone screen"
+msgstr "Papar dan kawal skrin telefon"
+
+msgid "Connect a phone to show its screen"
+msgstr "Sambungkan telefon untuk memaparkan skrinnya"
+
+msgid "Screen"
+msgstr "Skrin"
+
+msgid "No devices found"
+msgstr "Tiada peranti ditemui"
+
+msgid "Switch to light theme"
+msgstr "Tukar ke tema cerah"
+
+msgid "Switch to dark theme"
+msgstr "Tukar ke tema gelap"
+
+msgid "Files"
+msgstr "Fail"
+
+msgid "Install APK"
+msgstr "Pasang APK"
+
+msgid "Settings"
+msgstr "Tetapan"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Tiada peranti"
+
+msgid "Connect a phone via USB"
+msgstr "Sambungkan telefon melalui USB"
+
+msgid "adb server not running"
+msgstr "Pelayan adb tidak berjalan"
+
+msgid "Loading..."
+msgstr "Memuatkan..."
+
+msgid "Drives on this computer"
+msgstr "Pemacu pada komputer ini"
+
+msgid "No drives found"
+msgstr "Tiada pemacu ditemui"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s kosong daripada %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Pilih pemacu: cakera, pemacu kilat USB dan perkongsian rangkaian"
+
+msgid "Drives"
+msgstr "Pemacu"
+
+msgid "Storage on the phone"
+msgstr "Storan pada telefon"
+
+msgid "No SD card or USB drive found"
+msgstr "Tiada kad SD atau pemacu USB ditemui"
+
+msgid "Internal storage"
+msgstr "Storan dalaman"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Pilih storan telefon: storan dalaman atau kad SD"
+
+msgid "Phone storage"
+msgstr "Storan telefon"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Muat turun"
+
+msgid "Pictures"
+msgstr "Gambar"
+
+msgid "Documents"
+msgstr "Dokumen"
+
+msgid "Music"
+msgstr "Muzik"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Downloads"
+msgstr "Muat turun"
+
+msgid "Set adb path..."
+msgstr "Tetapkan laluan adb..."
+
+msgid "Path to adb executable"
+msgstr "Laluan ke program adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Laluan penuh ke adb (adb.exe pada Windows) daripada Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Gunakan adb ini"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Memaparkan fail %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: telefon seterusnya)"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "This computer"
+msgstr "Komputer ini"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Fail setempat"
+
+msgid "Back (Alt+Left)"
+msgstr "Kembali (Alt+Kiri)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Ke hadapan (Alt+Kanan)"
+
+msgid "Up one level (Backspace)"
+msgstr "Naik satu aras (Backspace)"
+
+msgid "Home folder"
+msgstr "Folder rumah"
+
+msgid "Refresh (F5)"
+msgstr "Muat semula (F5)"
+
+msgid "Rename (F2)"
+msgstr "Namakan semula (F2)"
+
+msgid "Delete (Del)"
+msgstr "Padam (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Pindahkan ke Tong Kitar Semula (Del)  -  Shift+Del memadam secara kekal"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Pindahkan ke Tong Sampah (Del)  -  Shift+Del memadam secara kekal"
+
+msgid "Download"
+msgstr "Muat turun"
+
+msgid "Upload"
+msgstr "Muat naik"
+
+msgid "adb is not available"
+msgstr "adb tidak tersedia"
+
+msgid "Could not reach the adb server."
+msgstr "Tidak dapat mencapai pelayan adb."
+
+msgid "Waiting for authorization"
+msgstr "Menunggu kebenaran"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Buka kunci telefon anda dan ketik \"Benarkan\" pada gesaan penyahpepijatan USB. Tandakan \"Sentiasa benarkan dari komputer ini\" untuk melangkau langkah ini lain kali."
+
+msgid "Device not ready"
+msgstr "Peranti belum sedia"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Peranti melaporkan keadaan \"%s\". Cuba sambungkan semula kabel atau mulakan semula adb."
+
+msgid "No phone connected"
+msgstr "Tiada telefon disambungkan"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Sambungkan telefon Android anda dengan kabel USB dan dayakan penyahpepijatan USB (Tetapan > Perihal telefon > ketik Nombor binaan 7 kali, kemudian Pilihan pembangun > Penyahpepijatan USB)."
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "Size"
+msgstr "Saiz"
+
+msgid "Modified"
+msgstr "Diubah suai"
+
+msgid "This folder is empty"
+msgstr "Folder ini kosong"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d daripada %d dipilih  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d daripada %d dipilih"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d item"
+
+msgid "Drop files here to upload"
+msgstr "Lepaskan fail di sini untuk memuat naik"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Seret ke panel telefon untuk memuat naik"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Muat naik ke %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Muat turun ke %s"
+
+msgid "Queued"
+msgstr "Dalam baris gilir"
+
+msgid "Running"
+msgstr "Berjalan"
+
+msgid "Done"
+msgstr "Selesai"
+
+msgid "Failed"
+msgstr "Gagal"
+
+msgid "Waiting..."
+msgstr "Menunggu..."
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Transfers"
+msgstr "Pemindahan"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d aktif"
+
+msgid "Clear finished"
+msgstr "Kosongkan yang selesai"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Lepaskan fail APK / XAPK di sini"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Ia akan dipasang pada %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Sambungkan telefon dengan penyahpepijatan USB didayakan untuk memasang"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Menyokong .apk, .xapk (dengan data OBB), .apks dan berkas .apkm yang tidak disulitkan"
+
+msgid "Install from path..."
+msgstr "Pasang daripada laluan..."
+
+msgid "Install from path"
+msgstr "Pasang daripada laluan"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Tampal laluan penuh fail .apk / .xapk / .apks pada komputer ini."
+
+msgid "Install"
+msgstr "Pasang"
+
+msgid "Browse in Files tab"
+msgstr "Semak imbas dalam tab Fail"
+
+msgid "Install options"
+msgstr "Pilihan pemasangan"
+
+msgid "Replace existing app (-r)"
+msgstr "Gantikan apl sedia ada (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Kemas kini apl yang dipasang sambil mengekalkan datanya"
+
+msgid "Allow downgrade (-d)"
+msgstr "Benarkan turun versi (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Pasang versi lama di atas versi baharu"
+
+msgid "Grant all permissions (-g)"
+msgstr "Berikan semua kebenaran (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Berikan setiap kebenaran masa jalan semasa pemasangan"
+
+msgid "Allow test packages (-t)"
+msgstr "Benarkan pakej ujian (-t)"
+
+msgid "Target device"
+msgstr "Peranti sasaran"
+
+msgid "None"
+msgstr "Tiada"
+
+msgid "Installations"
+msgstr "Pemasangan"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Belum ada yang dipasang. Pakej yang dilepaskan akan dipaparkan di sini."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Terjemahan %s tidak dapat dimuatkan"
+
+msgid "System language"
+msgstr "Bahasa sistem"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Disimpan secara automatik ke %s"
+
+msgid "Appearance"
+msgstr "Penampilan"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Tema sistem anda tidak dapat dikesan, jadi Sistem menggunakan tema cerah"
+
+msgid "System is currently using a dark theme"
+msgstr "Sistem sedang menggunakan tema gelap"
+
+msgid "System is currently using a light theme"
+msgstr "Sistem sedang menggunakan tema cerah"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Theme transition"
+msgstr "Peralihan tema"
+
+msgid "Animation played when the theme changes"
+msgstr "Animasi yang dimainkan apabila tema bertukar"
+
+msgid "Reveal"
+msgstr "Dedah"
+
+msgid "Fade"
+msgstr "Pudar"
+
+msgid "Off"
+msgstr "Mati"
+
+msgid "Interface size"
+msgstr "Saiz antara muka"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + dan Ctrl - berfungsi di mana-mana, Ctrl 0 menetapkan semula"
+
+msgid "Smaller"
+msgstr "Lebih kecil"
+
+msgid "Larger"
+msgstr "Lebih besar"
+
+msgid "Reset"
+msgstr "Tetap semula"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Interface language"
+msgstr "Bahasa antara muka"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Terjemahan mungkin tidak lengkap; teks yang tiada dipaparkan dalam bahasa Inggeris."
+
+msgid "Files & media"
+msgstr "Fail & media"
+
+msgid "Show hidden files"
+msgstr "Tunjukkan fail tersembunyi"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Fail dan folder yang namanya bermula dengan titik (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Klik dua kali membuka fail dengan apl lalai sistem anda (foto, video, PDF, teks, ...). Fail telefon disalin ke folder sementara dahulu."
+
+msgid "Phone screen"
+msgstr "Skrin telefon"
+
+msgid "Show the phone screen"
+msgstr "Paparkan skrin telefon"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Tempat butang Skrin membukanya. Tetingkap berasingan boleh dilampirkan semula pada bila-bila masa."
+
+msgid "In this window"
+msgstr "Dalam tetingkap ini"
+
+msgid "Separate window"
+msgstr "Tetingkap berasingan"
+
+msgid "Quality"
+msgstr "Kualiti"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Resolusi dan kadar bit. Rendah lebih lancar pada kabel USB yang perlahan. Digunakan apabila skrin dibuka seterusnya."
+
+msgid "Low"
+msgstr "Rendah"
+
+msgid "Balanced"
+msgstr "Seimbang"
+
+msgid "High"
+msgstr "Tinggi"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Matikan paparan telefon semasa pencerminan"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Menjimatkan bateri telefon; skrin masih dipaparkan di sini. Ia hidup semula apabila pencerminan berhenti."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Video dinyahkod dengan %s. Menggunakan scrcpy %s pada telefon (Android 5.0 atau lebih baharu)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Tiada penyahkod H.264 (%s): skrin dikemas kini daripada tangkapan skrin beberapa kali sesaat. Pasang semula ADBuddy (penyahkod disertakan) untuk video yang lancar."
+
+msgid "Install defaults"
+msgstr "Lalai pemasangan"
+
+msgid "Custom adb executable"
+msgstr "Program adb tersuai"
+
+msgid "adb executable (auto-detected)"
+msgstr "Program adb (dikesan secara automatik)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Tidak ditemui - pasang Android platform-tools atau pilih failnya"
+
+msgid "Change..."
+msgstr "Tukar..."
+
+msgid "Auto-detect"
+msgstr "Kesan automatik"
+
+msgid "adb will be detected automatically"
+msgstr "adb akan dikesan secara automatik"
+
+msgid "About"
+msgstr "Perihal"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Pengurus fail Android dan pemasang APK - Linux dan Windows"
+
+msgid "Open settings folder"
+msgstr "Buka folder tetapan"
+
+msgid "Open"
+msgstr "Buka"
+
+msgid "Install on phone"
+msgstr "Pasang pada telefon"
+
+msgid "Open with default app"
+msgstr "Buka dengan apl lalai"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Muat turun ke komputer (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Muat naik ke telefon (%d)"
+
+msgid "Copy path"
+msgstr "Salin laluan"
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s disalin"
+
+msgid "Refresh"
+msgstr "Muat semula"
+
+msgid "Open in file manager"
+msgstr "Buka dalam pengurus fail"
+
+msgid "Hide hidden files"
+msgstr "Sembunyikan fail tersembunyi"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Padam yang dipilih"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Folder  -  diubah suai %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  diubah suai %s"
+
+msgid "newer"
+msgstr "lebih baharu"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "\"%s\" sudah wujud"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "Folder telefon %s sudah mempunyai folder dengan nama ini."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "Folder telefon %s sudah mempunyai fail dengan nama ini."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "Folder komputer %s sudah mempunyai folder dengan nama ini."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "Folder komputer %s sudah mempunyai fail dengan nama ini."
+
+msgid "From computer"
+msgstr "Dari komputer"
+
+msgid "From phone"
+msgstr "Dari telefon"
+
+msgid "Already there"
+msgstr "Sudah ada"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Lakukan perkara yang sama untuk %d item lain"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Gantikan, namakan semula secara automatik atau langkau setiap nama lain yang sudah digunakan dalam pemindahan ini"
+
+msgid "Cancel transfer"
+msgstr "Batalkan pemindahan"
+
+msgid "Skip"
+msgstr "Langkau"
+
+msgid "Auto-rename"
+msgstr "Namakan semula automatik"
+
+msgid "Merge"
+msgstr "Gabungkan"
+
+msgid "Replace"
+msgstr "Gantikan"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Fail dan folder tidak boleh menggantikan satu sama lain. Namakan semula automatik menyimpannya sebagai \"%s\"."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Gabungkan menyalin ke dalam folder sedia ada dan menggantikan fail bernama sama. Namakan semula automatik: \"%s\"."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Namakan semula automatik menyimpannya sebagai \"%s\"."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Menyediakan untuk dilepaskan... %d%%"
+
+msgid "Release to copy here"
+msgstr "Lepaskan untuk menyalin ke sini"
+
+msgid "Drag to another app"
+msgstr "Seret ke apl lain"
+
+msgid "Release to upload to the phone"
+msgstr "Lepaskan untuk memuat naik ke telefon"
+
+msgid "Release to download to this computer"
+msgstr "Lepaskan untuk memuat turun ke komputer ini"
+
+msgid "Drop on the phone to upload"
+msgstr "Lepaskan pada telefon untuk memuat naik"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Lepaskan pada komputer atau di luar tetingkap"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb disambungkan  -  %d peranti"
+
+msgid "adb offline"
+msgstr "adb luar talian"
+
+msgid "Phone paths must start with /"
+msgstr "Laluan telefon mesti bermula dengan /"
+
+msgid "Showing hidden files"
+msgstr "Memaparkan fail tersembunyi"
+
+msgid "Hiding hidden files"
+msgstr "Menyembunyikan fail tersembunyi"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Memaparkan %s - lepaskan pada panel telefon untuk memuat naik"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Memuat naik ke %s  (petua: gunakan tab Pasang APK untuk memasang pakej)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Tidak dapat menyediakan fail untuk diseret: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Selamat datang ke ADBuddy - mencari peranti..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Zum %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Tidak dapat menyimpan tetapan ke %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d item disalin ke sasaran"
+
+msgid "Drag cancelled"
+msgstr "Seretan dibatalkan"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Menyeret ke luar tetingkap tidak disokong pada pelayan paparan ini - gunakan panel komputer"
+
+msgid "Drag and drop failed"
+msgstr "Seret dan lepas gagal"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "Pemacu USB"
+
+msgid "SD card"
+msgstr "Kad SD"

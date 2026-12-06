@@ -1,0 +1,1508 @@
+# ADBuddy - Romanian translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Nu se poate face conexiunea cu serverul adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "Serverul adb nu rulează și programul adb nu a fost găsit. Instalați Android platform-tools sau puneți adb lângă ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Pornirea serverului adb a eșuat (%s), cod de ieșire %d"
+
+msgid "adb server did not come up"
+msgstr "Serverul adb nu a pornit"
+
+msgid "Failed to read device list"
+msgstr "Citirea listei de dispozitive a eșuat"
+
+msgid "connection lost"
+msgstr "conexiune pierdută"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "nu se poate deschide %s"
+
+msgid "Cancelled"
+msgstr "Anulat"
+
+#, c-format
+msgid "read error on %s"
+msgstr "eroare de citire la %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "nu se poate crea %s"
+
+msgid "write error (disk full?)"
+msgstr "eroare de scriere (disc plin?)"
+
+msgid "adb server is not running"
+msgstr "Serverul adb nu rulează"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Nu este un dosar: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Dosarul nu există (sau lipsește permisiunea): %s"
+
+msgid "Failed to list directory"
+msgstr "Listarea dosarului a eșuat"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Crearea dosarului a eșuat: %s"
+
+msgid "unknown error"
+msgstr "eroare necunoscută"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Dosarul %s a fost creat"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Redenumirea a eșuat: %s"
+
+msgid "Renamed"
+msgstr "Redenumit"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Ștergerea a eșuat: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "A fost șters %d element"
+msgstr[1] "Au fost șterse %d elemente"
+msgstr[2] "Au fost șterse %d de elemente"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Se așteaptă alegerea dvs.: numele este deja folosit"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", a fost omis %d element existent"
+msgstr[1] ", au fost omise %d elemente existente"
+msgstr[2] ", au fost omise %d de elemente existente"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Nu s-a copiat nimic: a fost omis %d element existent"
+msgstr[1] "Nu s-a copiat nimic: au fost omise %d elemente existente"
+msgstr[2] "Nu s-a copiat nimic: au fost omise %d de elemente existente"
+
+msgid "Scanning files..."
+msgstr "Se scanează fișierele..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d din %d fișier a eșuat - %s"
+msgstr[1] "%d din %d fișiere au eșuat - %s"
+msgstr[2] "%d din %d de fișiere au eșuat - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "A fost copiat %d fișier (%s) în %s"
+msgstr[1] "Au fost copiate %d fișiere (%s) în %s"
+msgstr[2] "Au fost copiate %d de fișiere (%s) în %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Gata de plasare: %d fișier (%s)"
+msgstr[1] "Gata de plasare: %d fișiere (%s)"
+msgstr[2] "Gata de plasare: %d de fișiere (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Încarcă %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Încarcă %d element"
+msgstr[1] "Încarcă %d elemente"
+msgstr[2] "Încarcă %d de elemente"
+
+#, c-format
+msgid "Download %s"
+msgstr "Descarcă %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Descarcă %d element"
+msgstr[1] "Descarcă %d elemente"
+msgstr[2] "Descarcă %d de elemente"
+
+#, c-format
+msgid "Install %s"
+msgstr "Instalează %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Deschide %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Pregătește %s pentru tragere"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Pregătește %d element pentru tragere"
+msgstr[1] "Pregătește %d elemente pentru tragere"
+msgstr[2] "Pregătește %d de elemente pentru tragere"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "decodorul video este dezactivat (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "libavcodec instalat"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "lipsește %s; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "lipsește %s lângă program, iar libavcodec din FFmpeg nu este instalat"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "lipsește %s lângă ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation nu este disponibil (edițiile N ale Windows necesită Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "această versiune de Windows Media Foundation este prea veche"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation nu a putut porni"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Conexiunea a eșuat: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Încărcarea a eșuat: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Se încarcă APK-ul pe dispozitiv..."
+
+msgid "Installing (pm install)..."
+msgstr "Se instalează (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Instalarea a eșuat: %s"
+
+msgid "Installed successfully"
+msgstr "Instalat cu succes"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Nu se poate crea fișierul temporar %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Extragerea %s a eșuat (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Nu se poate deschide %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Nu este o arhivă XAPK/APKS validă: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Această arhivă este criptată (de ex. fișierele .apkm mai noi) și nu poate fi instalată"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "Nu s-au găsit fișiere APK în %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Se extrage %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Prea multe APK-uri divizate (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Se încarcă %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Se instalează APK-urile divizate (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Se scrie partea %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Se finalizează sesiunea de instalare..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Instalat cu succes (APK-uri divizate: %d)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Se copiază OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d fișier OBB"
+msgstr[1] " + %d/%d fișiere OBB"
+msgstr[2] " + %d/%d de fișiere OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Fișierul nu a fost găsit: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Ecranul telefonului - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Telefonul a închis fluxul video"
+
+msgid "The phone refused to capture its screen"
+msgstr "Telefonul a refuzat să-și captureze ecranul"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Codorul video al telefonului nu a putut porni%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Decodor video: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Decodorul video eșuează în continuu"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Oglindirea s-a oprit: %s"
+
+msgid "The phone disconnected"
+msgstr "Telefonul s-a deconectat"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Nu s-au putut face capturi de ecran ale telefonului%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Serviciul de oglindire nu a putut fi copiat pe telefon: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Serviciul de oglindire nu a putut porni: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Telefonul nu a pornit serviciul de oglindire%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (necesită Android 5.0 sau mai nou)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Canalul de control nu a putut fi deschis: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Serviciul de oglindire nu a răspuns"
+
+msgid "Starting..."
+msgstr "Se pornește..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Oglindirea ecranului nu este disponibilă: %s"
+
+msgid "Could not start a thread"
+msgstr "Nu s-a putut porni un fir de execuție"
+
+msgid "the phone did not return a screenshot"
+msgstr "telefonul nu a returnat o captură de ecran"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "nu se poate crea %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "nu se poate scrie în %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "prea multe elemente cu acest nume în Coșul de gunoi"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "nu se poate scrie în %s"
+
+msgid "it is on another drive"
+msgstr "se află pe altă unitate"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "dosarul rădăcină nu poate fi mutat în Coșul de gunoi"
+
+msgid "it contains the Trash"
+msgstr "conține Coșul de gunoi"
+
+msgid "it is already in the Trash"
+msgstr "este deja în Coșul de gunoi"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "această unitate nu are Coș de gunoi (%s)"
+
+msgid "File system"
+msgstr "Sistem de fișiere"
+
+msgid "invalid path"
+msgstr "cale nevalidă"
+
+msgid "the file does not exist"
+msgstr "fișierul nu există"
+
+msgid "cannot find the drive of this file"
+msgstr "nu se găsește unitatea acestui fișier"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "o unitate întreagă nu poate fi mutată în Coșul de reciclare"
+
+msgid "this drive has no Recycle Bin"
+msgstr "această unitate nu are Coș de reciclare"
+
+msgid "access denied"
+msgstr "acces refuzat"
+
+msgid "it is open in another program"
+msgstr "este deschis în alt program"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "Coșul de reciclare l-a refuzat (eroare 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "este încă acolo (în uz?)"
+
+msgid "Local Disk"
+msgstr "Disc local"
+
+msgid "USB Drive"
+msgstr "Unitate USB"
+
+msgid "Network Drive"
+msgstr "Unitate de rețea"
+
+msgid "DVD Drive"
+msgstr "Unitate DVD"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Light"
+msgstr "Luminos"
+
+msgid "Dark"
+msgstr "Întunecat"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Dosarul nu poate fi deschis: %s"
+
+msgid "This PC"
+msgstr "Acest PC"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Niciun dispozitiv selectat. Conectați un telefon cu depanarea USB activată."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Dispozitivul selectat nu este pregătit (verificați solicitarea de depanare USB pe telefon)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Se încarcă %d element în %s"
+msgstr[1] "Se încarcă %d elemente în %s"
+msgstr[2] "Se încarcă %d de elemente în %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Alegeți mai întâi un dosar pe computer (nu lista de unități)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Se descarcă %d element în %s"
+msgstr[1] "Se descarcă %d elemente în %s"
+msgstr[2] "Se descarcă %d de elemente în %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d pachet adăugat la coada de instalare (fișierele non-APK au fost ignorate)"
+msgstr[1] "%d pachete adăugate la coada de instalare (fișierele non-APK au fost ignorate)"
+msgstr[2] "%d de pachete adăugate la coada de instalare (fișierele non-APK au fost ignorate)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d pachet adăugat la coada de instalare"
+msgstr[1] "%d pachete adăugate la coada de instalare"
+msgstr[2] "%d de pachete adăugate la coada de instalare"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Se pot instala doar fișiere .apk, .xapk, .apks și .apkm."
+
+msgid "Select files first."
+msgstr "Selectați mai întâi fișiere."
+
+msgid "Invalid name."
+msgstr "Nume nevalid."
+
+msgid "That name is taken - type a different one."
+msgstr "Numele este folosit - introduceți altul."
+
+msgid "New folder on phone"
+msgstr "Dosar nou pe telefon"
+
+msgid "New folder"
+msgstr "Dosar nou"
+
+msgid "Create"
+msgstr "Creează"
+
+msgid "Open a drive first."
+msgstr "Deschideți mai întâi o unitate."
+
+msgid "New folder on computer"
+msgstr "Dosar nou pe computer"
+
+msgid "Select exactly one item to rename."
+msgstr "Selectați exact un element pentru redenumire."
+
+msgid "Rename"
+msgstr "Redenumește"
+
+msgid "Select files to delete."
+msgstr "Selectați fișierele de șters."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Ștergeți definitiv „%s” de pe telefon? Acțiunea nu poate fi anulată."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Ștergeți definitiv %d element de pe telefon? Acțiunea nu poate fi anulată."
+msgstr[1] "Ștergeți definitiv %d elemente de pe telefon? Acțiunea nu poate fi anulată."
+msgstr[2] "Ștergeți definitiv %d de elemente de pe telefon? Acțiunea nu poate fi anulată."
+
+msgid "Delete from phone"
+msgstr "Șterge de pe telefon"
+
+msgid "Delete"
+msgstr "Șterge"
+
+msgid "it is in use or you lack permission"
+msgstr "este în uz sau nu aveți permisiunea"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Se șterge %d element..."
+msgstr[1] "Se șterg %d elemente..."
+msgstr[2] "Se șterg %d de elemente..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Se mută %d element în Coșul de reciclare..."
+msgstr[1] "Se mută %d elemente în Coșul de reciclare..."
+msgstr[2] "Se mută %d de elemente în Coșul de reciclare..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Se mută %d element în Coșul de gunoi..."
+msgstr[1] "Se mută %d elemente în Coșul de gunoi..."
+msgstr[2] "Se mută %d de elemente în Coșul de gunoi..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " și încă %d"
+msgstr[1] " și încă %d"
+msgstr[2] " și încă %d"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d element mutat în Coșul de reciclare"
+msgstr[1] "%d elemente mutate în Coșul de reciclare"
+msgstr[2] "%d de elemente mutate în Coșul de reciclare"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d element mutat în Coșul de gunoi"
+msgstr[1] "%d elemente mutate în Coșul de gunoi"
+msgstr[2] "%d de elemente mutate în Coșul de gunoi"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "„%s”%s nu a putut fi șters: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "„%s”%s nu a putut fi mutat în Coșul de reciclare: %s. Shift+Delete șterge definitiv."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "„%s”%s nu a putut fi mutat în Coșul de gunoi: %s. Shift+Delete șterge definitiv."
+
+msgid "Still deleting the previous items..."
+msgstr "Se șterg încă elementele anterioare..."
+
+msgid "Drives cannot be deleted."
+msgstr "Unitățile nu pot fi șterse."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Ștergeți definitiv „%s” de pe acest computer? Nu ajunge în Coșul de reciclare și nu poate fi anulat."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Ștergeți definitiv „%s” de pe acest computer? Nu ajunge în Coșul de gunoi și nu poate fi anulat."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Ștergeți definitiv %d element de pe acest computer? Nu ajunge în Coșul de reciclare și nu poate fi anulat."
+msgstr[1] "Ștergeți definitiv %d elemente de pe acest computer? Nu ajung în Coșul de reciclare și acțiunea nu poate fi anulată."
+msgstr[2] "Ștergeți definitiv %d de elemente de pe acest computer? Nu ajung în Coșul de reciclare și acțiunea nu poate fi anulată."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Ștergeți definitiv %d element de pe acest computer? Nu ajunge în Coșul de gunoi și nu poate fi anulat."
+msgstr[1] "Ștergeți definitiv %d elemente de pe acest computer? Nu ajung în Coșul de gunoi și acțiunea nu poate fi anulată."
+msgstr[2] "Ștergeți definitiv %d de elemente de pe acest computer? Nu ajung în Coșul de gunoi și acțiunea nu poate fi anulată."
+
+msgid "Delete permanently"
+msgstr "Șterge definitiv"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Mutați „%s” în Coșul de reciclare? Îl puteți restaura de acolo."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Mutați „%s” în Coșul de gunoi? Îl puteți restaura de acolo."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Mutați %d element în Coșul de reciclare? Îl puteți restaura de acolo."
+msgstr[1] "Mutați %d elemente în Coșul de reciclare? Le puteți restaura de acolo."
+msgstr[2] "Mutați %d de elemente în Coșul de reciclare? Le puteți restaura de acolo."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Mutați %d element în Coșul de gunoi? Îl puteți restaura de acolo."
+msgstr[1] "Mutați %d elemente în Coșul de gunoi? Le puteți restaura de acolo."
+msgstr[2] "Mutați %d de elemente în Coșul de gunoi? Le puteți restaura de acolo."
+
+msgid "Move to Recycle Bin"
+msgstr "Mută în Coșul de reciclare"
+
+msgid "Move to Trash"
+msgstr "Mută în Coșul de gunoi"
+
+msgid "Still copying other files to open..."
+msgstr "Se copiază încă alte fișiere de deschis..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "%s nu a putut fi copiat de pe telefon."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Se deschide %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s a fost deschis cu aplicația implicită"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "%s nu a putut fi copiat de pe telefon: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Dosarul %s nu a putut fi creat"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Se folosește adb din %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Conectat la %s"
+
+msgid "Device disconnected"
+msgstr "Dispozitiv deconectat"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Ecranul telefonului este deja deschis într-o fereastră separată"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Nu s-a putut deschide o fereastră separată - ecranul telefonului este afișat aici"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Ecranul %s a fost deschis într-o fereastră separată"
+
+msgid "Stopped showing the phone screen"
+msgstr "Afișarea ecranului telefonului a fost oprită"
+
+msgid "Closed the phone screen window"
+msgstr "Fereastra ecranului telefonului a fost închisă"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Dosarul %s nu a putut fi creat"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Se face o captură de ecran a %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Nu s-a putut face o captură de ecran"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Captura de ecran a eșuat: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Captura de ecran (la rezoluția oglindirii) a fost salvată în %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Captura de ecran a fost salvată în %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Se afișează ecranul %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Afișarea ecranului telefonului anterior a fost oprită"
+
+msgid "The phone screen is back in the main window"
+msgstr "Ecranul telefonului a revenit în fereastra principală"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Se afișează ecranul %s - faceți clic pe el pentru a controla telefonul"
+
+msgid "Copied from the phone"
+msgstr "Copiat de pe telefon"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d cadre/s  ·  %s"
+
+msgid "Connecting..."
+msgstr "Se conectează..."
+
+msgid "Not connected"
+msgstr "Neconectat"
+
+msgid "Saving the screenshot..."
+msgstr "Se salvează captura de ecran..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Salvează o captură de ecran în Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Rotește telefonul"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Oprește ecranul telefonului (oglindirea continuă)"
+
+msgid "Turn the phone's display back on"
+msgstr "Pornește din nou ecranul telefonului"
+
+msgid "Attach to the main window"
+msgstr "Atașează la fereastra principală"
+
+msgid "Open in a separate window"
+msgstr "Deschide într-o fereastră separată"
+
+msgid "Stop showing the phone screen"
+msgstr "Oprește afișarea ecranului telefonului"
+
+msgid "Starting screen mirroring..."
+msgstr "Se pornește oglindirea ecranului..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Deblocați telefonul dacă cere permisiunea."
+
+msgid "The phone screen is not available"
+msgstr "Ecranul telefonului nu este disponibil"
+
+msgid "Try again"
+msgstr "Reîncearcă"
+
+msgid "Back (right click, Esc)"
+msgstr "Înapoi (clic dreapta, Esc)"
+
+msgid "Home"
+msgstr "Ecran de pornire"
+
+msgid "Recent apps"
+msgstr "Aplicații recente"
+
+msgid "Volume down"
+msgstr "Volum mai mic"
+
+msgid "Volume up"
+msgstr "Volum mai mare"
+
+msgid "Power (lock / wake)"
+msgstr "Pornire (blocare / trezire)"
+
+msgid "Notifications"
+msgstr "Notificări"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Tastarea merge la telefon  ·  Ctrl+V lipește  ·  Esc = Înapoi"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Faceți clic pe ecran pentru a folosi telefonul  ·  plasați fișiere pentru a le copia"
+
+msgid "Show and control the phone screen"
+msgstr "Afișează și controlează ecranul telefonului"
+
+msgid "Connect a phone to show its screen"
+msgstr "Conectați un telefon pentru a-i afișa ecranul"
+
+msgid "Screen"
+msgstr "Ecran"
+
+msgid "No devices found"
+msgstr "Nu s-au găsit dispozitive"
+
+msgid "Switch to light theme"
+msgstr "Comută la tema luminoasă"
+
+msgid "Switch to dark theme"
+msgstr "Comută la tema întunecată"
+
+msgid "Files"
+msgstr "Fișiere"
+
+msgid "Install APK"
+msgstr "Instalare APK"
+
+msgid "Settings"
+msgstr "Setări"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Niciun dispozitiv"
+
+msgid "Connect a phone via USB"
+msgstr "Conectați un telefon prin USB"
+
+msgid "adb server not running"
+msgstr "Serverul adb nu rulează"
+
+msgid "Loading..."
+msgstr "Se încarcă..."
+
+msgid "Drives on this computer"
+msgstr "Unități pe acest computer"
+
+msgid "No drives found"
+msgstr "Nu s-au găsit unități"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s liber din %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Alegeți o unitate: discuri, stick-uri USB și partajări de rețea"
+
+msgid "Drives"
+msgstr "Unități"
+
+msgid "Storage on the phone"
+msgstr "Stocare pe telefon"
+
+msgid "No SD card or USB drive found"
+msgstr "Nu s-a găsit niciun card SD sau unitate USB"
+
+msgid "Internal storage"
+msgstr "Stocare internă"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Alegeți stocarea telefonului: stocare internă sau card SD"
+
+msgid "Phone storage"
+msgstr "Stocarea telefonului"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Descărcări"
+
+msgid "Pictures"
+msgstr "Imagini"
+
+msgid "Documents"
+msgstr "Documente"
+
+msgid "Music"
+msgstr "Muzică"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Downloads"
+msgstr "Descărcări"
+
+msgid "Set adb path..."
+msgstr "Setați calea adb..."
+
+msgid "Path to adb executable"
+msgstr "Calea către programul adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Calea completă către adb (adb.exe pe Windows) din Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Folosește acest adb"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Se afișează fișierele de pe %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: telefonul următor)"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "This computer"
+msgstr "Acest computer"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Fișiere locale"
+
+msgid "Back (Alt+Left)"
+msgstr "Înapoi (Alt+Stânga)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Înainte (Alt+Dreapta)"
+
+msgid "Up one level (Backspace)"
+msgstr "Un nivel mai sus (Backspace)"
+
+msgid "Home folder"
+msgstr "Dosar personal"
+
+msgid "Refresh (F5)"
+msgstr "Reîmprospătează (F5)"
+
+msgid "Rename (F2)"
+msgstr "Redenumește (F2)"
+
+msgid "Delete (Del)"
+msgstr "Șterge (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Mută în Coșul de reciclare (Del)  -  Shift+Del șterge definitiv"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Mută în Coșul de gunoi (Del)  -  Shift+Del șterge definitiv"
+
+msgid "Download"
+msgstr "Descarcă"
+
+msgid "Upload"
+msgstr "Încarcă"
+
+msgid "adb is not available"
+msgstr "adb nu este disponibil"
+
+msgid "Could not reach the adb server."
+msgstr "Serverul adb nu a putut fi contactat."
+
+msgid "Waiting for authorization"
+msgstr "Se așteaptă autorizarea"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Deblocați telefonul și atingeți „Permiteți” la solicitarea de depanare USB. Bifați „Permiteți întotdeauna de pe acest computer” pentru a nu mai fi întrebat data viitoare."
+
+msgid "Device not ready"
+msgstr "Dispozitivul nu este pregătit"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Dispozitivul raportează starea „%s”. Încercați să reconectați cablul sau să reporniți adb."
+
+msgid "No phone connected"
+msgstr "Niciun telefon conectat"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Conectați telefonul Android cu un cablu USB și activați depanarea USB (Setări > Despre telefon > atingeți de 7 ori Numărul versiunii, apoi Opțiuni pentru dezvoltatori > Depanare USB)."
+
+msgid "Name"
+msgstr "Nume"
+
+msgid "Size"
+msgstr "Dimensiune"
+
+msgid "Modified"
+msgstr "Modificat"
+
+msgid "This folder is empty"
+msgstr "Acest dosar este gol"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d din %d selectate  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d din %d selectate"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d element"
+msgstr[1] "%d elemente"
+msgstr[2] "%d de elemente"
+
+msgid "Drop files here to upload"
+msgstr "Plasați fișierele aici pentru a le încărca"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Trageți pe panoul telefonului pentru a încărca"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Încarcă în %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Descarcă în %s"
+
+msgid "Queued"
+msgstr "În coadă"
+
+msgid "Running"
+msgstr "În curs"
+
+msgid "Done"
+msgstr "Gata"
+
+msgid "Failed"
+msgstr "Eșuat"
+
+msgid "Waiting..."
+msgstr "Se așteaptă..."
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Transfers"
+msgstr "Transferuri"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d activ"
+msgstr[1] "%d active"
+msgstr[2] "%d de active"
+
+msgid "Clear finished"
+msgstr "Golește finalizate"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Plasați aici fișiere APK / XAPK"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Vor fi instalate pe %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Conectați un telefon cu depanarea USB activată pentru a instala"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Acceptă .apk, .xapk (cu date OBB), .apks și pachete .apkm necriptate"
+
+msgid "Install from path..."
+msgstr "Instalează din cale..."
+
+msgid "Install from path"
+msgstr "Instalează din cale"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Lipiți calea completă a unui fișier .apk / .xapk / .apks de pe acest computer."
+
+msgid "Install"
+msgstr "Instalează"
+
+msgid "Browse in Files tab"
+msgstr "Răsfoiește în fila Fișiere"
+
+msgid "Install options"
+msgstr "Opțiuni de instalare"
+
+msgid "Replace existing app (-r)"
+msgstr "Înlocuiește aplicația existentă (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Actualizează o aplicație instalată, păstrându-i datele"
+
+msgid "Allow downgrade (-d)"
+msgstr "Permite versiuni mai vechi (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Instalează o versiune mai veche peste una mai nouă"
+
+msgid "Grant all permissions (-g)"
+msgstr "Acordă toate permisiunile (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Acordă la instalare toate permisiunile de rulare"
+
+msgid "Allow test packages (-t)"
+msgstr "Permite pachete de test (-t)"
+
+msgid "Target device"
+msgstr "Dispozitiv țintă"
+
+msgid "None"
+msgstr "Niciunul"
+
+msgid "Installations"
+msgstr "Instalări"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Nimic instalat încă. Pachetele plasate vor apărea aici."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Traducerea %s nu a putut fi încărcată"
+
+msgid "System language"
+msgstr "Limba sistemului"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Salvat automat în %s"
+
+msgid "Appearance"
+msgstr "Aspect"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Tema sistemului nu a putut fi detectată, așa că Sistem folosește tema luminoasă"
+
+msgid "System is currently using a dark theme"
+msgstr "Sistemul folosește acum o temă întunecată"
+
+msgid "System is currently using a light theme"
+msgstr "Sistemul folosește acum o temă luminoasă"
+
+msgid "Theme"
+msgstr "Temă"
+
+msgid "Theme transition"
+msgstr "Tranziția temei"
+
+msgid "Animation played when the theme changes"
+msgstr "Animație redată la schimbarea temei"
+
+msgid "Reveal"
+msgstr "Dezvăluire"
+
+msgid "Fade"
+msgstr "Estompare"
+
+msgid "Off"
+msgstr "Oprit"
+
+msgid "Interface size"
+msgstr "Dimensiunea interfeței"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + și Ctrl - funcționează oriunde, Ctrl 0 resetează"
+
+msgid "Smaller"
+msgstr "Mai mică"
+
+msgid "Larger"
+msgstr "Mai mare"
+
+msgid "Reset"
+msgstr "Resetează"
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Interface language"
+msgstr "Limba interfeței"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Traducerile pot fi incomplete; textul lipsă este afișat în engleză."
+
+msgid "Files & media"
+msgstr "Fișiere și media"
+
+msgid "Show hidden files"
+msgstr "Afișează fișierele ascunse"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Fișiere și dosare al căror nume începe cu punct (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Dublu clic deschide fișierele cu aplicațiile implicite ale sistemului (fotografii, videoclipuri, PDF, text, ...). Fișierele de pe telefon sunt copiate mai întâi într-un dosar temporar."
+
+msgid "Phone screen"
+msgstr "Ecranul telefonului"
+
+msgid "Show the phone screen"
+msgstr "Afișează ecranul telefonului"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Unde îl deschide butonul Ecran. O fereastră separată poate fi reatașată oricând."
+
+msgid "In this window"
+msgstr "În această fereastră"
+
+msgid "Separate window"
+msgstr "Fereastră separată"
+
+msgid "Quality"
+msgstr "Calitate"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Rezoluție și rată de biți. Scăzută este mai fluidă pe cabluri USB lente. Se aplică la următoarea deschidere a ecranului."
+
+msgid "Low"
+msgstr "Scăzută"
+
+msgid "Balanced"
+msgstr "Echilibrată"
+
+msgid "High"
+msgstr "Ridicată"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Oprește ecranul telefonului în timpul oglindirii"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Economisește bateria telefonului; ecranul se vede în continuare aici. Se pornește din nou când oglindirea se oprește."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Videoclipul este decodat cu %s. Pe telefon se folosește scrcpy %s (Android 5.0 sau mai nou)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Niciun decodor H.264 (%s): ecranul este actualizat din capturi de ecran de câteva ori pe secundă. Reinstalați ADBuddy (decodorul este inclus) pentru un video fluid."
+
+msgid "Install defaults"
+msgstr "Setări implicite de instalare"
+
+msgid "Custom adb executable"
+msgstr "Program adb personalizat"
+
+msgid "adb executable (auto-detected)"
+msgstr "Program adb (detectat automat)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Negăsit - instalați Android platform-tools sau alegeți fișierul"
+
+msgid "Change..."
+msgstr "Schimbă..."
+
+msgid "Auto-detect"
+msgstr "Detectare automată"
+
+msgid "adb will be detected automatically"
+msgstr "adb va fi detectat automat"
+
+msgid "About"
+msgstr "Despre"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Manager de fișiere Android și instalator APK - Linux și Windows"
+
+msgid "Open settings folder"
+msgstr "Deschide dosarul setărilor"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Install on phone"
+msgstr "Instalează pe telefon"
+
+msgid "Open with default app"
+msgstr "Deschide cu aplicația implicită"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Descarcă pe computer (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Încarcă pe telefon (%d)"
+
+msgid "Copy path"
+msgstr "Copiază calea"
+
+#, c-format
+msgid "Copied %s"
+msgstr "S-a copiat %s"
+
+msgid "Refresh"
+msgstr "Reîmprospătează"
+
+msgid "Open in file manager"
+msgstr "Deschide în managerul de fișiere"
+
+msgid "Hide hidden files"
+msgstr "Ascunde fișierele ascunse"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Șterge selecția"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Dosar  -  modificat %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  modificat %s"
+
+msgid "newer"
+msgstr "mai nou"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "„%s” există deja"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "Dosarul telefonului %s are deja un dosar cu acest nume."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "Dosarul telefonului %s are deja un fișier cu acest nume."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "Dosarul computerului %s are deja un dosar cu acest nume."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "Dosarul computerului %s are deja un fișier cu acest nume."
+
+msgid "From computer"
+msgstr "De pe computer"
+
+msgid "From phone"
+msgstr "De pe telefon"
+
+msgid "Already there"
+msgstr "Deja existent"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Fă la fel pentru celălalt %d element"
+msgstr[1] "Fă la fel pentru celelalte %d elemente"
+msgstr[2] "Fă la fel pentru celelalte %d de elemente"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Înlocuiește, redenumește automat sau omite fiecare alt nume ocupat din acest transfer"
+
+msgid "Cancel transfer"
+msgstr "Anulează transferul"
+
+msgid "Skip"
+msgstr "Omite"
+
+msgid "Auto-rename"
+msgstr "Redenumire automată"
+
+msgid "Merge"
+msgstr "Combină"
+
+msgid "Replace"
+msgstr "Înlocuiește"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Un fișier și un dosar nu se pot înlocui reciproc. Redenumirea automată îl salvează ca „%s”."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Combinarea copiază în dosarul existent și înlocuiește fișierele cu același nume. Redenumire automată: „%s”."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Redenumirea automată îl salvează ca „%s”."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Se pregătește plasarea... %d%%"
+
+msgid "Release to copy here"
+msgstr "Eliberați pentru a copia aici"
+
+msgid "Drag to another app"
+msgstr "Trageți în altă aplicație"
+
+msgid "Release to upload to the phone"
+msgstr "Eliberați pentru a încărca pe telefon"
+
+msgid "Release to download to this computer"
+msgstr "Eliberați pentru a descărca pe acest computer"
+
+msgid "Drop on the phone to upload"
+msgstr "Plasați pe telefon pentru a încărca"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Plasați pe computer sau în afara ferestrei"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb conectat  -  %d dispozitiv"
+msgstr[1] "adb conectat  -  %d dispozitive"
+msgstr[2] "adb conectat  -  %d de dispozitive"
+
+msgid "adb offline"
+msgstr "adb deconectat"
+
+msgid "Phone paths must start with /"
+msgstr "Căile de pe telefon trebuie să înceapă cu /"
+
+msgid "Showing hidden files"
+msgstr "Se afișează fișierele ascunse"
+
+msgid "Hiding hidden files"
+msgstr "Se ascund fișierele ascunse"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Se afișează %s - plasați pe panoul telefonului pentru a încărca"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Se încarcă în %s  (sfat: folosiți fila Instalare APK pentru a instala pachete)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Fișierele nu au putut fi pregătite pentru tragere: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Bun venit în ADBuddy - se caută dispozitive..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Zoom %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Setările nu au putut fi salvate în %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d element copiat la destinație"
+msgstr[1] "%d elemente copiate la destinație"
+msgstr[2] "%d de elemente copiate la destinație"
+
+msgid "Drag cancelled"
+msgstr "Tragere anulată"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Tragerea în afara ferestrei nu este acceptată pe acest server de afișare - folosiți panoul computerului"
+
+msgid "Drag and drop failed"
+msgstr "Tragerea și plasarea au eșuat"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "Unitate USB"
+
+msgid "SD card"
+msgstr "Card SD"

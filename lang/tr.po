@@ -1,0 +1,1478 @@
+# ADBuddy - Turkish translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "adb sunucusuna bağlanılamıyor"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "adb sunucusu çalışmıyor ve adb programı bulunamadı. Android platform-tools'u yükleyin veya adb'yi ADBuddy'nin yanına koyun."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "adb sunucusu başlatılamadı (%s), çıkış kodu %d"
+
+msgid "adb server did not come up"
+msgstr "adb sunucusu açılmadı"
+
+msgid "Failed to read device list"
+msgstr "Cihaz listesi okunamadı"
+
+msgid "connection lost"
+msgstr "bağlantı koptu"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "%s açılamıyor"
+
+msgid "Cancelled"
+msgstr "İptal edildi"
+
+#, c-format
+msgid "read error on %s"
+msgstr "%s okunurken hata"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "%s oluşturulamıyor"
+
+msgid "write error (disk full?)"
+msgstr "yazma hatası (disk dolu mu?)"
+
+msgid "adb server is not running"
+msgstr "adb sunucusu çalışmıyor"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Klasör değil: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Böyle bir klasör yok (veya izin yok): %s"
+
+msgid "Failed to list directory"
+msgstr "Klasör listelenemedi"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Klasör oluşturulamadı: %s"
+
+msgid "unknown error"
+msgstr "bilinmeyen hata"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "%s klasörü oluşturuldu"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Yeniden adlandırılamadı: %s"
+
+msgid "Renamed"
+msgstr "Yeniden adlandırıldı"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Silinemedi: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "%d öğe silindi"
+msgstr[1] "%d öğe silindi"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Seçiminiz bekleniyor: bu ad zaten kullanılıyor"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", mevcut %d öğe atlandı"
+msgstr[1] ", mevcut %d öğe atlandı"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Hiçbir şey kopyalanmadı: mevcut %d öğe atlandı"
+msgstr[1] "Hiçbir şey kopyalanmadı: mevcut %d öğe atlandı"
+
+msgid "Scanning files..."
+msgstr "Dosyalar taranıyor..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d / %d dosya başarısız - %s"
+msgstr[1] "%d / %d dosya başarısız - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "%d dosya (%s) %s konumuna kopyalandı"
+msgstr[1] "%d dosya (%s) %s konumuna kopyalandı"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Bırakmaya hazır: %d dosya (%s)"
+msgstr[1] "Bırakmaya hazır: %d dosya (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "%s yükle"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "%d öğe yükle"
+msgstr[1] "%d öğe yükle"
+
+#, c-format
+msgid "Download %s"
+msgstr "%s indir"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "%d öğe indir"
+msgstr[1] "%d öğe indir"
+
+#, c-format
+msgid "Install %s"
+msgstr "%s kur"
+
+#, c-format
+msgid "Open %s"
+msgstr "%s aç"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "%s sürüklemeye hazırla"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "%d öğeyi sürüklemeye hazırla"
+msgstr[1] "%d öğeyi sürüklemeye hazırla"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "video kod çözücü devre dışı (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "yüklü libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s eksik; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "programın yanında %s eksik ve FFmpeg'in libavcodec kütüphanesi yüklü değil"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "ADBuddy.exe'nin yanında %s eksik"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation kullanılamıyor (Windows N sürümleri Media Feature Pack gerektirir)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "bu Windows Media Foundation sürümü çok eski"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation başlatılamadı"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Bağlantı başarısız: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Yükleme başarısız: %s"
+
+msgid "Uploading APK to device..."
+msgstr "APK cihaza yükleniyor..."
+
+msgid "Installing (pm install)..."
+msgstr "Kuruluyor (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Kurulum başarısız: %s"
+
+msgid "Installed successfully"
+msgstr "Başarıyla kuruldu"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Geçici dosya %s oluşturulamıyor"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "%s çıkarılamadı (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "%s açılamıyor"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Geçerli bir XAPK/APKS arşivi değil: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Bu arşiv şifrelenmiş (ör. yeni .apkm dosyaları) ve kurulamaz"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "%s içinde APK dosyası bulunamadı"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "%s çıkarılıyor (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Çok fazla bölünmüş APK (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "%s yükleniyor (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Bölünmüş APK'lar kuruluyor (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Parça %d/%d yazılıyor..."
+
+msgid "Committing install session..."
+msgstr "Kurulum oturumu tamamlanıyor..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Başarıyla kuruldu (%d bölünmüş APK)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "OBB %s kopyalanıyor (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d OBB dosyası"
+msgstr[1] " + %d/%d OBB dosyası"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Dosya bulunamadı: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Telefon ekranı - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Telefon video akışını kapattı"
+
+msgid "The phone refused to capture its screen"
+msgstr "Telefon ekranını kaydetmeyi reddetti"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Telefonun video kodlayıcısı başlatılamadı%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Video kod çözücü: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Video kod çözücü sürekli başarısız oluyor"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Ekran yansıtma durdu: %s"
+
+msgid "The phone disconnected"
+msgstr "Telefonun bağlantısı kesildi"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Telefonun ekran görüntüsü alınamadı%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Yansıtma hizmeti telefona kopyalanamadı: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Yansıtma hizmeti başlatılamadı: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Telefon yansıtma hizmetini başlatmadı%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (Android 5.0 veya üstü gerekir)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Kontrol kanalı açılamadı: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Yansıtma hizmeti yanıt vermedi"
+
+msgid "Starting..."
+msgstr "Başlatılıyor..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Ekran yansıtma kullanılamıyor: %s"
+
+msgid "Could not start a thread"
+msgstr "İş parçacığı başlatılamadı"
+
+msgid "the phone did not return a screenshot"
+msgstr "telefon ekran görüntüsü döndürmedi"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "%s oluşturulamıyor: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "%s konumuna yazılamıyor: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "Çöp kutusunda bu ada sahip çok fazla öğe var"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "%s konumuna yazılamıyor"
+
+msgid "it is on another drive"
+msgstr "başka bir sürücüde"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "kök klasör çöp kutusuna taşınamaz"
+
+msgid "it contains the Trash"
+msgstr "çöp kutusunu içeriyor"
+
+msgid "it is already in the Trash"
+msgstr "zaten çöp kutusunda"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "bu sürücüde çöp kutusu yok (%s)"
+
+msgid "File system"
+msgstr "Dosya sistemi"
+
+msgid "invalid path"
+msgstr "geçersiz yol"
+
+msgid "the file does not exist"
+msgstr "dosya mevcut değil"
+
+msgid "cannot find the drive of this file"
+msgstr "bu dosyanın sürücüsü bulunamıyor"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "bir sürücünün tamamı Geri Dönüşüm Kutusu'na taşınamaz"
+
+msgid "this drive has no Recycle Bin"
+msgstr "bu sürücüde Geri Dönüşüm Kutusu yok"
+
+msgid "access denied"
+msgstr "erişim reddedildi"
+
+msgid "it is open in another program"
+msgstr "başka bir programda açık"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "Geri Dönüşüm Kutusu reddetti (hata 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "hâlâ orada (kullanımda mı?)"
+
+msgid "Local Disk"
+msgstr "Yerel Disk"
+
+msgid "USB Drive"
+msgstr "USB Sürücü"
+
+msgid "Network Drive"
+msgstr "Ağ Sürücüsü"
+
+msgid "DVD Drive"
+msgstr "DVD Sürücüsü"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "Dark"
+msgstr "Koyu"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Klasör açılamıyor: %s"
+
+msgid "This PC"
+msgstr "Bu Bilgisayar"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Cihaz seçilmedi. USB hata ayıklaması açık bir telefon bağlayın."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Seçilen cihaz hazır değil (telefonda USB hata ayıklama isteğini kontrol edin)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "%d öğe %s konumuna yükleniyor"
+msgstr[1] "%d öğe %s konumuna yükleniyor"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Önce bilgisayarda bir klasör seçin (sürücü listesini değil)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "%d öğe %s konumuna indiriliyor"
+msgstr[1] "%d öğe %s konumuna indiriliyor"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d paket kurulum kuyruğuna eklendi (APK olmayan dosyalar yok sayıldı)"
+msgstr[1] "%d paket kurulum kuyruğuna eklendi (APK olmayan dosyalar yok sayıldı)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d paket kurulum kuyruğuna eklendi"
+msgstr[1] "%d paket kurulum kuyruğuna eklendi"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Yalnızca .apk, .xapk, .apks ve .apkm dosyaları kurulabilir."
+
+msgid "Select files first."
+msgstr "Önce dosya seçin."
+
+msgid "Invalid name."
+msgstr "Geçersiz ad."
+
+msgid "That name is taken - type a different one."
+msgstr "Bu ad kullanılıyor - başka bir ad yazın."
+
+msgid "New folder on phone"
+msgstr "Telefonda yeni klasör"
+
+msgid "New folder"
+msgstr "Yeni klasör"
+
+msgid "Create"
+msgstr "Oluştur"
+
+msgid "Open a drive first."
+msgstr "Önce bir sürücü açın."
+
+msgid "New folder on computer"
+msgstr "Bilgisayarda yeni klasör"
+
+msgid "Select exactly one item to rename."
+msgstr "Yeniden adlandırmak için tam olarak bir öğe seçin."
+
+msgid "Rename"
+msgstr "Yeniden adlandır"
+
+msgid "Select files to delete."
+msgstr "Silinecek dosyaları seçin."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "\"%s\" telefondan kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "%d öğe telefondan kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
+msgstr[1] "%d öğe telefondan kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
+
+msgid "Delete from phone"
+msgstr "Telefondan sil"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "it is in use or you lack permission"
+msgstr "kullanımda veya izniniz yok"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "%d öğe siliniyor..."
+msgstr[1] "%d öğe siliniyor..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "%d öğe Geri Dönüşüm Kutusu'na taşınıyor..."
+msgstr[1] "%d öğe Geri Dönüşüm Kutusu'na taşınıyor..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "%d öğe çöp kutusuna taşınıyor..."
+msgstr[1] "%d öğe çöp kutusuna taşınıyor..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " ve %d tane daha"
+msgstr[1] " ve %d tane daha"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d öğe Geri Dönüşüm Kutusu'na taşındı"
+msgstr[1] "%d öğe Geri Dönüşüm Kutusu'na taşındı"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d öğe çöp kutusuna taşındı"
+msgstr[1] "%d öğe çöp kutusuna taşındı"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "\"%s\"%s silinemedi: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "\"%s\"%s Geri Dönüşüm Kutusu'na taşınamadı: %s. Shift+Delete kalıcı olarak siler."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "\"%s\"%s çöp kutusuna taşınamadı: %s. Shift+Delete kalıcı olarak siler."
+
+msgid "Still deleting the previous items..."
+msgstr "Önceki öğeler hâlâ siliniyor..."
+
+msgid "Drives cannot be deleted."
+msgstr "Sürücüler silinemez."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "\"%s\" bu bilgisayardan kalıcı olarak silinsin mi? Geri Dönüşüm Kutusu'na gitmez ve geri alınamaz."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "\"%s\" bu bilgisayardan kalıcı olarak silinsin mi? Çöp kutusuna gitmez ve geri alınamaz."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "%d öğe bu bilgisayardan kalıcı olarak silinsin mi? Geri Dönüşüm Kutusu'na gitmez ve geri alınamaz."
+msgstr[1] "%d öğe bu bilgisayardan kalıcı olarak silinsin mi? Geri Dönüşüm Kutusu'na gitmezler ve bu işlem geri alınamaz."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "%d öğe bu bilgisayardan kalıcı olarak silinsin mi? Çöp kutusuna gitmez ve geri alınamaz."
+msgstr[1] "%d öğe bu bilgisayardan kalıcı olarak silinsin mi? Çöp kutusuna gitmezler ve bu işlem geri alınamaz."
+
+msgid "Delete permanently"
+msgstr "Kalıcı olarak sil"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "\"%s\" Geri Dönüşüm Kutusu'na taşınsın mı? Oradan geri yükleyebilirsiniz."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "\"%s\" çöp kutusuna taşınsın mı? Oradan geri yükleyebilirsiniz."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "%d öğe Geri Dönüşüm Kutusu'na taşınsın mı? Oradan geri yükleyebilirsiniz."
+msgstr[1] "%d öğe Geri Dönüşüm Kutusu'na taşınsın mı? Oradan geri yükleyebilirsiniz."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "%d öğe çöp kutusuna taşınsın mı? Oradan geri yükleyebilirsiniz."
+msgstr[1] "%d öğe çöp kutusuna taşınsın mı? Oradan geri yükleyebilirsiniz."
+
+msgid "Move to Recycle Bin"
+msgstr "Geri Dönüşüm Kutusu'na taşı"
+
+msgid "Move to Trash"
+msgstr "Çöp kutusuna taşı"
+
+msgid "Still copying other files to open..."
+msgstr "Açılacak diğer dosyalar hâlâ kopyalanıyor..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "%s telefondan kopyalanamadı."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "%s açılıyor..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s varsayılan uygulamayla açıldı"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "%s telefondan kopyalanamadı: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "%s klasörü oluşturulamadı"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Kullanılan adb: %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "%s cihazına bağlanıldı"
+
+msgid "Device disconnected"
+msgstr "Cihazın bağlantısı kesildi"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Telefon ekranı zaten ayrı bir pencerede açık"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Ayrı pencere açılamadı - telefon ekranı burada gösteriliyor"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "%s ekranı ayrı bir pencerede açıldı"
+
+msgid "Stopped showing the phone screen"
+msgstr "Telefon ekranının gösterimi durduruldu"
+
+msgid "Closed the phone screen window"
+msgstr "Telefon ekranı penceresi kapatıldı"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "%s klasörü oluşturulamadı"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "%s ekran görüntüsü alınıyor..."
+
+msgid "Could not take a screenshot"
+msgstr "Ekran görüntüsü alınamadı"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Ekran görüntüsü başarısız: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Ekran görüntüsü (yansıtma çözünürlüğünde) %s konumuna kaydedildi"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Ekran görüntüsü %s konumuna kaydedildi"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "%s ekranı gösteriliyor"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Önceki telefonun ekranının gösterimi durduruldu"
+
+msgid "The phone screen is back in the main window"
+msgstr "Telefon ekranı ana pencereye geri döndü"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "%s ekranı gösteriliyor - telefonu kontrol etmek için tıklayın"
+
+msgid "Copied from the phone"
+msgstr "Telefondan kopyalandı"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d fps  ·  %s"
+
+msgid "Connecting..."
+msgstr "Bağlanılıyor..."
+
+msgid "Not connected"
+msgstr "Bağlı değil"
+
+msgid "Saving the screenshot..."
+msgstr "Ekran görüntüsü kaydediliyor..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Ekran görüntüsünü Pictures/ADBuddy klasörüne kaydet"
+
+msgid "Rotate the phone"
+msgstr "Telefonu döndür"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Telefonun ekranını kapat (yansıtma devam eder)"
+
+msgid "Turn the phone's display back on"
+msgstr "Telefonun ekranını yeniden aç"
+
+msgid "Attach to the main window"
+msgstr "Ana pencereye ekle"
+
+msgid "Open in a separate window"
+msgstr "Ayrı pencerede aç"
+
+msgid "Stop showing the phone screen"
+msgstr "Telefon ekranını göstermeyi durdur"
+
+msgid "Starting screen mirroring..."
+msgstr "Ekran yansıtma başlatılıyor..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Telefon izin isterse kilidini açın."
+
+msgid "The phone screen is not available"
+msgstr "Telefon ekranı kullanılamıyor"
+
+msgid "Try again"
+msgstr "Tekrar dene"
+
+msgid "Back (right click, Esc)"
+msgstr "Geri (sağ tık, Esc)"
+
+msgid "Home"
+msgstr "Ana ekran"
+
+msgid "Recent apps"
+msgstr "Son uygulamalar"
+
+msgid "Volume down"
+msgstr "Sesi azalt"
+
+msgid "Volume up"
+msgstr "Sesi artır"
+
+msgid "Power (lock / wake)"
+msgstr "Güç (kilitle / uyandır)"
+
+msgid "Notifications"
+msgstr "Bildirimler"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Yazılanlar telefona gider  ·  Ctrl+V yapıştırır  ·  Esc = Geri"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Telefonu kullanmak için ekrana tıklayın  ·  kopyalamak için dosyaları bırakın"
+
+msgid "Show and control the phone screen"
+msgstr "Telefon ekranını göster ve kontrol et"
+
+msgid "Connect a phone to show its screen"
+msgstr "Ekranını göstermek için bir telefon bağlayın"
+
+msgid "Screen"
+msgstr "Ekran"
+
+msgid "No devices found"
+msgstr "Cihaz bulunamadı"
+
+msgid "Switch to light theme"
+msgstr "Açık temaya geç"
+
+msgid "Switch to dark theme"
+msgstr "Koyu temaya geç"
+
+msgid "Files"
+msgstr "Dosyalar"
+
+msgid "Install APK"
+msgstr "APK Kur"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Cihaz yok"
+
+msgid "Connect a phone via USB"
+msgstr "USB ile bir telefon bağlayın"
+
+msgid "adb server not running"
+msgstr "adb sunucusu çalışmıyor"
+
+msgid "Loading..."
+msgstr "Yükleniyor..."
+
+msgid "Drives on this computer"
+msgstr "Bu bilgisayardaki sürücüler"
+
+msgid "No drives found"
+msgstr "Sürücü bulunamadı"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s / %s boş"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Bir sürücü seçin: diskler, USB bellekler ve ağ paylaşımları"
+
+msgid "Drives"
+msgstr "Sürücüler"
+
+msgid "Storage on the phone"
+msgstr "Telefondaki depolama"
+
+msgid "No SD card or USB drive found"
+msgstr "SD kart veya USB sürücü bulunamadı"
+
+msgid "Internal storage"
+msgstr "Dahili depolama"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Telefon depolamasını seçin: dahili depolama veya SD kart"
+
+msgid "Phone storage"
+msgstr "Telefon depolaması"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "İndirilenler"
+
+msgid "Pictures"
+msgstr "Resimler"
+
+msgid "Documents"
+msgstr "Belgeler"
+
+msgid "Music"
+msgstr "Müzik"
+
+msgid "Desktop"
+msgstr "Masaüstü"
+
+msgid "Downloads"
+msgstr "İndirilenler"
+
+msgid "Set adb path..."
+msgstr "adb yolunu ayarla..."
+
+msgid "Path to adb executable"
+msgstr "adb programının yolu"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Android platform-tools içindeki adb'nin tam yolu (Windows'ta adb.exe)."
+
+msgid "Use this adb"
+msgstr "Bu adb'yi kullan"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "%s dosyaları gösteriliyor"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: sonraki telefon)"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "This computer"
+msgstr "Bu bilgisayar"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Yerel dosyalar"
+
+msgid "Back (Alt+Left)"
+msgstr "Geri (Alt+Sol)"
+
+msgid "Forward (Alt+Right)"
+msgstr "İleri (Alt+Sağ)"
+
+msgid "Up one level (Backspace)"
+msgstr "Bir üst düzey (Backspace)"
+
+msgid "Home folder"
+msgstr "Ana klasör"
+
+msgid "Refresh (F5)"
+msgstr "Yenile (F5)"
+
+msgid "Rename (F2)"
+msgstr "Yeniden adlandır (F2)"
+
+msgid "Delete (Del)"
+msgstr "Sil (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Geri Dönüşüm Kutusu'na taşı (Del)  -  Shift+Del kalıcı olarak siler"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Çöp kutusuna taşı (Del)  -  Shift+Del kalıcı olarak siler"
+
+msgid "Download"
+msgstr "İndir"
+
+msgid "Upload"
+msgstr "Yükle"
+
+msgid "adb is not available"
+msgstr "adb kullanılamıyor"
+
+msgid "Could not reach the adb server."
+msgstr "adb sunucusuna ulaşılamadı."
+
+msgid "Waiting for authorization"
+msgstr "Yetkilendirme bekleniyor"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Telefonunuzun kilidini açın ve USB hata ayıklama isteğinde \"İzin ver\"e dokunun. Bir dahaki sefere atlamak için \"Bu bilgisayardan her zaman izin ver\" seçeneğini işaretleyin."
+
+msgid "Device not ready"
+msgstr "Cihaz hazır değil"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Cihaz \"%s\" durumunu bildiriyor. Kabloyu yeniden takmayı veya adb'yi yeniden başlatmayı deneyin."
+
+msgid "No phone connected"
+msgstr "Bağlı telefon yok"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Android telefonunuzu USB kablosuyla bağlayın ve USB hata ayıklamayı açın (Ayarlar > Telefon hakkında > Yapım numarasına 7 kez dokunun, ardından Geliştirici seçenekleri > USB hata ayıklama)."
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Modified"
+msgstr "Değiştirilme"
+
+msgid "This folder is empty"
+msgstr "Bu klasör boş"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d / %d seçili  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d / %d seçili"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d öğe"
+msgstr[1] "%d öğe"
+
+msgid "Drop files here to upload"
+msgstr "Yüklemek için dosyaları buraya bırakın"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Yüklemek için telefon paneline sürükleyin"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "%s konumuna yükle"
+
+#, c-format
+msgid "Download to %s"
+msgstr "%s konumuna indir"
+
+msgid "Queued"
+msgstr "Sırada"
+
+msgid "Running"
+msgstr "Çalışıyor"
+
+msgid "Done"
+msgstr "Bitti"
+
+msgid "Failed"
+msgstr "Başarısız"
+
+msgid "Waiting..."
+msgstr "Bekleniyor..."
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Transfers"
+msgstr "Aktarımlar"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d etkin"
+msgstr[1] "%d etkin"
+
+msgid "Clear finished"
+msgstr "Bitenleri temizle"
+
+msgid "Drop APK / XAPK files here"
+msgstr "APK / XAPK dosyalarını buraya bırakın"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "%s cihazına kurulacaklar"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Kurmak için USB hata ayıklaması açık bir telefon bağlayın"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr ".apk, .xapk (OBB verisiyle), .apks ve şifrelenmemiş .apkm paketlerini destekler"
+
+msgid "Install from path..."
+msgstr "Yoldan kur..."
+
+msgid "Install from path"
+msgstr "Yoldan kur"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Bu bilgisayardaki bir .apk / .xapk / .apks dosyasının tam yolunu yapıştırın."
+
+msgid "Install"
+msgstr "Kur"
+
+msgid "Browse in Files tab"
+msgstr "Dosyalar sekmesinde göz at"
+
+msgid "Install options"
+msgstr "Kurulum seçenekleri"
+
+msgid "Replace existing app (-r)"
+msgstr "Mevcut uygulamayı değiştir (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Yüklü bir uygulamayı verilerini koruyarak güncelle"
+
+msgid "Allow downgrade (-d)"
+msgstr "Sürüm düşürmeye izin ver (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Yeni bir sürümün üzerine eski sürüm kur"
+
+msgid "Grant all permissions (-g)"
+msgstr "Tüm izinleri ver (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Kurulumda tüm çalışma zamanı izinlerini ver"
+
+msgid "Allow test packages (-t)"
+msgstr "Test paketlerine izin ver (-t)"
+
+msgid "Target device"
+msgstr "Hedef cihaz"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Installations"
+msgstr "Kurulumlar"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Henüz hiçbir şey kurulmadı. Bırakılan paketler burada görünecek."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "%s çevirisi yüklenemedi"
+
+msgid "System language"
+msgstr "Sistem dili"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "%s konumuna otomatik kaydedilir"
+
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Sistem temanız algılanamadı, bu nedenle Sistem açık temayı kullanıyor"
+
+msgid "System is currently using a dark theme"
+msgstr "Sistem şu anda koyu tema kullanıyor"
+
+msgid "System is currently using a light theme"
+msgstr "Sistem şu anda açık tema kullanıyor"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Theme transition"
+msgstr "Tema geçişi"
+
+msgid "Animation played when the theme changes"
+msgstr "Tema değiştiğinde oynatılan animasyon"
+
+msgid "Reveal"
+msgstr "Açılma"
+
+msgid "Fade"
+msgstr "Solma"
+
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "Interface size"
+msgstr "Arayüz boyutu"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + ve Ctrl - her yerde çalışır, Ctrl 0 sıfırlar"
+
+msgid "Smaller"
+msgstr "Daha küçük"
+
+msgid "Larger"
+msgstr "Daha büyük"
+
+msgid "Reset"
+msgstr "Sıfırla"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Interface language"
+msgstr "Arayüz dili"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Çeviriler eksik olabilir; eksik metinler İngilizce gösterilir."
+
+msgid "Files & media"
+msgstr "Dosyalar ve medya"
+
+msgid "Show hidden files"
+msgstr "Gizli dosyaları göster"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Adı nokta ile başlayan dosya ve klasörler (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Çift tıklama dosyaları sisteminizin varsayılan uygulamalarıyla açar (fotoğraflar, videolar, PDF, metin, ...). Telefon dosyaları önce geçici bir klasöre kopyalanır."
+
+msgid "Phone screen"
+msgstr "Telefon ekranı"
+
+msgid "Show the phone screen"
+msgstr "Telefon ekranını göster"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Ekran düğmesinin onu nerede açacağı. Ayrı pencere istediğiniz zaman geri eklenebilir."
+
+msgid "In this window"
+msgstr "Bu pencerede"
+
+msgid "Separate window"
+msgstr "Ayrı pencere"
+
+msgid "Quality"
+msgstr "Kalite"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Çözünürlük ve bit hızı. Düşük, yavaş USB kablolarında daha akıcıdır. Ekran bir sonraki açılışında kullanılır."
+
+msgid "Low"
+msgstr "Düşük"
+
+msgid "Balanced"
+msgstr "Dengeli"
+
+msgid "High"
+msgstr "Yüksek"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Yansıtma sırasında telefonun ekranını kapat"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Telefonun pilini korur; ekran burada görünmeye devam eder. Yansıtma durduğunda yeniden açılır."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Video %s ile çözülüyor. Telefonda scrcpy %s kullanılır (Android 5.0 veya üstü)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "H.264 kod çözücü yok (%s): ekran saniyede birkaç kez ekran görüntüleriyle güncellenir. Akıcı video için ADBuddy'yi yeniden yükleyin (kod çözücü birlikte gelir)."
+
+msgid "Install defaults"
+msgstr "Kurulum varsayılanları"
+
+msgid "Custom adb executable"
+msgstr "Özel adb programı"
+
+msgid "adb executable (auto-detected)"
+msgstr "adb programı (otomatik algılandı)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Bulunamadı - Android platform-tools'u yükleyin veya dosyayı seçin"
+
+msgid "Change..."
+msgstr "Değiştir..."
+
+msgid "Auto-detect"
+msgstr "Otomatik algıla"
+
+msgid "adb will be detected automatically"
+msgstr "adb otomatik olarak algılanacak"
+
+msgid "About"
+msgstr "Hakkında"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Android dosya yöneticisi ve APK yükleyici - Linux ve Windows"
+
+msgid "Open settings folder"
+msgstr "Ayarlar klasörünü aç"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Install on phone"
+msgstr "Telefona kur"
+
+msgid "Open with default app"
+msgstr "Varsayılan uygulamayla aç"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Bilgisayara indir (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Telefona yükle (%d)"
+
+msgid "Copy path"
+msgstr "Yolu kopyala"
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s kopyalandı"
+
+msgid "Refresh"
+msgstr "Yenile"
+
+msgid "Open in file manager"
+msgstr "Dosya yöneticisinde aç"
+
+msgid "Hide hidden files"
+msgstr "Gizli dosyaları gizle"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Seçileni sil"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Klasör  -  değiştirilme %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  değiştirilme %s"
+
+msgid "newer"
+msgstr "daha yeni"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "\"%s\" zaten var"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "%s telefon klasöründe bu ada sahip bir klasör zaten var."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "%s telefon klasöründe bu ada sahip bir dosya zaten var."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "%s bilgisayar klasöründe bu ada sahip bir klasör zaten var."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "%s bilgisayar klasöründe bu ada sahip bir dosya zaten var."
+
+msgid "From computer"
+msgstr "Bilgisayardan"
+
+msgid "From phone"
+msgstr "Telefondan"
+
+msgid "Already there"
+msgstr "Zaten var"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Kalan %d öğe için de aynısını yap"
+msgstr[1] "Kalan %d öğe için de aynısını yap"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Bu aktarımda kullanılan diğer tüm adları değiştir, otomatik yeniden adlandır veya atla"
+
+msgid "Cancel transfer"
+msgstr "Aktarımı iptal et"
+
+msgid "Skip"
+msgstr "Atla"
+
+msgid "Auto-rename"
+msgstr "Otomatik yeniden adlandır"
+
+msgid "Merge"
+msgstr "Birleştir"
+
+msgid "Replace"
+msgstr "Değiştir"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Bir dosya ve bir klasör birbirinin yerini alamaz. Otomatik yeniden adlandırma onu \"%s\" olarak kaydeder."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Birleştirme mevcut klasöre kopyalar ve aynı adlı dosyaları değiştirir. Otomatik yeniden adlandırma: \"%s\"."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Otomatik yeniden adlandırma onu \"%s\" olarak kaydeder."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Bırakmaya hazırlanıyor... %%%d"
+
+msgid "Release to copy here"
+msgstr "Buraya kopyalamak için bırakın"
+
+msgid "Drag to another app"
+msgstr "Başka bir uygulamaya sürükleyin"
+
+msgid "Release to upload to the phone"
+msgstr "Telefona yüklemek için bırakın"
+
+msgid "Release to download to this computer"
+msgstr "Bu bilgisayara indirmek için bırakın"
+
+msgid "Drop on the phone to upload"
+msgstr "Yüklemek için telefona bırakın"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Bilgisayara veya pencerenin dışına bırakın"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb bağlı  -  %d cihaz"
+msgstr[1] "adb bağlı  -  %d cihaz"
+
+msgid "adb offline"
+msgstr "adb çevrimdışı"
+
+msgid "Phone paths must start with /"
+msgstr "Telefon yolları / ile başlamalıdır"
+
+msgid "Showing hidden files"
+msgstr "Gizli dosyalar gösteriliyor"
+
+msgid "Hiding hidden files"
+msgstr "Gizli dosyalar gizleniyor"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "%s gösteriliyor - yüklemek için telefon paneline bırakın"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "%s konumuna yükleniyor  (ipucu: paket kurmak için APK Kur sekmesini kullanın)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Dosyalar sürüklemeye hazırlanamadı: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "ADBuddy'ye hoş geldiniz - cihazlar aranıyor..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Yakınlaştırma %%%d"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Ayarlar %s konumuna kaydedilemedi"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d öğe bırakma hedefine kopyalandı"
+msgstr[1] "%d öğe bırakma hedefine kopyalandı"
+
+msgid "Drag cancelled"
+msgstr "Sürükleme iptal edildi"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Bu görüntü sunucusunda pencere dışına sürükleme desteklenmiyor - bunun yerine bilgisayar panelini kullanın"
+
+msgid "Drag and drop failed"
+msgstr "Sürükle ve bırak başarısız"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "USB sürücü"
+
+msgid "SD card"
+msgstr "SD kart"

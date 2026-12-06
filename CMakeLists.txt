@@ -44,24 +44,84 @@ FetchContent_MakeAvailable(raylib)
 # Embedded fonts -> assets_embedded.h (generated at build time)
 # ---------------------------------------------------------------------------
 set(ADBUDDY_GEN_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated)
-set(ADBUDDY_FONTS
-    ${CMAKE_CURRENT_SOURCE_DIR}/assets/Roboto-Regular.ttf
-    ${CMAKE_CURRENT_SOURCE_DIR}/assets/Roboto-Medium.ttf
-    ${CMAKE_CURRENT_SOURCE_DIR}/assets/NotoSansArabicUI-Regular.ttf
-    ${CMAKE_CURRENT_SOURCE_DIR}/assets/NotoSansArabicUI-Medium.ttf
-    ${CMAKE_CURRENT_SOURCE_DIR}/assets/adbuddy-64.png)
+# file|symbol pairs. Noto fonts for scripts Roboto does not cover (OFL, see
+# assets/LICENSE-Noto-OFL.txt); Chinese / Japanese / Korean come from the system's
+# fonts, plus (on Linux, where a desktop may have none) a small subset with the
+# interface strings (NotoSansCJK-UI-Subset.otf). Windows always has YaHei / Meiryo /
+# Malgun Gothic, so the download stays smaller there.
+if(WIN32)
+    set(ADBUDDY_BUNDLE_CJK_DEFAULT OFF)
+else()
+    set(ADBUDDY_BUNDLE_CJK_DEFAULT ON)
+endif()
+option(ADBUDDY_BUNDLE_CJK "Embed the CJK subset font (interface strings only)" ${ADBUDDY_BUNDLE_CJK_DEFAULT})
+set(ADBUDDY_EMBEDDED
+    "assets/Roboto-Regular.ttf|font_roboto_regular"
+    "assets/Roboto-Medium.ttf|font_roboto_medium"
+    "assets/NotoSansArabicUI-Regular.ttf|font_arabic_regular"
+    "assets/NotoSansArabicUI-Medium.ttf|font_arabic_medium"
+    "assets/NotoSansHebrew-Regular.ttf|font_hebrew_regular"
+    "assets/NotoSansHebrew-Medium.ttf|font_hebrew_medium"
+    "assets/NotoSansDevanagariUI-Regular.ttf|font_devanagari_regular"
+    "assets/NotoSansBengaliUI-Regular.ttf|font_bengali_regular"
+    "assets/NotoSansTamilUI-Regular.ttf|font_tamil_regular"
+    "assets/NotoSansTamilUI-Medium.ttf|font_tamil_medium"
+    "assets/NotoSansThai-Regular.ttf|font_thai_regular"
+    "assets/NotoSansThai-Medium.ttf|font_thai_medium"
+    "assets/adbuddy-64.png|icon_png")
+if(ADBUDDY_BUNDLE_CJK)
+    list(APPEND ADBUDDY_EMBEDDED "assets/NotoSansCJK-UI-Subset.otf|font_cjk_subset")
+endif()
+set(ADBUDDY_EMBED_INPUTS "")
+set(ADBUDDY_EMBED_NAMES "")
+set(ADBUDDY_FONTS "")
+foreach(pair IN LISTS ADBUDDY_EMBEDDED)
+    string(REPLACE "|" ";" parts "${pair}")
+    list(GET parts 0 file)
+    list(GET parts 1 sym)
+    list(APPEND ADBUDDY_FONTS ${CMAKE_CURRENT_SOURCE_DIR}/${file})
+    string(APPEND ADBUDDY_EMBED_INPUTS "|${CMAKE_CURRENT_SOURCE_DIR}/${file}")
+    string(APPEND ADBUDDY_EMBED_NAMES "|${sym}")
+endforeach()
+string(SUBSTRING "${ADBUDDY_EMBED_INPUTS}" 1 -1 ADBUDDY_EMBED_INPUTS)
+string(SUBSTRING "${ADBUDDY_EMBED_NAMES}" 1 -1 ADBUDDY_EMBED_NAMES)
 add_custom_command(
     OUTPUT  ${ADBUDDY_GEN_DIR}/assets_embedded.h
     COMMAND ${CMAKE_COMMAND} -E make_directory ${ADBUDDY_GEN_DIR}
     COMMAND ${CMAKE_COMMAND}
             "-DOUTPUT=${ADBUDDY_GEN_DIR}/assets_embedded.h"
-            "-DINPUTS=${CMAKE_CURRENT_SOURCE_DIR}/assets/Roboto-Regular.ttf|${CMAKE_CURRENT_SOURCE_DIR}/assets/Roboto-Medium.ttf|${CMAKE_CURRENT_SOURCE_DIR}/assets/NotoSansArabicUI-Regular.ttf|${CMAKE_CURRENT_SOURCE_DIR}/assets/NotoSansArabicUI-Medium.ttf|${CMAKE_CURRENT_SOURCE_DIR}/assets/adbuddy-64.png"
-            "-DNAMES=font_roboto_regular|font_roboto_medium|font_arabic_regular|font_arabic_medium|icon_png"
+            "-DINPUTS=${ADBUDDY_EMBED_INPUTS}"
+            "-DNAMES=${ADBUDDY_EMBED_NAMES}"
             -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFiles.cmake
     DEPENDS ${ADBUDDY_FONTS} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFiles.cmake
     COMMENT "Embedding fonts and icon"
     VERBATIM)
-add_custom_target(adbuddy_assets DEPENDS ${ADBUDDY_GEN_DIR}/assets_embedded.h)
+
+# Translations: every lang/<code>.po -> po_<code> (e.g. po_pt_BR) in lang_embedded.h
+file(GLOB ADBUDDY_PO_FILES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/lang/*.po)
+list(SORT ADBUDDY_PO_FILES)
+set(ADBUDDY_PO_INPUTS "")
+set(ADBUDDY_PO_NAMES "")
+foreach(po IN LISTS ADBUDDY_PO_FILES)
+    get_filename_component(code "${po}" NAME_WE)
+    string(REPLACE "-" "_" sym "po_${code}")
+    string(APPEND ADBUDDY_PO_INPUTS "|${po}")
+    string(APPEND ADBUDDY_PO_NAMES "|${sym}")
+endforeach()
+string(SUBSTRING "${ADBUDDY_PO_INPUTS}" 1 -1 ADBUDDY_PO_INPUTS)
+string(SUBSTRING "${ADBUDDY_PO_NAMES}" 1 -1 ADBUDDY_PO_NAMES)
+add_custom_command(
+    OUTPUT  ${ADBUDDY_GEN_DIR}/lang_embedded.h
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${ADBUDDY_GEN_DIR}
+    COMMAND ${CMAKE_COMMAND}
+            "-DOUTPUT=${ADBUDDY_GEN_DIR}/lang_embedded.h"
+            "-DINPUTS=${ADBUDDY_PO_INPUTS}"
+            "-DNAMES=${ADBUDDY_PO_NAMES}"
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFiles.cmake
+    DEPENDS ${ADBUDDY_PO_FILES} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFiles.cmake
+    COMMENT "Embedding translations"
+    VERBATIM)
+add_custom_target(adbuddy_assets DEPENDS ${ADBUDDY_GEN_DIR}/assets_embedded.h ${ADBUDDY_GEN_DIR}/lang_embedded.h)
 
 # ---------------------------------------------------------------------------
 # scrcpy server (device side of screen mirroring, Apache-2.0) -> scrcpy_server_embedded.h
@@ -176,9 +236,11 @@ endif()
 # ---------------------------------------------------------------------------
 set(ADBUDDY_SOURCES
     src/main.c
+    src/i18n.c
     src/ui.c
     src/renderer.c
     src/textlayout.c
+    src/fontfind.c
     src/iconraster.c
     src/core.c
     src/install.c
@@ -244,6 +306,9 @@ target_include_directories(adbuddy PRIVATE src vendor/clay ${ADBUDDY_GEN_DIR} ${
 target_link_libraries(adbuddy PRIVATE raylib adbuddy_miniz adbuddy_harfbuzz adbuddy_stbtt)
 target_compile_definitions(adbuddy PRIVATE ADBUDDY_VERSION="${ADBUDDY_VERSION_STRING}")
 target_compile_definitions(adbuddy PRIVATE ADBUDDY_SCRCPY_VERSION="${ADBUDDY_SCRCPY_VERSION}")
+if(ADBUDDY_BUNDLE_CJK)
+    target_compile_definitions(adbuddy PRIVATE ADBUDDY_BUNDLE_CJK=1)
+endif()
 if(ADBUDDY_SCRCPY_FILE)
     add_dependencies(adbuddy adbuddy_scrcpy)
     target_compile_definitions(adbuddy PRIVATE ADBUDDY_HAVE_SCRCPY_SERVER=1)
@@ -307,8 +372,9 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
     else()
         set(ADBUDDY_TEST_PLATFORM src/platform_posix.c)
     endif()
-    add_executable(test_util tests/test_util.c src/util.c src/settings.c src/theme.c src/iconraster.c src/yuv.c ${ADBUDDY_TEST_PLATFORM})
-    target_include_directories(test_util PRIVATE src vendor/clay)
+    add_executable(test_util tests/test_util.c src/util.c src/settings.c src/theme.c src/iconraster.c src/yuv.c src/i18n.c ${ADBUDDY_TEST_PLATFORM})
+    target_include_directories(test_util PRIVATE src vendor/clay ${ADBUDDY_GEN_DIR})
+    add_dependencies(test_util adbuddy_assets)
     if(WIN32)
         target_link_libraries(test_util PRIVATE shell32 ole32 uuid advapi32)
     else()
@@ -317,6 +383,14 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
     add_test(NAME unit_util COMMAND test_util)
 
     # Bidi ordering and Arabic shaping (HarfBuzz) with the bundled font
+    add_executable(test_i18n tests/test_i18n.c src/i18n.c)
+    target_include_directories(test_i18n PRIVATE src ${ADBUDDY_GEN_DIR})
+    add_dependencies(test_i18n adbuddy_assets)
+    if(WIN32)
+        target_link_libraries(test_i18n PRIVATE kernel32)
+    endif()
+    add_test(NAME i18n COMMAND test_i18n)
+
     add_executable(test_textlayout tests/test_textlayout.c src/textlayout.c)
     target_include_directories(test_textlayout PRIVATE src)
     target_link_libraries(test_textlayout PRIVATE adbuddy_harfbuzz)
@@ -324,30 +398,32 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
     if(NOT WIN32)
         target_link_libraries(test_textlayout PRIVATE m)
     endif()
-    add_test(NAME textlayout COMMAND test_textlayout ${CMAKE_CURRENT_SOURCE_DIR}/assets/NotoSansArabicUI-Regular.ttf)
+    add_test(NAME textlayout COMMAND test_textlayout ${CMAKE_CURRENT_SOURCE_DIR}/assets/NotoSansArabicUI-Regular.ttf ${CMAKE_CURRENT_SOURCE_DIR}/assets)
 
     # H.264 decoding through the OS decoder (skipped when none is installed)
     if(WIN32)
-        add_executable(test_h264dec tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/yuv.c)
+        add_executable(test_h264dec tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/yuv.c src/i18n.c)
         target_link_libraries(test_h264dec PRIVATE ole32 uuid)
     else()
-        add_executable(test_h264dec tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/yuv.c)
+        add_executable(test_h264dec tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/yuv.c src/i18n.c)
         target_link_libraries(test_h264dec PRIVATE ${CMAKE_DL_LIBS})
     endif()
-    target_include_directories(test_h264dec PRIVATE src)
+    target_include_directories(test_h264dec PRIVATE src ${ADBUDDY_GEN_DIR})
+    add_dependencies(test_h264dec adbuddy_assets)
     add_test(NAME h264dec COMMAND test_h264dec ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/mirror-360x640.h264pk)
     add_test(NAME h264dec_landscape COMMAND test_h264dec ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/mirror-640x360.h264pk)
     set_tests_properties(h264dec h264dec_landscape PROPERTIES SKIP_RETURN_CODE 77)
 
     # Screen mirroring sessions against the fake adb server (tools/fake_adb_server.py)
     if(WIN32)
-        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c ${ADBUDDY_TEST_PLATFORM})
+        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/i18n.c ${ADBUDDY_TEST_PLATFORM})
         target_link_libraries(test_mirror PRIVATE raylib ws2_32 shell32 ole32 uuid advapi32)
     else()
-        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c ${ADBUDDY_TEST_PLATFORM})
+        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c src/i18n.c ${ADBUDDY_TEST_PLATFORM})
         target_link_libraries(test_mirror PRIVATE raylib Threads::Threads m ${CMAKE_DL_LIBS})
     endif()
-    target_include_directories(test_mirror PRIVATE src)
+    target_include_directories(test_mirror PRIVATE src ${ADBUDDY_GEN_DIR})
+    add_dependencies(test_mirror adbuddy_assets)
 
     # The end-to-end suite drives the real UI through scripted input against a
     # fake adb server; it needs the headless build and python3.

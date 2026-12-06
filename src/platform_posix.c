@@ -4,6 +4,7 @@
 #define _GNU_SOURCE
 #define _FILE_OFFSET_BITS 64
 #include "platform.h"
+#include "i18n.h"
 
 #include <pthread.h>
 #include <time.h>
@@ -341,7 +342,7 @@ static void trash_topdir(const char *path, dev_t dev, char *out, size_t cap) {
 
 // Moves `abs` into `trash`; `stored` is the path written to the .trashinfo file.
 static bool trash_move(const char *abs, const char *trash, const char *stored, char *err, size_t cap) {
-    if (!trash_prepare(trash)) { snprintf(err, cap, "cannot create %s: %s", trash, strerror(errno)); return false; }
+    if (!trash_prepare(trash)) { snprintf(err, cap, _("cannot create %s: %s"), trash, strerror(errno)); return false; }
     const char *base = strrchr(abs, '/');
     base = base ? base + 1 : abs;
     char name[512], info[PLAT_PATH_MAX], dest[PLAT_PATH_MAX];
@@ -359,9 +360,9 @@ static bool trash_move(const char *abs, const char *trash, const char *stored, c
         struct stat st;
         if (lstat(dest, &st) == 0) continue;
         fd = open(info, O_WRONLY | O_CREAT | O_EXCL, 0600);   // reserves the name atomically
-        if (fd < 0 && errno != EEXIST) { snprintf(err, cap, "cannot write to %s: %s", trash, strerror(errno)); return false; }
+        if (fd < 0 && errno != EEXIST) { snprintf(err, cap, _("cannot write to %s: %s"), trash, strerror(errno)); return false; }
     }
-    if (fd < 0) { snprintf(err, cap, "too many items with this name in the %s", PLAT_TRASH_NAME); return false; }
+    if (fd < 0) { snprintf(err, cap, "%s", _("too many items with this name in the Trash")); return false; }
     char enc[PLAT_PATH_MAX * 3], when[32], body[PLAT_PATH_MAX * 3 + 96];
     trash_encode(stored, enc, sizeof(enc));
     time_t now = time(NULL);
@@ -371,11 +372,11 @@ static bool trash_move(const char *abs, const char *trash, const char *stored, c
     int n = snprintf(body, sizeof(body), "[Trash Info]\nPath=%s\nDeletionDate=%s\n", enc, when);
     bool wrote = n > 0 && write(fd, body, (size_t)n) == (ssize_t)n;
     close(fd);
-    if (!wrote) { unlink(info); snprintf(err, cap, "cannot write to %s", trash); return false; }
+    if (!wrote) { unlink(info); snprintf(err, cap, _("cannot write to %s"), trash); return false; }
     if (rename(abs, dest) != 0) {
         int e = errno;
         unlink(info);
-        snprintf(err, cap, "%s", e == EXDEV ? "it is on another drive" : strerror(e));
+        snprintf(err, cap, "%s", e == EXDEV ? _("it is on another drive") : strerror(e));
         errno = e;
         return false;
     }
@@ -397,7 +398,7 @@ bool plat_trash(const char *path, char *err, size_t cap) {
     while (len > 1 && abs[len - 1] == '/') abs[--len] = 0;
     struct stat st;
     if (lstat(abs, &st) != 0) { snprintf(err, cap, "%s", strerror(errno)); return false; }
-    if (!strcmp(abs, "/")) { snprintf(err, cap, "cannot move the root folder to the %s", PLAT_TRASH_NAME); return false; }
+    if (!strcmp(abs, "/")) { snprintf(err, cap, "%s", _("cannot move the root folder to the Trash")); return false; }
 
     // 1. the home trash, when the file is on the same drive
     char home[PLAT_PATH_MAX], trash[PLAT_PATH_MAX];
@@ -406,8 +407,8 @@ bool plat_trash(const char *path, char *err, size_t cap) {
     else snprintf(home, sizeof(home), "%s/.local/share", plat_home_dir());
     plat_mkdirs(home);
     snprintf(trash, sizeof(trash), "%s/Trash", home);
-    if (path_under(trash, abs)) { snprintf(err, cap, "it contains the %s", PLAT_TRASH_NAME); return false; }
-    if (path_under(abs, trash)) { snprintf(err, cap, "it is already in the %s", PLAT_TRASH_NAME); return false; }
+    if (path_under(trash, abs)) { snprintf(err, cap, "%s", _("it contains the Trash")); return false; }
+    if (path_under(abs, trash)) { snprintf(err, cap, "%s", _("it is already in the Trash")); return false; }
     struct stat hs;
     if (stat(home, &hs) == 0 && hs.st_dev == st.st_dev) return trash_move(abs, trash, abs, err, cap);
 
@@ -429,7 +430,7 @@ bool plat_trash(const char *path, char *err, size_t cap) {
     snprintf(trash, sizeof(trash), "%s/.Trash-%u", strcmp(top, "/") ? top : "", uid);
     char e3[256];
     if (trash_move(abs, trash, rel, e3, sizeof(e3))) return true;
-    snprintf(err, cap, "this drive has no %s (%s)", PLAT_TRASH_NAME, e3);
+    snprintf(err, cap, _("this drive has no Trash (%s)"), e3);
     return false;
 }
 
@@ -573,7 +574,7 @@ int plat_drives_from_mounts(const char *text, const char *user, PlatDrive *out, 
         snprintf(d->fs, sizeof(d->fs), "%s", fs);
         if (root) {
             d->kind = PLAT_DRIVE_SYSTEM;
-            snprintf(d->label, sizeof(d->label), "File system");
+            snprintf(d->label, sizeof(d->label), "%s", _("File system"));
         } else {
             const char *base = strrchr(mnt, '/');
             base = base && base[1] ? base + 1 : mnt;
@@ -621,7 +622,7 @@ int plat_list_drives(PlatDrive *out, int max) {
         if (max <= 0) return 0;
         memset(out, 0, sizeof(*out));
         snprintf(out->path, sizeof(out->path), "/");
-        snprintf(out->label, sizeof(out->label), "File system");
+        snprintf(out->label, sizeof(out->label), "%s", _("File system"));
         out->kind = PLAT_DRIVE_SYSTEM;
         return 1;
     }

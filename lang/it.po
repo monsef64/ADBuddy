@@ -1,0 +1,1478 @@
+# ADBuddy - Italian translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Impossibile connettersi al server adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "Il server adb non è in esecuzione e l'eseguibile adb non è stato trovato. Installa Android platform-tools o metti adb accanto ad ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Avvio del server adb non riuscito (%s), codice di uscita %d"
+
+msgid "adb server did not come up"
+msgstr "Il server adb non si è avviato"
+
+msgid "Failed to read device list"
+msgstr "Impossibile leggere l'elenco dei dispositivi"
+
+msgid "connection lost"
+msgstr "connessione persa"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "impossibile aprire %s"
+
+msgid "Cancelled"
+msgstr "Annullato"
+
+#, c-format
+msgid "read error on %s"
+msgstr "errore di lettura su %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "impossibile creare %s"
+
+msgid "write error (disk full?)"
+msgstr "errore di scrittura (disco pieno?)"
+
+msgid "adb server is not running"
+msgstr "il server adb non è in esecuzione"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Non è una cartella: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Cartella inesistente (o accesso negato): %s"
+
+msgid "Failed to list directory"
+msgstr "Impossibile elencare la cartella"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Creazione della cartella non riuscita: %s"
+
+msgid "unknown error"
+msgstr "errore sconosciuto"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Cartella %s creata"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Ridenominazione non riuscita: %s"
+
+msgid "Renamed"
+msgstr "Rinominato"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Eliminazione non riuscita: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "%d elemento eliminato"
+msgstr[1] "%d elementi eliminati"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "In attesa della tua scelta: il nome è già in uso"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", %d elemento esistente saltato"
+msgstr[1] ", %d elementi esistenti saltati"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Nulla copiato: %d elemento esistente saltato"
+msgstr[1] "Nulla copiato: %d elementi esistenti saltati"
+
+msgid "Scanning files..."
+msgstr "Analisi dei file..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d file su %d non riuscito - %s"
+msgstr[1] "%d file su %d non riusciti - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "%d file (%s) copiato in %s"
+msgstr[1] "%d file (%s) copiati in %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Pronto per il rilascio: %d file (%s)"
+msgstr[1] "Pronto per il rilascio: %d file (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Carica %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Carica %d elemento"
+msgstr[1] "Carica %d elementi"
+
+#, c-format
+msgid "Download %s"
+msgstr "Scarica %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Scarica %d elemento"
+msgstr[1] "Scarica %d elementi"
+
+#, c-format
+msgid "Install %s"
+msgstr "Installa %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Apri %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Prepara %s per il trascinamento"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Prepara %d elemento per il trascinamento"
+msgstr[1] "Prepara %d elementi per il trascinamento"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "il decodificatore video è disattivato (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "la libavcodec installata"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s mancante; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "%s manca accanto al programma e la libavcodec di FFmpeg non è installata"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "%s manca accanto ad ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation non è disponibile (le edizioni N di Windows richiedono il Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "questa versione di Windows Media Foundation è troppo vecchia"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Impossibile avviare Windows Media Foundation"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Connessione non riuscita: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Caricamento non riuscito: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Caricamento dell'APK sul dispositivo..."
+
+msgid "Installing (pm install)..."
+msgstr "Installazione (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Installazione non riuscita: %s"
+
+msgid "Installed successfully"
+msgstr "Installato correttamente"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Impossibile creare il file temporaneo %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Estrazione di %s non riuscita (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Impossibile aprire %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Archivio XAPK/APKS non valido: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Questo archivio è crittografato (ad es. i file .apkm più recenti) e non può essere installato"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "Nessun file APK trovato in %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Estrazione di %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Troppi APK divisi (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Caricamento di %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Installazione degli APK divisi (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Scrittura della parte %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Conferma della sessione di installazione..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Installato correttamente (%d APK divisi)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Copia dell'OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d file OBB"
+msgstr[1] " + %d/%d file OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "File non trovato: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Schermo del telefono - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Il telefono ha chiuso il flusso video"
+
+msgid "The phone refused to capture its screen"
+msgstr "Il telefono ha rifiutato di catturare lo schermo"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Impossibile avviare l'encoder video del telefono%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Decodificatore video: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Il decodificatore video continua a non funzionare"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Mirroring interrotto: %s"
+
+msgid "The phone disconnected"
+msgstr "Il telefono si è disconnesso"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Impossibile acquisire screenshot del telefono%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Impossibile copiare il servizio di mirroring sul telefono: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Impossibile avviare il servizio di mirroring: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Il telefono non ha avviato il servizio di mirroring%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (è necessario Android 5.0 o successivo)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Impossibile aprire il canale di controllo: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Il servizio di mirroring non ha risposto"
+
+msgid "Starting..."
+msgstr "Avvio..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Il mirroring dello schermo non è disponibile: %s"
+
+msgid "Could not start a thread"
+msgstr "Impossibile avviare un thread"
+
+msgid "the phone did not return a screenshot"
+msgstr "il telefono non ha restituito uno screenshot"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "impossibile creare %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "impossibile scrivere in %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "troppi elementi con questo nome nel Cestino"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "impossibile scrivere in %s"
+
+msgid "it is on another drive"
+msgstr "si trova su un'altra unità"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "impossibile spostare la cartella radice nel Cestino"
+
+msgid "it contains the Trash"
+msgstr "contiene il Cestino"
+
+msgid "it is already in the Trash"
+msgstr "è già nel Cestino"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "questa unità non ha un Cestino (%s)"
+
+msgid "File system"
+msgstr "File system"
+
+msgid "invalid path"
+msgstr "percorso non valido"
+
+msgid "the file does not exist"
+msgstr "il file non esiste"
+
+msgid "cannot find the drive of this file"
+msgstr "impossibile trovare l'unità di questo file"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "impossibile spostare un'intera unità nel Cestino"
+
+msgid "this drive has no Recycle Bin"
+msgstr "questa unità non ha un Cestino"
+
+msgid "access denied"
+msgstr "accesso negato"
+
+msgid "it is open in another program"
+msgstr "è aperto in un altro programma"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "il Cestino lo ha rifiutato (errore 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "è ancora lì (in uso?)"
+
+msgid "Local Disk"
+msgstr "Disco locale"
+
+msgid "USB Drive"
+msgstr "Unità USB"
+
+msgid "Network Drive"
+msgstr "Unità di rete"
+
+msgid "DVD Drive"
+msgstr "Unità DVD"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Light"
+msgstr "Chiaro"
+
+msgid "Dark"
+msgstr "Scuro"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Impossibile aprire la cartella: %s"
+
+msgid "This PC"
+msgstr "Questo PC"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Nessun dispositivo selezionato. Collega un telefono con il debug USB attivo."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Il dispositivo selezionato non è pronto (controlla la richiesta di debug USB sul telefono)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Caricamento di %d elemento in %s"
+msgstr[1] "Caricamento di %d elementi in %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Scegli prima una cartella sul computer (non l'elenco delle unità)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Download di %d elemento in %s"
+msgstr[1] "Download di %d elementi in %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d pacchetto in coda per l'installazione (i file non APK sono stati ignorati)"
+msgstr[1] "%d pacchetti in coda per l'installazione (i file non APK sono stati ignorati)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d pacchetto in coda per l'installazione"
+msgstr[1] "%d pacchetti in coda per l'installazione"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Si possono installare solo file .apk, .xapk, .apks e .apkm."
+
+msgid "Select files first."
+msgstr "Seleziona prima dei file."
+
+msgid "Invalid name."
+msgstr "Nome non valido."
+
+msgid "That name is taken - type a different one."
+msgstr "Questo nome è già in uso: scrivine un altro."
+
+msgid "New folder on phone"
+msgstr "Nuova cartella sul telefono"
+
+msgid "New folder"
+msgstr "Nuova cartella"
+
+msgid "Create"
+msgstr "Crea"
+
+msgid "Open a drive first."
+msgstr "Apri prima un'unità."
+
+msgid "New folder on computer"
+msgstr "Nuova cartella sul computer"
+
+msgid "Select exactly one item to rename."
+msgstr "Seleziona esattamente un elemento da rinominare."
+
+msgid "Rename"
+msgstr "Rinomina"
+
+msgid "Select files to delete."
+msgstr "Seleziona i file da eliminare."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Eliminare definitivamente \"%s\" dal telefono? L'operazione non può essere annullata."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Eliminare definitivamente %d elemento dal telefono? L'operazione non può essere annullata."
+msgstr[1] "Eliminare definitivamente %d elementi dal telefono? L'operazione non può essere annullata."
+
+msgid "Delete from phone"
+msgstr "Elimina dal telefono"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "it is in use or you lack permission"
+msgstr "è in uso o non hai i permessi"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Eliminazione di %d elemento..."
+msgstr[1] "Eliminazione di %d elementi..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Spostamento di %d elemento nel Cestino..."
+msgstr[1] "Spostamento di %d elementi nel Cestino..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Spostamento di %d elemento nel Cestino..."
+msgstr[1] "Spostamento di %d elementi nel Cestino..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " e altro %d"
+msgstr[1] " e altri %d"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d elemento spostato nel Cestino"
+msgstr[1] "%d elementi spostati nel Cestino"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d elemento spostato nel Cestino"
+msgstr[1] "%d elementi spostati nel Cestino"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Impossibile eliminare \"%s\"%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Impossibile spostare \"%s\"%s nel Cestino: %s. Maiusc+Canc elimina definitivamente."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Impossibile spostare \"%s\"%s nel Cestino: %s. Maiusc+Canc elimina definitivamente."
+
+msgid "Still deleting the previous items..."
+msgstr "Eliminazione degli elementi precedenti ancora in corso..."
+
+msgid "Drives cannot be deleted."
+msgstr "Le unità non possono essere eliminate."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Eliminare definitivamente \"%s\" da questo computer? Non finirà nel Cestino e l'operazione non può essere annullata."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Eliminare definitivamente \"%s\" da questo computer? Non finirà nel Cestino e l'operazione non può essere annullata."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Eliminare definitivamente %d elemento da questo computer? Non finirà nel Cestino e l'operazione non può essere annullata."
+msgstr[1] "Eliminare definitivamente %d elementi da questo computer? Non finiranno nel Cestino e l'operazione non può essere annullata."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Eliminare definitivamente %d elemento da questo computer? Non finirà nel Cestino e l'operazione non può essere annullata."
+msgstr[1] "Eliminare definitivamente %d elementi da questo computer? Non finiranno nel Cestino e l'operazione non può essere annullata."
+
+msgid "Delete permanently"
+msgstr "Elimina definitivamente"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Spostare \"%s\" nel Cestino? Potrai ripristinarlo da lì."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Spostare \"%s\" nel Cestino? Potrai ripristinarlo da lì."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Spostare %d elemento nel Cestino? Potrai ripristinarlo da lì."
+msgstr[1] "Spostare %d elementi nel Cestino? Potrai ripristinarli da lì."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Spostare %d elemento nel Cestino? Potrai ripristinarlo da lì."
+msgstr[1] "Spostare %d elementi nel Cestino? Potrai ripristinarli da lì."
+
+msgid "Move to Recycle Bin"
+msgstr "Sposta nel Cestino"
+
+msgid "Move to Trash"
+msgstr "Sposta nel Cestino"
+
+msgid "Still copying other files to open..."
+msgstr "Copia di altri file da aprire ancora in corso..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Impossibile copiare %s dal telefono."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Apertura di %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s aperto con l'app predefinita"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Impossibile copiare %s dal telefono: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Impossibile creare la cartella %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "adb in uso: %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Connesso a %s"
+
+msgid "Device disconnected"
+msgstr "Dispositivo disconnesso"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Lo schermo del telefono è già aperto in una finestra propria"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Impossibile aprire una finestra separata: lo schermo del telefono viene mostrato qui"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Schermo di %s aperto in una finestra propria"
+
+msgid "Stopped showing the phone screen"
+msgstr "Lo schermo del telefono non viene più mostrato"
+
+msgid "Closed the phone screen window"
+msgstr "Finestra dello schermo del telefono chiusa"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Impossibile creare la cartella %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Screenshot di %s in corso..."
+
+msgid "Could not take a screenshot"
+msgstr "Impossibile acquisire uno screenshot"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Screenshot non riuscito: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Screenshot salvato (risoluzione del mirroring) in %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Screenshot salvato in %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Schermo di %s visualizzato"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Lo schermo del telefono precedente non viene più mostrato"
+
+msgid "The phone screen is back in the main window"
+msgstr "Lo schermo del telefono è tornato nella finestra principale"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Schermo di %s visualizzato: fai clic per controllare il telefono"
+
+msgid "Copied from the phone"
+msgstr "Copiato dal telefono"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d fps  ·  %s"
+
+msgid "Connecting..."
+msgstr "Connessione..."
+
+msgid "Not connected"
+msgstr "Non connesso"
+
+msgid "Saving the screenshot..."
+msgstr "Salvataggio dello screenshot..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Salva uno screenshot in Immagini/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Ruota il telefono"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Spegni lo schermo del telefono (il mirroring continua)"
+
+msgid "Turn the phone's display back on"
+msgstr "Riaccendi lo schermo del telefono"
+
+msgid "Attach to the main window"
+msgstr "Aggancia alla finestra principale"
+
+msgid "Open in a separate window"
+msgstr "Apri in una finestra separata"
+
+msgid "Stop showing the phone screen"
+msgstr "Smetti di mostrare lo schermo del telefono"
+
+msgid "Starting screen mirroring..."
+msgstr "Avvio del mirroring dello schermo..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Sblocca il telefono se chiede l'autorizzazione."
+
+msgid "The phone screen is not available"
+msgstr "Lo schermo del telefono non è disponibile"
+
+msgid "Try again"
+msgstr "Riprova"
+
+msgid "Back (right click, Esc)"
+msgstr "Indietro (clic destro, Esc)"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "Recent apps"
+msgstr "App recenti"
+
+msgid "Volume down"
+msgstr "Volume giù"
+
+msgid "Volume up"
+msgstr "Volume su"
+
+msgid "Power (lock / wake)"
+msgstr "Accensione (blocca / riattiva)"
+
+msgid "Notifications"
+msgstr "Notifiche"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "La digitazione va al telefono  ·  Ctrl+V incolla  ·  Esc = Indietro"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Fai clic sullo schermo per usare il telefono  ·  rilascia file per copiarli"
+
+msgid "Show and control the phone screen"
+msgstr "Mostra e controlla lo schermo del telefono"
+
+msgid "Connect a phone to show its screen"
+msgstr "Collega un telefono per mostrarne lo schermo"
+
+msgid "Screen"
+msgstr "Schermo"
+
+msgid "No devices found"
+msgstr "Nessun dispositivo trovato"
+
+msgid "Switch to light theme"
+msgstr "Passa al tema chiaro"
+
+msgid "Switch to dark theme"
+msgstr "Passa al tema scuro"
+
+msgid "Files"
+msgstr "File"
+
+msgid "Install APK"
+msgstr "Installa APK"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Nessun dispositivo"
+
+msgid "Connect a phone via USB"
+msgstr "Collega un telefono via USB"
+
+msgid "adb server not running"
+msgstr "server adb non in esecuzione"
+
+msgid "Loading..."
+msgstr "Caricamento..."
+
+msgid "Drives on this computer"
+msgstr "Unità di questo computer"
+
+msgid "No drives found"
+msgstr "Nessuna unità trovata"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s liberi su %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Scegli un'unità: dischi, chiavette USB e condivisioni di rete"
+
+msgid "Drives"
+msgstr "Unità"
+
+msgid "Storage on the phone"
+msgstr "Memoria del telefono"
+
+msgid "No SD card or USB drive found"
+msgstr "Nessuna scheda SD o unità USB trovata"
+
+msgid "Internal storage"
+msgstr "Memoria interna"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Scegli la memoria del telefono: memoria interna o scheda SD"
+
+msgid "Phone storage"
+msgstr "Memoria del telefono"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Download"
+
+msgid "Pictures"
+msgstr "Immagini"
+
+msgid "Documents"
+msgstr "Documenti"
+
+msgid "Music"
+msgstr "Musica"
+
+msgid "Desktop"
+msgstr "Scrivania"
+
+msgid "Downloads"
+msgstr "Download"
+
+msgid "Set adb path..."
+msgstr "Imposta percorso di adb..."
+
+msgid "Path to adb executable"
+msgstr "Percorso dell'eseguibile adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Percorso completo di adb (adb.exe su Windows) da Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Usa questo adb"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "File di %s visualizzati"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: telefono successivo)"
+
+msgid "Phone"
+msgstr "Telefono"
+
+msgid "This computer"
+msgstr "Questo computer"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "File locali"
+
+msgid "Back (Alt+Left)"
+msgstr "Indietro (Alt+Sinistra)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Avanti (Alt+Destra)"
+
+msgid "Up one level (Backspace)"
+msgstr "Livello superiore (Backspace)"
+
+msgid "Home folder"
+msgstr "Cartella home"
+
+msgid "Refresh (F5)"
+msgstr "Aggiorna (F5)"
+
+msgid "Rename (F2)"
+msgstr "Rinomina (F2)"
+
+msgid "Delete (Del)"
+msgstr "Elimina (Canc)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Sposta nel Cestino (Canc)  -  Maiusc+Canc elimina definitivamente"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Sposta nel Cestino (Canc)  -  Maiusc+Canc elimina definitivamente"
+
+msgid "Download"
+msgstr "Scarica"
+
+msgid "Upload"
+msgstr "Carica"
+
+msgid "adb is not available"
+msgstr "adb non è disponibile"
+
+msgid "Could not reach the adb server."
+msgstr "Impossibile raggiungere il server adb."
+
+msgid "Waiting for authorization"
+msgstr "In attesa di autorizzazione"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Sblocca il telefono e tocca \"Consenti\" nella richiesta di debug USB. Seleziona \"Consenti sempre da questo computer\" per evitarlo la prossima volta."
+
+msgid "Device not ready"
+msgstr "Dispositivo non pronto"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Il dispositivo segnala lo stato \"%s\". Prova a ricollegare il cavo o a riavviare adb."
+
+msgid "No phone connected"
+msgstr "Nessun telefono collegato"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Collega il telefono Android con un cavo USB e attiva il debug USB (Impostazioni > Info telefono > tocca 7 volte Numero build, poi Opzioni sviluppatore > Debug USB)."
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Size"
+msgstr "Dimensione"
+
+msgid "Modified"
+msgstr "Modificato"
+
+msgid "This folder is empty"
+msgstr "Questa cartella è vuota"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d di %d selezionati  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d di %d selezionati"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d elemento"
+msgstr[1] "%d elementi"
+
+msgid "Drop files here to upload"
+msgstr "Rilascia qui i file da caricare"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Trascina nel pannello del telefono per caricare"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Carica in %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Scarica in %s"
+
+msgid "Queued"
+msgstr "In coda"
+
+msgid "Running"
+msgstr "In corso"
+
+msgid "Done"
+msgstr "Completato"
+
+msgid "Failed"
+msgstr "Non riuscito"
+
+msgid "Waiting..."
+msgstr "In attesa..."
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Transfers"
+msgstr "Trasferimenti"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d attivo"
+msgstr[1] "%d attivi"
+
+msgid "Clear finished"
+msgstr "Rimuovi completati"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Rilascia qui file APK / XAPK"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Verranno installati su %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Collega un telefono con il debug USB attivo per installare"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Supporta .apk, .xapk (con dati OBB), .apks e pacchetti .apkm non crittografati"
+
+msgid "Install from path..."
+msgstr "Installa da percorso..."
+
+msgid "Install from path"
+msgstr "Installa da percorso"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Incolla il percorso completo di un file .apk / .xapk / .apks su questo computer."
+
+msgid "Install"
+msgstr "Installa"
+
+msgid "Browse in Files tab"
+msgstr "Sfoglia nella scheda File"
+
+msgid "Install options"
+msgstr "Opzioni di installazione"
+
+msgid "Replace existing app (-r)"
+msgstr "Sostituisci l'app esistente (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Aggiorna un'app installata mantenendone i dati"
+
+msgid "Allow downgrade (-d)"
+msgstr "Consenti downgrade (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Installa una versione precedente sopra una più recente"
+
+msgid "Grant all permissions (-g)"
+msgstr "Concedi tutte le autorizzazioni (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Concedi tutte le autorizzazioni di runtime all'installazione"
+
+msgid "Allow test packages (-t)"
+msgstr "Consenti pacchetti di test (-t)"
+
+msgid "Target device"
+msgstr "Dispositivo di destinazione"
+
+msgid "None"
+msgstr "Nessuno"
+
+msgid "Installations"
+msgstr "Installazioni"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Ancora nulla di installato. I pacchetti rilasciati appariranno qui."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Impossibile caricare la traduzione %s"
+
+msgid "System language"
+msgstr "Lingua di sistema"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Salvato automaticamente in %s"
+
+msgid "Appearance"
+msgstr "Aspetto"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Impossibile rilevare il tema di sistema, quindi Sistema usa il tema chiaro"
+
+msgid "System is currently using a dark theme"
+msgstr "Il sistema sta usando un tema scuro"
+
+msgid "System is currently using a light theme"
+msgstr "Il sistema sta usando un tema chiaro"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Theme transition"
+msgstr "Transizione del tema"
+
+msgid "Animation played when the theme changes"
+msgstr "Animazione riprodotta al cambio di tema"
+
+msgid "Reveal"
+msgstr "Rivela"
+
+msgid "Fade"
+msgstr "Dissolvenza"
+
+msgid "Off"
+msgstr "Disattivata"
+
+msgid "Interface size"
+msgstr "Dimensione dell'interfaccia"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + e Ctrl - funzionano ovunque, Ctrl 0 ripristina"
+
+msgid "Smaller"
+msgstr "Più piccolo"
+
+msgid "Larger"
+msgstr "Più grande"
+
+msgid "Reset"
+msgstr "Ripristina"
+
+msgid "Language"
+msgstr "Lingua"
+
+msgid "Interface language"
+msgstr "Lingua dell'interfaccia"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Le traduzioni potrebbero essere incomplete; il testo mancante viene mostrato in inglese."
+
+msgid "Files & media"
+msgstr "File e media"
+
+msgid "Show hidden files"
+msgstr "Mostra file nascosti"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "File e cartelle il cui nome inizia con un punto (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Il doppio clic apre i file con le app predefinite del sistema (foto, video, PDF, testo, ...). I file del telefono vengono prima copiati in una cartella temporanea."
+
+msgid "Phone screen"
+msgstr "Schermo del telefono"
+
+msgid "Show the phone screen"
+msgstr "Mostra lo schermo del telefono"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Dove lo apre il pulsante Schermo. Una finestra separata può essere riagganciata in qualsiasi momento."
+
+msgid "In this window"
+msgstr "In questa finestra"
+
+msgid "Separate window"
+msgstr "Finestra separata"
+
+msgid "Quality"
+msgstr "Qualità"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Risoluzione e bitrate. Bassa è più fluida con cavi USB lenti. Usata alla prossima apertura dello schermo."
+
+msgid "Low"
+msgstr "Bassa"
+
+msgid "Balanced"
+msgstr "Bilanciata"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Spegni lo schermo del telefono durante il mirroring"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Risparmia la batteria del telefono; lo schermo resta visibile qui. Si riaccende quando il mirroring termina."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Il video è decodificato con %s. Usa scrcpy %s sul telefono (Android 5.0 o successivo)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Nessun decodificatore H.264 (%s): lo schermo viene aggiornato con screenshot alcune volte al secondo. Reinstalla ADBuddy (il decodificatore è incluso) per un video fluido."
+
+msgid "Install defaults"
+msgstr "Impostazioni predefinite di installazione"
+
+msgid "Custom adb executable"
+msgstr "Eseguibile adb personalizzato"
+
+msgid "adb executable (auto-detected)"
+msgstr "Eseguibile adb (rilevato automaticamente)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Non trovato: installa Android platform-tools o scegli il file"
+
+msgid "Change..."
+msgstr "Cambia..."
+
+msgid "Auto-detect"
+msgstr "Rilevamento automatico"
+
+msgid "adb will be detected automatically"
+msgstr "adb verrà rilevato automaticamente"
+
+msgid "About"
+msgstr "Informazioni"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "File manager Android e installer di APK - Linux e Windows"
+
+msgid "Open settings folder"
+msgstr "Apri la cartella delle impostazioni"
+
+msgid "Open"
+msgstr "Apri"
+
+msgid "Install on phone"
+msgstr "Installa sul telefono"
+
+msgid "Open with default app"
+msgstr "Apri con l'app predefinita"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Invio"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Scarica sul computer (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Carica sul telefono (%d)"
+
+msgid "Copy path"
+msgstr "Copia percorso"
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s copiato"
+
+msgid "Refresh"
+msgstr "Aggiorna"
+
+msgid "Open in file manager"
+msgstr "Apri nel file manager"
+
+msgid "Hide hidden files"
+msgstr "Nascondi file nascosti"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Elimina selezionati"
+
+msgid "Del"
+msgstr "Canc"
+
+msgid "Shift+Del"
+msgstr "Maiusc+Canc"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Cartella  -  modificata %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  modificato %s"
+
+msgid "newer"
+msgstr "più recente"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "\"%s\" esiste già"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "La cartella %s del telefono contiene già una cartella con questo nome."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "La cartella %s del telefono contiene già un file con questo nome."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "La cartella %s del computer contiene già una cartella con questo nome."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "La cartella %s del computer contiene già un file con questo nome."
+
+msgid "From computer"
+msgstr "Dal computer"
+
+msgid "From phone"
+msgstr "Dal telefono"
+
+msgid "Already there"
+msgstr "Già presente"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Fai lo stesso per l'altro elemento (%d)"
+msgstr[1] "Fai lo stesso per gli altri %d elementi"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Sostituisci, rinomina automaticamente o salta tutti gli altri nomi già in uso in questo trasferimento"
+
+msgid "Cancel transfer"
+msgstr "Annulla trasferimento"
+
+msgid "Skip"
+msgstr "Salta"
+
+msgid "Auto-rename"
+msgstr "Rinomina auto"
+
+msgid "Merge"
+msgstr "Unisci"
+
+msgid "Replace"
+msgstr "Sostituisci"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Un file e una cartella non possono sostituirsi a vicenda. Rinomina auto lo salva come \"%s\"."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Unisci copia nella cartella esistente e sostituisce i file con lo stesso nome. Rinomina auto: \"%s\"."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Rinomina auto lo salva come \"%s\"."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Preparazione al rilascio... %d%%"
+
+msgid "Release to copy here"
+msgstr "Rilascia per copiare qui"
+
+msgid "Drag to another app"
+msgstr "Trascina in un'altra app"
+
+msgid "Release to upload to the phone"
+msgstr "Rilascia per caricare sul telefono"
+
+msgid "Release to download to this computer"
+msgstr "Rilascia per scaricare su questo computer"
+
+msgid "Drop on the phone to upload"
+msgstr "Rilascia sul telefono per caricare"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Rilascia sul computer o fuori dalla finestra"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb connesso  -  %d dispositivo"
+msgstr[1] "adb connesso  -  %d dispositivi"
+
+msgid "adb offline"
+msgstr "adb offline"
+
+msgid "Phone paths must start with /"
+msgstr "I percorsi del telefono devono iniziare con /"
+
+msgid "Showing hidden files"
+msgstr "File nascosti visibili"
+
+msgid "Hiding hidden files"
+msgstr "File nascosti nascosti"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "%s visualizzato: rilascia nel pannello del telefono per caricare"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Caricamento in %s  (suggerimento: usa la scheda Installa APK per installare pacchetti)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Impossibile preparare i file per il trascinamento: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Benvenuto in ADBuddy - ricerca dei dispositivi..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Zoom %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Impossibile salvare le impostazioni in %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d elemento copiato nella destinazione"
+msgstr[1] "%d elementi copiati nella destinazione"
+
+msgid "Drag cancelled"
+msgstr "Trascinamento annullato"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Il trascinamento fuori dalla finestra non è supportato su questo server grafico: usa il pannello del computer"
+
+msgid "Drag and drop failed"
+msgstr "Trascinamento non riuscito"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "Unità USB"
+
+msgid "SD card"
+msgstr "Scheda SD"

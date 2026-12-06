@@ -12,6 +12,7 @@
 #define _GNU_SOURCE
 #endif
 #include "h264dec_impl.h"
+#include "i18n.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -219,17 +220,17 @@ bool av_dec_available(char *why, size_t cap) {
                 if (!h) continue;
                 dlclose(h);
                 sysFound = true;
-                if (try_lib(names[i], "the installed libavcodec", false, e, sizeof(e))) goto done;
+                if (try_lib(names[i], _("the installed libavcodec"), false, e, sizeof(e))) goto done;
                 if (!sysErr[0]) snprintf(sysErr, sizeof(sysErr), "%s", e);
             }
             if (bundledFound && sysFound) snprintf(A.why, sizeof(A.why), "%s; %s", err, sysErr);
             else if (bundledFound) snprintf(A.why, sizeof(A.why), "%s", err);
-            else if (sysFound) snprintf(A.why, sizeof(A.why), "%s is missing; %s", BUNDLED_NAME, sysErr);
-            else snprintf(A.why, sizeof(A.why), "%s is missing next to the program and FFmpeg's libavcodec is not installed", BUNDLED_NAME);
+            else if (sysFound) snprintf(A.why, sizeof(A.why), _("%s is missing; %s"), BUNDLED_NAME, sysErr);
+            else snprintf(A.why, sizeof(A.why), _("%s is missing next to the program and FFmpeg's libavcodec is not installed"), BUNDLED_NAME);
         }
 #else
         if (bundledFound) snprintf(A.why, sizeof(A.why), "%s", err);
-        else snprintf(A.why, sizeof(A.why), "%s is missing next to ADBuddy.exe", BUNDLED_NAME);
+        else snprintf(A.why, sizeof(A.why), _("%s is missing next to ADBuddy.exe"), BUNDLED_NAME);
 #endif
     }
 done:

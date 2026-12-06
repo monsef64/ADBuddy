@@ -5,6 +5,8 @@
 #include "iconraster.h"
 #include "rlgl.h"   // rlDrawRenderBatchActive: flush before reusing the icon atlas
 #include "textlayout.h"
+#include "fontfind.h"
+#include "i18n.h"
 #include "external/stb_truetype.h"   // declarations only; compiled in stbtt_impl.c
 
 #include <math.h>
@@ -204,38 +206,45 @@ static Font load_font_sharp(const unsigned char *data, int len, int size, const 
     return font;
 }
 
-// Codepoints baked into the font atlases: Latin, Latin-1, Latin Extended A/B,
-// Greek, Cyrillic and a few punctuation / symbol blocks.
+// Codepoints baked into the font atlases (the ranges textlayout draws with the Latin
+// font): Latin, Latin-1, Latin Extended A/B/Additional, Greek, Cyrillic, punctuation.
 static int *build_codepoints(int *count) {
-    static const int ranges[][2] = {
-        { 0x0020, 0x007E }, { 0x00A0, 0x024F }, { 0x0370, 0x03FF }, { 0x0400, 0x04FF },
-        { 0x2010, 0x2027 }, { 0x2030, 0x203A }, { 0x20AC, 0x20AC }, { 0x2122, 0x2122 },
-        { 0x2190, 0x2195 },
-    };
+    const uint32_t (*ranges)[2];
+    int nr = tl_latin_ranges(&ranges);
     int n = 0;
-    for (size_t i = 0; i < sizeof(ranges) / sizeof(ranges[0]); i++) n += ranges[i][1] - ranges[i][0] + 1;
+    for (int i = 0; i < nr; i++) n += (int)(ranges[i][1] - ranges[i][0] + 1);
     int *cps = (int *)malloc(sizeof(int) * (size_t)n);
+    if (!cps) { *count = 0; return NULL; }
     int k = 0;
-    for (size_t i = 0; i < sizeof(ranges) / sizeof(ranges[0]); i++)
-        for (int c = ranges[i][0]; c <= ranges[i][1]; c++) cps[k++] = c;
+    for (int i = 0; i < nr; i++)
+        for (uint32_t c = ranges[i][0]; c <= ranges[i][1]; c++) cps[k++] = (int)c;
     *count = n;
     return cps;
 }
 
 static void icon_atlas_release(void);
 static float g_iconScale = 1.0f;
+static float g_mirrorW;   // > 0: draw everything mirrored in a window this wide (right-to-left languages)
+
+static bool icon_is_directional(IconId icon) {
+    return icon == ICON_ARROW_LEFT || icon == ICON_ARROW_RIGHT || icon == ICON_CHEVRON_LEFT || icon == ICON_CHEVRON_RIGHT;
+}
 
 // ---------------------------------------------------------------------------
-// Arabic glyphs: shaped by HarfBuzz (textlayout.c), rasterized by glyph index with
-// stb_truetype into an atlas filled on demand (nothing is allocated until the first
-// Arabic text is drawn). Each glyph is cached at 4 horizontal sub-pixel positions so
-// joined letters line up exactly; drawn 1:1 with point sampling like the Latin text.
+// Other scripts (Arabic, Hebrew, Indic, Thai, CJK, system fallback fonts): shaped by
+// HarfBuzz (textlayout.c), rasterized by glyph index with stb_truetype into an atlas
+// filled on demand (nothing is allocated until the first such text is drawn). Each
+// glyph is cached at 4 horizontal sub-pixel positions so joined letters line up
+// exactly; drawn 1:1 with point sampling like the Latin text.
 // ---------------------------------------------------------------------------
 #define AR_SUBPIXELS   4
-#define AR_CACHE_SLOTS 2048   // power of two
+#define AR_CACHE_SLOTS 4096   // power of two
 typedef struct ArSlot { uint64_t key; Rectangle src; int16_t x0, y0; } ArSlot;
-static stbtt_fontinfo g_arInfo[2];
-static bool       g_arReady[2];
+typedef struct FaceSrc { stbtt_fontinfo info[2]; bool ready; FontFile file; } FaceSrc;
+static FaceSrc    g_face[TL_MAX_FACES + 1];   // [0] = Latin (unused here)
+static int        g_bundledFaces;              // faces from the embedded fonts
+static char       g_textLang[16] = "en";
+static uint8_t    g_noFont[0x40000 / 128 / 8]; // 128-codepoint blocks no system font has
 static ArSlot    *g_arSlots;
 static int        g_arUsed;
 static Texture2D  g_arAtlas;
@@ -243,14 +252,103 @@ static int        g_arSide, g_arShelfX, g_arShelfY, g_arShelfH;
 static unsigned char *g_arBmp, *g_arPx;
 static int        g_arBmpCap;
 
-static void arabic_init(void) {
+static void arabic_cache_clear(void);
+
+static bool face_info(stbtt_fontinfo *info, const unsigned char *data, int index) {
+    if (!data) return false;
+    int off = stbtt_GetFontOffsetForIndex(data, index < 0 ? 0 : index);
+    return off >= 0 && stbtt_InitFont(info, data, off) != 0;
+}
+
+// Registers a font with textlayout (shaping) and here (rasterizing).
+static int add_face(const unsigned char *reg, int regLen, int regIndex, const unsigned char *med, int medLen, bool lastResort) {
+    stbtt_fontinfo r, m;
+    if (!face_info(&r, reg, regIndex)) return 0;
+    bool haveMed = med && face_info(&m, med, 0);
+    int f = tl_add_face(reg, regLen, regIndex, haveMed ? med : NULL, haveMed ? medLen : 0, 0, lastResort);
+    if (f <= 0) return 0;
+    memset(&g_face[f], 0, sizeof(g_face[f]));
+    g_face[f].info[0] = r;
+    g_face[f].info[1] = haveMed ? m : r;
+    g_face[f].ready = true;
+    return f;
+}
+
+static bool skip_loaded(void *user, const char *path, int index) {
+    (void)user;
+    for (int f = 1; f <= tl_face_count(); f++)
+        if (g_face[f].file.data && g_face[f].file.index == index && !strcmp(g_face[f].file.path, path)) return true;
+    return false;
+}
+
+// textlayout asks for a font for a character none of the loaded faces has.
+static int system_font_for(void *user, uint32_t cp) {
+    (void)user;
+    if (cp < 0x40000) {
+        uint32_t block = cp >> 7;
+        if (g_noFont[block >> 3] & (1u << (block & 7))) return 0;
+    }
+    if (tl_face_count() >= TL_MAX_FACES) return 0;
+    FontFile ff;
+    memset(&ff, 0, sizeof(ff));
+    int f = 0;
+    if (fontfind_for_char(cp, g_textLang, skip_loaded, NULL, &ff)) {
+        f = add_face(ff.data, ff.len, ff.index, NULL, 0, false);
+        if (f) {
+            g_face[f].file = ff;
+            TraceLog(LOG_INFO, "FONT: using %s (%d) for U+%04X", ff.path, ff.index, (unsigned)cp);
+        } else free(ff.data);
+    }
+    if (!f && cp < 0x40000) {
+        uint32_t block = cp >> 7;
+        g_noFont[block >> 3] |= (uint8_t)(1u << (block & 7));
+    }
+    return f;
+}
+
+static void drop_system_faces(void) {
+    for (int f = g_bundledFaces + 1; f <= tl_face_count(); f++) {
+        free(g_face[f].file.data);
+        memset(&g_face[f], 0, sizeof(g_face[f]));
+    }
+    tl_truncate_faces(g_bundledFaces);
+    memset(g_noFont, 0, sizeof(g_noFont));
+    rlDrawRenderBatchActive();
+    arabic_cache_clear();
+}
+
+void renderer_set_text_language(const char *lang) {
+    const char *l = lang && lang[0] ? lang : "en";
+    if (!strcmp(l, g_textLang)) return;
+    snprintf(g_textLang, sizeof(g_textLang), "%s", l);
+    tl_set_language(g_textLang);
+    if (g_bundledFaces) drop_system_faces();   // Han characters may want another regional font
+}
+
+static bool roboto_has(void *user, uint32_t cp) {
+    return stbtt_FindGlyphIndex((const stbtt_fontinfo *)user, (int)cp) != 0;
+}
+
+static void faces_init(void) {
     static bool done;
     if (done) return;
     done = true;
-    g_arReady[0] = stbtt_InitFont(&g_arInfo[0], font_arabic_regular, 0) != 0;
-    g_arReady[1] = stbtt_InitFont(&g_arInfo[1], font_arabic_medium, 0) != 0;
-    if (!g_arReady[1] && g_arReady[0]) { g_arInfo[1] = g_arInfo[0]; g_arReady[1] = true; }
-    if (g_arReady[0]) tl_set_arabic_fonts(font_arabic_regular, (int)font_arabic_regular_len, font_arabic_medium, (int)font_arabic_medium_len);
+    static stbtt_fontinfo roboto;
+    if (face_info(&roboto, font_roboto_regular, 0)) tl_set_latin_coverage(roboto_has, &roboto);
+    add_face(font_arabic_regular, (int)font_arabic_regular_len, 0, font_arabic_medium, (int)font_arabic_medium_len, false);
+    add_face(font_hebrew_regular, (int)font_hebrew_regular_len, 0, font_hebrew_medium, (int)font_hebrew_medium_len, false);
+    add_face(font_devanagari_regular, (int)font_devanagari_regular_len, 0, NULL, 0, false);
+    add_face(font_bengali_regular, (int)font_bengali_regular_len, 0, NULL, 0, false);
+    add_face(font_tamil_regular, (int)font_tamil_regular_len, 0, font_tamil_medium, (int)font_tamil_medium_len, false);
+    add_face(font_thai_regular, (int)font_thai_regular_len, 0, font_thai_medium, (int)font_thai_medium_len, false);
+#ifdef ADBUDDY_BUNDLE_CJK
+    // Only the CJK characters of the translations: a system font, when there is one,
+    // draws all CJK text (including file names) in one consistent style.
+    add_face(font_cjk_subset, (int)font_cjk_subset_len, 0, NULL, 0, true);
+#endif
+    g_bundledFaces = tl_face_count();
+    tl_set_language(g_textLang);
+    tl_set_fallback(system_font_for, NULL);
 }
 
 static void arabic_cache_clear(void) {
@@ -294,17 +392,17 @@ static bool arabic_atlas_alloc(int w, int h, int *ox, int *oy) {
 }
 
 // The cached bitmap of a glyph at em size emPx and sub-pixel offset sub (0..3).
-static const ArSlot *arabic_glyph(int face, int glyph, float emPx, int sub) {
-    if (!g_arReady[face] || !arabic_atlas_ensure()) return NULL;
-    uint64_t key = (uint64_t)(glyph & 0xFFFF) | ((uint64_t)face << 16) | ((uint64_t)sub << 17) |
-                   ((uint64_t)lroundf(emPx * 8.0f) << 20) | (1ull << 63);
+static const ArSlot *arabic_glyph(int face, bool medium, int glyph, float emPx, int sub) {
+    if (face < 1 || face > TL_MAX_FACES || !g_face[face].ready || !arabic_atlas_ensure()) return NULL;
+    uint64_t key = (uint64_t)(glyph & 0x1FFFF) | ((uint64_t)medium << 17) | ((uint64_t)sub << 18) |
+                   ((uint64_t)face << 20) | ((uint64_t)lroundf(emPx * 8.0f) << 26) | (1ull << 63);
     uint32_t h = (uint32_t)((key * 0x9E3779B97F4A7C15ull) >> 40) & (AR_CACHE_SLOTS - 1);
     for (int probe = 0; probe < AR_CACHE_SLOTS; probe++) {
         ArSlot *s = &g_arSlots[(h + (uint32_t)probe) & (AR_CACHE_SLOTS - 1)];
         if (s->key == key) return s;
         if (s->key == 0) break;
     }
-    const stbtt_fontinfo *info = &g_arInfo[face];
+    const stbtt_fontinfo *info = &g_face[face].info[medium ? 1 : 0];
     float sc = stbtt_ScaleForMappingEmToPixels(info, emPx);
     float shift = (float)sub / (float)AR_SUBPIXELS;
     int x0, y0, x1, y1;
@@ -386,7 +484,7 @@ void renderer_load_fonts(float scale) {
         }
     }
     free(cps);
-    arabic_init();
+    faces_init();
     g_fontsLoaded = true;
 }
 
@@ -417,6 +515,7 @@ static bool font_is_medium(int fontIdx) { return fontIdx == FONT_MEDIUM || fontI
 
 // Bidi + shaping layout of one line drawn with UI font fontIdx at pixel size `size`.
 static int layout_line(int fontIdx, const char *text, int len, float size, float spacing, const TlGlyph **glyphs, float *width) {
+    renderer_set_text_language(i18n_code());
     const Font *font = &g_fonts[fontIdx];
     LatinAdv adv = { fontIdx, font, size / (float)font->baseSize };
     float em = g_fontEmPx[fontIdx] > 0 ? g_fontEmPx[fontIdx] * adv.scale : size * 0.85f;
@@ -429,6 +528,14 @@ float renderer_caret_x(FontId fontId, float size, const char *text, int len, int
     float w;
     int n = layout_line(fontIdx, text, len, size, 0, &g, &w);
     return tl_caret_x(g, n, len, pos, w);
+}
+
+float renderer_text_width(FontId fontId, float size, const char *text, int len) {
+    Clay_TextElementConfig cfg = { 0 };
+    cfg.fontId = (uint16_t)fontId;
+    cfg.fontSize = (uint16_t)lroundf(size);
+    Clay_StringSlice slice = { len, text, text };
+    return renderer_measure_text(slice, &cfg, NULL).width;
 }
 
 bool renderer_text_is_complex(const char *text, int len) { return tl_needs_layout(text, len); }
@@ -495,7 +602,7 @@ static void draw_text_complex(int fontIdx, const Font *font, const char *text, f
     float scale = size / (float)font->baseSize;
     float baseline = y + roundf(g_fontAscentPx[fontIdx] * scale);
     float em = g_fontEmPx[fontIdx] * scale;
-    int face = font_is_medium(fontIdx) ? 1 : 0;
+    bool medium = font_is_medium(fontIdx);
     for (int i = 0; i < n; i++) {
         if (g[i].face == TL_FACE_LATIN) {
             if (g[i].id != ' ' && g[i].id != '\t' && g[i].id != 0x200C && g[i].id != 0x200D && g[i].id != 0x200E && g[i].id != 0x200F)
@@ -506,7 +613,7 @@ static void draw_text_complex(int fontIdx, const Font *font, const char *text, f
         float ix = floorf(gx);
         int sub = (int)lroundf((gx - ix) * AR_SUBPIXELS);
         if (sub >= AR_SUBPIXELS) { sub = 0; ix += 1; }
-        const ArSlot *slot = arabic_glyph(face, (int)g[i].id, em, sub);
+        const ArSlot *slot = arabic_glyph(g[i].face, medium, (int)g[i].id, em, sub);
         if (!slot || slot->src.width <= 0) continue;
         Rectangle dst = { ix + slot->x0, baseline + roundf(g[i].y) + slot->y0, slot->src.width, slot->src.height };
         DrawTexturePro(g_arAtlas, slot->src, dst, (Vector2){ 0, 0 }, 0, tint);
@@ -909,6 +1016,13 @@ static void paint_icon(IconId icon, IconBox b, Color c) {
         L(b, 0.50f, 0.22f, 0.50f, 0.36f, c);
         L(b, 0.62f, 0.30f, 0.62f, 0.36f, c);
         break;
+    case ICON_GLOBE: {   // circle, equator, two meridian arcs
+        Vector2 ctr = P(b, 0.5f, 0.5f);
+        cv_ring(ctr, 0.40f * s - b.t * 0.5f, 0.40f * s + b.t * 0.5f, 0, 360, 36, c);
+        L(b, 0.12f, 0.50f, 0.88f, 0.50f, c);
+        cv_bezier(P(b, 0.50f, 0.10f), P(b, 0.24f, 0.50f), P(b, 0.50f, 0.90f), b.t, c);
+        cv_bezier(P(b, 0.50f, 0.10f), P(b, 0.76f, 0.50f), P(b, 0.50f, 0.90f), b.t, c);
+    } break;
     case ICON_DISC: {
         Vector2 ctr = P(b, 0.5f, 0.5f);
         cv_ring(ctr, 0.40f * s - b.t * 0.5f, 0.40f * s + b.t * 0.5f, 0, 360, 36, c);
@@ -1102,6 +1216,7 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
     if (s < 4 || c.a == 0) return;
     Rectangle src;
     if (!icon_cached(icon, s, c, &src)) return;
+    if (g_mirrorW > 0 && icon_is_directional(icon)) src.width = -src.width;   // arrows point the other way (raylib flips negative widths)
     Rectangle dst = { roundf(r.x + (r.width - (float)s) * 0.5f), roundf(r.y + (r.height - (float)s) * 0.5f), (float)s, (float)s };
     DrawTexturePro(g_iconAtlas, src, dst, (Vector2){ 0, 0 }, 0, WHITE);
 }
@@ -1121,11 +1236,15 @@ static void draw_image(const ImageData *im, Rectangle box) {
     apply_scissor();
 }
 
+void renderer_set_mirror(float windowWidth) { g_mirrorW = windowWidth > 0 ? windowWidth : 0; }
+
 void renderer_draw(Clay_RenderCommandArray commands) {
     g_scissorDepth = 0;
     for (int j = 0; j < commands.length; j++) {
         Clay_RenderCommand *cmd = Clay_RenderCommandArray_Get(&commands, j);
         Clay_BoundingBox bb = cmd->boundingBox;
+        bool mirrored = g_mirrorW > 0;   // right-to-left interface: laid out left to right, drawn mirrored
+        if (mirrored) bb.x = g_mirrorW - bb.x - bb.width;
         Rectangle rect = { bb.x, bb.y, bb.width, bb.height };
         switch (cmd->commandType) {
         case CLAY_RENDER_COMMAND_TYPE_TEXT: {
@@ -1164,7 +1283,7 @@ void renderer_draw(Clay_RenderCommandArray commands) {
             break;
         case CLAY_RENDER_COMMAND_TYPE_RECTANGLE: {
             Clay_RectangleRenderData *rr = &cmd->renderData.rectangle;
-            float radius = rr->cornerRadius.topLeft;
+            float radius = mirrored ? rr->cornerRadius.topRight : rr->cornerRadius.topLeft;
             float m = fminf(rect.width, rect.height);
             if (radius > 0 && m > 0) DrawRectangleRounded(rect, fminf(1.0f, radius * 2 / m), 8, to_color(rr->backgroundColor));
             else DrawRectangleRec(rect, to_color(rr->backgroundColor));
@@ -1173,7 +1292,8 @@ void renderer_draw(Clay_RenderCommandArray commands) {
             Clay_BorderRenderData *br = &cmd->renderData.border;
             Color col = to_color(br->color);
             Clay_BorderWidth w = br->width;
-            float radius = br->cornerRadius.topLeft;
+            float radius = mirrored ? br->cornerRadius.topRight : br->cornerRadius.topLeft;
+            if (mirrored) { uint16_t t = w.left; w.left = w.right; w.right = t; }
             bool uniform = w.left == w.right && w.left == w.top && w.left == w.bottom && w.left > 0;
             if (uniform && radius > 0) {
                 float m = fminf(rect.width, rect.height);

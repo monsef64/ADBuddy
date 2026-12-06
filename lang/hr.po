@@ -1,0 +1,1508 @@
+# ADBuddy - Croatian translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Nije moguće povezati se s adb poslužiteljem"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "adb poslužitelj nije pokrenut, a program adb nije pronađen. Instalirajte Android platform-tools ili stavite adb pokraj ADBuddyja."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Pokretanje adb poslužitelja nije uspjelo (%s), izlazni kod %d"
+
+msgid "adb server did not come up"
+msgstr "adb poslužitelj se nije pokrenuo"
+
+msgid "Failed to read device list"
+msgstr "Čitanje popisa uređaja nije uspjelo"
+
+msgid "connection lost"
+msgstr "veza je prekinuta"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "nije moguće otvoriti %s"
+
+msgid "Cancelled"
+msgstr "Otkazano"
+
+#, c-format
+msgid "read error on %s"
+msgstr "pogreška čitanja: %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "nije moguće stvoriti %s"
+
+msgid "write error (disk full?)"
+msgstr "pogreška pisanja (disk je pun?)"
+
+msgid "adb server is not running"
+msgstr "adb poslužitelj nije pokrenut"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Nije mapa: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Mapa ne postoji (ili nema dopuštenja): %s"
+
+msgid "Failed to list directory"
+msgstr "Prikaz sadržaja mape nije uspio"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Stvaranje mape nije uspjelo: %s"
+
+msgid "unknown error"
+msgstr "nepoznata pogreška"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Mapa %s je stvorena"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Preimenovanje nije uspjelo: %s"
+
+msgid "Renamed"
+msgstr "Preimenovano"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Brisanje nije uspjelo: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "Izbrisana je %d stavka"
+msgstr[1] "Izbrisane su %d stavke"
+msgstr[2] "Izbrisano je %d stavki"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Čeka se vaš izbor: naziv je već zauzet"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", preskočena je %d postojeća stavka"
+msgstr[1] ", preskočene su %d postojeće stavke"
+msgstr[2] ", preskočeno je %d postojećih stavki"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Ništa nije kopirano: preskočena je %d postojeća stavka"
+msgstr[1] "Ništa nije kopirano: preskočene su %d postojeće stavke"
+msgstr[2] "Ništa nije kopirano: preskočeno je %d postojećih stavki"
+
+msgid "Scanning files..."
+msgstr "Pretraživanje datoteka..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "Nije uspjela %d od %d datoteka - %s"
+msgstr[1] "Nisu uspjele %d od %d datoteka - %s"
+msgstr[2] "Nije uspjelo %d od %d datoteka - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "Kopirana je %d datoteka (%s) u %s"
+msgstr[1] "Kopirane su %d datoteke (%s) u %s"
+msgstr[2] "Kopirano je %d datoteka (%s) u %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Spremno za ispuštanje: %d datoteka (%s)"
+msgstr[1] "Spremno za ispuštanje: %d datoteke (%s)"
+msgstr[2] "Spremno za ispuštanje: %d datoteka (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Prenesi %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Prenesi %d stavku"
+msgstr[1] "Prenesi %d stavke"
+msgstr[2] "Prenesi %d stavki"
+
+#, c-format
+msgid "Download %s"
+msgstr "Preuzmi %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Preuzmi %d stavku"
+msgstr[1] "Preuzmi %d stavke"
+msgstr[2] "Preuzmi %d stavki"
+
+#, c-format
+msgid "Install %s"
+msgstr "Instaliraj %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Otvori %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Pripremi %s za povlačenje"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Pripremi %d stavku za povlačenje"
+msgstr[1] "Pripremi %d stavke za povlačenje"
+msgstr[2] "Pripremi %d stavki za povlačenje"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "videodekoder je isključen (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "instalirani libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "nedostaje %s; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "pokraj programa nedostaje %s, a FFmpeg libavcodec nije instaliran"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "pokraj ADBuddy.exe nedostaje %s"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation nije dostupan (N izdanja sustava Windows trebaju Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "ova verzija Windows Media Foundationa je prestara"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation se nije uspio pokrenuti"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Povezivanje nije uspjelo: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Prijenos nije uspio: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Prijenos APK-a na uređaj..."
+
+msgid "Installing (pm install)..."
+msgstr "Instaliranje (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Instalacija nije uspjela: %s"
+
+msgid "Installed successfully"
+msgstr "Uspješno instalirano"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Nije moguće stvoriti privremenu datoteku %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Raspakiravanje %s nije uspjelo (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Nije moguće otvoriti %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Nije valjana XAPK/APKS arhiva: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Ova arhiva je šifrirana (npr. novije .apkm datoteke) i ne može se instalirati"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "U %s nisu pronađene APK datoteke"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Raspakiravanje %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Previše podijeljenih APK-ova (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Prijenos %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Instaliranje podijeljenih APK-ova (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Zapisivanje dijela %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Dovršavanje instalacijske sesije..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Uspješno instalirano (podijeljeni APK-ovi: %d)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Kopiranje OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d OBB datoteka"
+msgstr[1] " + %d/%d OBB datoteke"
+msgstr[2] " + %d/%d OBB datoteka"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Datoteka nije pronađena: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Zaslon telefona - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Telefon je zatvorio videotok"
+
+msgid "The phone refused to capture its screen"
+msgstr "Telefon je odbio snimati svoj zaslon"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Videokoder telefona nije se mogao pokrenuti%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Videodekoder: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Videodekoder stalno ne uspijeva"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Zrcaljenje je zaustavljeno: %s"
+
+msgid "The phone disconnected"
+msgstr "Telefon je isključen"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Nije moguće snimiti zaslon telefona%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Nije moguće kopirati uslugu zrcaljenja na telefon: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Nije moguće pokrenuti uslugu zrcaljenja: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Telefon nije pokrenuo uslugu zrcaljenja%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (potreban je Android 5.0 ili noviji)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Nije moguće otvoriti upravljački kanal: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Usluga zrcaljenja nije odgovorila"
+
+msgid "Starting..."
+msgstr "Pokretanje..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Zrcaljenje zaslona nije dostupno: %s"
+
+msgid "Could not start a thread"
+msgstr "Nije moguće pokrenuti dretvu"
+
+msgid "the phone did not return a screenshot"
+msgstr "telefon nije vratio snimku zaslona"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "nije moguće stvoriti %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "nije moguće pisati u %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "previše stavki s ovim nazivom u Smeću"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "nije moguće pisati u %s"
+
+msgid "it is on another drive"
+msgstr "nalazi se na drugom pogonu"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "korijenska mapa ne može se premjestiti u Smeće"
+
+msgid "it contains the Trash"
+msgstr "sadrži Smeće"
+
+msgid "it is already in the Trash"
+msgstr "već je u Smeću"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "ovaj pogon nema Smeće (%s)"
+
+msgid "File system"
+msgstr "Datotečni sustav"
+
+msgid "invalid path"
+msgstr "nevažeća putanja"
+
+msgid "the file does not exist"
+msgstr "datoteka ne postoji"
+
+msgid "cannot find the drive of this file"
+msgstr "nije moguće pronaći pogon ove datoteke"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "cijeli pogon ne može se premjestiti u Koš za smeće"
+
+msgid "this drive has no Recycle Bin"
+msgstr "ovaj pogon nema Koš za smeće"
+
+msgid "access denied"
+msgstr "pristup odbijen"
+
+msgid "it is open in another program"
+msgstr "otvoren je u drugom programu"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "Koš za smeće ga je odbio (pogreška 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "još je tamo (u upotrebi?)"
+
+msgid "Local Disk"
+msgstr "Lokalni disk"
+
+msgid "USB Drive"
+msgstr "USB pogon"
+
+msgid "Network Drive"
+msgstr "Mrežni pogon"
+
+msgid "DVD Drive"
+msgstr "DVD pogon"
+
+msgid "System"
+msgstr "Sustav"
+
+msgid "Light"
+msgstr "Svijetla"
+
+msgid "Dark"
+msgstr "Tamna"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Nije moguće otvoriti mapu: %s"
+
+msgid "This PC"
+msgstr "Ovo računalo"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Nije odabran uređaj. Povežite telefon s uključenim otklanjanjem pogrešaka putem USB-a."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Odabrani uređaj nije spreman (provjerite upit za otklanjanje pogrešaka putem USB-a na telefonu)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Prijenos %d stavke u %s"
+msgstr[1] "Prijenos %d stavke u %s"
+msgstr[2] "Prijenos %d stavki u %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Najprije odaberite mapu na računalu (ne popis pogona)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Preuzimanje %d stavke u %s"
+msgstr[1] "Preuzimanje %d stavke u %s"
+msgstr[2] "Preuzimanje %d stavki u %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d paket dodan je u red za instalaciju (datoteke koje nisu APK zanemarene su)"
+msgstr[1] "%d paketa dodana su u red za instalaciju (datoteke koje nisu APK zanemarene su)"
+msgstr[2] "%d paketa dodano je u red za instalaciju (datoteke koje nisu APK zanemarene su)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d paket dodan je u red za instalaciju"
+msgstr[1] "%d paketa dodana su u red za instalaciju"
+msgstr[2] "%d paketa dodano je u red za instalaciju"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Mogu se instalirati samo .apk, .xapk, .apks i .apkm datoteke."
+
+msgid "Select files first."
+msgstr "Najprije odaberite datoteke."
+
+msgid "Invalid name."
+msgstr "Nevažeći naziv."
+
+msgid "That name is taken - type a different one."
+msgstr "Taj je naziv zauzet - upišite drugi."
+
+msgid "New folder on phone"
+msgstr "Nova mapa na telefonu"
+
+msgid "New folder"
+msgstr "Nova mapa"
+
+msgid "Create"
+msgstr "Stvori"
+
+msgid "Open a drive first."
+msgstr "Najprije otvorite pogon."
+
+msgid "New folder on computer"
+msgstr "Nova mapa na računalu"
+
+msgid "Select exactly one item to rename."
+msgstr "Za preimenovanje odaberite točno jednu stavku."
+
+msgid "Rename"
+msgstr "Preimenuj"
+
+msgid "Select files to delete."
+msgstr "Odaberite datoteke za brisanje."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Trajno izbrisati „%s” s telefona? Ovo se ne može poništiti."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Trajno izbrisati %d stavku s telefona? Ovo se ne može poništiti."
+msgstr[1] "Trajno izbrisati %d stavke s telefona? Ovo se ne može poništiti."
+msgstr[2] "Trajno izbrisati %d stavki s telefona? Ovo se ne može poništiti."
+
+msgid "Delete from phone"
+msgstr "Izbriši s telefona"
+
+msgid "Delete"
+msgstr "Izbriši"
+
+msgid "it is in use or you lack permission"
+msgstr "u upotrebi je ili nemate dopuštenje"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Brisanje %d stavke..."
+msgstr[1] "Brisanje %d stavke..."
+msgstr[2] "Brisanje %d stavki..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Premještanje %d stavke u Koš za smeće..."
+msgstr[1] "Premještanje %d stavke u Koš za smeće..."
+msgstr[2] "Premještanje %d stavki u Koš za smeće..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Premještanje %d stavke u Smeće..."
+msgstr[1] "Premještanje %d stavke u Smeće..."
+msgstr[2] "Premještanje %d stavki u Smeće..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " i još %d"
+msgstr[1] " i još %d"
+msgstr[2] " i još %d"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d stavka premještena je u Koš za smeće"
+msgstr[1] "%d stavke premještene su u Koš za smeće"
+msgstr[2] "%d stavki premješteno je u Koš za smeće"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d stavka premještena je u Smeće"
+msgstr[1] "%d stavke premještene su u Smeće"
+msgstr[2] "%d stavki premješteno je u Smeće"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Nije moguće izbrisati „%s”%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Nije moguće premjestiti „%s”%s u Koš za smeće: %s. Shift+Delete briše trajno."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Nije moguće premjestiti „%s”%s u Smeće: %s. Shift+Delete briše trajno."
+
+msgid "Still deleting the previous items..."
+msgstr "Prethodne stavke još se brišu..."
+
+msgid "Drives cannot be deleted."
+msgstr "Pogoni se ne mogu izbrisati."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Trajno izbrisati „%s” s ovog računala? Neće otići u Koš za smeće i ne može se poništiti."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Trajno izbrisati „%s” s ovog računala? Neće otići u Smeće i ne može se poništiti."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Trajno izbrisati %d stavku s ovog računala? Neće otići u Koš za smeće i ne može se poništiti."
+msgstr[1] "Trajno izbrisati %d stavke s ovog računala? Neće otići u Koš za smeće i ovo se ne može poništiti."
+msgstr[2] "Trajno izbrisati %d stavki s ovog računala? Neće otići u Koš za smeće i ovo se ne može poništiti."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Trajno izbrisati %d stavku s ovog računala? Neće otići u Smeće i ne može se poništiti."
+msgstr[1] "Trajno izbrisati %d stavke s ovog računala? Neće otići u Smeće i ovo se ne može poništiti."
+msgstr[2] "Trajno izbrisati %d stavki s ovog računala? Neće otići u Smeće i ovo se ne može poništiti."
+
+msgid "Delete permanently"
+msgstr "Trajno izbriši"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Premjestiti „%s” u Koš za smeće? Odande ga možete vratiti."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Premjestiti „%s” u Smeće? Odande ga možete vratiti."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Premjestiti %d stavku u Koš za smeće? Odande je možete vratiti."
+msgstr[1] "Premjestiti %d stavke u Koš za smeće? Odande ih možete vratiti."
+msgstr[2] "Premjestiti %d stavki u Koš za smeće? Odande ih možete vratiti."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Premjestiti %d stavku u Smeće? Odande je možete vratiti."
+msgstr[1] "Premjestiti %d stavke u Smeće? Odande ih možete vratiti."
+msgstr[2] "Premjestiti %d stavki u Smeće? Odande ih možete vratiti."
+
+msgid "Move to Recycle Bin"
+msgstr "Premjesti u Koš za smeće"
+
+msgid "Move to Trash"
+msgstr "Premjesti u Smeće"
+
+msgid "Still copying other files to open..."
+msgstr "Druge datoteke za otvaranje još se kopiraju..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Nije moguće kopirati %s s telefona."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Otvaranje %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s otvoren u zadanoj aplikaciji"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Nije moguće kopirati %s s telefona: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Nije moguće stvoriti mapu %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Koristi se adb: %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Povezano s %s"
+
+msgid "Device disconnected"
+msgstr "Uređaj je isključen"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Zaslon telefona već je otvoren u zasebnom prozoru"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Nije moguće otvoriti zaseban prozor - zaslon telefona prikazuje se ovdje"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Zaslon uređaja %s otvoren je u zasebnom prozoru"
+
+msgid "Stopped showing the phone screen"
+msgstr "Prikaz zaslona telefona zaustavljen"
+
+msgid "Closed the phone screen window"
+msgstr "Prozor zaslona telefona zatvoren"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Nije moguće stvoriti mapu %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Snimanje zaslona uređaja %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Nije moguće snimiti zaslon"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Snimka zaslona nije uspjela: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Snimka zaslona (u razlučivosti zrcaljenja) spremljena je u %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Snimka zaslona spremljena je u %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Prikazuje se zaslon uređaja %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Prikaz zaslona prethodnog telefona zaustavljen"
+
+msgid "The phone screen is back in the main window"
+msgstr "Zaslon telefona vratio se u glavni prozor"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Prikazuje se zaslon uređaja %s - kliknite za upravljanje telefonom"
+
+msgid "Copied from the phone"
+msgstr "Kopirano s telefona"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d sl./s  ·  %s"
+
+msgid "Connecting..."
+msgstr "Povezivanje..."
+
+msgid "Not connected"
+msgstr "Nije povezano"
+
+msgid "Saving the screenshot..."
+msgstr "Spremanje snimke zaslona..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Spremi snimku zaslona u Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Zakreni telefon"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Isključi zaslon telefona (zrcaljenje se nastavlja)"
+
+msgid "Turn the phone's display back on"
+msgstr "Ponovno uključi zaslon telefona"
+
+msgid "Attach to the main window"
+msgstr "Pričvrsti na glavni prozor"
+
+msgid "Open in a separate window"
+msgstr "Otvori u zasebnom prozoru"
+
+msgid "Stop showing the phone screen"
+msgstr "Zaustavi prikaz zaslona telefona"
+
+msgid "Starting screen mirroring..."
+msgstr "Pokretanje zrcaljenja zaslona..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Otključajte telefon ako zatraži dopuštenje."
+
+msgid "The phone screen is not available"
+msgstr "Zaslon telefona nije dostupan"
+
+msgid "Try again"
+msgstr "Pokušaj ponovno"
+
+msgid "Back (right click, Esc)"
+msgstr "Natrag (desni klik, Esc)"
+
+msgid "Home"
+msgstr "Početni zaslon"
+
+msgid "Recent apps"
+msgstr "Nedavne aplikacije"
+
+msgid "Volume down"
+msgstr "Stišaj"
+
+msgid "Volume up"
+msgstr "Pojačaj"
+
+msgid "Power (lock / wake)"
+msgstr "Napajanje (zaključaj / probudi)"
+
+msgid "Notifications"
+msgstr "Obavijesti"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Tipkanje ide na telefon  ·  Ctrl+V lijepi  ·  Esc = Natrag"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Kliknite zaslon za korištenje telefona  ·  ispustite datoteke za kopiranje"
+
+msgid "Show and control the phone screen"
+msgstr "Prikaži zaslon telefona i upravljaj njime"
+
+msgid "Connect a phone to show its screen"
+msgstr "Povežite telefon za prikaz njegova zaslona"
+
+msgid "Screen"
+msgstr "Zaslon"
+
+msgid "No devices found"
+msgstr "Nema pronađenih uređaja"
+
+msgid "Switch to light theme"
+msgstr "Prebaci na svijetlu temu"
+
+msgid "Switch to dark theme"
+msgstr "Prebaci na tamnu temu"
+
+msgid "Files"
+msgstr "Datoteke"
+
+msgid "Install APK"
+msgstr "Instaliraj APK"
+
+msgid "Settings"
+msgstr "Postavke"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Nema uređaja"
+
+msgid "Connect a phone via USB"
+msgstr "Povežite telefon putem USB-a"
+
+msgid "adb server not running"
+msgstr "adb poslužitelj nije pokrenut"
+
+msgid "Loading..."
+msgstr "Učitavanje..."
+
+msgid "Drives on this computer"
+msgstr "Pogoni na ovom računalu"
+
+msgid "No drives found"
+msgstr "Nema pronađenih pogona"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  slobodno %s od %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Odaberite pogon: diskovi, USB stickovi i mrežna dijeljenja"
+
+msgid "Drives"
+msgstr "Pogoni"
+
+msgid "Storage on the phone"
+msgstr "Pohrana na telefonu"
+
+msgid "No SD card or USB drive found"
+msgstr "Nije pronađena SD kartica ni USB pogon"
+
+msgid "Internal storage"
+msgstr "Unutarnja pohrana"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Odaberite pohranu telefona: unutarnja pohrana ili SD kartica"
+
+msgid "Phone storage"
+msgstr "Pohrana telefona"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Preuzimanja"
+
+msgid "Pictures"
+msgstr "Slike"
+
+msgid "Documents"
+msgstr "Dokumenti"
+
+msgid "Music"
+msgstr "Glazba"
+
+msgid "Desktop"
+msgstr "Radna površina"
+
+msgid "Downloads"
+msgstr "Preuzimanja"
+
+msgid "Set adb path..."
+msgstr "Postavi putanju do adb-a..."
+
+msgid "Path to adb executable"
+msgstr "Putanja do programa adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Puna putanja do adb-a (adb.exe u sustavu Windows) iz Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Koristi ovaj adb"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Prikazuju se datoteke uređaja %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: sljedeći telefon)"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "This computer"
+msgstr "Ovo računalo"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Lokalne datoteke"
+
+msgid "Back (Alt+Left)"
+msgstr "Natrag (Alt+Lijevo)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Naprijed (Alt+Desno)"
+
+msgid "Up one level (Backspace)"
+msgstr "Razinu više (Backspace)"
+
+msgid "Home folder"
+msgstr "Osobna mapa"
+
+msgid "Refresh (F5)"
+msgstr "Osvježi (F5)"
+
+msgid "Rename (F2)"
+msgstr "Preimenuj (F2)"
+
+msgid "Delete (Del)"
+msgstr "Izbriši (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Premjesti u Koš za smeće (Del)  -  Shift+Del briše trajno"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Premjesti u Smeće (Del)  -  Shift+Del briše trajno"
+
+msgid "Download"
+msgstr "Preuzmi"
+
+msgid "Upload"
+msgstr "Prenesi"
+
+msgid "adb is not available"
+msgstr "adb nije dostupan"
+
+msgid "Could not reach the adb server."
+msgstr "adb poslužitelj nije dostupan."
+
+msgid "Waiting for authorization"
+msgstr "Čeka se autorizacija"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Otključajte telefon i dodirnite „Dopusti” u upitu za otklanjanje pogrešaka putem USB-a. Označite „Uvijek dopusti s ovog računala” da biste to sljedeći put preskočili."
+
+msgid "Device not ready"
+msgstr "Uređaj nije spreman"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Uređaj javlja stanje „%s”. Pokušajte ponovno spojiti kabel ili ponovno pokrenuti adb."
+
+msgid "No phone connected"
+msgstr "Nijedan telefon nije povezan"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Povežite Android telefon USB kabelom i uključite otklanjanje pogrešaka putem USB-a (Postavke > O telefonu > 7 puta dodirnite Broj međuverzije, zatim Opcije za razvojne programere > Otklanjanje pogrešaka putem USB-a)."
+
+msgid "Name"
+msgstr "Naziv"
+
+msgid "Size"
+msgstr "Veličina"
+
+msgid "Modified"
+msgstr "Izmijenjeno"
+
+msgid "This folder is empty"
+msgstr "Ova mapa je prazna"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "Odabrano %d od %d  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "Odabrano %d od %d"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d stavka"
+msgstr[1] "%d stavke"
+msgstr[2] "%d stavki"
+
+msgid "Drop files here to upload"
+msgstr "Ispustite datoteke ovdje za prijenos"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Povucite na ploču telefona za prijenos"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Prenesi u %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Preuzmi u %s"
+
+msgid "Queued"
+msgstr "U redu čekanja"
+
+msgid "Running"
+msgstr "U tijeku"
+
+msgid "Done"
+msgstr "Gotovo"
+
+msgid "Failed"
+msgstr "Nije uspjelo"
+
+msgid "Waiting..."
+msgstr "Čekanje..."
+
+msgid "Cancel"
+msgstr "Odustani"
+
+msgid "Transfers"
+msgstr "Prijenosi"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d aktivan"
+msgstr[1] "%d aktivna"
+msgstr[2] "%d aktivnih"
+
+msgid "Clear finished"
+msgstr "Očisti dovršene"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Ispustite APK / XAPK datoteke ovdje"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Bit će instalirane na %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Za instalaciju povežite telefon s uključenim otklanjanjem pogrešaka putem USB-a"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Podržava .apk, .xapk (s OBB podacima), .apks i nešifrirane .apkm pakete"
+
+msgid "Install from path..."
+msgstr "Instaliraj s putanje..."
+
+msgid "Install from path"
+msgstr "Instaliraj s putanje"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Zalijepite punu putanju do .apk / .xapk / .apks datoteke na ovom računalu."
+
+msgid "Install"
+msgstr "Instaliraj"
+
+msgid "Browse in Files tab"
+msgstr "Pregledaj u kartici Datoteke"
+
+msgid "Install options"
+msgstr "Mogućnosti instalacije"
+
+msgid "Replace existing app (-r)"
+msgstr "Zamijeni postojeću aplikaciju (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Ažuriraj instaliranu aplikaciju uz zadržavanje podataka"
+
+msgid "Allow downgrade (-d)"
+msgstr "Dopusti stariju verziju (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Instaliraj stariju verziju preko novije"
+
+msgid "Grant all permissions (-g)"
+msgstr "Dodijeli sva dopuštenja (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Pri instalaciji dodijeli sva dopuštenja za vrijeme izvođenja"
+
+msgid "Allow test packages (-t)"
+msgstr "Dopusti testne pakete (-t)"
+
+msgid "Target device"
+msgstr "Ciljni uređaj"
+
+msgid "None"
+msgstr "Nijedan"
+
+msgid "Installations"
+msgstr "Instalacije"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Još ništa nije instalirano. Ispušteni paketi pojavit će se ovdje."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Prijevod %s nije moguće učitati"
+
+msgid "System language"
+msgstr "Jezik sustava"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Automatski se sprema u %s"
+
+msgid "Appearance"
+msgstr "Izgled"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Tema sustava nije otkrivena, pa Sustav koristi svijetlu temu"
+
+msgid "System is currently using a dark theme"
+msgstr "Sustav trenutačno koristi tamnu temu"
+
+msgid "System is currently using a light theme"
+msgstr "Sustav trenutačno koristi svijetlu temu"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Theme transition"
+msgstr "Prijelaz teme"
+
+msgid "Animation played when the theme changes"
+msgstr "Animacija koja se reproducira pri promjeni teme"
+
+msgid "Reveal"
+msgstr "Otkrivanje"
+
+msgid "Fade"
+msgstr "Blijeđenje"
+
+msgid "Off"
+msgstr "Isključeno"
+
+msgid "Interface size"
+msgstr "Veličina sučelja"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + i Ctrl - rade bilo gdje, Ctrl 0 vraća zadano"
+
+msgid "Smaller"
+msgstr "Manje"
+
+msgid "Larger"
+msgstr "Veće"
+
+msgid "Reset"
+msgstr "Vrati zadano"
+
+msgid "Language"
+msgstr "Jezik"
+
+msgid "Interface language"
+msgstr "Jezik sučelja"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Prijevodi mogu biti nepotpuni; tekst koji nedostaje prikazuje se na engleskom."
+
+msgid "Files & media"
+msgstr "Datoteke i mediji"
+
+msgid "Show hidden files"
+msgstr "Prikaži skrivene datoteke"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Datoteke i mape čiji naziv počinje točkom (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Dvostruki klik otvara datoteke u zadanim aplikacijama sustava (fotografije, videozapisi, PDF, tekst, ...). Datoteke s telefona najprije se kopiraju u privremenu mapu."
+
+msgid "Phone screen"
+msgstr "Zaslon telefona"
+
+msgid "Show the phone screen"
+msgstr "Prikaži zaslon telefona"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Gdje ga otvara gumb Zaslon. Zaseban prozor može se bilo kada ponovno pričvrstiti."
+
+msgid "In this window"
+msgstr "U ovom prozoru"
+
+msgid "Separate window"
+msgstr "Zaseban prozor"
+
+msgid "Quality"
+msgstr "Kvaliteta"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Razlučivost i brzina prijenosa. Niska je glađa preko sporih USB kabela. Koristi se pri sljedećem otvaranju zaslona."
+
+msgid "Low"
+msgstr "Niska"
+
+msgid "Balanced"
+msgstr "Uravnotežena"
+
+msgid "High"
+msgstr "Visoka"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Isključi zaslon telefona tijekom zrcaljenja"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Štedi bateriju telefona; zaslon se i dalje prikazuje ovdje. Ponovno se uključuje kad se zrcaljenje zaustavi."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Video se dekodira pomoću %s. Na telefonu se koristi scrcpy %s (Android 5.0 ili noviji)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Nema H.264 dekodera (%s): zaslon se ažurira iz snimaka zaslona nekoliko puta u sekundi. Za glatki video ponovno instalirajte ADBuddy (dekoder je uključen)."
+
+msgid "Install defaults"
+msgstr "Zadane postavke instalacije"
+
+msgid "Custom adb executable"
+msgstr "Prilagođeni program adb"
+
+msgid "adb executable (auto-detected)"
+msgstr "Program adb (automatski otkriven)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Nije pronađeno - instalirajte Android platform-tools ili odaberite datoteku"
+
+msgid "Change..."
+msgstr "Promijeni..."
+
+msgid "Auto-detect"
+msgstr "Automatsko otkrivanje"
+
+msgid "adb will be detected automatically"
+msgstr "adb će se otkriti automatski"
+
+msgid "About"
+msgstr "O programu"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Upravitelj datoteka za Android i instalacijski program za APK - Linux i Windows"
+
+msgid "Open settings folder"
+msgstr "Otvori mapu postavki"
+
+msgid "Open"
+msgstr "Otvori"
+
+msgid "Install on phone"
+msgstr "Instaliraj na telefon"
+
+msgid "Open with default app"
+msgstr "Otvori u zadanoj aplikaciji"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Preuzmi na računalo (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Prenesi na telefon (%d)"
+
+msgid "Copy path"
+msgstr "Kopiraj putanju"
+
+#, c-format
+msgid "Copied %s"
+msgstr "Kopirano: %s"
+
+msgid "Refresh"
+msgstr "Osvježi"
+
+msgid "Open in file manager"
+msgstr "Otvori u upravitelju datoteka"
+
+msgid "Hide hidden files"
+msgstr "Sakrij skrivene datoteke"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Izbriši odabrano"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Mapa  -  izmijenjeno %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  izmijenjeno %s"
+
+msgid "newer"
+msgstr "novije"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "„%s” već postoji"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "Mapa telefona %s već sadrži mapu s ovim nazivom."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "Mapa telefona %s već sadrži datoteku s ovim nazivom."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "Mapa računala %s već sadrži mapu s ovim nazivom."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "Mapa računala %s već sadrži datoteku s ovim nazivom."
+
+msgid "From computer"
+msgstr "S računala"
+
+msgid "From phone"
+msgstr "S telefona"
+
+msgid "Already there"
+msgstr "Već postoji"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Učini isto za preostalu %d stavku"
+msgstr[1] "Učini isto za preostale %d stavke"
+msgstr[2] "Učini isto za preostalih %d stavki"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Zamijeni, automatski preimenuj ili preskoči svaki drugi zauzeti naziv u ovom prijenosu"
+
+msgid "Cancel transfer"
+msgstr "Otkaži prijenos"
+
+msgid "Skip"
+msgstr "Preskoči"
+
+msgid "Auto-rename"
+msgstr "Automatski preimenuj"
+
+msgid "Merge"
+msgstr "Spoji"
+
+msgid "Replace"
+msgstr "Zamijeni"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Datoteka i mapa ne mogu zamijeniti jedna drugu. Automatsko preimenovanje sprema je kao „%s”."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Spajanje kopira u postojeću mapu i zamjenjuje datoteke istog naziva. Automatsko preimenovanje: „%s”."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Automatsko preimenovanje sprema je kao „%s”."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Priprema za ispuštanje... %d %%"
+
+msgid "Release to copy here"
+msgstr "Otpustite za kopiranje ovdje"
+
+msgid "Drag to another app"
+msgstr "Povucite u drugu aplikaciju"
+
+msgid "Release to upload to the phone"
+msgstr "Otpustite za prijenos na telefon"
+
+msgid "Release to download to this computer"
+msgstr "Otpustite za preuzimanje na ovo računalo"
+
+msgid "Drop on the phone to upload"
+msgstr "Ispustite na telefon za prijenos"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Ispustite na računalo ili izvan prozora"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb povezan  -  %d uređaj"
+msgstr[1] "adb povezan  -  %d uređaja"
+msgstr[2] "adb povezan  -  %d uređaja"
+
+msgid "adb offline"
+msgstr "adb izvan mreže"
+
+msgid "Phone paths must start with /"
+msgstr "Putanje na telefonu moraju počinjati s /"
+
+msgid "Showing hidden files"
+msgstr "Prikazuju se skrivene datoteke"
+
+msgid "Hiding hidden files"
+msgstr "Skrivene datoteke su skrivene"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Prikazuje se %s - ispustite na ploču telefona za prijenos"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Prijenos u %s  (savjet: za instalaciju paketa koristite karticu Instaliraj APK)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Nije moguće pripremiti datoteke za povlačenje: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Dobro došli u ADBuddy - traženje uređaja..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Zumiranje %d %%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Nije moguće spremiti postavke u %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d stavka kopirana je na odredište"
+msgstr[1] "%d stavke kopirane su na odredište"
+msgstr[2] "%d stavki kopirano je na odredište"
+
+msgid "Drag cancelled"
+msgstr "Povlačenje je otkazano"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Povlačenje izvan prozora nije podržano na ovom poslužitelju zaslona - koristite ploču računala"
+
+msgid "Drag and drop failed"
+msgstr "Povlačenje i ispuštanje nije uspjelo"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "USB pogon"
+
+msgid "SD card"
+msgstr "SD kartica"

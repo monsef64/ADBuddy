@@ -1,0 +1,1478 @@
+# ADBuddy - Swahili translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: sw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Imeshindwa kuunganisha na seva ya adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "Seva ya adb haifanyi kazi na programu ya adb haikupatikana. Sakinisha Android platform-tools au weka adb kando ya ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Imeshindwa kuanzisha seva ya adb (%s), msimbo wa kutoka %d"
+
+msgid "adb server did not come up"
+msgstr "Seva ya adb haikuanza"
+
+msgid "Failed to read device list"
+msgstr "Imeshindwa kusoma orodha ya vifaa"
+
+msgid "connection lost"
+msgstr "muunganisho umekatika"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "haiwezi kufungua %s"
+
+msgid "Cancelled"
+msgstr "Imeghairiwa"
+
+#, c-format
+msgid "read error on %s"
+msgstr "hitilafu ya kusoma kwenye %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "haiwezi kuunda %s"
+
+msgid "write error (disk full?)"
+msgstr "hitilafu ya kuandika (diski imejaa?)"
+
+msgid "adb server is not running"
+msgstr "Seva ya adb haifanyi kazi"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Si folda: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Hakuna folda hiyo (au hakuna ruhusa): %s"
+
+msgid "Failed to list directory"
+msgstr "Imeshindwa kuorodhesha folda"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Imeshindwa kuunda folda: %s"
+
+msgid "unknown error"
+msgstr "hitilafu isiyojulikana"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Folda %s imeundwa"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Imeshindwa kubadilisha jina: %s"
+
+msgid "Renamed"
+msgstr "Jina limebadilishwa"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Imeshindwa kufuta: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "Kipengee %d kimefutwa"
+msgstr[1] "Vipengee %d vimefutwa"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Inasubiri uamuzi wako: jina tayari linatumika"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", kipengee %d kilichopo kimerukwa"
+msgstr[1] ", vipengee %d vilivyopo vimerukwa"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Hakuna kilichonakiliwa: kipengee %d kilichopo kimerukwa"
+msgstr[1] "Hakuna kilichonakiliwa: vipengee %d vilivyopo vimerukwa"
+
+msgid "Scanning files..."
+msgstr "Inachanganua faili..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "Faili %d kati ya %d imeshindwa - %s"
+msgstr[1] "Faili %d kati ya %d zimeshindwa - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "Faili %d (%s) imenakiliwa kwenda %s"
+msgstr[1] "Faili %d (%s) zimenakiliwa kwenda %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Tayari kudondosha: faili %d (%s)"
+msgstr[1] "Tayari kudondosha: faili %d (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Pakia %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Pakia kipengee %d"
+msgstr[1] "Pakia vipengee %d"
+
+#, c-format
+msgid "Download %s"
+msgstr "Pakua %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Pakua kipengee %d"
+msgstr[1] "Pakua vipengee %d"
+
+#, c-format
+msgid "Install %s"
+msgstr "Sakinisha %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Fungua %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Inaandaa %s kwa kuburuta"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Inaandaa kipengee %d kwa kuburuta"
+msgstr[1] "Inaandaa vipengee %d kwa kuburuta"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "kisimbuzi cha video kimezimwa (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "libavcodec iliyosakinishwa"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s haipo; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "%s haipo kando ya programu na FFmpeg libavcodec haijasakinishwa"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "%s haipo kando ya ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation haipatikani (matoleo N ya Windows yanahitaji Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "toleo hili la Windows Media Foundation ni la zamani mno"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation imeshindwa kuanza"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Muunganisho umeshindwa: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Upakiaji umeshindwa: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Inapakia APK kwenye kifaa..."
+
+msgid "Installing (pm install)..."
+msgstr "Inasakinisha (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Usakinishaji umeshindwa: %s"
+
+msgid "Installed successfully"
+msgstr "Imesakinishwa kwa mafanikio"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Haiwezi kuunda faili ya muda %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Imeshindwa kutoa %s (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Haiwezi kufungua %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Si kumbukumbu halali ya XAPK/APKS: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Kumbukumbu hii imesimbwa kwa njia fiche (k.m. faili mpya za .apkm) na haiwezi kusakinishwa"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "Hakuna faili za APK zilizopatikana katika %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Inatoa %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "APK zilizogawanywa ni nyingi mno (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Inapakia %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Inasakinisha APK zilizogawanywa (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Inaandika sehemu %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Inakamilisha kipindi cha usakinishaji..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Imesakinishwa kwa mafanikio (APK %d zilizogawanywa)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Inanakili OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + faili %d/%d ya OBB"
+msgstr[1] " + faili %d/%d za OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Faili haikupatikana: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Skrini ya simu - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Simu imefunga mtiririko wa video"
+
+msgid "The phone refused to capture its screen"
+msgstr "Simu imekataa kurekodi skrini yake"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Kisimbaji cha video cha simu hakikuweza kuanza%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Kisimbuzi cha video: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Kisimbuzi cha video kinaendelea kushindwa"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Uakisi umesimama: %s"
+
+msgid "The phone disconnected"
+msgstr "Simu imetenganishwa"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Haiwezi kupiga picha za skrini ya simu%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Haikuweza kunakili huduma ya uakisi kwenye simu: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Haikuweza kuanzisha huduma ya uakisi: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Simu haikuanzisha huduma ya uakisi%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (inahitaji Android 5.0 au jipya zaidi)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Haikuweza kufungua njia ya udhibiti: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Huduma ya uakisi haikujibu"
+
+msgid "Starting..."
+msgstr "Inaanza..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Uakisi wa skrini haupatikani: %s"
+
+msgid "Could not start a thread"
+msgstr "Haikuweza kuanzisha thread"
+
+msgid "the phone did not return a screenshot"
+msgstr "simu haikurudisha picha ya skrini"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "haiwezi kuunda %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "haiwezi kuandika kwenye %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "vipengee vingi mno vyenye jina hili kwenye Tupio"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "haiwezi kuandika kwenye %s"
+
+msgid "it is on another drive"
+msgstr "iko kwenye hifadhi nyingine"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "folda ya mzizi haiwezi kuhamishiwa kwenye Tupio"
+
+msgid "it contains the Trash"
+msgstr "ina Tupio ndani yake"
+
+msgid "it is already in the Trash"
+msgstr "tayari iko kwenye Tupio"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "hifadhi hii haina Tupio (%s)"
+
+msgid "File system"
+msgstr "Mfumo wa Faili"
+
+msgid "invalid path"
+msgstr "njia si halali"
+
+msgid "the file does not exist"
+msgstr "faili haipo"
+
+msgid "cannot find the drive of this file"
+msgstr "haiwezi kupata hifadhi ya faili hii"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "haiwezi kuhamisha hifadhi nzima kwenye Recycle Bin"
+
+msgid "this drive has no Recycle Bin"
+msgstr "hifadhi hii haina Recycle Bin"
+
+msgid "access denied"
+msgstr "ufikiaji umekataliwa"
+
+msgid "it is open in another program"
+msgstr "imefunguliwa katika programu nyingine"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "Recycle Bin imeikataa (hitilafu 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "bado iko pale (inatumika?)"
+
+msgid "Local Disk"
+msgstr "Diski ya Ndani"
+
+msgid "USB Drive"
+msgstr "Hifadhi ya USB"
+
+msgid "Network Drive"
+msgstr "Hifadhi ya Mtandao"
+
+msgid "DVD Drive"
+msgstr "Hifadhi ya DVD"
+
+msgid "System"
+msgstr "Mfumo"
+
+msgid "Light"
+msgstr "Angavu"
+
+msgid "Dark"
+msgstr "Giza"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Haiwezi kufungua folda: %s"
+
+msgid "This PC"
+msgstr "PC Hii"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Hakuna kifaa kilichochaguliwa. Unganisha simu iliyowashwa utatuzi wa USB."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Kifaa kilichochaguliwa hakiko tayari (angalia ombi la utatuzi wa USB kwenye simu)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Inapakia kipengee %d kwenda %s"
+msgstr[1] "Inapakia vipengee %d kwenda %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Chagua kwanza folda kwenye PC (si orodha ya hifadhi)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Inapakua kipengee %d kwenda %s"
+msgstr[1] "Inapakua vipengee %d kwenda %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "Kifurushi %d kimeongezwa kwenye foleni ya usakinishaji (faili zisizo za APK zimepuuzwa)"
+msgstr[1] "Vifurushi %d vimeongezwa kwenye foleni ya usakinishaji (faili zisizo za APK zimepuuzwa)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "Kifurushi %d kimeongezwa kwenye foleni ya usakinishaji"
+msgstr[1] "Vifurushi %d vimeongezwa kwenye foleni ya usakinishaji"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Faili za .apk, .xapk, .apks na .apkm pekee ndizo zinaweza kusakinishwa."
+
+msgid "Select files first."
+msgstr "Chagua faili kwanza."
+
+msgid "Invalid name."
+msgstr "Jina si halali."
+
+msgid "That name is taken - type a different one."
+msgstr "Jina hilo limeshachukuliwa - andika jingine."
+
+msgid "New folder on phone"
+msgstr "Folda mpya kwenye simu"
+
+msgid "New folder"
+msgstr "Folda mpya"
+
+msgid "Create"
+msgstr "Unda"
+
+msgid "Open a drive first."
+msgstr "Fungua hifadhi kwanza."
+
+msgid "New folder on computer"
+msgstr "Folda mpya kwenye PC"
+
+msgid "Select exactly one item to rename."
+msgstr "Chagua kipengee kimoja tu cha kubadilisha jina."
+
+msgid "Rename"
+msgstr "Badilisha jina"
+
+msgid "Select files to delete."
+msgstr "Chagua faili za kufuta."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Futa kabisa \"%s\" kutoka kwenye simu? Hili haliwezi kutenduliwa."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Futa kabisa kipengee %d kutoka kwenye simu? Hili haliwezi kutenduliwa."
+msgstr[1] "Futa kabisa vipengee %d kutoka kwenye simu? Hili haliwezi kutenduliwa."
+
+msgid "Delete from phone"
+msgstr "Futa kutoka kwenye simu"
+
+msgid "Delete"
+msgstr "Futa"
+
+msgid "it is in use or you lack permission"
+msgstr "inatumika au huna ruhusa"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Inafuta kipengee %d..."
+msgstr[1] "Inafuta vipengee %d..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Inahamisha kipengee %d kwenye Recycle Bin..."
+msgstr[1] "Inahamisha vipengee %d kwenye Recycle Bin..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Inahamisha kipengee %d kwenye Tupio..."
+msgstr[1] "Inahamisha vipengee %d kwenye Tupio..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " na %d zaidi"
+msgstr[1] " na %d zaidi"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "Kipengee %d kimehamishiwa kwenye Recycle Bin"
+msgstr[1] "Vipengee %d vimehamishiwa kwenye Recycle Bin"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "Kipengee %d kimehamishiwa kwenye Tupio"
+msgstr[1] "Vipengee %d vimehamishiwa kwenye Tupio"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Haikuweza kufuta \"%s\"%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Haikuweza kuhamisha \"%s\"%s kwenye Recycle Bin: %s. Shift+Delete hufuta kabisa."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Haikuweza kuhamisha \"%s\"%s kwenye Tupio: %s. Shift+Delete hufuta kabisa."
+
+msgid "Still deleting the previous items..."
+msgstr "Bado inafuta vipengee vya awali..."
+
+msgid "Drives cannot be deleted."
+msgstr "Hifadhi haziwezi kufutwa."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Futa kabisa \"%s\" kutoka kwenye PC hii? Haitaenda kwenye Recycle Bin na haiwezi kutenduliwa."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Futa kabisa \"%s\" kutoka kwenye PC hii? Haitaenda kwenye Tupio na haiwezi kutenduliwa."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Futa kabisa kipengee %d kutoka kwenye PC hii? Hakitaenda kwenye Recycle Bin na hili haliwezi kutenduliwa."
+msgstr[1] "Futa kabisa vipengee %d kutoka kwenye PC hii? Havitaenda kwenye Recycle Bin na hili haliwezi kutenduliwa."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Futa kabisa kipengee %d kutoka kwenye PC hii? Hakitaenda kwenye Tupio na hili haliwezi kutenduliwa."
+msgstr[1] "Futa kabisa vipengee %d kutoka kwenye PC hii? Havitaenda kwenye Tupio na hili haliwezi kutenduliwa."
+
+msgid "Delete permanently"
+msgstr "Futa kabisa"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Hamisha \"%s\" kwenye Recycle Bin? Unaweza kuirejesha kutoka hapo."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Hamisha \"%s\" kwenye Tupio? Unaweza kuirejesha kutoka hapo."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Hamisha kipengee %d kwenye Recycle Bin? Unaweza kukirejesha kutoka hapo."
+msgstr[1] "Hamisha vipengee %d kwenye Recycle Bin? Unaweza kuvirejesha kutoka hapo."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Hamisha kipengee %d kwenye Tupio? Unaweza kukirejesha kutoka hapo."
+msgstr[1] "Hamisha vipengee %d kwenye Tupio? Unaweza kuvirejesha kutoka hapo."
+
+msgid "Move to Recycle Bin"
+msgstr "Hamisha kwenye Recycle Bin"
+
+msgid "Move to Trash"
+msgstr "Hamisha kwenye Tupio"
+
+msgid "Still copying other files to open..."
+msgstr "Faili nyingine za kufungua bado zinanakiliwa..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Haikuweza kunakili %s kutoka kwenye simu."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Inafungua %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s imefunguliwa katika programu chaguomsingi"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Haikuweza kunakili %s kutoka kwenye simu: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Haikuweza kuunda folda %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Inatumia adb kutoka %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Imeunganishwa na %s"
+
+msgid "Device disconnected"
+msgstr "Kifaa kimetenganishwa"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Skrini ya simu tayari imefunguliwa katika dirisha tofauti"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Haikuweza kufungua dirisha tofauti - skrini ya simu inaonyeshwa hapa"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Skrini ya %s imefunguliwa katika dirisha tofauti"
+
+msgid "Stopped showing the phone screen"
+msgstr "Imeacha kuonyesha skrini ya simu"
+
+msgid "Closed the phone screen window"
+msgstr "Dirisha la skrini ya simu limefungwa"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Haikuweza kuunda folda %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Inapiga picha ya skrini ya %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Haikuweza kupiga picha ya skrini"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Picha ya skrini imeshindwa: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Picha ya skrini (kwa ubora wa uakisi) imehifadhiwa kwenye %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Picha ya skrini imehifadhiwa kwenye %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Inaonyesha skrini ya %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Imeacha kuonyesha skrini ya simu iliyotangulia"
+
+msgid "The phone screen is back in the main window"
+msgstr "Skrini ya simu imerudi kwenye dirisha kuu"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Inaonyesha skrini ya %s - ibofye ili kudhibiti simu"
+
+msgid "Copied from the phone"
+msgstr "Imenakiliwa kutoka kwenye simu"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "fps %d  ·  %s"
+
+msgid "Connecting..."
+msgstr "Inaunganisha..."
+
+msgid "Not connected"
+msgstr "Haijaunganishwa"
+
+msgid "Saving the screenshot..."
+msgstr "Inahifadhi picha ya skrini..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Hifadhi picha ya skrini kwenye Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Zungusha simu"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Zima onyesho la simu (uakisi unaendelea)"
+
+msgid "Turn the phone's display back on"
+msgstr "Washa tena onyesho la simu"
+
+msgid "Attach to the main window"
+msgstr "Ambatisha kwenye dirisha kuu"
+
+msgid "Open in a separate window"
+msgstr "Fungua katika dirisha tofauti"
+
+msgid "Stop showing the phone screen"
+msgstr "Acha kuonyesha skrini ya simu"
+
+msgid "Starting screen mirroring..."
+msgstr "Inaanzisha uakisi wa skrini..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Fungua simu ikiomba ruhusa."
+
+msgid "The phone screen is not available"
+msgstr "Skrini ya simu haipatikani"
+
+msgid "Try again"
+msgstr "Jaribu tena"
+
+msgid "Back (right click, Esc)"
+msgstr "Nyuma (bofya kulia, Esc)"
+
+msgid "Home"
+msgstr "Mwanzo"
+
+msgid "Recent apps"
+msgstr "Programu za hivi karibuni"
+
+msgid "Volume down"
+msgstr "Punguza sauti"
+
+msgid "Volume up"
+msgstr "Ongeza sauti"
+
+msgid "Power (lock / wake)"
+msgstr "Nishati (funga / amsha)"
+
+msgid "Notifications"
+msgstr "Arifa"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Unachoandika kinaenda kwenye simu  ·  Ctrl+V kubandika  ·  Esc = Nyuma"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Bofya skrini ili kutumia simu  ·  dondosha faili ili kuzinakili"
+
+msgid "Show and control the phone screen"
+msgstr "Onyesha na udhibiti skrini ya simu"
+
+msgid "Connect a phone to show its screen"
+msgstr "Unganisha simu ili kuonyesha skrini yake"
+
+msgid "Screen"
+msgstr "Skrini"
+
+msgid "No devices found"
+msgstr "Hakuna vifaa vilivyopatikana"
+
+msgid "Switch to light theme"
+msgstr "Badili kwenda mandhari angavu"
+
+msgid "Switch to dark theme"
+msgstr "Badili kwenda mandhari ya giza"
+
+msgid "Files"
+msgstr "Faili"
+
+msgid "Install APK"
+msgstr "Sakinisha APK"
+
+msgid "Settings"
+msgstr "Mipangilio"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Hakuna kifaa"
+
+msgid "Connect a phone via USB"
+msgstr "Unganisha simu kupitia USB"
+
+msgid "adb server not running"
+msgstr "Seva ya adb haifanyi kazi"
+
+msgid "Loading..."
+msgstr "Inapakia..."
+
+msgid "Drives on this computer"
+msgstr "Hifadhi kwenye PC hii"
+
+msgid "No drives found"
+msgstr "Hakuna hifadhi zilizopatikana"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s wazi kati ya %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Chagua hifadhi: diski, USB na hifadhi za mtandao zinazoshirikiwa"
+
+msgid "Drives"
+msgstr "Hifadhi"
+
+msgid "Storage on the phone"
+msgstr "Hifadhi ya simu"
+
+msgid "No SD card or USB drive found"
+msgstr "Hakuna kadi ya SD wala hifadhi ya USB iliyopatikana"
+
+msgid "Internal storage"
+msgstr "Hifadhi ya ndani"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Chagua hifadhi ya simu: hifadhi ya ndani au kadi ya SD"
+
+msgid "Phone storage"
+msgstr "Hifadhi ya simu"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Vipakuliwa"
+
+msgid "Pictures"
+msgstr "Picha"
+
+msgid "Documents"
+msgstr "Hati"
+
+msgid "Music"
+msgstr "Muziki"
+
+msgid "Desktop"
+msgstr "Eneo-kazi"
+
+msgid "Downloads"
+msgstr "Vipakuliwa"
+
+msgid "Set adb path..."
+msgstr "Weka njia ya adb..."
+
+msgid "Path to adb executable"
+msgstr "Njia ya programu ya adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Njia kamili ya adb (adb.exe kwenye Windows) kutoka Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Tumia adb hii"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Inaonyesha faili za %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: simu inayofuata)"
+
+msgid "Phone"
+msgstr "Simu"
+
+msgid "This computer"
+msgstr "PC Hii"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Faili za ndani"
+
+msgid "Back (Alt+Left)"
+msgstr "Nyuma (Alt+Kushoto)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Mbele (Alt+Kulia)"
+
+msgid "Up one level (Backspace)"
+msgstr "Ngazi moja juu (Backspace)"
+
+msgid "Home folder"
+msgstr "Folda ya nyumbani"
+
+msgid "Refresh (F5)"
+msgstr "Onyesha upya (F5)"
+
+msgid "Rename (F2)"
+msgstr "Badilisha jina (F2)"
+
+msgid "Delete (Del)"
+msgstr "Futa (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Hamisha kwenye Recycle Bin (Del)  -  Shift+Del hufuta kabisa"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Hamisha kwenye Tupio (Del)  -  Shift+Del hufuta kabisa"
+
+msgid "Download"
+msgstr "Pakua"
+
+msgid "Upload"
+msgstr "Pakia"
+
+msgid "adb is not available"
+msgstr "adb haipatikani"
+
+msgid "Could not reach the adb server."
+msgstr "Seva ya adb haifikiki."
+
+msgid "Waiting for authorization"
+msgstr "Inasubiri idhini"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Fungua simu yako na ugonge \"Ruhusu\" kwenye ombi la utatuzi wa USB. Chagua \"Ruhusu kila wakati kutoka kwa kompyuta hii\" ili kuruka hatua hii wakati ujao."
+
+msgid "Device not ready"
+msgstr "Kifaa hakiko tayari"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Kifaa kinaripoti hali \"%s\". Jaribu kuunganisha tena kebo au kuanzisha upya adb."
+
+msgid "No phone connected"
+msgstr "Hakuna simu iliyounganishwa"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Unganisha simu yako ya Android kwa kebo ya USB na uwashe utatuzi wa USB (Mipangilio > Kuhusu simu > gonga Nambari ya muundo mara 7, kisha Chaguo za wasanidi programu > Utatuzi wa USB)."
+
+msgid "Name"
+msgstr "Jina"
+
+msgid "Size"
+msgstr "Ukubwa"
+
+msgid "Modified"
+msgstr "Imebadilishwa"
+
+msgid "This folder is empty"
+msgstr "Folda hii ni tupu"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d kati ya %d vimechaguliwa  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d kati ya %d vimechaguliwa"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "kipengee %d"
+msgstr[1] "vipengee %d"
+
+msgid "Drop files here to upload"
+msgstr "Dondosha faili hapa ili kuzipakia"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Buruta kwenye paneli ya simu ili kupakia"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Pakia kwenda %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Pakua kwenda %s"
+
+msgid "Queued"
+msgstr "Kwenye foleni"
+
+msgid "Running"
+msgstr "Inaendelea"
+
+msgid "Done"
+msgstr "Imekamilika"
+
+msgid "Failed"
+msgstr "Imeshindwa"
+
+msgid "Waiting..."
+msgstr "Inasubiri..."
+
+msgid "Cancel"
+msgstr "Ghairi"
+
+msgid "Transfers"
+msgstr "Uhamisho"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d inaendelea"
+msgstr[1] "%d zinaendelea"
+
+msgid "Clear finished"
+msgstr "Futa zilizokamilika"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Dondosha faili za APK / XAPK hapa"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Zitasakinishwa kwenye %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Unganisha simu iliyowashwa utatuzi wa USB ili kusakinisha"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Inaauni .apk, .xapk (pamoja na data ya OBB), .apks na vifurushi vya .apkm visivyosimbwa"
+
+msgid "Install from path..."
+msgstr "Sakinisha kutoka kwenye njia..."
+
+msgid "Install from path"
+msgstr "Sakinisha kutoka kwenye njia"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Bandika njia kamili ya faili ya .apk / .xapk / .apks kwenye PC hii."
+
+msgid "Install"
+msgstr "Sakinisha"
+
+msgid "Browse in Files tab"
+msgstr "Vinjari katika kichupo cha Faili"
+
+msgid "Install options"
+msgstr "Chaguo za usakinishaji"
+
+msgid "Replace existing app (-r)"
+msgstr "Badilisha programu iliyopo (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Sasisha programu iliyosakinishwa huku ukihifadhi data yake"
+
+msgid "Allow downgrade (-d)"
+msgstr "Ruhusu toleo la zamani (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Sakinisha toleo la zamani juu ya jipya"
+
+msgid "Grant all permissions (-g)"
+msgstr "Toa ruhusa zote (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Toa kila ruhusa ya wakati wa kutumika wakati wa kusakinisha"
+
+msgid "Allow test packages (-t)"
+msgstr "Ruhusu vifurushi vya majaribio (-t)"
+
+msgid "Target device"
+msgstr "Kifaa lengwa"
+
+msgid "None"
+msgstr "Hakuna"
+
+msgid "Installations"
+msgstr "Usakinishaji"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Hakuna kilichosakinishwa bado. Vifurushi utakavyodondosha vitaonekana hapa."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Haikuweza kupakia tafsiri ya %s"
+
+msgid "System language"
+msgstr "Lugha ya mfumo"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Huhifadhiwa kiotomatiki kwenye %s"
+
+msgid "Appearance"
+msgstr "Mwonekano"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Mandhari ya mfumo haikugunduliwa, kwa hivyo Mfumo inatumia mandhari angavu"
+
+msgid "System is currently using a dark theme"
+msgstr "Mfumo kwa sasa unatumia mandhari ya giza"
+
+msgid "System is currently using a light theme"
+msgstr "Mfumo kwa sasa unatumia mandhari angavu"
+
+msgid "Theme"
+msgstr "Mandhari"
+
+msgid "Theme transition"
+msgstr "Mpito wa mandhari"
+
+msgid "Animation played when the theme changes"
+msgstr "Uhuishaji unaocheza mandhari yanapobadilika"
+
+msgid "Reveal"
+msgstr "Funua"
+
+msgid "Fade"
+msgstr "Fifisha"
+
+msgid "Off"
+msgstr "Imezimwa"
+
+msgid "Interface size"
+msgstr "Ukubwa wa kiolesura"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + na Ctrl - hufanya kazi popote, Ctrl 0 hurejesha"
+
+msgid "Smaller"
+msgstr "Ndogo zaidi"
+
+msgid "Larger"
+msgstr "Kubwa zaidi"
+
+msgid "Reset"
+msgstr "Rejesha"
+
+msgid "Language"
+msgstr "Lugha"
+
+msgid "Interface language"
+msgstr "Lugha ya kiolesura"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Tafsiri huenda zisiwe kamili; maandishi yanayokosekana huonyeshwa kwa Kiingereza."
+
+msgid "Files & media"
+msgstr "Faili na midia"
+
+msgid "Show hidden files"
+msgstr "Onyesha faili zilizofichwa"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Faili na folda ambazo majina yake yanaanza kwa nukta (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Kubofya mara mbili hufungua faili katika programu chaguomsingi za mfumo (picha, video, PDF, maandishi, ...). Faili za simu hunakiliwa kwanza kwenye folda ya muda."
+
+msgid "Phone screen"
+msgstr "Skrini ya simu"
+
+msgid "Show the phone screen"
+msgstr "Onyesha skrini ya simu"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Mahali kitufe cha Skrini kinapoifungua. Dirisha tofauti linaweza kuambatishwa tena wakati wowote."
+
+msgid "In this window"
+msgstr "Katika dirisha hili"
+
+msgid "Separate window"
+msgstr "Dirisha tofauti"
+
+msgid "Quality"
+msgstr "Ubora"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Ubora wa picha na kasi ya biti. Chini ni laini zaidi kwenye kebo za USB za polepole. Hutumika skrini itakapofunguliwa tena."
+
+msgid "Low"
+msgstr "Chini"
+
+msgid "Balanced"
+msgstr "Wastani"
+
+msgid "High"
+msgstr "Juu"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Zima onyesho la simu wakati wa kuakisi"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Huokoa betri ya simu; skrini bado inaonyeshwa hapa. Huwaka tena uakisi unaposimama."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Video inasimbuliwa kwa %s. scrcpy %s inatumika kwenye simu (Android 5.0 au jipya zaidi)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Hakuna kisimbuzi cha H.264 (%s): skrini husasishwa kutoka kwa picha za skrini mara chache kwa sekunde. Sakinisha upya ADBuddy (kisimbuzi kimejumuishwa) kwa video laini."
+
+msgid "Install defaults"
+msgstr "Chaguomsingi za usakinishaji"
+
+msgid "Custom adb executable"
+msgstr "Programu maalum ya adb"
+
+msgid "adb executable (auto-detected)"
+msgstr "Programu ya adb (imegunduliwa kiotomatiki)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Haikupatikana - sakinisha Android platform-tools au chagua faili"
+
+msgid "Change..."
+msgstr "Badilisha..."
+
+msgid "Auto-detect"
+msgstr "Gundua kiotomatiki"
+
+msgid "adb will be detected automatically"
+msgstr "adb itagunduliwa kiotomatiki"
+
+msgid "About"
+msgstr "Kuhusu"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Kidhibiti faili cha Android na kisakinishi cha APK - Linux na Windows"
+
+msgid "Open settings folder"
+msgstr "Fungua folda ya mipangilio"
+
+msgid "Open"
+msgstr "Fungua"
+
+msgid "Install on phone"
+msgstr "Sakinisha kwenye simu"
+
+msgid "Open with default app"
+msgstr "Fungua katika programu chaguomsingi"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Pakua kwenye PC (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Pakia kwenye simu (%d)"
+
+msgid "Copy path"
+msgstr "Nakili njia"
+
+#, c-format
+msgid "Copied %s"
+msgstr "Imenakiliwa: %s"
+
+msgid "Refresh"
+msgstr "Onyesha upya"
+
+msgid "Open in file manager"
+msgstr "Fungua katika kidhibiti faili"
+
+msgid "Hide hidden files"
+msgstr "Ficha faili zilizofichwa"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Futa vilivyochaguliwa"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Folda  -  imebadilishwa %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  imebadilishwa %s"
+
+msgid "newer"
+msgstr "jipya zaidi"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "\"%s\" tayari ipo"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "Folda ya simu %s tayari ina folda yenye jina hili."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "Folda ya simu %s tayari ina faili yenye jina hili."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "Folda ya PC %s tayari ina folda yenye jina hili."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "Folda ya PC %s tayari ina faili yenye jina hili."
+
+msgid "From computer"
+msgstr "Kutoka kwenye PC"
+
+msgid "From phone"
+msgstr "Kutoka kwenye simu"
+
+msgid "Already there"
+msgstr "Tayari ipo"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Fanya vivyo hivyo kwa kipengee %d kingine"
+msgstr[1] "Fanya vivyo hivyo kwa vipengee %d vingine"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Badilisha, badilisha jina kiotomatiki au ruka kila jina jingine linalotumika katika uhamisho huu"
+
+msgid "Cancel transfer"
+msgstr "Ghairi uhamisho"
+
+msgid "Skip"
+msgstr "Ruka"
+
+msgid "Auto-rename"
+msgstr "Badilisha jina kiotomatiki"
+
+msgid "Merge"
+msgstr "Unganisha"
+
+msgid "Replace"
+msgstr "Badilisha"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Faili na folda haziwezi kubadilishana. Kubadilisha jina kiotomatiki huihifadhi kama \"%s\"."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Kuunganisha hunakili kwenye folda iliyopo na kubadilisha faili zenye jina sawa. Jina la kiotomatiki: \"%s\"."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Kubadilisha jina kiotomatiki huihifadhi kama \"%s\"."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Inaandaa kudondosha... %d%%"
+
+msgid "Release to copy here"
+msgstr "Achilia ili kunakili hapa"
+
+msgid "Drag to another app"
+msgstr "Buruta kwenye programu nyingine"
+
+msgid "Release to upload to the phone"
+msgstr "Achilia ili kupakia kwenye simu"
+
+msgid "Release to download to this computer"
+msgstr "Achilia ili kupakua kwenye PC hii"
+
+msgid "Drop on the phone to upload"
+msgstr "Dondosha kwenye simu ili kupakia"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Dondosha kwenye PC au nje ya dirisha"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb imeunganishwa  -  kifaa %d"
+msgstr[1] "adb imeunganishwa  -  vifaa %d"
+
+msgid "adb offline"
+msgstr "adb nje ya mtandao"
+
+msgid "Phone paths must start with /"
+msgstr "Njia za simu lazima zianze na /"
+
+msgid "Showing hidden files"
+msgstr "Inaonyesha faili zilizofichwa"
+
+msgid "Hiding hidden files"
+msgstr "Faili zilizofichwa zimefichwa"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Inaonyesha %s - dondosha kwenye paneli ya simu ili kupakia"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Inapakia kwenda %s  (kidokezo: tumia kichupo cha Sakinisha APK kusakinisha vifurushi)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Haikuweza kuandaa faili kwa kuburuta: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Karibu ADBuddy - inatafuta vifaa..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Kuza %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Haikuweza kuhifadhi mipangilio kwenye %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "Kipengee %d kimenakiliwa kwenye lengo"
+msgstr[1] "Vipengee %d vimenakiliwa kwenye lengo"
+
+msgid "Drag cancelled"
+msgstr "Kuburuta kumeghairiwa"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Kuburuta nje ya dirisha hakutumiki kwenye seva hii ya onyesho - tumia paneli ya PC"
+
+msgid "Drag and drop failed"
+msgstr "Kuburuta na kudondosha kumeshindwa"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "Hifadhi ya USB"
+
+msgid "SD card"
+msgstr "Kadi ya SD"

@@ -55,8 +55,8 @@ contents:
     dst: /usr/share/doc/adbuddy/NOTICE-scrcpy.txt
     file_info:
       mode: 0644
-  - src: assets/LICENSE-NotoSansArabic-OFL.txt
-    dst: /usr/share/doc/adbuddy/LICENSE-NotoSansArabic-OFL.txt
+  - src: assets/LICENSE-Noto-OFL.txt
+    dst: /usr/share/doc/adbuddy/LICENSE-Noto-OFL.txt
     file_info:
       mode: 0644
   - src: assets/LICENSE-HarfBuzz.txt

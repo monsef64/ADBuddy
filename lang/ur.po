@@ -1,0 +1,1478 @@
+# ADBuddy - Urdu translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: ur\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "adb سرور سے رابطہ نہیں ہو سکا"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "adb سرور نہیں چل رہا اور adb پروگرام نہیں ملا۔ Android platform-tools انسٹال کریں یا adb کو ADBuddy کے ساتھ رکھیں۔"
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "adb سرور شروع نہیں ہو سکا (%s)، ایگزٹ کوڈ %d"
+
+msgid "adb server did not come up"
+msgstr "adb سرور شروع نہیں ہوا"
+
+msgid "Failed to read device list"
+msgstr "آلات کی فہرست نہیں پڑھی جا سکی"
+
+msgid "connection lost"
+msgstr "رابطہ ٹوٹ گیا"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "%s نہیں کھل سکا"
+
+msgid "Cancelled"
+msgstr "منسوخ"
+
+#, c-format
+msgid "read error on %s"
+msgstr "%s پڑھنے میں خرابی"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "%s نہیں بنایا جا سکا"
+
+msgid "write error (disk full?)"
+msgstr "لکھنے میں خرابی (ڈسک بھر گئی؟)"
+
+msgid "adb server is not running"
+msgstr "adb سرور نہیں چل رہا"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "فولڈر نہیں ہے: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "ایسا کوئی فولڈر نہیں (یا اجازت نہیں): %s"
+
+msgid "Failed to list directory"
+msgstr "فولڈر کی فہرست نہیں بن سکی"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "فولڈر نہیں بن سکا: %s"
+
+msgid "unknown error"
+msgstr "نامعلوم خرابی"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "فولڈر %s بن گیا"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "نام تبدیل نہیں ہو سکا: %s"
+
+msgid "Renamed"
+msgstr "نام تبدیل ہو گیا"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "حذف نہیں ہو سکا: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "%d آئٹم حذف ہو گیا"
+msgstr[1] "%d آئٹمز حذف ہو گئے"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "آپ کے انتخاب کا انتظار: یہ نام پہلے سے موجود ہے"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] "، %d موجود آئٹم چھوڑ دیا گیا"
+msgstr[1] "، %d موجود آئٹمز چھوڑ دیے گئے"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "کچھ کاپی نہیں ہوا: %d موجود آئٹم چھوڑ دیا گیا"
+msgstr[1] "کچھ کاپی نہیں ہوا: %d موجود آئٹمز چھوڑ دیے گئے"
+
+msgid "Scanning files..."
+msgstr "فائلیں جانچی جا رہی ہیں..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d میں سے %d فائل ناکام - %s"
+msgstr[1] "%d میں سے %d فائلیں ناکام - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "%d فائل (%s) %s میں کاپی ہو گئی"
+msgstr[1] "%d فائلیں (%s) %s میں کاپی ہو گئیں"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "چھوڑنے کے لیے تیار: %d فائل (%s)"
+msgstr[1] "چھوڑنے کے لیے تیار: %d فائلیں (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "%s اپ لوڈ کریں"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "%d آئٹم اپ لوڈ کریں"
+msgstr[1] "%d آئٹمز اپ لوڈ کریں"
+
+#, c-format
+msgid "Download %s"
+msgstr "%s ڈاؤن لوڈ کریں"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "%d آئٹم ڈاؤن لوڈ کریں"
+msgstr[1] "%d آئٹمز ڈاؤن لوڈ کریں"
+
+#, c-format
+msgid "Install %s"
+msgstr "%s انسٹال کریں"
+
+#, c-format
+msgid "Open %s"
+msgstr "%s کھولیں"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "%s کو گھسیٹنے کے لیے تیار کریں"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "%d آئٹم کو گھسیٹنے کے لیے تیار کریں"
+msgstr[1] "%d آئٹمز کو گھسیٹنے کے لیے تیار کریں"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "ویڈیو ڈیکوڈر بند ہے (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "انسٹال شدہ libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s موجود نہیں؛ %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "%s پروگرام کے ساتھ موجود نہیں اور FFmpeg کی libavcodec انسٹال نہیں ہے"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "%s ADBuddy.exe کے ساتھ موجود نہیں"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation دستیاب نہیں (Windows کے N ایڈیشنز کو Media Feature Pack درکار ہے)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "Windows Media Foundation کا یہ ورژن بہت پرانا ہے"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation شروع نہیں ہو سکا"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "رابطہ ناکام: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "اپ لوڈ ناکام: %s"
+
+msgid "Uploading APK to device..."
+msgstr "APK آلے پر اپ لوڈ ہو رہی ہے..."
+
+msgid "Installing (pm install)..."
+msgstr "انسٹال ہو رہا ہے (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "انسٹال ناکام: %s"
+
+msgid "Installed successfully"
+msgstr "کامیابی سے انسٹال ہو گیا"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "عارضی فائل %s نہیں بن سکی"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "%s نکالا نہیں جا سکا (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "%s نہیں کھل سکا"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "درست XAPK/APKS آرکائیو نہیں: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "یہ آرکائیو انکرپٹڈ ہے (مثلاً نئی .apkm فائلیں) اور انسٹال نہیں ہو سکتا"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "%s میں کوئی APK فائل نہیں ملی"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "%s نکالا جا رہا ہے (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "بہت زیادہ تقسیم شدہ APKs (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "%s اپ لوڈ ہو رہا ہے (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "تقسیم شدہ APKs انسٹال ہو رہی ہیں (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "حصہ %d/%d لکھا جا رہا ہے..."
+
+msgid "Committing install session..."
+msgstr "انسٹال سیشن مکمل کیا جا رہا ہے..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "کامیابی سے انسٹال ہو گیا (%d تقسیم شدہ APKs)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "OBB %s کاپی ہو رہی ہے (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d OBB فائل"
+msgstr[1] " + %d/%d OBB فائلیں"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "فائل نہیں ملی: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "فون کی اسکرین - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "فون نے ویڈیو اسٹریم بند کر دی"
+
+msgid "The phone refused to capture its screen"
+msgstr "فون نے اپنی اسکرین ریکارڈ کرنے سے انکار کر دیا"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "فون کا ویڈیو انکوڈر شروع نہیں ہو سکا%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "ویڈیو ڈیکوڈر: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "ویڈیو ڈیکوڈر بار بار ناکام ہو رہا ہے"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "اسکرین دکھانا رک گیا: %s"
+
+msgid "The phone disconnected"
+msgstr "فون منقطع ہو گیا"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "فون کے اسکرین شاٹ نہیں لیے جا سکے%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "اسکرین سروس فون پر کاپی نہیں ہو سکی: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "اسکرین سروس شروع نہیں ہو سکی: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "فون نے اسکرین سروس شروع نہیں کی%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (Android 5.0 یا نیا درکار ہے)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "کنٹرول چینل نہیں کھل سکا: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "اسکرین سروس نے جواب نہیں دیا"
+
+msgid "Starting..."
+msgstr "شروع ہو رہا ہے..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "اسکرین دکھانا دستیاب نہیں: %s"
+
+msgid "Could not start a thread"
+msgstr "تھریڈ شروع نہیں ہو سکا"
+
+msgid "the phone did not return a screenshot"
+msgstr "فون نے اسکرین شاٹ واپس نہیں کیا"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "%s نہیں بن سکا: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "%s میں نہیں لکھا جا سکا: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "ردی کی ٹوکری میں اس نام کے بہت زیادہ آئٹمز ہیں"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "%s میں نہیں لکھا جا سکا"
+
+msgid "it is on another drive"
+msgstr "یہ دوسری ڈرائیو پر ہے"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "روٹ فولڈر کو ردی کی ٹوکری میں نہیں ڈالا جا سکتا"
+
+msgid "it contains the Trash"
+msgstr "اس میں ردی کی ٹوکری موجود ہے"
+
+msgid "it is already in the Trash"
+msgstr "یہ پہلے سے ردی کی ٹوکری میں ہے"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "اس ڈرائیو میں ردی کی ٹوکری نہیں ہے (%s)"
+
+msgid "File system"
+msgstr "فائل سسٹم"
+
+msgid "invalid path"
+msgstr "غلط راستہ"
+
+msgid "the file does not exist"
+msgstr "فائل موجود نہیں"
+
+msgid "cannot find the drive of this file"
+msgstr "اس فائل کی ڈرائیو نہیں ملی"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "پوری ڈرائیو کو ری سائیکل بن میں نہیں ڈالا جا سکتا"
+
+msgid "this drive has no Recycle Bin"
+msgstr "اس ڈرائیو میں ری سائیکل بن نہیں ہے"
+
+msgid "access denied"
+msgstr "رسائی سے انکار"
+
+msgid "it is open in another program"
+msgstr "یہ کسی اور پروگرام میں کھلا ہے"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "ری سائیکل بن نے اسے قبول نہیں کیا (خرابی 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "یہ ابھی تک وہیں ہے (زیر استعمال؟)"
+
+msgid "Local Disk"
+msgstr "لوکل ڈسک"
+
+msgid "USB Drive"
+msgstr "USB ڈرائیو"
+
+msgid "Network Drive"
+msgstr "نیٹ ورک ڈرائیو"
+
+msgid "DVD Drive"
+msgstr "DVD ڈرائیو"
+
+msgid "System"
+msgstr "سسٹم"
+
+msgid "Light"
+msgstr "روشن"
+
+msgid "Dark"
+msgstr "گہرا"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "فولڈر نہیں کھل سکا: %s"
+
+msgid "This PC"
+msgstr "یہ پی سی"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "کوئی آلہ منتخب نہیں۔ USB ڈیبگنگ فعال فون جوڑیں۔"
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "منتخب آلہ تیار نہیں (فون پر USB ڈیبگنگ کی درخواست دیکھیں)۔"
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "%d آئٹم %s میں اپ لوڈ ہو رہا ہے"
+msgstr[1] "%d آئٹمز %s میں اپ لوڈ ہو رہے ہیں"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "پہلے کمپیوٹر پر کوئی فولڈر منتخب کریں (ڈرائیو کی فہرست نہیں)۔"
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "%d آئٹم %s میں ڈاؤن لوڈ ہو رہا ہے"
+msgstr[1] "%d آئٹمز %s میں ڈاؤن لوڈ ہو رہے ہیں"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d پیکج انسٹالیشن کی قطار میں (غیر APK فائلیں نظرانداز کی گئیں)"
+msgstr[1] "%d پیکجز انسٹالیشن کی قطار میں (غیر APK فائلیں نظرانداز کی گئیں)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d پیکج انسٹالیشن کی قطار میں"
+msgstr[1] "%d پیکجز انسٹالیشن کی قطار میں"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "صرف .apk، .xapk، .apks اور .apkm فائلیں انسٹال ہو سکتی ہیں۔"
+
+msgid "Select files first."
+msgstr "پہلے فائلیں منتخب کریں۔"
+
+msgid "Invalid name."
+msgstr "غلط نام۔"
+
+msgid "That name is taken - type a different one."
+msgstr "یہ نام پہلے سے موجود ہے - کوئی اور نام لکھیں۔"
+
+msgid "New folder on phone"
+msgstr "فون پر نیا فولڈر"
+
+msgid "New folder"
+msgstr "نیا فولڈر"
+
+msgid "Create"
+msgstr "بنائیں"
+
+msgid "Open a drive first."
+msgstr "پہلے کوئی ڈرائیو کھولیں۔"
+
+msgid "New folder on computer"
+msgstr "کمپیوٹر پر نیا فولڈر"
+
+msgid "Select exactly one item to rename."
+msgstr "نام بدلنے کے لیے صرف ایک آئٹم منتخب کریں۔"
+
+msgid "Rename"
+msgstr "نام تبدیل کریں"
+
+msgid "Select files to delete."
+msgstr "حذف کرنے کے لیے فائلیں منتخب کریں۔"
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "\"%s\" کو فون سے مستقل طور پر حذف کریں؟ یہ واپس نہیں ہو سکتا۔"
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "%d آئٹم کو فون سے مستقل طور پر حذف کریں؟ یہ واپس نہیں ہو سکتا۔"
+msgstr[1] "%d آئٹمز کو فون سے مستقل طور پر حذف کریں؟ یہ واپس نہیں ہو سکتا۔"
+
+msgid "Delete from phone"
+msgstr "فون سے حذف کریں"
+
+msgid "Delete"
+msgstr "حذف کریں"
+
+msgid "it is in use or you lack permission"
+msgstr "یہ زیر استعمال ہے یا آپ کو اجازت نہیں"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "%d آئٹم حذف ہو رہا ہے..."
+msgstr[1] "%d آئٹمز حذف ہو رہے ہیں..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "%d آئٹم ری سائیکل بن میں منتقل ہو رہا ہے..."
+msgstr[1] "%d آئٹمز ری سائیکل بن میں منتقل ہو رہے ہیں..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "%d آئٹم ردی کی ٹوکری میں منتقل ہو رہا ہے..."
+msgstr[1] "%d آئٹمز ردی کی ٹوکری میں منتقل ہو رہے ہیں..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " اور %d مزید"
+msgstr[1] " اور %d مزید"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d آئٹم ری سائیکل بن میں منتقل ہو گیا"
+msgstr[1] "%d آئٹمز ری سائیکل بن میں منتقل ہو گئے"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d آئٹم ردی کی ٹوکری میں منتقل ہو گیا"
+msgstr[1] "%d آئٹمز ردی کی ٹوکری میں منتقل ہو گئے"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "\"%s\"%s حذف نہیں ہو سکا: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "\"%s\"%s ری سائیکل بن میں منتقل نہیں ہو سکا: %s۔ Shift+Delete مستقل طور پر حذف کرتا ہے۔"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "\"%s\"%s ردی کی ٹوکری میں منتقل نہیں ہو سکا: %s۔ Shift+Delete مستقل طور پر حذف کرتا ہے۔"
+
+msgid "Still deleting the previous items..."
+msgstr "پچھلے آئٹمز ابھی حذف ہو رہے ہیں..."
+
+msgid "Drives cannot be deleted."
+msgstr "ڈرائیوز حذف نہیں ہو سکتیں۔"
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "\"%s\" کو اس کمپیوٹر سے مستقل طور پر حذف کریں؟ یہ ری سائیکل بن میں نہیں جائے گا اور واپس نہیں ہو سکتا۔"
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "\"%s\" کو اس کمپیوٹر سے مستقل طور پر حذف کریں؟ یہ ردی کی ٹوکری میں نہیں جائے گا اور واپس نہیں ہو سکتا۔"
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "%d آئٹم کو اس کمپیوٹر سے مستقل طور پر حذف کریں؟ یہ ری سائیکل بن میں نہیں جائے گا اور واپس نہیں ہو سکتا۔"
+msgstr[1] "%d آئٹمز کو اس کمپیوٹر سے مستقل طور پر حذف کریں؟ یہ ری سائیکل بن میں نہیں جائیں گے اور واپس نہیں ہو سکتے۔"
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "%d آئٹم کو اس کمپیوٹر سے مستقل طور پر حذف کریں؟ یہ ردی کی ٹوکری میں نہیں جائے گا اور واپس نہیں ہو سکتا۔"
+msgstr[1] "%d آئٹمز کو اس کمپیوٹر سے مستقل طور پر حذف کریں؟ یہ ردی کی ٹوکری میں نہیں جائیں گے اور واپس نہیں ہو سکتے۔"
+
+msgid "Delete permanently"
+msgstr "مستقل طور پر حذف کریں"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "\"%s\" کو ری سائیکل بن میں منتقل کریں؟ آپ اسے وہاں سے بحال کر سکتے ہیں۔"
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "\"%s\" کو ردی کی ٹوکری میں منتقل کریں؟ آپ اسے وہاں سے بحال کر سکتے ہیں۔"
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "%d آئٹم کو ری سائیکل بن میں منتقل کریں؟ آپ اسے وہاں سے بحال کر سکتے ہیں۔"
+msgstr[1] "%d آئٹمز کو ری سائیکل بن میں منتقل کریں؟ آپ انہیں وہاں سے بحال کر سکتے ہیں۔"
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "%d آئٹم کو ردی کی ٹوکری میں منتقل کریں؟ آپ اسے وہاں سے بحال کر سکتے ہیں۔"
+msgstr[1] "%d آئٹمز کو ردی کی ٹوکری میں منتقل کریں؟ آپ انہیں وہاں سے بحال کر سکتے ہیں۔"
+
+msgid "Move to Recycle Bin"
+msgstr "ری سائیکل بن میں منتقل کریں"
+
+msgid "Move to Trash"
+msgstr "ردی کی ٹوکری میں منتقل کریں"
+
+msgid "Still copying other files to open..."
+msgstr "کھولنے کے لیے دوسری فائلیں ابھی کاپی ہو رہی ہیں..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "%s فون سے کاپی نہیں ہو سکا۔"
+
+#, c-format
+msgid "Opening %s..."
+msgstr "%s کھل رہا ہے..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s ڈیفالٹ ایپ سے کھل گیا"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "%s فون سے کاپی نہیں ہو سکا: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "فولڈر %s نہیں بن سکا"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "adb استعمال ہو رہا ہے: %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "%s سے جڑ گیا"
+
+msgid "Device disconnected"
+msgstr "آلہ منقطع ہو گیا"
+
+msgid "The phone screen is already open in its own window"
+msgstr "فون کی اسکرین پہلے سے الگ ونڈو میں کھلی ہے"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "الگ ونڈو نہیں کھل سکی - فون کی اسکرین یہیں دکھائی جا رہی ہے"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "%s کی اسکرین الگ ونڈو میں کھل گئی"
+
+msgid "Stopped showing the phone screen"
+msgstr "فون کی اسکرین دکھانا بند کر دیا"
+
+msgid "Closed the phone screen window"
+msgstr "فون کی اسکرین کی ونڈو بند ہو گئی"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "فولڈر %s نہیں بن سکا"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "%s کا اسکرین شاٹ لیا جا رہا ہے..."
+
+msgid "Could not take a screenshot"
+msgstr "اسکرین شاٹ نہیں لیا جا سکا"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "اسکرین شاٹ ناکام: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "اسکرین شاٹ (اسکرین کی ریزولوشن میں) %s میں محفوظ ہو گیا"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "اسکرین شاٹ %s میں محفوظ ہو گیا"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "%s کی اسکرین دکھائی جا رہی ہے"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "پچھلے فون کی اسکرین دکھانا بند کر دیا"
+
+msgid "The phone screen is back in the main window"
+msgstr "فون کی اسکرین مرکزی ونڈو میں واپس آ گئی"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "%s کی اسکرین دکھائی جا رہی ہے - فون چلانے کے لیے اس پر کلک کریں"
+
+msgid "Copied from the phone"
+msgstr "فون سے کاپی کیا گیا"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d فریم/سیکنڈ  ·  %s"
+
+msgid "Connecting..."
+msgstr "جڑ رہا ہے..."
+
+msgid "Not connected"
+msgstr "جڑا ہوا نہیں"
+
+msgid "Saving the screenshot..."
+msgstr "اسکرین شاٹ محفوظ ہو رہا ہے..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "اسکرین شاٹ Pictures/ADBuddy میں محفوظ کریں"
+
+msgid "Rotate the phone"
+msgstr "فون گھمائیں"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "فون کی اسکرین بند کریں (دکھانا جاری رہے گا)"
+
+msgid "Turn the phone's display back on"
+msgstr "فون کی اسکرین دوبارہ آن کریں"
+
+msgid "Attach to the main window"
+msgstr "مرکزی ونڈو سے جوڑیں"
+
+msgid "Open in a separate window"
+msgstr "الگ ونڈو میں کھولیں"
+
+msgid "Stop showing the phone screen"
+msgstr "فون کی اسکرین دکھانا بند کریں"
+
+msgid "Starting screen mirroring..."
+msgstr "اسکرین دکھانا شروع ہو رہا ہے..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "اگر فون اجازت مانگے تو اسے ان لاک کریں۔"
+
+msgid "The phone screen is not available"
+msgstr "فون کی اسکرین دستیاب نہیں"
+
+msgid "Try again"
+msgstr "دوبارہ کوشش کریں"
+
+msgid "Back (right click, Esc)"
+msgstr "واپس (دائیں کلک، Esc)"
+
+msgid "Home"
+msgstr "ہوم"
+
+msgid "Recent apps"
+msgstr "حالیہ ایپس"
+
+msgid "Volume down"
+msgstr "آواز کم"
+
+msgid "Volume up"
+msgstr "آواز زیادہ"
+
+msgid "Power (lock / wake)"
+msgstr "پاور (لاک / جگائیں)"
+
+msgid "Notifications"
+msgstr "اطلاعات"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "ٹائپنگ فون پر جاتی ہے  ·  Ctrl+V چسپاں کرتا ہے  ·  Esc = واپس"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "فون استعمال کرنے کے لیے اسکرین پر کلک کریں  ·  کاپی کرنے کے لیے فائلیں چھوڑیں"
+
+msgid "Show and control the phone screen"
+msgstr "فون کی اسکرین دکھائیں اور چلائیں"
+
+msgid "Connect a phone to show its screen"
+msgstr "اسکرین دکھانے کے لیے فون جوڑیں"
+
+msgid "Screen"
+msgstr "اسکرین"
+
+msgid "No devices found"
+msgstr "کوئی آلہ نہیں ملا"
+
+msgid "Switch to light theme"
+msgstr "روشن تھیم پر جائیں"
+
+msgid "Switch to dark theme"
+msgstr "گہری تھیم پر جائیں"
+
+msgid "Files"
+msgstr "فائلیں"
+
+msgid "Install APK"
+msgstr "APK انسٹال کریں"
+
+msgid "Settings"
+msgstr "ترتیبات"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "کوئی آلہ نہیں"
+
+msgid "Connect a phone via USB"
+msgstr "USB سے فون جوڑیں"
+
+msgid "adb server not running"
+msgstr "adb سرور نہیں چل رہا"
+
+msgid "Loading..."
+msgstr "لوڈ ہو رہا ہے..."
+
+msgid "Drives on this computer"
+msgstr "اس کمپیوٹر کی ڈرائیوز"
+
+msgid "No drives found"
+msgstr "کوئی ڈرائیو نہیں ملی"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s میں سے %s خالی"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "ڈرائیو منتخب کریں: ڈسکیں، USB اسٹکس اور نیٹ ورک شیئرز"
+
+msgid "Drives"
+msgstr "ڈرائیوز"
+
+msgid "Storage on the phone"
+msgstr "فون کا اسٹوریج"
+
+msgid "No SD card or USB drive found"
+msgstr "کوئی SD کارڈ یا USB ڈرائیو نہیں ملی"
+
+msgid "Internal storage"
+msgstr "اندرونی اسٹوریج"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "فون کا اسٹوریج منتخب کریں: اندرونی اسٹوریج یا SD کارڈ"
+
+msgid "Phone storage"
+msgstr "فون کا اسٹوریج"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "ڈاؤن لوڈ"
+
+msgid "Pictures"
+msgstr "تصاویر"
+
+msgid "Documents"
+msgstr "دستاویزات"
+
+msgid "Music"
+msgstr "موسیقی"
+
+msgid "Desktop"
+msgstr "ڈیسک ٹاپ"
+
+msgid "Downloads"
+msgstr "ڈاؤن لوڈز"
+
+msgid "Set adb path..."
+msgstr "adb کا راستہ مقرر کریں..."
+
+msgid "Path to adb executable"
+msgstr "adb پروگرام کا راستہ"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Android platform-tools سے adb کا مکمل راستہ (Windows پر adb.exe)۔"
+
+msgid "Use this adb"
+msgstr "یہ adb استعمال کریں"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "%s کی فائلیں دکھائی جا رہی ہیں"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: اگلا فون)"
+
+msgid "Phone"
+msgstr "فون"
+
+msgid "This computer"
+msgstr "یہ کمپیوٹر"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "مقامی فائلیں"
+
+msgid "Back (Alt+Left)"
+msgstr "واپس (Alt+بائیں)"
+
+msgid "Forward (Alt+Right)"
+msgstr "آگے (Alt+دائیں)"
+
+msgid "Up one level (Backspace)"
+msgstr "ایک درجہ اوپر (Backspace)"
+
+msgid "Home folder"
+msgstr "ہوم فولڈر"
+
+msgid "Refresh (F5)"
+msgstr "تازہ کریں (F5)"
+
+msgid "Rename (F2)"
+msgstr "نام تبدیل کریں (F2)"
+
+msgid "Delete (Del)"
+msgstr "حذف کریں (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "ری سائیکل بن میں منتقل کریں (Del)  -  Shift+Del مستقل طور پر حذف کرتا ہے"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "ردی کی ٹوکری میں منتقل کریں (Del)  -  Shift+Del مستقل طور پر حذف کرتا ہے"
+
+msgid "Download"
+msgstr "ڈاؤن لوڈ"
+
+msgid "Upload"
+msgstr "اپ لوڈ"
+
+msgid "adb is not available"
+msgstr "adb دستیاب نہیں"
+
+msgid "Could not reach the adb server."
+msgstr "adb سرور تک رسائی نہیں ہو سکی۔"
+
+msgid "Waiting for authorization"
+msgstr "اجازت کا انتظار"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "اپنا فون ان لاک کریں اور USB ڈیبگنگ کی درخواست پر \"اجازت دیں\" دبائیں۔ اگلی بار سے بچنے کے لیے \"اس کمپیوٹر سے ہمیشہ اجازت دیں\" پر نشان لگائیں۔"
+
+msgid "Device not ready"
+msgstr "آلہ تیار نہیں"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "آلہ \"%s\" حالت بتا رہا ہے۔ کیبل دوبارہ جوڑیں یا adb دوبارہ شروع کریں۔"
+
+msgid "No phone connected"
+msgstr "کوئی فون جڑا ہوا نہیں"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "اپنا Android فون USB کیبل سے جوڑیں اور USB ڈیبگنگ فعال کریں (ترتیبات > فون کے بارے میں > بلڈ نمبر پر 7 بار ٹیپ کریں، پھر ڈویلپر کے اختیارات > USB ڈیبگنگ)۔"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Size"
+msgstr "سائز"
+
+msgid "Modified"
+msgstr "ترمیم"
+
+msgid "This folder is empty"
+msgstr "یہ فولڈر خالی ہے"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d میں سے %d منتخب  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d میں سے %d منتخب"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d آئٹم"
+msgstr[1] "%d آئٹمز"
+
+msgid "Drop files here to upload"
+msgstr "اپ لوڈ کرنے کے لیے فائلیں یہاں چھوڑیں"
+
+msgid "Drag to the phone panel to upload"
+msgstr "اپ لوڈ کے لیے فون کے پینل پر گھسیٹیں"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "%s میں اپ لوڈ"
+
+#, c-format
+msgid "Download to %s"
+msgstr "%s میں ڈاؤن لوڈ"
+
+msgid "Queued"
+msgstr "قطار میں"
+
+msgid "Running"
+msgstr "جاری"
+
+msgid "Done"
+msgstr "مکمل"
+
+msgid "Failed"
+msgstr "ناکام"
+
+msgid "Waiting..."
+msgstr "انتظار..."
+
+msgid "Cancel"
+msgstr "منسوخ کریں"
+
+msgid "Transfers"
+msgstr "منتقلیاں"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d فعال"
+msgstr[1] "%d فعال"
+
+msgid "Clear finished"
+msgstr "مکمل شدہ صاف کریں"
+
+msgid "Drop APK / XAPK files here"
+msgstr "APK / XAPK فائلیں یہاں چھوڑیں"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "یہ %s پر انسٹال ہوں گی"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "انسٹال کرنے کے لیے USB ڈیبگنگ فعال فون جوڑیں"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr ".apk، .xapk (OBB ڈیٹا کے ساتھ)، .apks اور غیر انکرپٹڈ .apkm بنڈلز کی حمایت"
+
+msgid "Install from path..."
+msgstr "راستے سے انسٹال کریں..."
+
+msgid "Install from path"
+msgstr "راستے سے انسٹال کریں"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "اس کمپیوٹر پر کسی .apk / .xapk / .apks فائل کا مکمل راستہ چسپاں کریں۔"
+
+msgid "Install"
+msgstr "انسٹال کریں"
+
+msgid "Browse in Files tab"
+msgstr "فائلیں ٹیب میں براؤز کریں"
+
+msgid "Install options"
+msgstr "انسٹال کے اختیارات"
+
+msgid "Replace existing app (-r)"
+msgstr "موجودہ ایپ تبدیل کریں (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "انسٹال شدہ ایپ کو اس کا ڈیٹا رکھتے ہوئے اپ ڈیٹ کریں"
+
+msgid "Allow downgrade (-d)"
+msgstr "پرانے ورژن کی اجازت (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "نئے ورژن پر پرانا ورژن انسٹال کریں"
+
+msgid "Grant all permissions (-g)"
+msgstr "تمام اجازتیں دیں (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "انسٹال پر ہر رن ٹائم اجازت دیں"
+
+msgid "Allow test packages (-t)"
+msgstr "ٹیسٹ پیکجز کی اجازت (-t)"
+
+msgid "Target device"
+msgstr "ہدف آلہ"
+
+msgid "None"
+msgstr "کوئی نہیں"
+
+msgid "Installations"
+msgstr "انسٹالیشنز"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "ابھی کچھ انسٹال نہیں ہوا۔ چھوڑے گئے پیکجز یہاں دکھائی دیں گے۔"
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "%s ترجمہ لوڈ نہیں ہو سکا"
+
+msgid "System language"
+msgstr "سسٹم کی زبان"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "%s میں خودکار طور پر محفوظ"
+
+msgid "Appearance"
+msgstr "ظاہری شکل"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "سسٹم تھیم کا پتا نہیں چل سکا، اس لیے سسٹم روشن تھیم استعمال کرتا ہے"
+
+msgid "System is currently using a dark theme"
+msgstr "سسٹم اس وقت گہری تھیم استعمال کر رہا ہے"
+
+msgid "System is currently using a light theme"
+msgstr "سسٹم اس وقت روشن تھیم استعمال کر رہا ہے"
+
+msgid "Theme"
+msgstr "تھیم"
+
+msgid "Theme transition"
+msgstr "تھیم کی تبدیلی"
+
+msgid "Animation played when the theme changes"
+msgstr "تھیم بدلنے پر چلنے والی اینیمیشن"
+
+msgid "Reveal"
+msgstr "ظاہر"
+
+msgid "Fade"
+msgstr "مدھم"
+
+msgid "Off"
+msgstr "بند"
+
+msgid "Interface size"
+msgstr "انٹرفیس کا سائز"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + اور Ctrl - ہر جگہ کام کرتے ہیں، Ctrl 0 ری سیٹ کرتا ہے"
+
+msgid "Smaller"
+msgstr "چھوٹا"
+
+msgid "Larger"
+msgstr "بڑا"
+
+msgid "Reset"
+msgstr "ری سیٹ"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Interface language"
+msgstr "انٹرفیس کی زبان"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "ترجمے نامکمل ہو سکتے ہیں؛ باقی متن انگریزی میں دکھایا جاتا ہے۔"
+
+msgid "Files & media"
+msgstr "فائلیں اور میڈیا"
+
+msgid "Show hidden files"
+msgstr "پوشیدہ فائلیں دکھائیں"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "وہ فائلیں اور فولڈر جن کا نام نقطے سے شروع ہوتا ہے (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "ڈبل کلک فائلوں کو آپ کے سسٹم کی ڈیفالٹ ایپس سے کھولتا ہے (تصاویر، ویڈیوز، PDF، متن، ...)۔ فون کی فائلیں پہلے ایک عارضی فولڈر میں کاپی کی جاتی ہیں۔"
+
+msgid "Phone screen"
+msgstr "فون کی اسکرین"
+
+msgid "Show the phone screen"
+msgstr "فون کی اسکرین دکھائیں"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "اسکرین بٹن اسے کہاں کھولتا ہے۔ الگ ونڈو کسی بھی وقت واپس جوڑی جا سکتی ہے۔"
+
+msgid "In this window"
+msgstr "اسی ونڈو میں"
+
+msgid "Separate window"
+msgstr "الگ ونڈو"
+
+msgid "Quality"
+msgstr "معیار"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "ریزولوشن اور بٹ ریٹ۔ کم سست USB کیبلز پر زیادہ ہموار ہے۔ اگلی بار اسکرین کھلنے پر استعمال ہوگا۔"
+
+msgid "Low"
+msgstr "کم"
+
+msgid "Balanced"
+msgstr "متوازن"
+
+msgid "High"
+msgstr "زیادہ"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "اسکرین دکھاتے وقت فون کی اسکرین بند کریں"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "فون کی بیٹری بچاتا ہے؛ اسکرین یہاں دکھائی دیتی رہتی ہے۔ دکھانا رکنے پر یہ دوبارہ آن ہو جاتی ہے۔"
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "ویڈیو %s سے ڈیکوڈ ہوتی ہے۔ فون پر scrcpy %s استعمال ہوتا ہے (Android 5.0 یا نیا)۔"
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "کوئی H.264 ڈیکوڈر نہیں (%s): اسکرین فی سیکنڈ چند بار اسکرین شاٹس سے اپ ڈیٹ ہوتی ہے۔ ہموار ویڈیو کے لیے ADBuddy دوبارہ انسٹال کریں (ڈیکوڈر ساتھ آتا ہے)۔"
+
+msgid "Install defaults"
+msgstr "انسٹال کی ڈیفالٹ ترتیبات"
+
+msgid "Custom adb executable"
+msgstr "حسب ضرورت adb پروگرام"
+
+msgid "adb executable (auto-detected)"
+msgstr "adb پروگرام (خودکار طور پر ملا)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "نہیں ملا - Android platform-tools انسٹال کریں یا فائل منتخب کریں"
+
+msgid "Change..."
+msgstr "تبدیل کریں..."
+
+msgid "Auto-detect"
+msgstr "خودکار تلاش"
+
+msgid "adb will be detected automatically"
+msgstr "adb خودکار طور پر تلاش کیا جائے گا"
+
+msgid "About"
+msgstr "تعارف"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Android فائل مینیجر اور APK انسٹالر - Linux اور Windows"
+
+msgid "Open settings folder"
+msgstr "ترتیبات کا فولڈر کھولیں"
+
+msgid "Open"
+msgstr "کھولیں"
+
+msgid "Install on phone"
+msgstr "فون پر انسٹال کریں"
+
+msgid "Open with default app"
+msgstr "ڈیفالٹ ایپ سے کھولیں"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "کمپیوٹر پر ڈاؤن لوڈ کریں (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "فون پر اپ لوڈ کریں (%d)"
+
+msgid "Copy path"
+msgstr "راستہ کاپی کریں"
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s کاپی ہو گیا"
+
+msgid "Refresh"
+msgstr "تازہ کریں"
+
+msgid "Open in file manager"
+msgstr "فائل مینیجر میں کھولیں"
+
+msgid "Hide hidden files"
+msgstr "پوشیدہ فائلیں چھپائیں"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "منتخب حذف کریں"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "فولڈر  -  %s کو ترمیم شدہ"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  %s کو ترمیم شدہ"
+
+msgid "newer"
+msgstr "نیا"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "\"%s\" پہلے سے موجود ہے"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "فون کے فولڈر %s میں اس نام کا فولڈر پہلے سے موجود ہے۔"
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "فون کے فولڈر %s میں اس نام کی فائل پہلے سے موجود ہے۔"
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "کمپیوٹر کے فولڈر %s میں اس نام کا فولڈر پہلے سے موجود ہے۔"
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "کمپیوٹر کے فولڈر %s میں اس نام کی فائل پہلے سے موجود ہے۔"
+
+msgid "From computer"
+msgstr "کمپیوٹر سے"
+
+msgid "From phone"
+msgstr "فون سے"
+
+msgid "Already there"
+msgstr "پہلے سے موجود"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "باقی %d آئٹم کے لیے بھی یہی کریں"
+msgstr[1] "باقی %d آئٹمز کے لیے بھی یہی کریں"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "اس منتقلی میں ہر دوسرے موجودہ نام کو تبدیل کریں، خودکار نام دیں یا چھوڑ دیں"
+
+msgid "Cancel transfer"
+msgstr "منتقلی منسوخ کریں"
+
+msgid "Skip"
+msgstr "چھوڑیں"
+
+msgid "Auto-rename"
+msgstr "خودکار نام"
+
+msgid "Merge"
+msgstr "ضم کریں"
+
+msgid "Replace"
+msgstr "تبدیل کریں"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "فائل اور فولڈر ایک دوسرے کی جگہ نہیں لے سکتے۔ خودکار نام اسے \"%s\" کے طور پر محفوظ کرتا ہے۔"
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "ضم کرنا موجودہ فولڈر میں کاپی کرتا ہے اور ایک جیسے نام والی فائلیں تبدیل کرتا ہے۔ خودکار نام: \"%s\"۔"
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "خودکار نام اسے \"%s\" کے طور پر محفوظ کرتا ہے۔"
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "چھوڑنے کی تیاری... %d%%"
+
+msgid "Release to copy here"
+msgstr "یہاں کاپی کرنے کے لیے چھوڑیں"
+
+msgid "Drag to another app"
+msgstr "کسی دوسری ایپ میں گھسیٹیں"
+
+msgid "Release to upload to the phone"
+msgstr "فون پر اپ لوڈ کرنے کے لیے چھوڑیں"
+
+msgid "Release to download to this computer"
+msgstr "اس کمپیوٹر پر ڈاؤن لوڈ کرنے کے لیے چھوڑیں"
+
+msgid "Drop on the phone to upload"
+msgstr "اپ لوڈ کے لیے فون پر چھوڑیں"
+
+msgid "Drop on the computer or outside the window"
+msgstr "کمپیوٹر پر یا ونڈو سے باہر چھوڑیں"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb جڑا ہوا  -  %d آلہ"
+msgstr[1] "adb جڑا ہوا  -  %d آلات"
+
+msgid "adb offline"
+msgstr "adb آف لائن"
+
+msgid "Phone paths must start with /"
+msgstr "فون کے راستے / سے شروع ہونے چاہییں"
+
+msgid "Showing hidden files"
+msgstr "پوشیدہ فائلیں دکھائی جا رہی ہیں"
+
+msgid "Hiding hidden files"
+msgstr "پوشیدہ فائلیں چھپائی جا رہی ہیں"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "%s دکھایا جا رہا ہے - اپ لوڈ کے لیے فون کے پینل پر چھوڑیں"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "%s میں اپ لوڈ ہو رہا ہے  (مشورہ: پیکجز انسٹال کرنے کے لیے APK انسٹال کریں ٹیب استعمال کریں)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "فائلیں گھسیٹنے کے لیے تیار نہیں ہو سکیں: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "ADBuddy میں خوش آمدید - آلات تلاش کیے جا رہے ہیں..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "زوم %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "ترتیبات %s میں محفوظ نہیں ہو سکیں"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d آئٹم منزل پر کاپی ہو گیا"
+msgstr[1] "%d آئٹمز منزل پر کاپی ہو گئے"
+
+msgid "Drag cancelled"
+msgstr "گھسیٹنا منسوخ"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "اس ڈسپلے سرور پر ونڈو سے باہر گھسیٹنا ممکن نہیں - اس کی بجائے کمپیوٹر پینل استعمال کریں"
+
+msgid "Drag and drop failed"
+msgstr "گھسیٹ کر چھوڑنا ناکام"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "USB ڈرائیو"
+
+msgid "SD card"
+msgstr "SD کارڈ"

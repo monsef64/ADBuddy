@@ -364,7 +364,7 @@ jobs:
         run: |
           mkdir -p "dist/$PKG"
           cp build/ADBuddy.exe build/adbuddy-h264.dll README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt \
-             assets/NOTICE-ffmpeg.txt assets/LICENSE-LGPL-2.1.txt assets/LICENSE-NotoSansArabic-OFL.txt \
+             assets/NOTICE-ffmpeg.txt assets/LICENSE-LGPL-2.1.txt assets/LICENSE-Noto-OFL.txt \
              assets/LICENSE-HarfBuzz.txt "dist/$PKG/"
           (cd dist && zip -9r "../$PKG.zip" "$PKG")
           ls -l "$PKG.zip"
@@ -404,6 +404,13 @@ jobs:
 
       - name: Build
         run: cmake --build build --parallel 2>&1 | tee build.log
+
+      - name: Check the translations
+        run: |
+          python3 tools/i18n.py extract
+          git diff --exit-code -I '^"POT-Creation-Date' lang/adbuddy.pot \
+            || { echo "::error::lang/adbuddy.pot is out of date: run tools/i18n.py extract + update"; exit 1; }
+          python3 tools/i18n.py check --strict
 
       - name: Unit + end-to-end tests
         run: ctest --test-dir build --output-on-failure 2>&1 | tee test.log

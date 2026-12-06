@@ -81,6 +81,7 @@ bool settings_load(void) {
         else if (!strcmp(k, "mirror_window")) s->mirrorAttach = name_index(v, kAttachNames, 2, MIRROR_ATTACH_SAME_WINDOW);
         else if (!strcmp(k, "mirror_quality")) s->mirrorQuality = name_index(v, kQualityNames, 3, MIRROR_Q_BALANCED);
         else if (!strcmp(k, "mirror_screen_off")) s->mirrorScreenOff = parse_bool(v);
+        else if (!strcmp(k, "language")) str_copy(s->language, sizeof(s->language), !strcmp(v, "system") ? "" : v);
         else if (!strcmp(k, "mirror_panel_width")) { int w = atoi(v); s->mirrorPanelWidth = w >= 200 && w <= 2000 ? w : 0; }
     }
     fclose(f);
@@ -99,6 +100,7 @@ bool settings_save(void) {
     }
     fprintf(f, "# ADBuddy settings\n");
     fprintf(f, "theme=%s\n", theme_mode_key((ThemeMode)theme));
+    fprintf(f, "language=%s\n", s->language[0] ? s->language : "system");
     fprintf(f, "theme_transition=%s\n", kFxNames[s->themeFx >= 0 && s->themeFx < 3 ? s->themeFx : 0]);
     fprintf(f, "zoom=%.2f\n", s->zoom);
     fprintf(f, "show_hidden=%d\n", s->showHidden ? 1 : 0);
