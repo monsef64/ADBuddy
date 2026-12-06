@@ -24,6 +24,9 @@ concurrency:
 env:
   ZIGLANG_VERSION: '0.17.1'
   NFPM_VERSION: '2.49.0'
+  # H.264 decoder for screen mirroring (tools/build_h264_decoder.sh), shipped with every package
+  FFMPEG_TAG: 'n8.1.4'
+  FFMPEG_COMMIT: 'b591b1fc0f69af869a2462963b96ef8aeeb456b6'
 
 defaults:
   run:
@@ -84,9 +87,23 @@ jobs:
           sudo apt-get install -y --no-install-recommends $extra \
             libx11-dev$s libxrandr-dev$s libxinerama-dev$s libxcursor-dev$s \
             libxi-dev$s libxext-dev$s libgl-dev$s \
-            desktop-file-utils rpm zstd \
-            xvfb xauth libgl1-mesa-dri$s libglx-mesa0$s \
-            libavcodec58$s
+            desktop-file-utils rpm zstd nasm \
+            xvfb xauth libgl1-mesa-dri$s libglx-mesa0$s
+
+      # No system FFmpeg on this runner: the tests and packages must use the bundled decoder.
+      - name: Cache the H.264 decoder
+        id: h264
+        uses: actions/cache@v6
+        with:
+          path: h264dec
+          key: h264dec-${{ env.FFMPEG_TAG }}-linux-${{ matrix.arch }}-${{ hashFiles('tools/build_h264_decoder.sh') }}
+
+      - name: Build the H.264 decoder (FFmpeg, H.264 only)
+        if: steps.h264.outputs.cache-hit != 'true'
+        run: |
+          git clone --quiet --depth 1 --branch "$FFMPEG_TAG" https://github.com/FFmpeg/FFmpeg.git "$RUNNER_TEMP/ffmpeg"
+          [ "$(git -C "$RUNNER_TEMP/ffmpeg" rev-parse HEAD)" = "$FFMPEG_COMMIT" ]
+          tools/build_h264_decoder.sh linux-${{ matrix.arch }} "$RUNNER_TEMP/ffmpeg" h264dec 2>&1 | tee h264dec.log
 
       - name: Configure
         run: >
@@ -96,6 +113,7 @@ jobs:
           -DADBUDDY_VERSION_STRING="$VERSION"
           -DADBUDDY_BUILD_NUMBER=${{ needs.version.outputs.build }}
           -DADBUDDY_REQUIRE_SCRCPY_SERVER=ON
+          -DADBUDDY_H264_DECODER_LIB="$PWD/h264dec/libadbuddy-h264.so"
           2>&1 | tee configure.log
 
       - name: Build
@@ -114,6 +132,14 @@ jobs:
             i386)   [[ "$info" == *"ELF 32-bit"*"Intel 80386"* ]] ;;
             x86_64) [[ "$info" == *"ELF 64-bit"*"x86-64"* ]] ;;
           esac
+          # the bundled H.264 decoder: loaded by the app, and it decodes the test stream
+          file build/libadbuddy-h264.so; ldd build/libadbuddy-h264.so
+          d=$(./build/adbuddy --decoder); echo "$d"
+          [[ "$d" == *"(built in)"* ]]
+          for f in tests/fixtures/*.h264pk; do
+            out=$(./build/test_h264dec "$f"); echo "$out"
+            [[ "$out" == *"(built in)"* && "$out" == *" 0 failures"* ]]
+          done
 
       # The unit and e2e tests use the headless build, so run the real desktop
       # build on an X server (Xvfb + Mesa software OpenGL) too: it must open its
@@ -149,7 +175,7 @@ jobs:
 
       - name: Package (tar.gz, deb, rpm, pacman, AppImage)
         run: |
-          APPIMAGE_RUNTIME="$RUNNER_TEMP/tools/runtime" \
+          APPIMAGE_RUNTIME="$RUNNER_TEMP/tools/runtime" ADBUDDY_H264_LIB=h264dec/libadbuddy-h264.so \
             packaging/package-linux.sh build/adbuddy "$VERSION" "${{ matrix.arch }}" out 2>&1 | tee package.log
 
       - name: Test packages
@@ -166,11 +192,17 @@ jobs:
           # install the .deb on this runner and run it
           sudo apt-get install -y --no-install-recommends "./out/$PKG.deb"
           v=$(/usr/bin/adbuddy --version); [ "$v" = "ADBuddy $VERSION" ]
+          d=$(/usr/bin/adbuddy --decoder); [[ "$d" == *"(built in)"* ]]
+          test -f /usr/share/doc/adbuddy/NOTICE-ffmpeg.txt
           test -f /usr/share/applications/adbuddy.desktop
           test -f /usr/share/icons/hicolor/256x256/apps/adbuddy.png
           sudo apt-get remove -y adbuddy
           # the AppImage runs without installation (no FUSE on CI: extract and run)
           v=$("./out/$PKG.AppImage" --appimage-extract-and-run --version); [ "$v" = "ADBuddy $VERSION" ]
+          d=$("./out/$PKG.AppImage" --appimage-extract-and-run --decoder); [[ "$d" == *"(built in)"* ]]
+          # ...and the portable archive (decoder next to the executable)
+          mkdir -p "$RUNNER_TEMP/tgz" && tar -xzf "out/$PKG.tar.gz" -C "$RUNNER_TEMP/tgz"
+          d=$("$RUNNER_TEMP/tgz/$PKG/adbuddy" --decoder); [[ "$d" == *"(built in)"* ]]
           # ...and opens its window on an X server
           ADBUDDY_CONFIG="$RUNNER_TEMP/smoke.ini" ADBUDDY_SCALE=1 LIBGL_ALWAYS_SOFTWARE=1 ANDROID_ADB_SERVER_PORT=15999 \
             xvfb-run -a -s "-screen 0 1600x1000x24" timeout 60 \
@@ -180,11 +212,13 @@ jobs:
             # install the .rpm on Fedora and the pacman package on Arch Linux
             docker run --rm -v "$PWD/out:/out:ro" -e PKG -e VERSION fedora:latest bash -euxc '
               dnf install -y --setopt=install_weak_deps=False "/out/$PKG.rpm"
-              v=$(adbuddy --version); [ "$v" = "ADBuddy $VERSION" ]'
+              v=$(adbuddy --version); [ "$v" = "ADBuddy $VERSION" ]
+              adbuddy --decoder | grep -F "(built in)"'
             docker run --rm -v "$PWD/out:/out:ro" -e PKG -e VERSION archlinux:latest bash -euxc '
               pacman -Sy --noconfirm
               pacman -U --noconfirm "/out/$PKG.pkg.tar.zst"
               v=$(adbuddy --version); [ "$v" = "ADBuddy $VERSION" ]
+              adbuddy --decoder | grep -F "(built in)"
               pacman -Qi adbuddy'
           fi
           } 2>&1 | tee pkgtest.log
@@ -193,7 +227,7 @@ jobs:
         if: failure()
         run: |
           # Surface the end of each log as an annotation (visible on the run summary page).
-          for f in configure.log build.log test.log smoke.log package.log pkgtest.log; do
+          for f in h264dec.log configure.log build.log test.log smoke.log package.log pkgtest.log; do
             [ -s "$f" ] || continue
             msg=$(grep -v '^\s*$' "$f" | tail -n 40 | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')
             echo "::error title=$f (last 40 lines)::$msg"
@@ -228,9 +262,15 @@ jobs:
           - arch: x64
             toolchain: cmake/zig-windows.cmake
             machine: '0x8664'
+            decoder_target: windows-x86_64
+            zig_target: x86_64-windows-gnu
+            wine_pkg: wine64
           - arch: x86
             toolchain: cmake/zig-windows-x86.cmake
             machine: '0x14c'
+            decoder_target: windows-x86
+            zig_target: x86-windows-gnu
+            wine_pkg: 'wine32:i386'
     env:
       VERSION: ${{ needs.version.outputs.version }}
       PKG: ADBuddy-${{ needs.version.outputs.version }}-windows-${{ matrix.arch }}
@@ -239,6 +279,28 @@ jobs:
 
       - name: Install zig
         run: python3 -m pip install --user "ziglang==$ZIGLANG_VERSION" pefile
+
+      # nasm for FFmpeg's assembly; Wine runs the decoder test (32-bit Wine for x86)
+      - name: Install nasm and Wine
+        run: |
+          if [ "${{ matrix.arch }}" = x86 ]; then sudo dpkg --add-architecture i386; fi
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends nasm wine ${{ matrix.wine_pkg }}
+          wine --version
+
+      - name: Cache the H.264 decoder
+        id: h264
+        uses: actions/cache@v6
+        with:
+          path: h264dec
+          key: h264dec-${{ env.FFMPEG_TAG }}-${{ matrix.decoder_target }}-zig${{ env.ZIGLANG_VERSION }}-${{ hashFiles('tools/build_h264_decoder.sh') }}
+
+      - name: Build the H.264 decoder (FFmpeg, H.264 only)
+        if: steps.h264.outputs.cache-hit != 'true'
+        run: |
+          git clone --quiet --depth 1 --branch "$FFMPEG_TAG" https://github.com/FFmpeg/FFmpeg.git "$RUNNER_TEMP/ffmpeg"
+          [ "$(git -C "$RUNNER_TEMP/ffmpeg" rev-parse HEAD)" = "$FFMPEG_COMMIT" ]
+          tools/build_h264_decoder.sh ${{ matrix.decoder_target }} "$RUNNER_TEMP/ffmpeg" h264dec 2>&1 | tee h264dec.log
 
       - name: Configure
         run: >
@@ -249,6 +311,7 @@ jobs:
           -DADBUDDY_VERSION_STRING="$VERSION"
           -DADBUDDY_BUILD_NUMBER=${{ needs.version.outputs.build }}
           -DADBUDDY_REQUIRE_SCRCPY_SERVER=ON
+          -DADBUDDY_H264_DECODER_LIB="$PWD/h264dec/adbuddy-h264.dll"
           2>&1 | tee configure.log
 
       - name: Build
@@ -269,12 +332,39 @@ jobs:
           assert machine == "${{ matrix.machine }}", machine
           assert pe.OPTIONAL_HEADER.Subsystem == 2, "not a GUI executable"
           assert strings.get("ProductVersion") == os.environ["VERSION"], strings
+
+          dll = pefile.PE("build/adbuddy-h264.dll")
+          assert hex(dll.FILE_HEADER.Machine) == "${{ matrix.machine }}", hex(dll.FILE_HEADER.Machine)
+          exports = {e.name.decode() for e in dll.DIRECTORY_ENTRY_EXPORT.symbols if e.name}
+          need = {"avcodec_find_decoder_by_name", "avcodec_alloc_context3", "avcodec_open2", "avcodec_free_context",
+                  "av_packet_alloc", "av_packet_free", "av_frame_alloc", "av_frame_free", "avcodec_send_packet",
+                  "avcodec_receive_frame", "av_opt_set", "av_log_set_level", "avcodec_version"}
+          assert need <= exports, need - exports
+          imports = sorted(d.dll.decode() for d in dll.DIRECTORY_ENTRY_IMPORT)
+          print("adbuddy-h264.dll imports", imports)
+          allowed = ("kernel32.dll", "bcrypt.dll", "api-ms-win-crt-")
+          assert all(i.lower().startswith(allowed) for i in imports), imports
           EOF
+
+      # The decoder test (not built by CMake when cross-compiling) next to the DLL, run under Wine
+      - name: Test the H.264 decoder (Wine)
+        run: |
+          python3 -m ziglang cc -target ${{ matrix.zig_target }} -O2 -Isrc -o build/test_h264dec.exe \
+            tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/yuv.c -lole32 -luuid
+          export WINEPREFIX="$RUNNER_TEMP/wine" WINEDEBUG=-all ADBUDDY_MIRROR_DECODER=ffmpeg
+          wine wineboot --init >/dev/null 2>&1 || true
+          {
+          for f in tests/fixtures/*.h264pk; do
+            out=$(wine build/test_h264dec.exe "$f" 2>&1 | tr -d '\r'); echo "$out"
+            [[ "$out" == *"(built in)"* && "$out" == *" 0 failures"* ]]
+          done
+          } 2>&1 | tee test.log
 
       - name: Package
         run: |
           mkdir -p "dist/$PKG"
-          cp build/ADBuddy.exe README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt "dist/$PKG/"
+          cp build/ADBuddy.exe build/adbuddy-h264.dll README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt \
+             assets/NOTICE-ffmpeg.txt assets/LICENSE-LGPL-2.1.txt "dist/$PKG/"
           (cd dist && zip -9r "../$PKG.zip" "$PKG")
           ls -l "$PKG.zip"
 
@@ -282,7 +372,7 @@ jobs:
         if: failure()
         run: |
           # Surface the end of each log as an annotation (visible on the run summary page).
-          for f in configure.log build.log test.log; do
+          for f in h264dec.log configure.log build.log test.log; do
             [ -s "$f" ] || continue
             msg=$(grep -v '^\s*$' "$f" | tail -n 40 | sed 's/%/%25/g; s/\r//g' | sed ':a;N;$!ba;s/\n/%0A/g')
             echo "::error title=$f (last 40 lines)::$msg"
@@ -300,7 +390,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # libavcodec: the H.264 decoder for screen mirroring (tests skip it when missing)
+      # The system's libavcodec (no bundled decoder here): covers the installed-FFmpeg path
       - name: Install dependencies
         run: |
           sudo apt-get update -q
@@ -378,7 +468,7 @@ jobs:
           Install: \`sudo apt install ./ADBuddy-*.deb\`, \`sudo dnf install ./ADBuddy-*.rpm\`,
           \`sudo pacman -U ADBuddy-*.pkg.tar.zst\`, or \`chmod +x ADBuddy-*.AppImage\` and run it.
           The packages pull in adb where the distribution has it (Debian/Ubuntu \`adb\`, Fedora/Arch
-          \`android-tools\`) and recommend FFmpeg for smooth phone screen mirroring.
+          \`android-tools\`). The H.264 decoder for phone screen mirroring (FFmpeg, LGPL) is included.
 
           ADBuddy needs \`adb\` (Android SDK platform-tools): put it next to the executable, on \`PATH\`,
           or point \`ADB\` / \`--adb\` at it. On Windows, copy \`adb.exe\`, \`AdbWinApi.dll\` and

@@ -50,9 +50,11 @@ Runs on **Linux** (X11) and **Windows**.
   copied to `/sdcard/Download`.
 - Uses the **scrcpy server** (v5.0.1, Apache-2.0) on the phone. It is embedded in
   ADBuddy and needs Android 5.0 or newer; nothing is installed on the phone.
-  Video is H.264, decoded with **Media Foundation** on Windows and
-  **libavcodec** (FFmpeg 4.4 to 8.x, loaded at run time) on Linux. Without a
-  decoder, ADBuddy falls back to screenshots a few times per second.
+  Video is H.264, decoded by the **FFmpeg** H.264 decoder that ships with ADBuddy
+  (`adbuddy-h264.dll` / `libadbuddy-h264.so`, LGPL, see *H.264 decoder* below).
+  If that file is missing, ADBuddy uses an installed FFmpeg (Linux) or Media
+  Foundation (Windows), and as a last resort screenshots a few times per second.
+  `adbuddy --decoder` prints which decoder is in use.
 - Quality presets: Low (800 px, 2 Mbit/s), Balanced (1280 px, 8 Mbit/s) and High
   (1920 px, 16 Mbit/s).
 
@@ -177,6 +179,27 @@ cmake -B build32 -DCMAKE_TOOLCHAIN_FILE=cmake/linux-i386.cmake -DCMAKE_BUILD_TYP
 cmake --build build32 -j
 ```
 
+### H.264 decoder (screen mirroring)
+
+Releases ship an H.264-only build of FFmpeg 8.1.4's libavcodec (with libavutil
+folded in) as one library next to the executable: `adbuddy-h264.dll` on
+Windows, `libadbuddy-h264.so` on Linux (`/usr/lib/adbuddy/` in the deb/rpm/pacman
+packages and the AppImage). It's about 2 MB, LGPL-2.1, and loaded at run time.
+Build it with `tools/build_h264_decoder.sh`, then pass it to CMake, which copies
+it next to the executable:
+
+```sh
+git clone --depth 1 -b n8.1.4 https://github.com/FFmpeg/FFmpeg ffmpeg
+tools/build_h264_decoder.sh linux-x86_64 ffmpeg h264dec     # needs nasm, or ASM=0
+cmake -B build -DADBUDDY_H264_DECODER_LIB=$PWD/h264dec/libadbuddy-h264.so
+# targets: linux-x86_64, linux-i386, windows-x86_64, windows-x86 (zig)
+```
+
+The decoder is looked up in this order: `$ADBUDDY_LIBAVCODEC`, the bundled
+library (next to the executable, or `../lib/adbuddy/`), the system's
+libavcodec (Linux; `h264` or `libopenh264` decoder), then Media Foundation
+(Windows). `ADBUDDY_MIRROR_DECODER=ffmpeg|mf|none` restricts the choice.
+
 ### Build options
 
 | Option | Default | |
@@ -190,6 +213,7 @@ cmake --build build32 -j
 | `ADBUDDY_REQUIRE_SCRCPY_SERVER` | OFF | fail when the server is unavailable (release builds). Without it, mirroring looks for `scrcpy-server` next to the executable |
 | `ADBUDDY_VERSION_STRING` | project version | version shown by `--version` and embedded in the `.exe` (must start with `X.Y.Z`) |
 | `ADBUDDY_BUILD_NUMBER` | 0 | 4th field of the Windows file version |
+| `ADBUDDY_H264_DECODER_LIB` | – | prebuilt H.264 decoder library (see above) to copy next to the executable and install |
 | `FETCHCONTENT_SOURCE_DIR_RAYLIB` | – | use a local raylib checkout (offline builds) |
 
 ## Continuous integration and releases
@@ -215,7 +239,9 @@ AppImage. CI then tests each package: it installs the .deb on the runner, runs
 the AppImage, and on x86_64 installs the .rpm in a Fedora container and the
 pacman package in an Arch Linux container. Each install must run and report
 the right version. The packages declare their X11/OpenGL libraries as
-dependencies, and recommend adb (`adb` / `android-tools`), xdg-utils and FFmpeg.
+dependencies, and recommend adb (`adb` / `android-tools`) and xdg-utils. Each
+platform job builds the H.264 decoder from the FFmpeg release tag (cached per
+target), ships it in every package, and checks that the app loads it.
 
 **Only if every job succeeds** does the *Publish release* job upload all
 packages plus `SHA256SUMS.txt` to **Releases**:
@@ -265,8 +291,8 @@ the main window takes over.
 | `ADBUDDY_SCALE` | UI scale factor, e.g. `1.25` (the default comes from the monitor DPI) |
 | `ANDROID_ADB_SERVER_PORT` | adb server port (default 5037) |
 | `ADBUDDY_SCRCPY_SERVER` | use this scrcpy-server file instead of the embedded one |
-| `ADBUDDY_LIBAVCODEC` | Linux: path of the libavcodec library to use for mirroring |
-| `ADBUDDY_MIRROR_DECODER=none` | mirror with screenshots only (no video decoder) |
+| `ADBUDDY_LIBAVCODEC` | path of the libavcodec library to use for mirroring (instead of the bundled one) |
+| `ADBUDDY_MIRROR_DECODER` | `ffmpeg` or `mf` (Windows) to use only that decoder; `none` for screenshots only |
 | `ADBUDDY_MIRROR_DEBUG=1` | print the mirroring protocol log to stderr |
 
 When adb is needed, it is looked up in this order: `--adb`, `$ADB`, the path set
@@ -372,8 +398,8 @@ src/
   theme.c            light/dark palettes, system theme watcher
   settings.c         settings.ini load/save
   mirror.c           phone screen mirroring (scrcpy protocol client)
-  h264dec_*.c        H.264 decoding: Media Foundation (Windows), libavcodec (Linux, dlopen)
-  yuv.c              YUV to RGBA conversion
+  h264dec*.c         H.264 decoding: bundled/system libavcodec (runtime-loaded), Media Foundation (Windows)
+  yuv.c              YUV to RGBA conversion (auto-vectorised)
 vendor/              clay.h (v0.14), miniz 3.0.2
 assets/              Roboto (Apache-2.0), icon, .rc, .desktop
 cmake/               asset embedding, zig toolchain
@@ -386,4 +412,5 @@ packaging/           Linux packages: nfpm.yaml (deb/rpm/pacman), package-linux.s
 
 Third-party components: Clay (zlib), raylib (zlib), miniz (MIT), Roboto
 (Apache-2.0, see `assets/LICENSE-Roboto.txt`), scrcpy server (Apache-2.0, see
-`assets/NOTICE-scrcpy.txt`).
+`assets/NOTICE-scrcpy.txt`), FFmpeg's H.264 decoder (LGPL-2.1-or-later, a separate
+replaceable library, see `assets/NOTICE-ffmpeg.txt` and `assets/LICENSE-LGPL-2.1.txt`).

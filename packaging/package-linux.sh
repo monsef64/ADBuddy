@@ -12,6 +12,8 @@
 # Needs `nfpm` (https://nfpm.goreleaser.com) and `appimagetool`
 # (https://github.com/AppImage/appimagetool) on PATH, or set NFPM / APPIMAGETOOL.
 # For a 32-bit AppImage set APPIMAGE_RUNTIME to the i686 type2 runtime file.
+# Set ADBUDDY_H264_LIB to the H.264 decoder (libadbuddy-h264.so from
+# tools/build_h264_decoder.sh) to ship it; without it, mirroring needs FFmpeg.
 # Run from the repository root.
 set -euo pipefail
 
@@ -31,6 +33,12 @@ out=$(cd "$out" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
+h264=${ADBUDDY_H264_LIB:-}
+if [ -n "$h264" ]; then
+    [ -f "$h264" ] || { echo "ADBUDDY_H264_LIB not found: $h264" >&2; exit 1; }
+    h264=$(cd "$(dirname "$h264")" && pwd)/$(basename "$h264")
+fi
+
 # stripped copy of the executable
 cp "$bin" "$work/adbuddy"
 strip "$work/adbuddy" 2>/dev/null || true
@@ -39,15 +47,21 @@ chmod 755 "$work/adbuddy"
 # --- portable archive -------------------------------------------------------
 mkdir -p "$work/$base"
 cp "$work/adbuddy" assets/adbuddy.desktop assets/adbuddy.png README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt "$work/$base/"
+if [ -n "$h264" ]; then
+    install -m755 "$h264" "$work/$base/libadbuddy-h264.so"   # found next to the executable
+    cp assets/NOTICE-ffmpeg.txt assets/LICENSE-LGPL-2.1.txt "$work/$base/"
+fi
 tar -C "$work" -czf "$out/$base.tar.gz" "$base"
 
 # --- deb / rpm / pacman (nfpm) ------------------------------------------------
-export ADBUDDY_BIN="$work/adbuddy" ADBUDDY_VERSION="$version" NFPM_ARCH="$nfpm_arch" RPM_ARCH="$rpm_arch" RPM_LIB="$rpm_lib"
+export ADBUDDY_BIN="$work/adbuddy" ADBUDDY_VERSION="$version" NFPM_ARCH="$nfpm_arch" RPM_ARCH="$rpm_arch" RPM_LIB="$rpm_lib" ADBUDDY_H264_LIB="$h264"
 # substitute ${VAR} ourselves: nfpm does not expand every field (e.g. rpm.arch)
 python3 - packaging/nfpm.yaml "$work/nfpm.yaml" <<'EOF'
 import os, re, sys
 text = open(sys.argv[1]).read()
-names = ("ADBUDDY_BIN", "ADBUDDY_VERSION", "NFPM_ARCH", "RPM_ARCH", "RPM_LIB")
+names = ("ADBUDDY_BIN", "ADBUDDY_VERSION", "NFPM_ARCH", "RPM_ARCH", "RPM_LIB", "ADBUDDY_H264_LIB")
+if not os.environ.get("ADBUDDY_H264_LIB"):
+    text = re.sub(r"\n *# h264 begin\n.*?\n *# h264 end\n", "\n", text, flags=re.S)
 text = re.sub(r"\$\{(%s)\}" % "|".join(names), lambda m: os.environ[m.group(1)], text)
 open(sys.argv[2], "w").write(text)
 EOF
@@ -65,6 +79,11 @@ cp assets/adbuddy.desktop "$app/adbuddy.desktop"
 cp assets/adbuddy.png "$app/adbuddy.png"
 ln -s adbuddy.png "$app/.DirIcon"
 ln -s usr/bin/adbuddy "$app/AppRun"
+if [ -n "$h264" ]; then   # usr/bin/../lib/adbuddy, like the deb/rpm layout
+    install -Dm755 "$h264" "$app/usr/lib/adbuddy/libadbuddy-h264.so"
+    install -Dm644 assets/NOTICE-ffmpeg.txt "$app/usr/share/doc/adbuddy/NOTICE-ffmpeg.txt"
+    install -Dm644 assets/LICENSE-LGPL-2.1.txt "$app/usr/share/doc/adbuddy/LICENSE-LGPL-2.1.txt"
+fi
 runtime=()
 if [ -n "${APPIMAGE_RUNTIME:-}" ]; then runtime=(--runtime-file "$APPIMAGE_RUNTIME"); fi
 # APPIMAGE_EXTRACT_AND_RUN: appimagetool is itself an AppImage and CI has no FUSE

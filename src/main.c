@@ -11,6 +11,7 @@
 #include "util.h"
 #include "theme.h"
 #include "settings.h"
+#include "h264dec.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -416,12 +417,20 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--theme") && i + 1 < argc) themeArg = argv[++i];
         else if (!strcmp(argv[i], "--mirror") && i + 1 < argc) mirrorSerial = argv[++i];
         else if (!strcmp(argv[i], "--version")) { printf("ADBuddy %s\n", ADBUDDY_VERSION); return 0; }
+        else if (!strcmp(argv[i], "--decoder")) {   // which H.264 decoder screen mirroring would use
+            char why[600];
+            if (h264dec_available(why, sizeof(why))) { printf("H.264 decoder: %s\n", h264dec_backend()); return 0; }
+            printf("No H.264 decoder: %s\n", why);
+            return 1;
+        }
         else if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) {
             printf("Usage: adbuddy [--adb PATH_TO_ADB] [--theme system|light|dark] [--mirror SERIAL]\n\n"
-                   "  --mirror SERIAL          only show (and control) the screen of that phone\n\n"
+                   "  --mirror SERIAL          only show (and control) the screen of that phone\n"
+                   "  --decoder                print the H.264 decoder screen mirroring uses, and exit\n\n"
                    "Environment:\n  ADBUDDY_SCALE            UI scale factor (e.g. 1.25)\n  ADBUDDY_THEME            system, light or dark\n"
                    "  ADBUDDY_CONFIG           settings file (default: %s)\n"
-                   "  ADB                      path to the adb executable\n  ANDROID_ADB_SERVER_PORT  adb server port (default 5037)\n",
+                   "  ADB                      path to the adb executable\n  ANDROID_ADB_SERVER_PORT  adb server port (default 5037)\n"
+                   "  ADBUDDY_LIBAVCODEC       libavcodec library to decode the phone screen with\n",
                    settings_path());
             return 0;
         }

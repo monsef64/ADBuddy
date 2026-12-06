@@ -1,9 +1,11 @@
-// ADBuddy - H.264 decoding for screen mirroring, using the operating system's codecs
+// ADBuddy - H.264 decoding for screen mirroring
 //
-//   Windows: the Media Foundation H.264 decoder MFT (mfplat.dll, loaded at runtime)
-//   Linux:   FFmpeg's libavcodec (libavcodec.so.58 ... .62, loaded with dlopen)
+//   1. FFmpeg's libavcodec, H.264 only, shipped with ADBuddy (adbuddy-h264.dll /
+//      libadbuddy-h264.so next to the executable, built by tools/build_h264_decoder.sh)
+//   2. Linux: the system's libavcodec (libavcodec.so.58 ... .62)
+//   3. Windows: the Media Foundation H.264 decoder MFT (mfplat.dll)
 //
-// Nothing is linked at build time. When no decoder can be loaded, mirroring
+// Everything is loaded at runtime. When no decoder can be loaded, mirroring
 // falls back to periodic screenshots (see mirror.c).
 #ifndef ADBUDDY_H264DEC_H
 #define ADBUDDY_H264DEC_H
@@ -24,10 +26,11 @@ typedef struct DecFrame {
     int            stride[3];
 } DecFrame;
 
-// Name of the decoder backend ("libavcodec 61", "Media Foundation") once loaded.
+// Name of the decoder backend ("FFmpeg 62.28 (built in)", "Media Foundation") once loaded.
 const char *h264dec_backend(void);
 // Loads the decoder library; false (with a reason) if it is not available.
-// $ADBUDDY_MIRROR_DECODER=none forces the screenshot fallback (tests).
+// $ADBUDDY_MIRROR_DECODER=none forces the screenshot fallback (tests); =ffmpeg or =mf
+// restricts the choice to that backend.
 bool        h264dec_available(char *why, size_t cap);
 
 H264Dec    *h264dec_create(char *err, size_t errCap);
