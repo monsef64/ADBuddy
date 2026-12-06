@@ -505,6 +505,9 @@ def main():
 +1 click
 +3 moveto MirrorBtn %(bell)d
 +1 click
++3 moveto MirrorBtn %(camera)d
++1 click
++40 shot $OUT/9-screenshot.png
 +3 moveto MirrorScreen
 +1 wheel -2
 +3 rclick
@@ -516,7 +519,8 @@ def main():
 +1 click
 +20 shot $OUT/9-closed.png
 +1 quit
-""" % {"home": ic["ICON_NAV_HOME"], "bell": ic["ICON_BELL"], "rotate": ic["ICON_ROTATE"], "close": ic["ICON_CLOSE"]},
+""" % {"home": ic["ICON_NAV_HOME"], "bell": ic["ICON_BELL"], "rotate": ic["ICON_ROTATE"], "close": ic["ICON_CLOSE"],
+       "camera": ic["ICON_CAMERA"]},
             out, "9-mirror", env_extra=mirror_env)
         time.sleep(0.5)
         log = open(mirror_log).read()
@@ -536,6 +540,14 @@ def main():
         check("rotate" in log, "the rotate button works")
         check("stop" in log, "closing the panel stops the server")
         check(os.path.exists(os.path.join(sd, "Download", "beach.jpg")), "a file dropped on the phone screen is copied to Download")
+        shots_dir = os.path.join(home, "Pictures", "ADBuddy")
+        shots = sorted(os.listdir(shots_dir)) if os.path.isdir(shots_dir) else []
+        check(len(shots) == 1 and shots[0].startswith("Screenshot_SM_S911B_") and shots[0].endswith(".png"),
+              f"the camera button saved a screenshot to Pictures/ADBuddy ({shots})")
+        if shots:
+            data = open(os.path.join(shots_dir, shots[0]), "rb").read()
+            check(data[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", data[16:24]) == (360, 640),
+                  "the screenshot is the phone's full-resolution screencap PNG (360x640)")
 
         # 10 ------------------------------------------------------------------
         print("[10] separate phone window: open from the setting, attach it back")
@@ -636,6 +648,62 @@ def main():
         check(not os.path.exists(os.path.join(dm, "perm-me.txt")) and not os.path.exists(os.path.join(trash, "files", "perm-me.txt")),
               "Shift+Del deleted permanently (not in the Trash)")
         check(os.path.isfile(os.path.join(dm, "keep.txt")), "unselected files are untouched")
+
+        # 13 ------------------------------------------------------------------
+        print("[13] two phones: device tabs, one phone's files at a time, each keeps its folder")
+        port2 = PORT + 1
+        phone2 = os.path.join(work, "phone2")
+        srv2 = subprocess.Popen([sys.executable, os.path.join(ROOT, "tools", "fake_adb_server.py"), "--root", phone2, "--init",
+                                 "--second-device", "--port", str(port2)], stdout=srv_log, stderr=subprocess.STDOUT)
+        try:
+            check(wait_port(port2), "second fake adb server started")
+            for root, fname in ((phone2, "a-samsung.txt"), (phone2 + "-emu", "a-emulator.txt")):
+                d = os.path.join(root, "storage", "emulated", "0", "TabTest")
+                os.makedirs(d, exist_ok=True)
+                with open(os.path.join(d, fname), "w") as f:
+                    f.write("from " + fname)
+            tabs_local = os.path.join(home, "tabtest")
+            os.makedirs(tabs_local, exist_ok=True)
+            drag_row0 = """+20 moveto Row 1000000
++1 down
++3 move 900 450
++3 move 300 450
++3 up
++60 move 300 460"""
+            run_app(binary, home, """
+10 key l ctrl
++2 text $HOME/tabtest
++1 key enter
++30 shot $OUT/13-two-phones.png
++1 move 960 500
++1 click
++2 key l ctrl
++2 text /sdcard/TabTest
++1 key enter
++20 moveto DeviceTab 1
++1 click
++30 shot $OUT/13-second-tab.png
++1 move 960 500
++1 click
++2 key l ctrl
++2 text /sdcard/TabTest
++1 key enter
+%(drag)s
++5 shot $OUT/13-emulator-files.png
++1 moveto DeviceTab 0
++1 click
++30 shot $OUT/13-back-to-first.png
+%(drag)s
++5 key tab ctrl
++30 shot $OUT/13-ctrl-tab.png
++1 quit
+""" % {"drag": drag_row0}, out, "13-device-tabs", env_extra={"ANDROID_ADB_SERVER_PORT": str(port2)})
+            got = sorted(os.listdir(tabs_local))
+            check(got == ["a-emulator.txt", "a-samsung.txt"], f"each tab listed only its own phone's files ({got})")
+            for n in got:
+                check(open(os.path.join(tabs_local, n)).read() == "from " + n, f"{n} came from the right phone")
+        finally:
+            srv2.terminate()
     finally:
         srv.terminate()
         srv_log.close()

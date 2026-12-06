@@ -844,3 +844,122 @@ char *mirror_take_clipboard(Mirror *m) {
     plat_mutex_unlock(m->mu);
     return c;
 }
+
+// ---------------------------------------------------------------------------
+// Screenshots
+// ---------------------------------------------------------------------------
+struct MirrorShot {
+    char       serial[128];
+    char       path[PLAT_PATH_MAX];
+    uint8_t   *frame;        // copy of the last mirrored picture (fallback), RGBA
+    int        frameW, frameH;
+    PlatMutex *mu;
+    int        result;       // 0 working, 1 saved, -1 failed
+    bool       fromStream;
+    char       err[ADB_ERR_MAX];
+};
+
+static bool write_whole_file(const char *path, const void *data, size_t len, char *err, size_t errCap) {
+    FILE *f = plat_fopen(path, "wb");
+    if (!f) { snprintf(err, errCap, "could not create %s", path); return false; }
+    bool ok = fwrite(data, 1, len, f) == len;
+    if (fclose(f) != 0) ok = false;
+    if (!ok) { snprintf(err, errCap, "could not write %s", path); remove(path); }
+    return ok;
+}
+
+static void screenshot_thread(void *arg) {
+    MirrorShot *s = (MirrorShot *)arg;
+    char err[ADB_ERR_MAX] = "";
+    bool ok = false, fromStream = false;
+    // 1) the phone's own screenshot: full resolution and lossless, already a PNG
+    PlatSocket sock = adb_open_service(s->serial, "exec:screencap -p", err, sizeof(err));
+    if (sock != PLAT_INVALID_SOCKET) {
+        plat_sock_set_timeout(sock, 15000);
+        size_t len = 0, cap = 0;
+        uint8_t *buf = NULL;
+        for (;;) {
+            if (len + 65536 > cap) {
+                size_t nc = cap ? cap * 2 : (4u << 20);
+                uint8_t *nb = (uint8_t *)realloc(buf, nc);
+                if (!nb) break;
+                buf = nb;
+                cap = nc;
+            }
+            int n = plat_sock_recv_some(sock, buf + len, cap - len);
+            if (n <= 0) break;
+            len += (size_t)n;
+        }
+        plat_sock_close(sock);
+        static const uint8_t sig[8] = { 0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n' };
+        if (buf && len > 64 && !memcmp(buf, sig, 8)) ok = write_whole_file(s->path, buf, len, err, sizeof(err));
+        else if (!err[0] || len) snprintf(err, sizeof(err), "the phone did not return a screenshot");
+        free(buf);
+    }
+    // 2) fallback: the picture currently shown by the mirror
+    if (!ok && s->frame) {
+        size_t px = (size_t)s->frameW * (size_t)s->frameH;
+        uint8_t *rgb = (uint8_t *)malloc(px * 3);
+        if (rgb) {
+            for (size_t i = 0; i < px; i++) memcpy(rgb + i * 3, s->frame + i * 4, 3);   // opaque: drop alpha
+            Image im = { rgb, s->frameW, s->frameH, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8 };
+            int size = 0;
+            unsigned char *png = ExportImageToMemory(im, ".png", &size);
+            if (png && size > 0) {
+                char werr[ADB_ERR_MAX] = "";
+                ok = write_whole_file(s->path, png, (size_t)size, werr, sizeof(werr));
+                fromStream = ok;
+                if (!ok) str_copy(err, sizeof(err), werr);
+            }
+            MemFree(png);
+            free(rgb);
+        }
+    }
+    free(s->frame);
+    s->frame = NULL;
+    plat_mutex_lock(s->mu);
+    s->fromStream = fromStream;
+    str_copy(s->err, sizeof(s->err), err[0] ? err : "unknown error");
+    s->result = ok ? 1 : -1;
+    plat_mutex_unlock(s->mu);
+}
+
+MirrorShot *mirror_screenshot_start(const char *serial, Mirror *m, const char *path) {
+    MirrorShot *s = (MirrorShot *)calloc(1, sizeof(MirrorShot));
+    if (!s) return NULL;
+    str_copy(s->serial, sizeof(s->serial), serial);
+    str_copy(s->path, sizeof(s->path), path);
+    s->mu = plat_mutex_create();
+    if (m) {
+        plat_mutex_lock(m->frameMu);
+        if (m->front && m->frontW > 0 && m->frontH > 0) {
+            size_t n = (size_t)m->frontW * (size_t)m->frontH * 4;
+            s->frame = (uint8_t *)malloc(n);
+            if (s->frame) { memcpy(s->frame, m->front, n); s->frameW = m->frontW; s->frameH = m->frontH; }
+        }
+        plat_mutex_unlock(m->frameMu);
+    }
+    if (!s->mu || !plat_thread_start(screenshot_thread, s)) {
+        if (s->mu) plat_mutex_destroy(s->mu);
+        free(s->frame);
+        free(s);
+        return NULL;
+    }
+    return s;
+}
+
+int mirror_screenshot_poll(MirrorShot *s, char *err, size_t errCap, bool *fromStream) {
+    if (!s) return -1;
+    plat_mutex_lock(s->mu);
+    int r = s->result;
+    if (r != 0) {
+        if (err && errCap) str_copy(err, errCap, s->err);
+        if (fromStream) *fromStream = s->fromStream;
+    }
+    plat_mutex_unlock(s->mu);
+    if (r != 0) {
+        plat_mutex_destroy(s->mu);
+        free(s);
+    }
+    return r;
+}

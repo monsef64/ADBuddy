@@ -13,6 +13,7 @@ typedef struct Theme {
     Clay_Color btnSecondaryHover, dropHover;
     // text
     Clay_Color text, textDim, textMute, iconDisabled;
+    Clay_Color icon;           // idle toolbar / control icons (hover uses text)
     // accents & states
     Clay_Color accent, accentHi, accentDk, accentTxt, accentSoft, accentStrong;
     Clay_Color danger, dangerHi, dangerSoft, dangerText, onDanger;
