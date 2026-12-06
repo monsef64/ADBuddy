@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(ADBuddy VERSION 1.0.0 LANGUAGES C)
+project(ADBuddy VERSION 1.0.0 LANGUAGES C CXX)   # C++ only for the bundled HarfBuzz
 
 # ---------------------------------------------------------------------------
 # Options
@@ -47,14 +47,16 @@ set(ADBUDDY_GEN_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated)
 set(ADBUDDY_FONTS
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/Roboto-Regular.ttf
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/Roboto-Medium.ttf
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/NotoSansArabicUI-Regular.ttf
+    ${CMAKE_CURRENT_SOURCE_DIR}/assets/NotoSansArabicUI-Medium.ttf
     ${CMAKE_CURRENT_SOURCE_DIR}/assets/adbuddy-64.png)
 add_custom_command(
     OUTPUT  ${ADBUDDY_GEN_DIR}/assets_embedded.h
     COMMAND ${CMAKE_COMMAND} -E make_directory ${ADBUDDY_GEN_DIR}
     COMMAND ${CMAKE_COMMAND}
             "-DOUTPUT=${ADBUDDY_GEN_DIR}/assets_embedded.h"
-            "-DINPUTS=${CMAKE_CURRENT_SOURCE_DIR}/assets/Roboto-Regular.ttf|${CMAKE_CURRENT_SOURCE_DIR}/assets/Roboto-Medium.ttf|${CMAKE_CURRENT_SOURCE_DIR}/assets/adbuddy-64.png"
-            "-DNAMES=font_roboto_regular|font_roboto_medium|icon_png"
+            "-DINPUTS=${CMAKE_CURRENT_SOURCE_DIR}/assets/Roboto-Regular.ttf|${CMAKE_CURRENT_SOURCE_DIR}/assets/Roboto-Medium.ttf|${CMAKE_CURRENT_SOURCE_DIR}/assets/NotoSansArabicUI-Regular.ttf|${CMAKE_CURRENT_SOURCE_DIR}/assets/NotoSansArabicUI-Medium.ttf|${CMAKE_CURRENT_SOURCE_DIR}/assets/adbuddy-64.png"
+            "-DNAMES=font_roboto_regular|font_roboto_medium|font_arabic_regular|font_arabic_medium|icon_png"
             -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFiles.cmake
     DEPENDS ${ADBUDDY_FONTS} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFiles.cmake
     COMMENT "Embedding fonts and icon"
@@ -134,12 +136,50 @@ target_compile_definitions(adbuddy_miniz PRIVATE _LARGEFILE64_SOURCE=1 _FILE_OFF
 set_target_properties(adbuddy_miniz PROPERTIES C_EXTENSIONS ON)
 
 # ---------------------------------------------------------------------------
+# HarfBuzz (text shaping for Arabic, "Old MIT" licence). Only its single-file
+# build src/harfbuzz.cc is compiled, trimmed with HB_TINY and without C++
+# exceptions / RTTI, so it needs nothing from the C++ runtime and the app still
+# links as plain C. Point FETCHCONTENT_SOURCE_DIR_HARFBUZZ at an unpacked
+# release to build offline.
+# ---------------------------------------------------------------------------
+set(ADBUDDY_HARFBUZZ_VERSION "15.2.0" CACHE STRING "HarfBuzz release to fetch")
+set(ADBUDDY_HARFBUZZ_SHA256 "4e0a74d85b38a5ade5e4556e00d07fbfb9fa6b0ef24816949d46518fea89e2df" CACHE STRING "SHA-256 of the HarfBuzz source tarball")
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
+FetchContent_Declare(harfbuzz
+    URL         https://codeload.github.com/harfbuzz/harfbuzz/tar.gz/refs/tags/${ADBUDDY_HARFBUZZ_VERSION}
+    URL_HASH    SHA256=${ADBUDDY_HARFBUZZ_SHA256}
+    SOURCE_SUBDIR do-not-add   # HarfBuzz's own CMake project is not used
+)
+FetchContent_MakeAvailable(harfbuzz)
+add_library(adbuddy_harfbuzz STATIC ${harfbuzz_SOURCE_DIR}/src/harfbuzz.cc)
+target_include_directories(adbuddy_harfbuzz PUBLIC ${harfbuzz_SOURCE_DIR}/src)
+target_compile_definitions(adbuddy_harfbuzz PRIVATE HB_TINY)
+set_target_properties(adbuddy_harfbuzz PROPERTIES CXX_STANDARD 11 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF
+                                                  CXX_VISIBILITY_PRESET hidden)
+if(MSVC)
+    target_compile_options(adbuddy_harfbuzz PRIVATE /GR- /EHs-c- /utf-8)
+else()
+    target_compile_options(adbuddy_harfbuzz PRIVATE -fno-exceptions -fno-rtti -fno-threadsafe-statics -w)
+endif()
+
+# stb_truetype from raylib (raylib keeps its copy static): Arabic glyphs by index
+add_library(adbuddy_stbtt STATIC src/stbtt_impl.c)
+target_include_directories(adbuddy_stbtt PRIVATE ${raylib_SOURCE_DIR}/src)
+if(NOT MSVC)
+    target_compile_options(adbuddy_stbtt PRIVATE -w)
+endif()
+
+# ---------------------------------------------------------------------------
 # Application
 # ---------------------------------------------------------------------------
 set(ADBUDDY_SOURCES
     src/main.c
     src/ui.c
     src/renderer.c
+    src/textlayout.c
+    src/iconraster.c
     src/core.c
     src/install.c
     src/adb.c
@@ -177,7 +217,8 @@ endif()
 
 add_executable(adbuddy ${ADBUDDY_SOURCES})
 add_dependencies(adbuddy adbuddy_assets)
-set_target_properties(adbuddy PROPERTIES OUTPUT_NAME "adbuddy")
+# HarfBuzz is C++ but uses no C++ runtime: link with the C driver (no libstdc++)
+set_target_properties(adbuddy PROPERTIES OUTPUT_NAME "adbuddy" LINKER_LANGUAGE C)
 
 # The H.264 decoder for screen mirroring: an H.264-only libavcodec built by
 # tools/build_h264_decoder.sh (adbuddy-h264.dll / libadbuddy-h264.so). It is
@@ -199,8 +240,8 @@ if(ADBUDDY_H264_DECODER_LIB)
     endif()
     message(STATUS "H.264 decoder: ${ADBUDDY_H264_DECODER_LIB}")
 endif()
-target_include_directories(adbuddy PRIVATE src vendor/clay ${ADBUDDY_GEN_DIR})
-target_link_libraries(adbuddy PRIVATE raylib adbuddy_miniz)
+target_include_directories(adbuddy PRIVATE src vendor/clay ${ADBUDDY_GEN_DIR} ${raylib_SOURCE_DIR}/src)
+target_link_libraries(adbuddy PRIVATE raylib adbuddy_miniz adbuddy_harfbuzz adbuddy_stbtt)
 target_compile_definitions(adbuddy PRIVATE ADBUDDY_VERSION="${ADBUDDY_VERSION_STRING}")
 target_compile_definitions(adbuddy PRIVATE ADBUDDY_SCRCPY_VERSION="${ADBUDDY_SCRCPY_VERSION}")
 if(ADBUDDY_SCRCPY_FILE)
@@ -266,14 +307,24 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
     else()
         set(ADBUDDY_TEST_PLATFORM src/platform_posix.c)
     endif()
-    add_executable(test_util tests/test_util.c src/util.c src/settings.c src/yuv.c ${ADBUDDY_TEST_PLATFORM})
+    add_executable(test_util tests/test_util.c src/util.c src/settings.c src/theme.c src/iconraster.c src/yuv.c ${ADBUDDY_TEST_PLATFORM})
     target_include_directories(test_util PRIVATE src vendor/clay)
     if(WIN32)
         target_link_libraries(test_util PRIVATE shell32 ole32 uuid advapi32)
     else()
-        target_link_libraries(test_util PRIVATE Threads::Threads)
+        target_link_libraries(test_util PRIVATE Threads::Threads m)
     endif()
     add_test(NAME unit_util COMMAND test_util)
+
+    # Bidi ordering and Arabic shaping (HarfBuzz) with the bundled font
+    add_executable(test_textlayout tests/test_textlayout.c src/textlayout.c)
+    target_include_directories(test_textlayout PRIVATE src)
+    target_link_libraries(test_textlayout PRIVATE adbuddy_harfbuzz)
+    set_target_properties(test_textlayout PROPERTIES LINKER_LANGUAGE C)
+    if(NOT WIN32)
+        target_link_libraries(test_textlayout PRIVATE m)
+    endif()
+    add_test(NAME textlayout COMMAND test_textlayout ${CMAKE_CURRENT_SOURCE_DIR}/assets/NotoSansArabicUI-Regular.ttf)
 
     # H.264 decoding through the OS decoder (skipped when none is installed)
     if(WIN32)

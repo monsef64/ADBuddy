@@ -44,7 +44,6 @@ const char *settings_path(void) {
     return path;
 }
 
-static const char *kThemeNames[] = { "system", "light", "dark" };
 static const char *kFxNames[] = { "reveal", "fade", "none" };
 static const char *kAttachNames[] = { "same_window", "separate_window" };
 static const char *kQualityNames[] = { "low", "balanced", "high" };
@@ -73,7 +72,7 @@ bool settings_load(void) {
         char *k = line, *v = eq + 1;
         str_trim(k);
         str_trim(v);
-        if (!strcmp(k, "theme")) s->theme = name_index(v, kThemeNames, 3, THEME_SYSTEM);
+        if (!strcmp(k, "theme")) { int t = theme_mode_from_key(v); s->theme = t < 0 ? THEME_SYSTEM : t; }
         else if (!strcmp(k, "theme_transition")) s->themeFx = name_index(v, kFxNames, 3, THEME_FX_REVEAL);
         else if (!strcmp(k, "zoom")) s->zoom = clampf((float)atof(v), 0.7f, 2.0f);
         else if (!strcmp(k, "show_hidden")) s->showHidden = parse_bool(v);
@@ -99,7 +98,7 @@ bool settings_save(void) {
         else s_themeOverridden = false;   // the user chose a theme: store it from now on
     }
     fprintf(f, "# ADBuddy settings\n");
-    fprintf(f, "theme=%s\n", kThemeNames[theme >= 0 && theme < 3 ? theme : 0]);
+    fprintf(f, "theme=%s\n", theme_mode_key((ThemeMode)theme));
     fprintf(f, "theme_transition=%s\n", kFxNames[s->themeFx >= 0 && s->themeFx < 3 ? s->themeFx : 0]);
     fprintf(f, "zoom=%.2f\n", s->zoom);
     fprintf(f, "show_hidden=%d\n", s->showHidden ? 1 : 0);

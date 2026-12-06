@@ -42,5 +42,22 @@ void        path_to_file_uri(char *dst, size_t cap, const char *path);
 
 // Validates a single file name typed by the user.
 bool        is_valid_filename(const char *name);
+// "name (n).ext" for keeping both files on a name clash: "photo.jpg", 2 -> "photo (2).jpg".
+// An existing " (k)" counter is replaced ("photo (1).jpg" -> "photo (2).jpg"); folders
+// and dot files (".bashrc") keep the counter at the end.
+// Phone storage volumes, parsed from the output of PHONE_VOLUMES_CMD.
+typedef enum PhoneVolumeKind { VOL_INTERNAL = 0, VOL_SDCARD, VOL_USB } PhoneVolumeKind;
+typedef struct PhoneVolume {
+    char     path[256];     // "/sdcard", "/storage/3A21-1F0B"
+    char     label[64];     // "Internal storage", "SD card", "USB drive"
+    int      kind;          // PhoneVolumeKind
+    uint64_t total, avail;  // bytes, 0 if unknown
+} PhoneVolume;
+#define PHONE_VOLUMES_MAX 8
+// df lists internal storage and every mounted volume under /storage; sm tells SD cards
+// (block major 179) from USB drives (8).
+#define PHONE_VOLUMES_CMD "df -k /sdcard /storage/* 2>/dev/null; echo __SM__; sm list-volumes public 2>/dev/null"
+int         parse_phone_volumes(const char *text, PhoneVolume *out, int max);
+void        name_numbered(const char *name, bool isDir, int n, char *out, size_t cap);
 
 #endif

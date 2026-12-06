@@ -9,6 +9,7 @@
 #include "core.h"
 #include "platform.h"
 #include "yuv.h"
+#include "iconraster.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -176,6 +177,14 @@ static void test_settings(void) {
     settings_defaults(&g_settings);
     CHECK(settings_load());
     CHECK(g_settings.theme == THEME_SYSTEM);
+    // every theme round-trips through the file by name
+    for (int m = 0; m < THEME_MODE_COUNT; m++) {
+        g_settings.theme = m;
+        CHECK(settings_save());
+        settings_defaults(&g_settings);
+        CHECK(settings_load());
+        CHECK(g_settings.theme == m);
+    }
     // garbage values fall back to defaults
     FILE *f = fopen(path, "wb");
     if (f) { fputs("theme=purple\nzoom=9\nvolume=-3\n[junk\n", f); fclose(f); }
@@ -234,6 +243,115 @@ static void test_yuv(void) {
     }
 }
 
+static void test_name_numbered(void) {
+    char b[256];
+    name_numbered("photo.jpg", false, 1, b, sizeof(b)); CHECK_STR(b, "photo (1).jpg");
+    name_numbered("photo (1).jpg", false, 2, b, sizeof(b)); CHECK_STR(b, "photo (2).jpg");
+    name_numbered("photo (12).jpg", false, 3, b, sizeof(b)); CHECK_STR(b, "photo (3).jpg");
+    name_numbered("archive.tar.gz", false, 1, b, sizeof(b)); CHECK_STR(b, "archive.tar (1).gz");
+    name_numbered(".bashrc", false, 1, b, sizeof(b)); CHECK_STR(b, ".bashrc (1)");
+    name_numbered("README", false, 4, b, sizeof(b)); CHECK_STR(b, "README (4)");
+    name_numbered("My.Folder", true, 1, b, sizeof(b)); CHECK_STR(b, "My.Folder (1)");
+    name_numbered("(1).txt", false, 2, b, sizeof(b)); CHECK_STR(b, "(1) (2).txt");
+    name_numbered("a (x).txt", false, 1, b, sizeof(b)); CHECK_STR(b, "a (x) (1).txt");
+    name_numbered("صورة.jpg", false, 1, b, sizeof(b)); CHECK_STR(b, "صورة (1).jpg");
+}
+
+static void test_phone_volumes(void) {
+    PhoneVolume v[PHONE_VOLUMES_MAX];
+    const char *out =
+        "Filesystem      1K-blocks     Used Available Use% Mounted on\n"
+        "/dev/fuse       115350608 37613852  77605684  33% /storage/emulated\n"
+        "/dev/fuse        62498784   123456  62375328   1% /storage/3A21-1F0B\n"
+        "/dev/fuse       115350608 37613852  77605684  33% /storage/emulated\n"
+        "tmpfs             1894260        0   1894260   0% /storage\n"
+        "/dev/fuse         7812096   100000   7712096   2% /storage/1234-ABCD\n"
+        "__SM__\n"
+        "public:179,65 mounted 3A21-1F0B\n"
+        "public:8,1 mounted 1234-ABCD\n";
+    int n = parse_phone_volumes(out, v, PHONE_VOLUMES_MAX);
+    CHECK(n == 3);
+    CHECK_STR(v[0].path, "/sdcard");
+    CHECK_STR(v[0].label, "Internal storage");
+    CHECK(v[0].total == 115350608ull * 1024 && v[0].avail == 77605684ull * 1024);
+    CHECK_STR(v[1].path, "/storage/3A21-1F0B");
+    CHECK_STR(v[1].label, "SD card");
+    CHECK(v[1].kind == VOL_SDCARD && v[1].avail == 62375328ull * 1024);
+    CHECK_STR(v[2].label, "USB drive");
+    CHECK(v[2].kind == VOL_USB);
+    // two cards without sm output; failed df still gives internal storage
+    n = parse_phone_volumes("Filesystem 1K-blocks Used Available Use% Mounted on\n/dev/block/dm-5 100 50 50 50% /data\n"
+                            "/dev/fuse 10 1 9 10% /storage/AAAA-0001\n/dev/fuse 20 2 18 10% /storage/BBBB-0002\n__SM__\n", v, PHONE_VOLUMES_MAX);
+    CHECK(n == 3);
+    CHECK_STR(v[1].label, "SD card 1");
+    CHECK_STR(v[2].label, "SD card 2");
+    n = parse_phone_volumes("", v, PHONE_VOLUMES_MAX);
+    CHECK(n == 1 && v[0].total == 0);
+    CHECK_STR(v[0].path, "/sdcard");
+}
+
+static void test_themes(void) {
+    CHECK(theme_mode_from_key("mocha") == THEME_MOCHA);
+    CHECK(theme_mode_from_key("dracula") == THEME_DRACULA);
+    CHECK(theme_mode_from_key("solarized") == THEME_SOLARIZED);
+    CHECK(theme_mode_from_key("dark") == THEME_DARK);
+    CHECK(theme_mode_from_key("purple") == -1);
+    CHECK_STR(theme_mode_key(THEME_MOCHA), "mocha");
+    CHECK_STR(theme_mode_name(THEME_DRACULA), "Dracula");
+    CHECK_STR(theme_mode_key((ThemeMode)99), "system");
+    // System resolves to light while the OS theme is unknown
+    CHECK(theme_resolve(THEME_SYSTEM) == THEME_LIGHT);
+    CHECK(theme_resolve(THEME_DRACULA) == THEME_DRACULA);
+    CHECK(theme_mode_is_dark(THEME_MOCHA) && theme_mode_is_dark(THEME_DRACULA) && !theme_mode_is_dark(THEME_SOLARIZED));
+    for (int m = THEME_LIGHT; m < THEME_MODE_COUNT; m++) {
+        theme_apply((ThemeMode)m);
+        CHECK(theme_current() == m);
+        CHECK(memcmp(&g_theme, theme_palette((ThemeMode)m), sizeof(Theme)) == 0);
+        // body text clearly differs from the panel it sits on
+        int d = abs(g_theme.text.r - g_theme.panel.r) + abs(g_theme.text.g - g_theme.panel.g) + abs(g_theme.text.b - g_theme.panel.b);
+        CHECK(d > 400);
+    }
+    // official palette anchors
+    CHECK(theme_palette(THEME_MOCHA)->panel.r == 30 && theme_palette(THEME_MOCHA)->panel.b == 46);      // base #1e1e2e
+    CHECK(theme_palette(THEME_DRACULA)->panel.r == 40 && theme_palette(THEME_DRACULA)->panel.b == 54);  // background #282a36
+    theme_apply(THEME_SYSTEM);
+    CHECK(theme_current() == THEME_LIGHT);
+}
+
+static float px_alpha(const uint8_t *px, int w, int x, int y) { return px[(y * w + x) * 4 + 3] / 255.0f; }
+
+static void test_iconraster(void) {
+    IconCanvas c = { 0 };
+    uint8_t px[16 * 16 * 4];
+    IcColor white = { 1, 1, 1, 1 };
+    // a horizontal 2 px line on pixel boundaries covers exactly two rows, fully
+    ic_begin(&c, 16, 16);
+    ic_capsule(&c, 2, 8, 14, 8, 2.0f, white);   // y 7..9 -> rows 7 and 8
+    ic_to_rgba8(&c, px);
+    CHECK(px_alpha(px, 16, 8, 7) > 0.99f && px_alpha(px, 16, 8, 8) > 0.99f);
+    CHECK(px_alpha(px, 16, 8, 6) < 0.01f && px_alpha(px, 16, 8, 9) < 0.01f);
+    // a 1 px line centred on a pixel row fills just that row
+    ic_begin(&c, 16, 16);
+    ic_capsule(&c, 2, 8.5f, 14, 8.5f, 1.0f, white);
+    ic_to_rgba8(&c, px);
+    CHECK(px_alpha(px, 16, 8, 8) > 0.99f && px_alpha(px, 16, 8, 7) < 0.01f);
+    // filled circle: solid centre, empty corner, partial edge
+    ic_begin(&c, 16, 16);
+    ic_circle(&c, 8, 8, 5, white);
+    ic_to_rgba8(&c, px);
+    CHECK(px_alpha(px, 16, 8, 8) > 0.99f);
+    CHECK(px_alpha(px, 16, 0, 0) < 0.01f);
+    float edge = px_alpha(px, 16, 11, 11);   // centre (11.5, 11.5) lies on the rim: about half covered
+    CHECK(edge > 0.1f && edge < 0.9f);
+    // crescent: the cut-out disc stays empty
+    ic_begin(&c, 16, 16);
+    ic_crescent(&c, 8, 8, 6, 11, 5, 5, white);
+    ic_to_rgba8(&c, px);
+    CHECK(px_alpha(px, 16, 11, 5) < 0.01f);
+    CHECK(px_alpha(px, 16, 4, 11) > 0.99f);
+    ic_free(&c);
+}
+
 int main(void) {
     test_strings();
     test_remote_paths();
@@ -243,6 +361,10 @@ int main(void) {
     test_uri_and_names();
     test_settings();
     test_yuv();
+    test_themes();
+    test_name_numbered();
+    test_phone_volumes();
+    test_iconraster();
     printf("%d checks, %d failed\n", g_run, g_failed);
     return g_failed ? 1 : 0;
 }

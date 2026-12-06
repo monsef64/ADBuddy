@@ -20,6 +20,22 @@ Runs on **Linux** (X11) and **Windows**.
   - drag computer files onto the phone pane, or drop files and folders from the OS
     onto the window, to **upload** them.
   - Folders are copied recursively, and modification times are preserved.
+- **Name already taken**: when a file or folder with the same name is already
+  there, ADBuddy asks what to do and shows both sizes and dates (with a *newer*
+  tag):
+  - **Replace** overwrites it (**Merge** for a folder onto a folder: the files go
+    into the existing folder);
+  - **Auto-rename** keeps both: `photo.jpg` is saved as `photo (1).jpg`, then
+    `photo (2).jpg`...;
+  - **Rename** with a name you type (prefilled with the free name; Enter);
+  - **Skip** (Esc) leaves that item, and **Cancel transfer** stops the whole copy.
+  - With several clashes, *Do the same for the other N items* answers them all.
+  Works both ways (uploads and downloads); a file can't replace a folder or the
+  other way round, so those are auto-renamed instead.
+- **Back / Forward** buttons (and Alt+← / Alt+→, or the mouse's side buttons
+  over a pane) go to the previous / next folder of that pane, like a browser.
+- **Storage** menu in the phone pane: **Internal storage** and, when inserted,
+  the **SD card** (or a USB drive on OTG), with free space. Click one to open it.
 - **Drives** menu in the computer pane: every mounted disk, USB stick, network
   share and CD/DVD (Windows drive letters; on Linux `/`, `/media`, `/run/media`,
   `/mnt` and network mounts), with free space. Click one to open it.
@@ -83,15 +99,24 @@ Runs on **Linux** (X11) and **Windows**.
   on the computer are installed on the phone instead.
 
 **Appearance and settings**
-- Light and dark themes. By default ADBuddy **follows the system theme** and
+- Five themes: **Light**, **Dark**, **Catppuccin Mocha**, **Dracula** and
+  **Solarized Light**, picked from preview cards in Settings. The header's
+  sun / moon button flips between the light and dark theme you used last.
+- By default (**System**) ADBuddy **follows the system theme** and
   switches live when it changes. Detection uses the Windows *apps use light theme*
   setting, or on Linux the XDG desktop portal, KDE, GNOME/gsettings, GTK settings
   and `GTK_THEME`. If the theme can't be detected, ADBuddy uses **light**.
 - Theme changes animate: a circular **reveal** from the button you clicked, a
   **fade**, or off. The Windows title bar follows the theme.
+- Icons are rasterized for the exact pixel size on screen, with strokes snapped
+  to the pixel grid, so they stay sharp at every interface size.
 - The **Settings** page (header tab or Ctrl+3) has theme, transition,
   interface size, hidden files, phone screen, default install options and the
   adb path, plus version and settings-file information.
+- **Arabic** file names and text are shown properly: letters are joined and
+  shaped with **HarfBuzz**, drawn with **Noto Sans Arabic UI**, and mixed
+  Arabic / Latin text is put in the right order (bidirectional text, with numbers
+  and brackets handled). Typing Arabic works too, in names and paths.
 - Settings are saved automatically to `%APPDATA%\ADBuddy\settings.ini` on Windows
   and `~/.config/adbuddy/settings.ini` on Linux (or `$XDG_CONFIG_HOME`).
 
@@ -113,6 +138,7 @@ Runs on **Linux** (X11) and **Windows**.
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous phone (when several are connected) |
 | ↑ ↓ PgUp PgDn Home End | Move selection |
 | Enter / Backspace | Open folder / go up |
+| Alt+← / Alt+→ | Back / forward (also the mouse's side buttons) |
 | Ctrl+A | Select all |
 | Ctrl+L | Edit the path |
 | F2 | Rename |
@@ -129,9 +155,12 @@ Click outside the screen to give the keyboard back to ADBuddy.
 
 ## Building
 
-You need CMake ≥ 3.16 and a C99 compiler. raylib 6.2 is downloaded automatically
-with `FetchContent`. Clay and miniz are vendored in `vendor/`, and the Roboto
-fonts and app icon are embedded into the executable at build time.
+You need CMake ≥ 3.16 and a C99 compiler. ADBuddy itself is C; a C++11 compiler
+from the same toolchain (`build-essential`, MinGW, MSVC and zig all include one)
+builds only the bundled HarfBuzz text shaper. raylib 6.2 and HarfBuzz 15.2.0 are
+downloaded automatically with `FetchContent`. Clay and miniz are vendored in
+`vendor/`, and the Roboto and Noto Sans Arabic UI fonts and the app icon are
+embedded into the executable at build time.
 
 ### Linux
 
@@ -223,7 +252,9 @@ libavcodec (Linux; `h264` or `libopenh264` decoder), then Media Foundation
 | `ADBUDDY_VERSION_STRING` | project version | version shown by `--version` and embedded in the `.exe` (must start with `X.Y.Z`) |
 | `ADBUDDY_BUILD_NUMBER` | 0 | 4th field of the Windows file version |
 | `ADBUDDY_H264_DECODER_LIB` | – | prebuilt H.264 decoder library (see above) to copy next to the executable and install |
+| `ADBUDDY_HARFBUZZ_VERSION` | 15.2.0 | HarfBuzz release to fetch (checked against `ADBUDDY_HARFBUZZ_SHA256`); only its single-file `harfbuzz.cc` is compiled, as C++ without exceptions/RTTI, so the app still links as C with no C++ runtime |
 | `FETCHCONTENT_SOURCE_DIR_RAYLIB` | – | use a local raylib checkout (offline builds) |
+| `FETCHCONTENT_SOURCE_DIR_HARFBUZZ` | – | use a local HarfBuzz source tree (offline builds) |
 
 ## Continuous integration and releases
 
@@ -285,8 +316,11 @@ later (Ubuntu 22.04, Debian 12, Fedora 36 or newer).
 ## Running
 
 ```
-adbuddy [--adb PATH] [--theme system|light|dark] [--size WxH] [--mirror SERIAL] [--version] [--help]
+adbuddy [--adb PATH] [--theme THEME] [--size WxH] [--mirror SERIAL] [--version] [--help]
 ```
+
+`--theme` takes `system`, `light`, `dark`, `mocha`, `dracula` or `solarized` and
+applies to that session only.
 
 `--mirror SERIAL` opens only the phone screen of that device; this is what the
 *Separate window* option runs. When you attach it back, it exits with code 3 and
@@ -295,7 +329,7 @@ the main window takes over.
 | Environment variable | |
 | --- | --- |
 | `ADB` | path to the adb executable |
-| `ADBUDDY_THEME` | `system`, `light` or `dark` for this session (like `--theme`; not saved) |
+| `ADBUDDY_THEME` | `system`, `light`, `dark`, `mocha`, `dracula` or `solarized` for this session (like `--theme`; not saved) |
 | `ADBUDDY_CONFIG` | use this settings file instead of the default location |
 | `ADBUDDY_SCALE` | UI scale factor, e.g. `1.25` (the default comes from the monitor DPI) |
 | `ANDROID_ADB_SERVER_PORT` | adb server port (default 5037) |
@@ -319,7 +353,7 @@ ctest --test-dir build-headless --output-on-failure
 ```
 
 - **`unit_util`** (`tests/test_util.c`) tests the path, formatting, quoting and
-  URI helpers, the JPEG-orientation and GIF-delay parsers and the settings file
+  URI helpers, the `photo (1).jpg` numbering, the phone storage (`df` / `sm`) parser, the JPEG-orientation and GIF-delay parsers and the settings file
   (round-trip, session override, bad values).
 - **`e2e`** (`tests/run_e2e.py`, headless builds only, needs Python 3) runs the
   real UI against a fake phone. Each scenario scripts mouse/keyboard input,
@@ -344,7 +378,18 @@ ctest --test-dir build-headless --output-on-failure
   11. drive picker with a test mount table (`ADBUDDY_MOUNTS`): open a drive and
      upload from it;
   12. deleting computer files: Del moves a file and a folder to the Trash (with
-     the `.trashinfo` restore data), Shift+Del deletes permanently.
+     the `.trashinfo` restore data), Shift+Del deletes permanently;
+  13. two phones: device tabs, Ctrl+Tab, each phone keeps its folder;
+  14. names already taken: auto-rename, typed rename + Enter, Esc = skip, replace,
+     *do the same for the others*, folder merge, cancel, and a download onto an
+     existing computer file;
+  15. Back / Forward with the toolbar buttons, Alt+← / Alt+→ and the mouse's side
+     buttons;
+  16. storage menu: open the SD card of a phone that has one and copy from it.
+- **`textlayout`** (`tests/test_textlayout.c`) checks the bidirectional ordering
+  (paragraph direction, numbers, neutrals, bracket pairs) and the HarfBuzz shaping
+  of Arabic with the bundled font: joined letter forms, the lam-alef ligature,
+  mirrored brackets and caret positions.
 - **`h264dec`, `h264dec_landscape`** (`tests/test_h264dec.c`) decode the H.264
   fixtures in `tests/fixtures/` (made by `tools/make_mirror_fixture.py`) and check
   the colours and the bar position. They are skipped (code 77) when no decoder is
@@ -360,7 +405,7 @@ ctest --test-dir build-headless --output-on-failure
 `tools/fake_adb_server.py` implements enough of the adb server/device protocol
 to develop without a phone: `host:devices-l`, `host:transport`, the sync
 service (`LIST/LIS2`, `STAT/STA2`, `SEND`, `RECV`), and `shell:` with the
-`ls`/`mkdir`/`mv`/`rm`/`pm`/`getprop` commands ADBuddy uses. Files live in a
+`ls`/`mkdir`/`mv`/`rm`/`pm`/`getprop`/`df`/`sm` commands ADBuddy uses. Files live in a
 local directory. It also plays the phone side of screen mirroring: it starts a
 fake scrcpy server that streams the H.264 test fixtures, logs every control
 message, and answers `screencap -p` for the screenshot fallback.
@@ -370,7 +415,8 @@ python3 tools/fake_adb_server.py --root /tmp/fakephone --init --port 15037 -v &
 ANDROID_ADB_SERVER_PORT=15037 ./build/adbuddy
 ```
 
-Options: `--second-device`, `--unauthorized-device`, `--no-v2` (old sync
+Options: `--second-device`, `--sdcard` (an SD card at `/storage/3A21-1F0B`),
+`--unauthorized-device`, `--no-v2` (old sync
 protocol only), `--throttle BYTES_PER_SEC`, `--install-delay SEC`,
 `--mirror-log FILE`, `--mirror-fail`, `--mirror-static`.
 
@@ -383,7 +429,8 @@ absolute, or `+N` frames after the previous line.
 ```
 10  moveto Row 1000003      # move the pointer to an element (Clay id name + index)
 +2  click                   # also: move X Y, down, up, rclick, wheel DY
-+1  key l ctrl              # key NAME [ctrl|shift]; mods shift|none
++1  key l ctrl              # key NAME [ctrl|shift|alt]; mods shift|none
++1  xback                   # mouse back / forward side buttons (also xforward)
 +1  text /sdcard/Download   # type text
 +1  key enter
 +1  drop /path/to/file.apk  # simulate an OS file drop
@@ -397,20 +444,21 @@ absolute, or `+N` frames after the previous line.
 src/
   main.c             window, frame loop, CLI, --sim engine
   ui.c               all screens (Clay layout + interaction)
-  renderer.c         Clay → raylib renderer, fonts, vector icons
+  renderer.c         Clay → raylib renderer, fonts, vector icons (cached atlas)
+  iconraster.c       anti-aliased icon rasterizer (signed distance shapes)
   core.c             background workers: device polling, listings, transfers, installs
   adb.c              adb server protocol client (host services, sync v1/v2, shell)
   install.c          APK / XAPK installation
   dragout_*.c        dragging files out of the window (OLE on Windows, XDND on X11)
   platform_*.c       UTF-8 file system, threads, sockets, processes
   util.c             strings, paths, formatting
-  theme.c            light/dark palettes, system theme watcher
+  theme.c            palettes (light, dark, Mocha, Dracula, Solarized), system theme watcher
   settings.c         settings.ini load/save
   mirror.c           phone screen mirroring (scrcpy protocol client)
   h264dec*.c         H.264 decoding: bundled/system libavcodec (runtime-loaded), Media Foundation (Windows)
   yuv.c              YUV to RGBA conversion (auto-vectorised)
 vendor/              clay.h (v0.14), miniz 3.0.2
-assets/              Roboto (Apache-2.0), icon, .rc, .desktop
+assets/              Roboto (Apache-2.0), Noto Sans Arabic UI (OFL), icon, .rc, .desktop
 cmake/               asset embedding, zig toolchain
 tools/               fake adb server, icon generator
 tests/               unit + end-to-end tests
@@ -420,6 +468,8 @@ packaging/           Linux packages: nfpm.yaml (deb/rpm/pacman), package-linux.s
 ## License
 
 Third-party components: Clay (zlib), raylib (zlib), miniz (MIT), Roboto
-(Apache-2.0, see `assets/LICENSE-Roboto.txt`), scrcpy server (Apache-2.0, see
+(Apache-2.0, see `assets/LICENSE-Roboto.txt`), Noto Sans Arabic UI (SIL OFL 1.1, see
+`assets/LICENSE-NotoSansArabic-OFL.txt`), HarfBuzz ("Old MIT", see
+`assets/LICENSE-HarfBuzz.txt`), stb_truetype (public domain / MIT, from raylib), scrcpy server (Apache-2.0, see
 `assets/NOTICE-scrcpy.txt`), FFmpeg's H.264 decoder (LGPL-2.1-or-later, a separate
 replaceable library, see `assets/NOTICE-ffmpeg.txt` and `assets/LICENSE-LGPL-2.1.txt`).

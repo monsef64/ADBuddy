@@ -6,6 +6,7 @@
 #include "platform.h"
 
 #include <string.h>
+#include <stdlib.h>
 #include <stdio.h>
 #include <ctype.h>
 #include <time.h>
@@ -229,6 +230,93 @@ void path_to_file_uri(char *dst, size_t cap, const char *path) {
         else { dst[o++] = '%'; dst[o++] = hex[c >> 4]; dst[o++] = hex[c & 15]; }
     }
     dst[o] = 0;
+}
+
+int parse_phone_volumes(const char *text, PhoneVolume *out, int max) {
+    if (max <= 0) return 0;
+    int n = 0;
+    memset(&out[0], 0, sizeof(out[0]));
+    str_copy(out[0].path, sizeof(out[0].path), "/sdcard");
+    str_copy(out[0].label, sizeof(out[0].label), "Internal storage");
+    out[0].kind = VOL_INTERNAL;
+    n = 1;
+    char internalMount[256] = { 0 };
+    bool inSm = false, sawData = false;
+    const char *p = text ? text : "";
+    while (*p) {
+        const char *eol = strchr(p, '\n');
+        size_t len = eol ? (size_t)(eol - p) : strlen(p);
+        char line[512];
+        if (len >= sizeof(line)) len = sizeof(line) - 1;
+        memcpy(line, p, len);
+        line[len] = 0;
+        p += len + (eol ? 1 : 0);
+        str_trim(line);
+        if (!line[0]) continue;
+        if (!strcmp(line, "__SM__")) { inSm = true; continue; }
+        char *tok[16];
+        int nt = 0;
+        char *save = NULL;
+        for (char *t = strtok_r_compat(line, " \t", &save); t && nt < 16; t = strtok_r_compat(NULL, " \t", &save)) tok[nt++] = t;
+        if (inSm) {
+            // "public:179,65 mounted 3A21-1F0B"
+            if (nt < 3 || strncmp(tok[0], "public:", 7) != 0) continue;
+            int major = atoi(tok[0] + 7);
+            for (int i = 1; i < n; i++) {
+                if (strcmp(path_basename(out[i].path), tok[nt - 1]) != 0) continue;
+                out[i].kind = major == 8 ? VOL_USB : VOL_SDCARD;
+            }
+            continue;
+        }
+        if (nt < 6 || !strcmp(tok[0], "Filesystem")) continue;
+        const char *mount = tok[nt - 1];
+        uint64_t total = strtoull(tok[nt - 5], NULL, 10) * 1024ull, avail = strtoull(tok[nt - 3], NULL, 10) * 1024ull;
+        if (!sawData) {   // the first row is the file system holding /sdcard
+            sawData = true;
+            str_copy(internalMount, sizeof(internalMount), mount);
+            out[0].total = total;
+            out[0].avail = avail;
+            continue;
+        }
+        if (!strcmp(mount, internalMount) || strncmp(mount, "/storage/", 9) != 0) continue;
+        const char *vol = mount + 9;
+        if (!vol[0] || strchr(vol, '/') || !strcmp(vol, "emulated") || !strcmp(vol, "self")) continue;
+        bool dup = false;
+        for (int i = 1; i < n; i++) if (!strcmp(out[i].path, mount)) dup = true;
+        if (dup || n >= max) continue;
+        PhoneVolume *v = &out[n++];
+        memset(v, 0, sizeof(*v));
+        str_copy(v->path, sizeof(v->path), mount);
+        v->kind = VOL_SDCARD;
+        v->total = total;
+        v->avail = avail;
+    }
+    // labels: "SD card", "USB drive", numbered when there are several
+    for (int i = 1; i < n; i++) {
+        int same = 0, idx = 0;
+        for (int j = 1; j < n; j++) if (out[j].kind == out[i].kind) { same++; if (j <= i) idx++; }
+        const char *base = out[i].kind == VOL_USB ? "USB drive" : "SD card";
+        if (same > 1) snprintf(out[i].label, sizeof(out[i].label), "%s %d", base, idx);
+        else str_copy(out[i].label, sizeof(out[i].label), base);
+    }
+    return n;
+}
+
+void name_numbered(const char *name, bool isDir, int n, char *out, size_t cap) {
+    size_t len = strlen(name), stemLen = len;
+    if (!isDir) {
+        const char *dot = strrchr(name, '.');
+        if (dot && dot != name) stemLen = (size_t)(dot - name);
+    }
+    // strip a trailing " (k)" from the stem
+    size_t s = stemLen;
+    if (s >= 4 && name[s - 1] == ')') {
+        size_t k = s - 2;
+        while (k > 0 && name[k] >= '0' && name[k] <= '9') k--;
+        if (k + 1 < s - 1 && name[k] == '(' && k >= 1 && name[k - 1] == ' ') s = k - 1;
+    }
+    if (s == 0) s = stemLen;   // the whole stem was a counter: keep it
+    snprintf(out, cap, "%.*s (%d)%s", (int)s, name, n, name + stemLen);
 }
 
 bool is_valid_filename(const char *name) {

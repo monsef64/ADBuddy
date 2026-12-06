@@ -46,7 +46,8 @@ chmod 755 "$work/adbuddy"
 
 # --- portable archive -------------------------------------------------------
 mkdir -p "$work/$base"
-cp "$work/adbuddy" assets/adbuddy.desktop assets/adbuddy.png README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt "$work/$base/"
+cp "$work/adbuddy" assets/adbuddy.desktop assets/adbuddy.png README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt \
+   assets/LICENSE-NotoSansArabic-OFL.txt assets/LICENSE-HarfBuzz.txt "$work/$base/"
 if [ -n "$h264" ]; then
     install -m755 "$h264" "$work/$base/libadbuddy-h264.so"   # found next to the executable
     cp assets/NOTICE-ffmpeg.txt assets/LICENSE-LGPL-2.1.txt "$work/$base/"
@@ -79,6 +80,8 @@ cp assets/adbuddy.desktop "$app/adbuddy.desktop"
 cp assets/adbuddy.png "$app/adbuddy.png"
 ln -s adbuddy.png "$app/.DirIcon"
 ln -s usr/bin/adbuddy "$app/AppRun"
+install -Dm644 assets/LICENSE-NotoSansArabic-OFL.txt "$app/usr/share/doc/adbuddy/LICENSE-NotoSansArabic-OFL.txt"
+install -Dm644 assets/LICENSE-HarfBuzz.txt "$app/usr/share/doc/adbuddy/LICENSE-HarfBuzz.txt"
 if [ -n "$h264" ]; then   # usr/bin/../lib/adbuddy, like the deb/rpm layout
     install -Dm755 "$h264" "$app/usr/lib/adbuddy/libadbuddy-h264.so"
     install -Dm644 assets/NOTICE-ffmpeg.txt "$app/usr/share/doc/adbuddy/NOTICE-ffmpeg.txt"

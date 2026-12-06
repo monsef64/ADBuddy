@@ -165,7 +165,7 @@ def phone_picture(path, x0=0):
 
 def run_app(binary, home, script, out, name, size="1280x800", env_extra=None, args=(), expect_rc=0):
     path = os.path.join(out, name + ".sim")
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write(script.replace("$OUT", out).replace("$HOME", home))
     # every run gets its own settings file unless the scenario shares one on purpose
     env = dict(os.environ, HOME=home, ANDROID_ADB_SERVER_PORT=str(PORT), ADBUDDY_SCALE="1",
@@ -388,6 +388,33 @@ def main():
         check(sum(pixel(os.path.join(out, "6-toggle-light.png"), 4, 300)) > 600, "header button switches back (fade transition)")
         saved = open(cfg2).read() if os.path.exists(cfg2) else ""
         check("theme=light" in saved and "theme_transition=fade" in saved, "toggle and transition choice saved")
+        # named themes: Mocha, then Solarized Light; the header button then goes back to Mocha
+        cfg3 = os.path.join(work, "named.ini")
+        run_app(binary, home, """
+10 key 3 ctrl
++3 moveto Seg 13
++1 click
++80 shot $OUT/6-mocha.png
++1 moveto Seg 15
++1 click
++80 shot $OUT/6-solarized.png
++1 moveto Seg 14
++1 click
++80 shot $OUT/6-dracula.png
++1 moveto Seg 15
++1 click
++80 moveto ThemeToggle 0
++1 click
++80 shot $OUT/6-toggle-back.png
++40 quit
+""", out, "6-named", env_extra={"ADBUDDY_CONFIG": cfg3})
+        for name, ref in (("mocha", (17, 17, 27)), ("solarized", (238, 232, 213)), ("dracula", (25, 26, 33))):
+            px = pixel(os.path.join(out, f"6-{name}.png"), 4, 300)
+            check(near(px[:3], ref, 3), f"{name} theme applied (bg {px})")
+        px = pixel(os.path.join(out, "6-toggle-back.png"), 4, 300)
+        check(near(px[:3], (25, 26, 33), 3), f"header button returns to the last dark theme, Dracula (bg {px})")
+        saved = open(cfg3).read() if os.path.exists(cfg3) else ""
+        check("theme=dracula" in saved, "named theme saved to settings.ini")
 
         # 7 -------------------------------------------------------------------
         print("[7] double-click opens files with the default app (computer and phone)")
@@ -512,7 +539,10 @@ def main():
 +1 wheel -2
 +3 rclick
 +3 drop $HOME/Pictures/beach.jpg
-+5 moveto MirrorBtn %(rotate)d
++40 shot $OUT/9-drop-clash.png
++1 moveto Conflict 3
++1 click
++20 moveto MirrorBtn %(rotate)d
 +1 click
 +150 shot $OUT/9-rotated.png
 +1 moveto MirrorBtn %(close)d
@@ -539,7 +569,8 @@ def main():
         check("scroll " in log, "the mouse wheel scrolls the phone")
         check("rotate" in log, "the rotate button works")
         check("stop" in log, "closing the panel stops the server")
-        check(os.path.exists(os.path.join(sd, "Download", "beach.jpg")), "a file dropped on the phone screen is copied to Download")
+        # beach.jpg is already in Download (an earlier scenario), so the drop asks and is auto-renamed
+        check(os.path.exists(os.path.join(sd, "Download", "beach (1).jpg")), "a file dropped on the phone screen is copied to Download")
         shots_dir = os.path.join(home, "Pictures", "ADBuddy")
         shots = sorted(os.listdir(shots_dir)) if os.path.isdir(shots_dir) else []
         check(len(shots) == 1 and shots[0].startswith("Screenshot_SM_S911B_") and shots[0].endswith(".png"),
@@ -704,6 +735,232 @@ def main():
                 check(open(os.path.join(tabs_local, n)).read() == "from " + n, f"{n} came from the right phone")
         finally:
             srv2.terminate()
+
+        # 14 ------------------------------------------------------------------
+        print("[14] name already taken: auto-rename, rename, skip, replace, apply to all, merge, cancel, download")
+        clash = os.path.join(home, "Clash")
+        os.makedirs(os.path.join(clash, "Pics"))
+        for n, data in (("notes.txt", "local notes v2\n"), ("a.txt", "local a"), ("b.txt", "local b"), ("c.txt", "local c"),
+                        (os.path.join("Pics", "new.jpg"), "new picture")):
+            with open(os.path.join(clash, n), "w") as f:
+                f.write(data)
+        pclash = os.path.join(sd, "Clash")
+        os.makedirs(os.path.join(pclash, "Pics"))
+        for n in ("a.txt", "b.txt", "c.txt", os.path.join("Pics", "old.jpg")):
+            with open(os.path.join(pclash, n), "w") as f:
+                f.write("phone " + n)
+        os.makedirs(os.path.join(sd, "PullClash"))
+        with open(os.path.join(sd, "PullClash", "notes.txt"), "w") as f:
+            f.write("phone version")
+        dl = os.path.join(sd, "Download")
+        orig_notes = open(os.path.join(dl, "notes.txt"), "rb").read()
+        run_app(binary, home, """
+10 key l ctrl
++2 text $HOME/Clash
++1 key enter
++5 move 960 500
++1 click
++2 key l ctrl
++2 text /sdcard/Download
++1 key enter
++30 move 960 400
++1 drop $HOME/Clash/notes.txt
++40 shot $OUT/14-dialog.png
++1 moveto Conflict 3
++1 click
++40 move 960 400
++1 drop $HOME/Clash/notes.txt
++40 text renamed.txt
++2 shot $OUT/14-typed-name.png
++1 key enter
++40 move 960 400
++1 drop $HOME/Clash/notes.txt
++40 key escape
++40 move 960 400
++1 drop $HOME/Clash/notes.txt
++40 moveto Conflict 2
++1 click
++40 key l ctrl
++2 text /sdcard/Clash
++1 key enter
++30 move 960 400
++1 drop $HOME/Clash/a.txt
++0 drop $HOME/Clash/b.txt
++0 drop $HOME/Clash/c.txt
++40 shot $OUT/14-apply-to-all.png
++1 moveto ConflictAll
++1 click
++2 moveto Conflict 3
++1 click
++40 move 960 400
++1 drop $HOME/Clash/Pics
++40 shot $OUT/14-merge.png
++1 moveto Conflict 2
++1 click
++40 move 960 400
++1 drop $HOME/Clash/a.txt
++40 moveto Conflict 0
++1 click
++40 key l ctrl
++2 text /sdcard/PullClash
++1 key enter
++30 moveto Row 1000000
++1 down
++3 move 900 450
++3 move 300 450
++3 up
++40 shot $OUT/14-download.png
++1 moveto Conflict 3
++1 click
++60 shot $OUT/14-done.png
++1 quit
+""", out, "14-name-clash")
+        rd = lambda path: open(path, "rb").read() if os.path.isfile(path) else None
+        check(rd(os.path.join(dl, "notes (1).txt")) == b"local notes v2\n", "Auto-rename kept both: notes (1).txt")
+        check(rd(os.path.join(dl, "renamed.txt")) == b"local notes v2\n", "typing a new name + Enter uploaded as renamed.txt")
+        check(not os.path.exists(os.path.join(dl, "notes (2).txt")), "Escape skipped the file (no notes (2).txt)")
+        check(rd(os.path.join(dl, "notes.txt")) == b"local notes v2\n" and orig_notes != b"local notes v2\n",
+              "Replace overwrote notes.txt")
+        for n in ("a", "b", "c"):
+            check(rd(os.path.join(pclash, n + ".txt")) == ("phone %s.txt" % n).encode(), f"{n}.txt on the phone was kept")
+            check(rd(os.path.join(pclash, n + " (1).txt")) == ("local " + n).encode(), f"apply to all auto-renamed {n} (1).txt")
+        check(not os.path.exists(os.path.join(pclash, "a (2).txt")), "Cancel transfer copied nothing")
+        check(rd(os.path.join(pclash, "Pics", "old.jpg")) is not None and rd(os.path.join(pclash, "Pics", "new.jpg")) == b"new picture",
+              "Merge put the folder's files next to the existing ones")
+        check(rd(os.path.join(clash, "notes.txt")) == b"local notes v2\n" and rd(os.path.join(clash, "notes (1).txt")) == b"phone version",
+              "downloading onto an existing computer file asked, then auto-renamed")
+        check(os.path.isfile(os.path.join(out, "14-dialog.png")), "dialog screenshot taken")
+
+        # 15 ------------------------------------------------------------------
+        print("[15] Back / Forward: toolbar buttons, Alt+Left/Right and the mouse side buttons")
+        os.makedirs(os.path.join(sd, "HistTest"))
+        with open(os.path.join(sd, "HistTest", "hist.txt"), "w") as f:
+            f.write("history")
+        drag_hist = """+30 moveto Row 1000000
++1 down
++3 move 900 450
++3 move 300 450
++3 up
++60 move 300 460"""
+        run_app(binary, home, """
+10 move 960 500
++1 click
++2 key l ctrl
++2 text /sdcard/HistTest
++1 key enter
++20 move 300 500
++1 click
++2 key l ctrl
++2 text $HOME/Downloads
++1 key enter
++10 key l ctrl
++2 text $HOME/Documents
++1 key enter
++10 key l ctrl
++2 text $HOME/Pictures
++1 key enter
++20 moveto Tool 28
++1 click
++20 key left alt
++30 shot $OUT/15-back-twice.png
+%(drag)s
++5 xforward
++30 shot $OUT/15-forward.png
+%(drag)s
++5 moveto Tool 27
++1 click
++30 xback
++20 xback
++20 xback
++20 key right alt
++30 shot $OUT/15-done.png
++1 quit
+""" % {"drag": drag_hist}, out, "15-history")
+        check(os.path.isfile(os.path.join(home, "Downloads", "hist.txt")), "Back + Alt+Left went two folders back (Downloads)")
+        check(os.path.isfile(os.path.join(home, "Documents", "hist.txt")), "mouse Forward went one folder forward (Documents)")
+        check(not os.path.exists(os.path.join(home, "Pictures", "hist.txt")), "nothing landed in the wrong folder")
+
+        # 16 ------------------------------------------------------------------
+        print("[16] phone storage picker: internal storage and SD card")
+        port3 = PORT + 2
+        phone3 = os.path.join(work, "phone3")
+        srv3 = subprocess.Popen([sys.executable, os.path.join(ROOT, "tools", "fake_adb_server.py"), "--root", phone3, "--init",
+                                 "--sdcard", "--port", str(port3)], stdout=srv_log, stderr=subprocess.STDOUT)
+        try:
+            check(wait_port(port3), "third fake adb server (with SD card) started")
+            sdt = os.path.join(home, "sdtest")
+            os.makedirs(sdt)
+            run_app(binary, home, """
+10 key l ctrl
++2 text $HOME/sdtest
++1 key enter
++30 moveto StorageButton
++1 click
++20 shot $OUT/16-storage-menu.png
++1 moveto Volume 1
++1 click
++40 shot $OUT/16-sd-card.png
++1 moveto Row 1000003
++1 down
++3 move 900 450
++3 move 300 450
++3 up
++60 moveto StorageButton
++1 click
++20 moveto Volume 0
++1 click
++40 shot $OUT/16-internal.png
++1 quit
+""", out, "16-storage", env_extra={"ANDROID_ADB_SERVER_PORT": str(port3)})
+            check(rd(os.path.join(sdt, "backup-notes.txt")) == b"from the SD card\n", "browsed the SD card and copied a file from it")
+        finally:
+            srv3.terminate()
+
+        # 17 ------------------------------------------------------------------
+        print("[17] Arabic names: shaped and ordered on screen, copied both ways byte-exact")
+        ar_phone = os.path.join(sd, "\u0639\u0631\u0628\u064a")                       # عربي
+        os.makedirs(ar_phone)
+        ar_name = "\u062a\u0642\u0631\u064a\u0631 2024.pdf"                          # تقرير 2024.pdf
+        with open(os.path.join(ar_phone, ar_name), "w") as f:
+            f.write("arabic report")
+        ar_local = os.path.join(home, "\u0645\u0633\u062a\u0646\u062f\u0627\u062a")   # مستندات
+        os.makedirs(ar_local)
+        up_name = "\u0635\u0648\u0631 (\u0646\u0633\u062e\u0629).txt"               # صور (نسخة).txt
+        with open(os.path.join(ar_local, up_name), "w") as f:
+            f.write("uploaded")
+        run_app(binary, home, """
+10 key l ctrl
++2 text $HOME/\u0645\u0633\u062a\u0646\u062f\u0627\u062a
++1 key enter
++5 move 960 500
++1 click
++2 key l ctrl
++2 text /sdcard/\u0639\u0631\u0628\u064a
++1 key enter
++40 shot $OUT/17-arabic.png
++1 moveto Row 1000000
++1 down
++3 move 900 450
++3 move 300 450
++3 up
++60 moveto Row 1
++1 down
++3 move 300 450
++3 move 960 450
++3 up
++60 shot $OUT/17-done.png
++1 quit
+""", out, "17-arabic", env_extra={"ADBUDDY_THEME": "light"})
+        got = os.path.join(ar_local, ar_name)
+        check(os.path.isfile(got) and open(got).read() == "arabic report", "an Arabic-named phone file was downloaded with its exact name")
+        check(os.path.isfile(os.path.join(ar_phone, up_name)), "an Arabic-named computer file was uploaded with its exact name")
+        # the Arabic name in the first phone row is drawn (dark text pixels, not '?' boxes from a missing font)
+        try:
+            w, h, px = read_png(os.path.join(out, "17-arabic.png"))
+            dark = sum(1 for x in range(690, 900) for y in range(224, 248) if sum(px(x, y)[:3]) < 300)
+        except (OSError, ValueError):
+            dark = 0
+        check(dark > 40, f"the Arabic file name is drawn ({dark} text pixels)")
     finally:
         srv.terminate()
         srv_log.close()

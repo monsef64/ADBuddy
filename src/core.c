@@ -10,7 +10,7 @@
 // ---------------------------------------------------------------------------
 // Internal types
 // ---------------------------------------------------------------------------
-typedef enum QuickOpKind { QOP_LIST, QOP_MKDIR, QOP_DELETE, QOP_RENAME } QuickOpKind;
+typedef enum QuickOpKind { QOP_LIST, QOP_MKDIR, QOP_DELETE, QOP_RENAME, QOP_VOLUMES } QuickOpKind;
 
 typedef struct QuickOp {
     QuickOpKind kind;
@@ -33,6 +33,10 @@ typedef struct Task {
     int     outCount;
     uint64_t speedMs;
     uint64_t speedBytes;
+    // name clashes: standing choice ("apply to all") and the answer being waited for
+    int      policy;                  // ConflictChoice, CONFLICT_ASK until "apply to all"
+    volatile int decision;            // 0 while waiting
+    char     decisionName[256];
 } Task;
 
 typedef struct DevCache {
@@ -40,6 +44,8 @@ typedef struct DevCache {
     char       features[1024];
     bool       haveFeatures;
     DeviceInfo info;
+    PhoneVolume volumes[PHONE_VOLUMES_MAX];
+    int        volumeCount;   // 0 until the first query finished
 } DevCache;
 
 #define MAX_QUICK 64
@@ -318,6 +324,17 @@ static void do_quick(QuickOp *op) {
     case QOP_LIST:
         do_list(op);
         return;
+    case QOP_VOLUMES: {
+        char vout[8192];
+        PhoneVolume vols[PHONE_VOLUMES_MAX];
+        int n = parse_phone_volumes(adb_shell(op->serial, PHONE_VOLUMES_CMD, vout, sizeof(vout), err, sizeof(err)) ? vout : "", vols,
+                                    PHONE_VOLUMES_MAX);
+        plat_mutex_lock(G.mu);
+        DevCache *dc = cache_get_or_add_locked(op->serial);
+        if (dc) { memcpy(dc->volumes, vols, sizeof(PhoneVolume) * (size_t)n); dc->volumeCount = n; }
+        plat_mutex_unlock(G.mu);
+        return;
+    }
     case QOP_MKDIR:
         str_copy(cmd, sizeof(cmd), "mkdir -p");
         shell_append_arg(cmd, sizeof(cmd), op->path);
@@ -498,17 +515,120 @@ static void finish_task(Task *t, TaskState st, const char *msg) {
     plat_mutex_unlock(G.mu);
 }
 
+// ---------------------------------------------------------------------------
+// Name clashes
+// ---------------------------------------------------------------------------
+typedef struct DstProbe {
+    AdbConn *conn;      // remote destination (uploads); NULL = local folder
+} DstProbe;
+
+static bool dst_stat(DstProbe *pr, const char *path, bool *isDir, uint64_t *size, int64_t *mtime) {
+    *isDir = false; *size = 0; *mtime = 0;
+    if (!pr->conn) return plat_stat(path, isDir, size, mtime);
+    if (pr->conn->sock == PLAT_INVALID_SOCKET) return false;
+    uint32_t mode = 0; bool exists = false;
+    if (!adb_sync_stat(pr->conn, path, &mode, size, mtime, &exists) || !exists) return false;
+    *isDir = (mode & ADB_MODE_FMT) == ADB_MODE_DIR;
+    if ((mode & ADB_MODE_FMT) == ADB_MODE_LNK) *isDir = true;   // v1 stat: /sdcard-style links are folders
+    return true;
+}
+
+static void dst_join(const DstProbe *pr, char *out, size_t cap, const char *dir, const char *name) {
+    if (pr->conn) path_join_remote(out, cap, dir, name);
+    else path_join_local(out, cap, dir, name);
+}
+
+// Picks the name a top-level item is written under in `dir`. Returns false to skip it
+// (or when the task was cancelled while asking).
+static bool settle_name(Task *t, DstProbe *pr, const char *dir, const char *name, bool srcIsDir, uint64_t srcSize,
+                        int64_t srcMtime, int left, char *out, size_t cap) {
+    str_copy(out, cap, name);
+    for (int round = 0; round < 32 && !t->cancel; round++) {
+        char full[PLAT_PATH_MAX];
+        dst_join(pr, full, sizeof(full), dir, out);
+        bool dIsDir; uint64_t dSize; int64_t dMtime;
+        if (!dst_stat(pr, full, &dIsDir, &dSize, &dMtime)) return true;   // free
+        char suggest[256] = { 0 };
+        for (int n = 1; n < 1000; n++) {
+            char cand[256], cf[PLAT_PATH_MAX];
+            bool cd; uint64_t cs; int64_t cm;
+            name_numbered(out, srcIsDir, n, cand, sizeof(cand));
+            dst_join(pr, cf, sizeof(cf), dir, cand);
+            if (!dst_stat(pr, cf, &cd, &cs, &cm)) { str_copy(suggest, sizeof(suggest), cand); break; }
+        }
+        bool typeClash = dIsDir != srcIsDir;
+        int choice = t->policy;
+        char typed[256] = { 0 };
+        if (choice == CONFLICT_ASK) {
+            plat_mutex_lock(G.mu);
+            TaskView *v = &t->v;
+            v->conflict = true;
+            v->conflictSrcDir = srcIsDir;
+            v->conflictDstDir = dIsDir;
+            str_copy(v->conflictName, sizeof(v->conflictName), out);
+            str_copy(v->conflictSuggest, sizeof(v->conflictSuggest), suggest);
+            str_copy(v->conflictDir, sizeof(v->conflictDir), dir);
+            v->conflictSrcSize = srcSize; v->conflictDstSize = dSize;
+            v->conflictSrcMtime = srcMtime; v->conflictDstMtime = dMtime;
+            v->conflictLeft = left;
+            str_copy(v->detail, sizeof(v->detail), "Waiting for your choice: the name is already taken");
+            t->decision = 0;
+            plat_mutex_unlock(G.mu);
+            while (!t->cancel && !G.quit && t->decision == 0) plat_sleep_ms(20);
+            plat_mutex_lock(G.mu);
+            v->conflict = false;
+            v->detail[0] = 0;
+            choice = t->decision;
+            str_copy(typed, sizeof(typed), t->decisionName);
+            plat_mutex_unlock(G.mu);
+            if (t->cancel || G.quit) return false;
+        }
+        if (choice == CONFLICT_REPLACE && typeClash) choice = CONFLICT_AUTO_RENAME;   // a file can't replace a folder
+        switch (choice) {
+        case CONFLICT_REPLACE: return true;
+        case CONFLICT_AUTO_RENAME:
+            if (!suggest[0]) return false;
+            str_copy(out, cap, suggest);
+            return true;
+        case CONFLICT_RENAME:
+            if (!is_valid_filename(typed)) return false;
+            str_copy(out, cap, typed);
+            break;   // check the new name too
+        default: return false;   // skip
+        }
+    }
+    return false;
+}
+
+static void append_skipped(char *msg, size_t cap, int skipped) {
+    if (!skipped) return;
+    size_t n = strlen(msg);
+    snprintf(msg + n, cap - n, "%sskipped %d existing item%s", n ? ", " : "Nothing copied: ", skipped, skipped == 1 ? "" : "s");
+}
+
 static void run_push(Task *t) {
     char feats[1024];
     get_features(t->v.serial, feats, sizeof(feats));
     task_set_detail(t, "Scanning files...");
     XferList l;
     memset(&l, 0, sizeof(l));
-    for (int i = 0; i < t->srcCount; i++) {
-        char remote[PLAT_PATH_MAX];
-        path_join_remote(remote, sizeof(remote), t->dst, path_basename(t->srcs[i]));
+    AdbConn sc;   // checks for names that are already taken on the phone
+    bool scOk = adb_sync_open(&sc, t->v.serial, feats);
+    DstProbe probe = { &sc };
+    int skipped = 0;
+    for (int i = 0; i < t->srcCount && !t->cancel; i++) {
+        char remote[PLAT_PATH_MAX], name[256];
+        bool isDir = false; uint64_t size = 0; int64_t mtime = 0;
+        if (!plat_stat(t->srcs[i], &isDir, &size, &mtime)) continue;
+        if (scOk && !settle_name(t, &probe, t->dst, path_basename(t->srcs[i]), isDir, size, mtime, t->srcCount - i - 1, name, sizeof(name))) {
+            skipped++;
+            continue;
+        }
+        if (!scOk) str_copy(name, sizeof(name), path_basename(t->srcs[i]));
+        path_join_remote(remote, sizeof(remote), t->dst, name);
         collect_local(&l, t->srcs[i], remote, 0);
     }
+    if (scOk) adb_sync_close(&sc);
     task_set_progress(t, 0, l.totalBytes ? l.totalBytes : 1);
 
     // create directories (needed for empty folders; SEND creates parents itself)
@@ -564,7 +684,9 @@ static void run_push(Task *t) {
     else {
         char sz[32];
         fmt_size(l.totalBytes, sz, sizeof(sz));
-        snprintf(msg, sizeof(msg), "Copied %d file%s (%s) to %s", l.fileCount, l.fileCount == 1 ? "" : "s", sz, t->dst);
+        msg[0] = 0;
+        if (l.count || !skipped) snprintf(msg, sizeof(msg), "Copied %d file%s (%s) to %s", l.fileCount, l.fileCount == 1 ? "" : "s", sz, t->dst);
+        append_skipped(msg, sizeof(msg), skipped);
         finish_task(t, TS_DONE, msg);
     }
     xl_free(&l);
@@ -621,11 +743,11 @@ static void run_pull(Task *t, bool exportForDrag) {
     XferList l;
     memset(&l, 0, sizeof(l));
     char **tops = (char **)calloc((size_t)t->srcCount + 1, sizeof(char *));
-    int topCount = 0;
+    int topCount = 0, skipped = 0;
+    DstProbe localDst = { NULL };   // local destination
     for (int i = 0; i < t->srcCount && !t->cancel; i++) {
         const char *src = t->srcs[i];
         char local[PLAT_PATH_MAX];
-        path_join_local(local, sizeof(local), dstDir, path_basename(src));
         uint32_t mode = 0; uint64_t size = 0; int64_t mtime = 0; bool exists = false;
         if (!reopen_if_needed(&c, t->v.serial, feats)) break;
         if (!adb_sync_stat(&c, src, &mode, &size, &mtime, &exists) || !exists) {
@@ -641,6 +763,13 @@ static void run_pull(Task *t, bool exportForDrag) {
             isDir = n > 0;
             adb_free_entries(probe, n);
         }
+        char name[256];
+        str_copy(name, sizeof(name), path_basename(src));
+        if (!exportForDrag && !settle_name(t, &localDst, dstDir, path_basename(src), isDir, size, mtime, t->srcCount - i - 1, name, sizeof(name))) {
+            skipped++;
+            continue;
+        }
+        path_join_local(local, sizeof(local), dstDir, name);
         if (isDir) collect_remote(&c, &l, src, local, 0);
         else xl_add(&l, local, src, size, mtime, false);
         tops[topCount++] = xstrdup(local);
@@ -688,7 +817,11 @@ static void run_pull(Task *t, bool exportForDrag) {
         char sz[32];
         fmt_size(l.totalBytes, sz, sizeof(sz));
         if (exportForDrag) snprintf(msg, sizeof(msg), "Ready to drop: %d file%s (%s)", l.fileCount, l.fileCount == 1 ? "" : "s", sz);
-        else snprintf(msg, sizeof(msg), "Copied %d file%s (%s) to %s", l.fileCount, l.fileCount == 1 ? "" : "s", sz, dstDir);
+        else {
+            msg[0] = 0;
+            if (l.count || !skipped) snprintf(msg, sizeof(msg), "Copied %d file%s (%s) to %s", l.fileCount, l.fileCount == 1 ? "" : "s", sz, dstDir);
+            append_skipped(msg, sizeof(msg), skipped);
+        }
         plat_mutex_lock(G.mu);
         if (exportForDrag) { t->outPaths = tops; t->outCount = topCount; tops = NULL; }
         plat_mutex_unlock(G.mu);
@@ -840,6 +973,26 @@ bool core_take_list_result(int requestId, ListResult *out) {
     }
     plat_mutex_unlock(G.mu);
     return found;
+}
+
+void core_request_volumes(const char *serial) {
+    QuickOp op;
+    memset(&op, 0, sizeof(op));
+    op.kind = QOP_VOLUMES;
+    str_copy(op.serial, sizeof(op.serial), serial);
+    enqueue_quick(&op);
+}
+
+int core_get_volumes(const char *serial, PhoneVolume *out, int max) {
+    int n = 0;
+    plat_mutex_lock(G.mu);
+    DevCache *dc = cache_find_locked(serial);
+    if (dc) {
+        n = dc->volumeCount < max ? dc->volumeCount : max;
+        memcpy(out, dc->volumes, sizeof(PhoneVolume) * (size_t)n);
+    }
+    plat_mutex_unlock(G.mu);
+    return n;
 }
 
 void core_request_mkdir(const char *serial, const char *path) {
@@ -1012,6 +1165,19 @@ void core_cancel_task(int id) {
                 G.finishedCounter++;
             }
         }
+    }
+    plat_mutex_unlock(G.mu);
+}
+
+void core_resolve_conflict(int id, ConflictChoice choice, const char *newName, bool applyToAll) {
+    plat_mutex_lock(G.mu);
+    for (int i = 0; i < G.taskCount; i++) {
+        Task *t = G.tasks[i];
+        if (t->v.id != id || !t->v.conflict) continue;
+        str_copy(t->decisionName, sizeof(t->decisionName), newName ? newName : "");
+        if (applyToAll && choice != CONFLICT_RENAME) t->policy = choice;
+        t->v.conflict = false;   // the UI must not ask twice while the worker wakes up
+        t->decision = choice == CONFLICT_ASK ? CONFLICT_SKIP : (int)choice;
     }
     plat_mutex_unlock(G.mu);
 }

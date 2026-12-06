@@ -55,6 +55,14 @@ contents:
     dst: /usr/share/doc/adbuddy/NOTICE-scrcpy.txt
     file_info:
       mode: 0644
+  - src: assets/LICENSE-NotoSansArabic-OFL.txt
+    dst: /usr/share/doc/adbuddy/LICENSE-NotoSansArabic-OFL.txt
+    file_info:
+      mode: 0644
+  - src: assets/LICENSE-HarfBuzz.txt
+    dst: /usr/share/doc/adbuddy/LICENSE-HarfBuzz.txt
+    file_info:
+      mode: 0644
   # h264 begin
   - src: ${ADBUDDY_H264_LIB}
     dst: /usr/lib/adbuddy/libadbuddy-h264.so

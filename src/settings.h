@@ -10,7 +10,7 @@ typedef enum MirrorAttach { MIRROR_ATTACH_SAME_WINDOW = 0, MIRROR_ATTACH_SEPARAT
 typedef enum MirrorQuality { MIRROR_Q_LOW = 0, MIRROR_Q_BALANCED, MIRROR_Q_HIGH } MirrorQuality;
 
 typedef struct Settings {
-    int   theme;           // ThemeMode (system / light / dark)
+    int   theme;           // ThemeMode (system / light / dark / mocha / dracula / solarized)
     int   themeFx;         // ThemeFx: transition when the theme changes
     float zoom;            // UI zoom 0.7 .. 2.0
     bool  showHidden;      // show dot files
