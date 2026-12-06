@@ -4,6 +4,8 @@
 #include "assets_embedded.h"
 #include "iconraster.h"
 #include "rlgl.h"   // rlDrawRenderBatchActive: flush before reusing the icon atlas
+#include "textlayout.h"
+#include "external/stb_truetype.h"   // declarations only; compiled in stbtt_impl.c
 
 #include <math.h>
 #include <stdint.h>
@@ -19,6 +21,10 @@ static bool  g_fontsLoaded;
 // raylib truncates advanceX to whole pixels, which makes small UI text ~10%
 // too narrow and squeezes spaces to almost nothing.
 static float *g_advances[FONT_COUNT];
+// Baseline (from the top of the line box) and em size in pixels of each UI font:
+// Arabic glyphs are drawn on the Latin baseline at the same em size.
+static float g_fontAscentPx[FONT_COUNT];
+static float g_fontEmPx[FONT_COUNT];
 
 // ---------------------------------------------------------------------------
 // Minimal TrueType metrics reader (hhea + hmtx + cmap format 4/12)
@@ -219,6 +225,132 @@ static int *build_codepoints(int *count) {
 static void icon_atlas_release(void);
 static float g_iconScale = 1.0f;
 
+// ---------------------------------------------------------------------------
+// Arabic glyphs: shaped by HarfBuzz (textlayout.c), rasterized by glyph index with
+// stb_truetype into an atlas filled on demand (nothing is allocated until the first
+// Arabic text is drawn). Each glyph is cached at 4 horizontal sub-pixel positions so
+// joined letters line up exactly; drawn 1:1 with point sampling like the Latin text.
+// ---------------------------------------------------------------------------
+#define AR_SUBPIXELS   4
+#define AR_CACHE_SLOTS 2048   // power of two
+typedef struct ArSlot { uint64_t key; Rectangle src; int16_t x0, y0; } ArSlot;
+static stbtt_fontinfo g_arInfo[2];
+static bool       g_arReady[2];
+static ArSlot    *g_arSlots;
+static int        g_arUsed;
+static Texture2D  g_arAtlas;
+static int        g_arSide, g_arShelfX, g_arShelfY, g_arShelfH;
+static unsigned char *g_arBmp, *g_arPx;
+static int        g_arBmpCap;
+
+static void arabic_init(void) {
+    static bool done;
+    if (done) return;
+    done = true;
+    g_arReady[0] = stbtt_InitFont(&g_arInfo[0], font_arabic_regular, 0) != 0;
+    g_arReady[1] = stbtt_InitFont(&g_arInfo[1], font_arabic_medium, 0) != 0;
+    if (!g_arReady[1] && g_arReady[0]) { g_arInfo[1] = g_arInfo[0]; g_arReady[1] = true; }
+    if (g_arReady[0]) tl_set_arabic_fonts(font_arabic_regular, (int)font_arabic_regular_len, font_arabic_medium, (int)font_arabic_medium_len);
+}
+
+static void arabic_cache_clear(void) {
+    if (g_arSlots) memset(g_arSlots, 0, sizeof(ArSlot) * AR_CACHE_SLOTS);
+    g_arUsed = 0;
+    g_arShelfX = g_arShelfY = g_arShelfH = 0;
+}
+
+static void arabic_atlas_release(void) {
+    if (g_arAtlas.id) UnloadTexture(g_arAtlas);
+    memset(&g_arAtlas, 0, sizeof(g_arAtlas));
+    arabic_cache_clear();
+}
+
+static bool arabic_atlas_ensure(void) {
+    if (g_arAtlas.id) return true;
+    if (!g_arSlots) g_arSlots = (ArSlot *)calloc(AR_CACHE_SLOTS, sizeof(ArSlot));
+    if (!g_arSlots) return false;
+    int side = g_iconScale > 1.4f ? 1024 : 512;
+    unsigned char *blank = (unsigned char *)calloc((size_t)side * (size_t)side, 2);
+    if (!blank) return false;
+    Image im = { blank, side, side, 1, PIXELFORMAT_UNCOMPRESSED_GRAY_ALPHA };
+    g_arAtlas = LoadTextureFromImage(im);
+    free(blank);
+    if (!g_arAtlas.id) return false;
+    SetTextureFilter(g_arAtlas, TEXTURE_FILTER_POINT);
+    g_arSide = side;
+    arabic_cache_clear();
+    return true;
+}
+
+static bool arabic_atlas_alloc(int w, int h, int *ox, int *oy) {
+    w += 1; h += 1;   // 1 px gap
+    if (g_arShelfX + w > g_arSide) { g_arShelfX = 0; g_arShelfY += g_arShelfH; g_arShelfH = 0; }
+    if (g_arShelfY + h > g_arSide || w > g_arSide) return false;
+    *ox = g_arShelfX;
+    *oy = g_arShelfY;
+    g_arShelfX += w;
+    if (h > g_arShelfH) g_arShelfH = h;
+    return true;
+}
+
+// The cached bitmap of a glyph at em size emPx and sub-pixel offset sub (0..3).
+static const ArSlot *arabic_glyph(int face, int glyph, float emPx, int sub) {
+    if (!g_arReady[face] || !arabic_atlas_ensure()) return NULL;
+    uint64_t key = (uint64_t)(glyph & 0xFFFF) | ((uint64_t)face << 16) | ((uint64_t)sub << 17) |
+                   ((uint64_t)lroundf(emPx * 8.0f) << 20) | (1ull << 63);
+    uint32_t h = (uint32_t)((key * 0x9E3779B97F4A7C15ull) >> 40) & (AR_CACHE_SLOTS - 1);
+    for (int probe = 0; probe < AR_CACHE_SLOTS; probe++) {
+        ArSlot *s = &g_arSlots[(h + (uint32_t)probe) & (AR_CACHE_SLOTS - 1)];
+        if (s->key == key) return s;
+        if (s->key == 0) break;
+    }
+    const stbtt_fontinfo *info = &g_arInfo[face];
+    float sc = stbtt_ScaleForMappingEmToPixels(info, emPx);
+    float shift = (float)sub / (float)AR_SUBPIXELS;
+    int x0, y0, x1, y1;
+    stbtt_GetGlyphBitmapBoxSubpixel(info, glyph, sc, sc, shift, 0, &x0, &y0, &x1, &y1);
+    int w = x1 - x0, ht = y1 - y0;
+    if (w < 0) w = 0;
+    if (ht < 0) ht = 0;
+    bool has = w > 0 && ht > 0;
+    int ox = 0, oy = 0;
+    bool full = g_arUsed > AR_CACHE_SLOTS * 3 / 4 || (has && !arabic_atlas_alloc(w, ht, &ox, &oy));
+    if (full) {
+        rlDrawRenderBatchActive();   // glyphs queued this frame must sample the old contents
+        arabic_cache_clear();
+        if (has && !arabic_atlas_alloc(w, ht, &ox, &oy)) return NULL;
+    }
+    Rectangle src = { 0, 0, 0, 0 };
+    if (has) {
+        size_t need = (size_t)w * (size_t)ht;
+        if ((size_t)g_arBmpCap < need) {
+            unsigned char *b = (unsigned char *)realloc(g_arBmp, need);
+            unsigned char *p = (unsigned char *)realloc(g_arPx, need * 2);
+            if (b) g_arBmp = b;
+            if (p) g_arPx = p;
+            if (!b || !p) return NULL;
+            g_arBmpCap = (int)need;
+        }
+        stbtt_MakeGlyphBitmapSubpixel(info, g_arBmp, w, ht, w, sc, sc, shift, 0, glyph);
+        static unsigned char lut[256];   // same coverage curve as the Latin atlas (FONT_COVERAGE_GAMMA)
+        if (!lut[255]) for (int v = 0; v < 256; v++) lut[v] = (unsigned char)lroundf(powf((float)v / 255.0f, 1.0f / FONT_COVERAGE_GAMMA) * 255.0f);
+        for (size_t i = 0; i < need; i++) { g_arPx[i * 2] = 255; g_arPx[i * 2 + 1] = lut[g_arBmp[i]]; }
+        src = (Rectangle){ (float)ox, (float)oy, (float)w, (float)ht };
+        UpdateTextureRec(g_arAtlas, src, g_arPx);
+    }
+    for (int probe = 0; probe < AR_CACHE_SLOTS; probe++) {
+        ArSlot *s = &g_arSlots[(h + (uint32_t)probe) & (AR_CACHE_SLOTS - 1)];
+        if (s->key != 0) continue;
+        s->key = key;
+        s->src = src;
+        s->x0 = (int16_t)x0;
+        s->y0 = (int16_t)y0;
+        g_arUsed++;
+        return s;
+    }
+    return NULL;
+}
+
 void renderer_load_fonts(float scale) {
     renderer_unload_fonts();
     icon_atlas_release();   // sized for the scale; refilled on demand
@@ -243,6 +375,8 @@ void renderer_load_fonts(float scale) {
         if (g_fonts[i].texture.id != GetFontDefault().texture.id && haveMetrics) {
             // same scale stb_truetype (and so raylib) rasterizes with: pixel height / (ascent - descent)
             float px = (float)g_fonts[i].baseSize / (float)(tm.ascent - tm.descent);
+            g_fontAscentPx[i] = (float)tm.ascent * px;
+            g_fontEmPx[i] = (float)tm.unitsPerEm * px;
             g_advances[i] = (float *)malloc(sizeof(float) * (size_t)g_fonts[i].glyphCount);
             for (int g = 0; g < g_fonts[i].glyphCount; g++) {
                 int glyph = ttf_glyph(&tm, g_fonts[i].glyphs[g].value);
@@ -252,11 +386,13 @@ void renderer_load_fonts(float scale) {
         }
     }
     free(cps);
+    arabic_init();
     g_fontsLoaded = true;
 }
 
 void renderer_unload_fonts(void) {
     if (!g_fontsLoaded) return;
+    arabic_atlas_release();
     for (int i = 0; i < FONT_COUNT; i++) {
         if (g_fonts[i].texture.id != GetFontDefault().texture.id) UnloadFont(g_fonts[i]);
         free(g_advances[i]);
@@ -270,11 +406,53 @@ int renderer_font_size(FontId id) { return g_fontSizes[id]; }
 // ---------------------------------------------------------------------------
 // Text
 // ---------------------------------------------------------------------------
+typedef struct LatinAdv { int fontIdx; const Font *font; float scale; } LatinAdv;
+
+static float latin_advance(void *user, uint32_t cp) {
+    const LatinAdv *a = (const LatinAdv *)user;
+    return glyph_advance(a->fontIdx, a->font, GetGlyphIndex(*a->font, (int)cp)) * a->scale;
+}
+
+static bool font_is_medium(int fontIdx) { return fontIdx == FONT_MEDIUM || fontIdx == FONT_TITLE || fontIdx == FONT_HUGE; }
+
+// Bidi + shaping layout of one line drawn with UI font fontIdx at pixel size `size`.
+static int layout_line(int fontIdx, const char *text, int len, float size, float spacing, const TlGlyph **glyphs, float *width) {
+    const Font *font = &g_fonts[fontIdx];
+    LatinAdv adv = { fontIdx, font, size / (float)font->baseSize };
+    float em = g_fontEmPx[fontIdx] > 0 ? g_fontEmPx[fontIdx] * adv.scale : size * 0.85f;
+    return tl_layout(text, len, font_is_medium(fontIdx), em, spacing, latin_advance, &adv, glyphs, width);
+}
+
+float renderer_caret_x(FontId fontId, float size, const char *text, int len, int pos) {
+    int fontIdx = fontId < FONT_COUNT ? (int)fontId : 0;
+    const TlGlyph *g;
+    float w;
+    int n = layout_line(fontIdx, text, len, size, 0, &g, &w);
+    return tl_caret_x(g, n, len, pos, w);
+}
+
+bool renderer_text_is_complex(const char *text, int len) { return tl_needs_layout(text, len); }
+
 Clay_Dimensions renderer_measure_text(Clay_StringSlice text, Clay_TextElementConfig *config, void *userData) {
     (void)userData;
     int fontIdx = config->fontId < FONT_COUNT ? config->fontId : 0;
     Font font = g_fonts[fontIdx];
     float scale = (float)config->fontSize / (float)font.baseSize;
+    if (tl_needs_layout(text.chars, text.length)) {
+        float maxWidth = 0;
+        int lines = 0;
+        for (int start = 0; start <= text.length; lines++) {
+            int end = start;
+            while (end < text.length && text.chars[end] != '\n') end++;
+            const TlGlyph *g;
+            float w = 0;
+            layout_line(fontIdx, text.chars + start, end - start, (float)config->fontSize, (float)config->letterSpacing, &g, &w);
+            if (w > maxWidth) maxWidth = w;
+            start = end + 1;
+        }
+        Clay_Dimensions d = { maxWidth, (float)(config->lineHeight ? config->lineHeight : config->fontSize) * (float)lines };
+        return d;
+    }
     float maxWidth = 0, lineWidth = 0;
     int lineChars = 0, maxLineChars = 0;
     int lines = 1;
@@ -310,7 +488,33 @@ Clay_Dimensions renderer_measure_text(Clay_StringSlice text, Clay_TextElementCon
 
 // Like DrawTextEx, but advances by the exact fractional widths used for
 // measuring. Each glyph is snapped to a whole pixel so it stays crisp.
+static void draw_text_complex(int fontIdx, const Font *font, const char *text, float x, float y, float size, float spacing, Color tint) {
+    const TlGlyph *g;
+    float w;
+    int n = layout_line(fontIdx, text, (int)strlen(text), size, spacing, &g, &w);
+    float scale = size / (float)font->baseSize;
+    float baseline = y + roundf(g_fontAscentPx[fontIdx] * scale);
+    float em = g_fontEmPx[fontIdx] * scale;
+    int face = font_is_medium(fontIdx) ? 1 : 0;
+    for (int i = 0; i < n; i++) {
+        if (g[i].face == TL_FACE_LATIN) {
+            if (g[i].id != ' ' && g[i].id != '\t' && g[i].id != 0x200C && g[i].id != 0x200D && g[i].id != 0x200E && g[i].id != 0x200F)
+                DrawTextCodepoint(*font, (int)g[i].id, (Vector2){ roundf(x + g[i].x), y }, size, tint);
+            continue;
+        }
+        float gx = x + g[i].x;
+        float ix = floorf(gx);
+        int sub = (int)lroundf((gx - ix) * AR_SUBPIXELS);
+        if (sub >= AR_SUBPIXELS) { sub = 0; ix += 1; }
+        const ArSlot *slot = arabic_glyph(face, (int)g[i].id, em, sub);
+        if (!slot || slot->src.width <= 0) continue;
+        Rectangle dst = { ix + slot->x0, baseline + roundf(g[i].y) + slot->y0, slot->src.width, slot->src.height };
+        DrawTexturePro(g_arAtlas, slot->src, dst, (Vector2){ 0, 0 }, 0, tint);
+    }
+}
+
 static void draw_text_line(int fontIdx, const Font *font, const char *text, float x, float y, float size, float spacing, Color tint) {
+    if (tl_needs_layout(text, (int)strlen(text))) { draw_text_complex(fontIdx, font, text, x, y, size, spacing, tint); return; }
     float scale = size / (float)font->baseSize;
     float pen = x;
     for (const char *p = text; *p;) {

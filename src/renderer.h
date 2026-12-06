@@ -112,6 +112,10 @@ typedef struct SpinnerData {
 void renderer_load_fonts(float scale);
 void renderer_unload_fonts(void);
 int  renderer_font_size(FontId id);   // pixel size for the current scale
+// Text with Arabic / Hebrew letters is laid out right-to-left where needed and shaped.
+bool renderer_text_is_complex(const char *text, int len);
+// x of the caret before byte `pos` of a single-line `text` (visual position, bidi aware)
+float renderer_caret_x(FontId fontId, float size, const char *text, int len, int pos);
 
 Clay_Dimensions renderer_measure_text(Clay_StringSlice text, Clay_TextElementConfig *config, void *userData);
 void renderer_draw(Clay_RenderCommandArray commands);

@@ -364,7 +364,8 @@ jobs:
         run: |
           mkdir -p "dist/$PKG"
           cp build/ADBuddy.exe build/adbuddy-h264.dll README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt \
-             assets/NOTICE-ffmpeg.txt assets/LICENSE-LGPL-2.1.txt "dist/$PKG/"
+             assets/NOTICE-ffmpeg.txt assets/LICENSE-LGPL-2.1.txt assets/LICENSE-NotoSansArabic-OFL.txt \
+             assets/LICENSE-HarfBuzz.txt "dist/$PKG/"
           (cd dist && zip -9r "../$PKG.zip" "$PKG")
           ls -l "$PKG.zip"
 

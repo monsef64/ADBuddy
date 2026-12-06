@@ -569,6 +569,10 @@ static void tf_handle(TextField *tf, const UiInput *in) {
     if (in->ctrl && in->kA) { tf->cursor = (int)strlen(tf->buf); tf->selAll = tf->buf[0] != 0; }
 }
 
+// Floating layer the text field is drawn in: the caret of right-to-left text floats
+// just above it (modals are zIndex 91).
+static int16_t g_tfLayer;
+
 static void tf_render(TextField *tf, bool focused, float height) {
     CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(height) }, .padding = { S(10), S(10), 0, 0 },
                                .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
@@ -581,11 +585,28 @@ static void tf_render(TextField *tf, bool focused, float height) {
             CLAY_AUTO_ID({ .layout = { .padding = { S(2), S(2), S(1), S(1) } }, .backgroundColor = g_theme.accentStrong, .cornerRadius = CLAY_CORNER_RADIUS(SF(3)) }) {
                 CLAY_TEXT(STR(tf->buf), T(FONT_BODY, C_TEXT));
             }
-        } else if (tf->cursor > 0) CLAY_TEXT(STRN(tf->buf, tf->cursor), T(FONT_BODY, C_TEXT));
-        bool blink = fmod(U.time, 1.0) < 0.6;
-        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(2)), CLAY_SIZING_FIXED(SF(17)) } },
-                       .backgroundColor = (focused && blink) ? C_ACCENT : C_TRANSPARENT }) {}
-        if (!tf->selAll && tf->cursor < len) CLAY_TEXT(STRN(tf->buf + tf->cursor, len - tf->cursor), T(FONT_BODY, C_TEXT));
+            bool blink = fmod(U.time, 1.0) < 0.6;
+            CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(2)), CLAY_SIZING_FIXED(SF(17)) } },
+                           .backgroundColor = (focused && blink) ? C_ACCENT : C_TRANSPARENT }) {}
+        } else if (renderer_text_is_complex(tf->buf, len)) {
+            // Arabic / Hebrew: drawn in one piece (splitting at the caret would break
+            // the letter joining and the right-to-left order); the caret floats at its
+            // visual position.
+            CLAY_TEXT(STR(tf->buf), T(FONT_BODY, C_TEXT));
+            float cx = renderer_caret_x(FONT_BODY, (float)renderer_font_size(FONT_BODY), tf->buf, len, tf->cursor);
+            bool blink = fmod(U.time, 1.0) < 0.6;
+            CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(2)), CLAY_SIZING_FIXED(SF(17)) } },
+                           .backgroundColor = (focused && blink) ? C_ACCENT : C_TRANSPARENT,
+                           .floating = { .attachTo = CLAY_ATTACH_TO_PARENT, .attachPoints = { CLAY_ATTACH_POINT_LEFT_CENTER, CLAY_ATTACH_POINT_LEFT_CENTER },
+                                         .offset = { SF(10) + roundf(cx) - SF(1), 0 }, .zIndex = (int16_t)(g_tfLayer + 1),
+                                         .clipTo = CLAY_CLIP_TO_ATTACHED_PARENT } }) {}
+        } else {
+            if (tf->cursor > 0) CLAY_TEXT(STRN(tf->buf, tf->cursor), T(FONT_BODY, C_TEXT));
+            bool blink = fmod(U.time, 1.0) < 0.6;
+            CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(2)), CLAY_SIZING_FIXED(SF(17)) } },
+                           .backgroundColor = (focused && blink) ? C_ACCENT : C_TRANSPARENT }) {}
+            if (tf->cursor < len) CLAY_TEXT(STRN(tf->buf + tf->cursor, len - tf->cursor), T(FONT_BODY, C_TEXT));
+        }
     }
 }
 
@@ -3554,10 +3575,10 @@ static void ConflictModal(void) {
         }
         // rename: the field starts with a free name, so Enter keeps both
         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(8), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
-            CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) { tf_render(&U.modalField, true, SF(34)); }
+            CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) { g_tfLayer = 91; tf_render(&U.modalField, true, SF(34)); g_tfLayer = 0; }
             CONFLICT_BTN(1) { if (Button("Rename", ICON_PENCIL, BTN_SECONDARY, U.modalField.buf[0] != 0)) pick = CONFLICT_RENAME; }
         }
-        if (c->conflictLeft > 0) {
+        if (c->conflictLeft > 0) CLAY(CLAY_ID("ConflictAll"), { .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
             if (Checkbox(U.conflictAll, FMT("Do the same for the other %d item%s", c->conflictLeft, c->conflictLeft == 1 ? "" : "s").chars,
                          "Replace, auto-rename or skip every other name that is taken in this transfer"))
                 U.conflictAll = !U.conflictAll;
@@ -3606,7 +3627,7 @@ static void Modal(void) {
                 CLAY_TEXT(STR(U.modalMessage), TW(FONT_BODY, C_TEXT_DIM));
             }
         }
-        if (U.modal == MODAL_INPUT) tf_render(&U.modalField, true, SF(36));
+        if (U.modal == MODAL_INPUT) { g_tfLayer = 91; tf_render(&U.modalField, true, SF(36)); g_tfLayer = 0; }
         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(8), .padding = { 0, 0, S(4), 0 } } }) {
             Spacer();
             if (Button("Cancel", ICON_NONE, BTN_SECONDARY, true)) cancelClicked = true;
