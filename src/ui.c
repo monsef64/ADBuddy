@@ -22,6 +22,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include <time.h>
 
 #ifndef ADBUDDY_VERSION
 #define ADBUDDY_VERSION "1.0.0"
@@ -167,6 +168,9 @@ static struct {
     bool       deviceReady;          // selected device is in "device" state
     DeviceInfo info;
     bool       deviceMenuOpen;
+    // folder last shown for each phone, so switching device tabs comes back to it
+    struct { char serial[128]; char path[1024]; } devPaths[16];
+    int        devPathNext;
     uint64_t   lastDevicePoll;
 
     // tasks
@@ -408,7 +412,7 @@ static uint32_t g_iconSeq;
 
 static bool IconButton(IconId icon, const char *tooltip, bool enabled, bool toggled) {
     bool clicked = false;
-    Clay_Color fg = enabled ? (toggled ? C_ACCENT : C_TEXT_DIM) : g_theme.iconDisabled;
+    Clay_Color fg = enabled ? (toggled ? C_ACCENT : g_theme.icon) : g_theme.iconDisabled;
     Clay_ElementId id = g_toolPane >= 0 ? CLAY_IDI("Tool", (uint32_t)(g_toolPane * 100 + (int)icon))
                                         : CLAY_IDI("IconBtn", g_iconSeq++);
     CLAY(id, {
@@ -1275,15 +1279,41 @@ static void submit_modal(void) {
 // ---------------------------------------------------------------------------
 // Device handling
 // ---------------------------------------------------------------------------
+static int device_path_slot(const char *serial) {
+    for (int i = 0; i < (int)(sizeof(U.devPaths) / sizeof(U.devPaths[0])); i++)
+        if (U.devPaths[i].serial[0] && !strcmp(U.devPaths[i].serial, serial)) return i;
+    return -1;
+}
+
+static void remember_device_path(void) {
+    const Pane *r = &U.panes[PANE_REMOTE];
+    if (!U.serial[0] || !r->loaded || !r->path[0] || strlen(r->path) >= sizeof(U.devPaths[0].path)) return;
+    int slot = device_path_slot(U.serial);
+    if (slot < 0) {   // oldest entry goes first
+        int n = (int)(sizeof(U.devPaths) / sizeof(U.devPaths[0]));
+        slot = U.devPathNext;
+        U.devPathNext = (U.devPathNext + 1) % n;
+        str_copy(U.devPaths[slot].serial, sizeof(U.devPaths[slot].serial), U.serial);
+    }
+    str_copy(U.devPaths[slot].path, sizeof(U.devPaths[slot].path), r->path);
+}
+
+// Switches the phone pane to another device. Only one phone's files are ever shown;
+// the folder each phone was in is remembered for when its tab is picked again.
 static void select_device(const char *serial) {
     if (!strcmp(U.serial, serial)) return;
+    remember_device_path();
     str_copy(U.serial, sizeof(U.serial), serial);
     Pane *r = P_remote();
     pane_free_items(r);
     r->loaded = false;
-    r->loading = false;
+    r->loading = false;   // a listing still in flight for the old phone is dropped by request id
     r->error[0] = 0;
-    str_copy(r->path, sizeof(r->path), remote_home());
+    r->editingPath = false;
+    r->navRequested = r->refreshRequested = false;
+    r->selectName[0] = 0;
+    int slot = serial[0] ? device_path_slot(serial) : -1;
+    str_copy(r->path, sizeof(r->path), slot >= 0 ? U.devPaths[slot].path : remote_home());
     memset(&U.info, 0, sizeof(U.info));
     U.deviceReady = false;
 }
@@ -1360,6 +1390,8 @@ static struct MirrorUi {
     double       copyAt;           // waiting for the phone's clipboard (Ctrl+C / Ctrl+X)
     char         title[160];
     bool         stopRequested;    // close button: stopped before the next layout
+    MirrorShot  *shot;             // screenshot being saved (camera button)
+    char         shotPath[PLAT_PATH_MAX];
 } M;
 
 static bool drives_menu_open(void);
@@ -1441,6 +1473,64 @@ static void mirror_ui_toggle(void) {
     else mirror_ui_start(U.serial);
 }
 
+// Camera button: saves the phone screen as Pictures/ADBuddy/Screenshot_<phone>_<time>.png.
+static void mirror_ui_screenshot(void) {
+    if (M.shot || !M.m) return;
+    char dir[PLAT_PATH_MAX], pics[PLAT_PATH_MAX];
+    path_join_local(pics, sizeof(pics), plat_home_dir(), "Pictures");
+    path_join_local(dir, sizeof(dir), pics, "ADBuddy");
+    if (!plat_mkdirs(dir)) { set_status(true, "Could not create the folder %s", dir); return; }
+    // file name: phone model (letters, digits, - and _ only) and local time
+    char model[64];
+    size_t k = 0;
+    for (const char *c = mirror_device_label(M.serial); *c && k + 1 < sizeof(model); c++) {
+        char ch = *c;
+        bool okc = (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == '-' || ch == '_';
+        model[k++] = okc ? ch : (ch == ' ' ? '_' : '-');
+    }
+    model[k] = 0;
+    time_t now = time(NULL);
+    struct tm *lt = localtime(&now);
+    char stamp[32] = "screen";
+    if (lt) strftime(stamp, sizeof(stamp), "%Y-%m-%d_%H-%M-%S", lt);
+    char name[160];
+    for (int n = 1; n < 100; n++) {   // never overwrite (two shots in the same second)
+        if (n == 1) snprintf(name, sizeof(name), "Screenshot_%s_%s.png", model[0] ? model : "phone", stamp);
+        else snprintf(name, sizeof(name), "Screenshot_%s_%s_%d.png", model[0] ? model : "phone", stamp, n);
+        path_join_local(M.shotPath, sizeof(M.shotPath), dir, name);
+        if (!plat_stat(M.shotPath, NULL, NULL, NULL)) break;
+    }
+    M.shot = mirror_screenshot_start(M.serial, M.m, M.shotPath);
+    if (M.shot) set_status(false, "Taking a screenshot of %s...", mirror_device_label(M.serial));
+    else set_status(true, "Could not take a screenshot");
+}
+
+static void mirror_ui_poll_screenshot(void) {
+    if (!M.shot) return;
+    char err[512];
+    bool fromStream = false;
+    int r = mirror_screenshot_poll(M.shot, err, sizeof(err), &fromStream);
+    if (r == 0) return;
+    M.shot = NULL;
+    if (r < 0) { set_status(true, "Screenshot failed: %s", err); return; }
+    set_status(false, fromStream ? "Screenshot saved (mirror resolution) to %s" : "Screenshot saved to %s", M.shotPath);
+    // show it if the computer pane is looking at that folder
+    Pane *lp = P_local();
+    char dir[PLAT_PATH_MAX];
+    str_copy(dir, sizeof(dir), M.shotPath);
+    char *slash = strrchr(dir, '/');
+#ifdef _WIN32
+    char *bs = strrchr(dir, '\\');
+    if (!slash || (bs && bs > slash)) slash = bs;
+#endif
+    if (slash && !M.windowOnly) {
+        str_copy(lp->selectName, sizeof(lp->selectName), slash + 1);
+        *slash = 0;
+        if (!strcmp(lp->path, dir)) pane_refresh(lp);
+        else lp->selectName[0] = 0;
+    }
+}
+
 static void mirror_ui_popout(void) {
     char serial[128];
     str_copy(serial, sizeof(serial), M.serial);
@@ -1461,10 +1551,21 @@ static void mirror_ui_upload(const uint8_t *rgba, int w, int h) {
 
 // Once per frame, before layout.
 static void mirror_ui_update(void) {
+    mirror_ui_poll_screenshot();
     if (M.m && !M.windowOnly && strcmp(M.serial, U.serial) != 0) {
-        // another phone was chosen in the header (or this one was unplugged)
+        // Another phone was chosen (device tab or header menu), or this one was
+        // unplugged: the docked screen follows the selected phone when it can.
+        bool wasLive = M.state == MIRROR_CONNECTING || M.state == MIRROR_RUNNING;
         mirror_ui_stop();
-        set_status(false, "Stopped showing the screen of the previous phone");
+        const AdbDevice *d = selected_device();
+        if (wasLive && d && !strcmp(d->state, "device")) {
+            char s[128];
+            str_copy(s, sizeof(s), U.serial);
+            mirror_ui_start(s);
+            set_status(false, "Showing the screen of %s", device_display_name(d));
+        } else {
+            set_status(false, "Stopped showing the screen of the previous phone");
+        }
     }
     if (M.stopRequested) {
         M.stopRequested = false;
@@ -1622,7 +1723,7 @@ static bool MirrorButton(IconId icon, const char *tip, bool enabled, bool toggle
             note_tooltip(tip);
             if (enabled) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) clicked = true; }
         }
-        Icon(icon, !enabled ? g_theme.iconDisabled : (toggled ? C_ACCENT : (Clay_Hovered() ? C_TEXT : C_TEXT_DIM)), SF(18));
+        Icon(icon, !enabled ? g_theme.iconDisabled : (toggled ? C_ACCENT : (Clay_Hovered() ? C_TEXT : g_theme.icon)), SF(18));
     }
     return clicked;
 }
@@ -1659,12 +1760,16 @@ static void MirrorPanel(bool fill) {
                     char desc[64];
                     mirror_describe(M.m, desc, sizeof(desc));
                     float fps = mirror_fps(M.m);
-                    if (fps >= 1) CLAY_TEXT(FMT("%s  ·  %d fps", desc, (int)lroundf(fps)), T(FONT_SMALL, C_TEXT_MUTE));
+                    if (Clay_Hovered()) note_tooltip(desc);   // the line can be clipped in a narrow panel
+                    // frame rate first: it stays visible when the decoder name is clipped
+                    if (fps >= 1) CLAY_TEXT(FMT("%d fps  ·  %s", (int)lroundf(fps), desc), T(FONT_SMALL, C_TEXT_MUTE));
                     else CLAY_TEXT(STR(desc), T(FONT_SMALL, C_TEXT_MUTE));
                 } else {
                     CLAY_TEXT(M.state == MIRROR_CONNECTING ? CLAY_STRING("Connecting...") : CLAY_STRING("Not connected"), T(FONT_SMALL, C_TEXT_MUTE));
                 }
             }
+            if (MirrorButton(ICON_CAMERA, M.shot ? "Saving the screenshot..." : "Save a screenshot to Pictures/ADBuddy", running && !M.shot, M.shot != NULL))
+                mirror_ui_screenshot();
             if (MirrorButton(ICON_ROTATE, "Rotate the phone", running, false)) mirror_rotate(M.m);
             bool on = M.m ? mirror_display_on(M.m) : true;
             if (MirrorButton(ICON_SCREEN_OFF, on ? "Turn the phone's display off (mirroring continues)" : "Turn the phone's display back on", running, !on))
@@ -2314,6 +2419,57 @@ static void EmptyState(IconId icon, Clay_Color iconColor, const char *title, con
     }
 }
 
+// Picks the next / previous phone (Ctrl+Tab, Ctrl+Shift+Tab, or a device tab click).
+static void switch_device(int index) {
+    if (index < 0 || index >= U.deviceCount || !strcmp(U.devices[index].serial, U.serial)) return;
+    select_device(U.devices[index].serial);
+    update_devices();
+    set_status(false, "Showing the files of %s", device_display_name(&U.devices[index]));
+}
+
+static void cycle_device(int dir) {
+    if (U.deviceCount < 2) return;
+    int cur = 0;
+    for (int i = 0; i < U.deviceCount; i++) if (!strcmp(U.devices[i].serial, U.serial)) cur = i;
+    switch_device((cur + dir + U.deviceCount) % U.deviceCount);
+}
+
+// One tab per phone over the phone pane when more than one is connected. Only the
+// selected phone's files are listed below; each phone keeps its own folder.
+static void DeviceTabs(void) {
+    CLAY(CLAY_ID("DeviceTabs"), {
+        .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIT(0) }, .padding = { S(8), S(8), S(8), 0 }, .childGap = S(2),
+                    .childAlignment = { .y = CLAY_ALIGN_Y_BOTTOM } },
+        .border = { .color = C_BORDER, .width = { 0, 0, 0, 1, 0 } },
+        .clip = { .horizontal = true },
+    }) {
+        for (int i = 0; i < U.deviceCount; i++) {
+            const AdbDevice *d = &U.devices[i];
+            bool sel = !strcmp(d->serial, U.serial);
+            const char *name = device_display_name(d);
+            bool dup = false;   // two phones of the same model: tell them apart by serial
+            for (int j = 0; j < U.deviceCount && !dup; j++) if (j != i && !strcmp(device_display_name(&U.devices[j]), name)) dup = true;
+            CLAY(CLAY_IDI("DeviceTab", (uint32_t)i), {
+                .layout = { .sizing = { CLAY_SIZING_FIT(0, SF(240)), CLAY_SIZING_FIXED(SF(34)) }, .padding = { S(12), S(12), 0, 0 }, .childGap = S(8),
+                            .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                .backgroundColor = sel ? C_PANEL2 : (Clay_Hovered() ? C_HOVER : C_TRANSPARENT),
+                .cornerRadius = { SF(8), SF(8), 0, 0 },
+                .border = { .color = sel ? C_ACCENT : C_TRANSPARENT, .width = { 0, 0, 0, 2, 0 } },
+                .clip = { .horizontal = true },
+            }) {
+                if (Clay_Hovered()) {
+                    note_tooltip(FMT("%s  -  %s  (Ctrl+Tab: next phone)", d->serial, d->state).chars);
+                    U.cursor = MOUSE_CURSOR_POINTING_HAND;
+                    if (U.in->mousePressed && !sel) switch_device(i);
+                }
+                Icon(ICON_PHONE, state_color(d->state), SF(15));
+                CLAY_TEXT(STR(name), T(FONT_MEDIUM, sel ? C_TEXT : C_TEXT_DIM));
+                if (dup) CLAY_TEXT(STR(d->serial), T(FONT_SMALL, C_TEXT_MUTE));
+            }
+        }
+    }
+}
+
 static void FilePane(int paneIdx) {
     Pane *p = &U.panes[paneIdx];
     p->hoverRow = -1;
@@ -2331,6 +2487,7 @@ static void FilePane(int paneIdx) {
         .border = { .color = isDropTarget ? C_ACCENT : (U.activePane == paneIdx ? g_theme.borderActive : C_BORDER), .width = CLAY_BORDER_OUTSIDE((uint16_t)(isDropTarget ? 2 : 1)) },
     }) {
         if (Clay_Hovered() && (U.in->mousePressed || U.in->rightPressed)) U.activePane = paneIdx;
+        if (remote && U.deviceCount >= 2) DeviceTabs();
 
         // Header ------------------------------------------------------------
         const AdbDevice *dev = selected_device();
@@ -3213,6 +3370,7 @@ static void handle_keyboard(void) {
     }
     if (in->kF5) { pane_refresh(P_local()); pane_refresh(P_remote()); }
     if (U.tab != TAB_FILES) return;
+    if (in->ctrl && in->kTab) { cycle_device(in->shift ? -1 : 1); return; }
 
     int pi = U.activePane;
     Pane *p = &U.panes[pi];
@@ -3463,8 +3621,11 @@ void ui_init(float scale) {
     U.showHidden = g_settings.showHidden;
     U.activePane = PANE_LOCAL;
 
-    Clay_SetMaxElementCount(16384);
-    Clay_SetMaxMeasureTextCacheWordCount(32768);
+    // Sized from measurement: the busiest screen in the e2e run (mirror panel + dialog +
+    // two virtualised file lists) needs ~410 elements and ~380 cached words, so 4096 /
+    // 8192 is ~10x headroom while the arena drops from 11 MB to under 3 MB.
+    Clay_SetMaxElementCount(4096);
+    Clay_SetMaxMeasureTextCacheWordCount(8192);
     uint32_t mem = Clay_MinMemorySize();
     g_clayArena = Clay_CreateArenaWithCapacityAndMemory(mem, malloc(mem));
     Clay_Initialize(g_clayArena, (Clay_Dimensions){ 1200, 760 }, (Clay_ErrorHandler){ handle_clay_error, NULL });
@@ -3676,5 +3837,5 @@ bool ui_should_quit(int *exitCode) {
 }
 
 bool ui_is_busy(void) {
-    return M.m != NULL || g_localDel != NULL || U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || g_openingCount > 0 || U.themeReq || smooth_scrolling();
+    return M.m != NULL || M.shot != NULL || g_localDel != NULL || U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || g_openingCount > 0 || U.themeReq || smooth_scrolling();
 }

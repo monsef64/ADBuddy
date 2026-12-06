@@ -110,23 +110,87 @@ static const float kFontEmPx[FONT_COUNT] = { 13.0f, 11.5f, 13.0f, 16.0f, 22.0f }
 // their value.
 #define FONT_COVERAGE_GAMMA 1.45f
 
+// Glyph bitmaps are packed into rows ("shelves"), tallest first, in an atlas whose
+// height is trimmed to what is used. raylib's GenImageFontAtlas rounds to a power of
+// two from a rough area estimate with 4 px of padding, which left most of each atlas
+// empty: 6 MB of textures at 100% scale and 14 MB at 200%, versus ~1.3 / ~4.5 MB here.
+// One pixel of padding is enough because text is drawn 1:1 on whole pixels with point
+// sampling (see draw_text_line), so neighbouring glyphs can never bleed in.
+#define FONT_GLYPH_PADDING 1
+
+static const GlyphInfo *g_sortGlyphs;
+static int cmp_glyph_index(const void *a, const void *b) {
+    const GlyphInfo *ga = &g_sortGlyphs[*(const int *)a], *gb = &g_sortGlyphs[*(const int *)b];
+    if (ga->image.height != gb->image.height) return gb->image.height - ga->image.height;
+    return *(const int *)a - *(const int *)b;   // stable
+}
+
+static Image pack_font_atlas(const GlyphInfo *glyphs, int count, int pad, Rectangle **outRecs) {
+    Image atlas = { 0 };
+    Rectangle *recs = (Rectangle *)MemAlloc((unsigned int)(sizeof(Rectangle) * (size_t)(count > 0 ? count : 1)));
+    int *order = (int *)malloc(sizeof(int) * (size_t)(count > 0 ? count : 1));
+    *outRecs = recs;
+    if (!recs || !order) { free(order); return atlas; }
+    long area = 0;
+    int widest = 0;
+    for (int i = 0; i < count; i++) {
+        order[i] = i;
+        area += (long)(glyphs[i].image.width + 2 * pad) * (glyphs[i].image.height + 2 * pad);
+        if (glyphs[i].image.width + 2 * pad > widest) widest = glyphs[i].image.width + 2 * pad;
+    }
+    g_sortGlyphs = glyphs;
+    qsort(order, (size_t)count, sizeof(int), cmp_glyph_index);
+    // a roughly square atlas, width a multiple of 64 (shelf packing wastes ~10%)
+    int width = ((int)ceilf(sqrtf((float)area * 1.12f)) + 63) / 64 * 64;
+    if (width < widest) width = (widest + 63) / 64 * 64;
+    int x = 0, y = 0, shelfH = 0;
+    for (int k = 0; k < count; k++) {
+        const GlyphInfo *g = &glyphs[order[k]];
+        int w = g->image.width + 2 * pad, h = g->image.height + 2 * pad;
+        if (x + w > width) { x = 0; y += shelfH; shelfH = 0; }
+        recs[order[k]] = (Rectangle){ (float)(x + pad), (float)(y + pad), (float)g->image.width, (float)g->image.height };
+        x += w;
+        if (h > shelfH) shelfH = h;
+    }
+    int height = (y + shelfH + 3) / 4 * 4;
+    free(order);
+    // white + coverage-as-alpha, like raylib's atlas after its GRAY_ALPHA conversion
+    unsigned char *px = (unsigned char *)MemAlloc((unsigned int)((size_t)width * (size_t)(height > 0 ? height : 1) * 2));
+    if (!px) return atlas;
+    for (size_t i = 0, n = (size_t)width * (size_t)height; i < n; i++) px[i * 2] = 255;
+    unsigned char lut[256];   // see FONT_COVERAGE_GAMMA
+    for (int v = 0; v < 256; v++) lut[v] = (unsigned char)lroundf(powf((float)v / 255.0f, 1.0f / FONT_COVERAGE_GAMMA) * 255.0f);
+    for (int i = 0; i < count; i++) {
+        const Image *im = &glyphs[i].image;
+        if (!im->data || im->format != PIXELFORMAT_UNCOMPRESSED_GRAYSCALE) continue;
+        const unsigned char *src = (const unsigned char *)im->data;
+        int ox = (int)recs[i].x, oy = (int)recs[i].y;
+        for (int row = 0; row < im->height; row++)
+            for (int col = 0; col < im->width; col++)
+                px[((size_t)(oy + row) * (size_t)width + (size_t)(ox + col)) * 2 + 1] = lut[src[row * im->width + col]];
+    }
+    atlas.data = px;
+    atlas.width = width;
+    atlas.height = height;
+    atlas.mipmaps = 1;
+    atlas.format = PIXELFORMAT_UNCOMPRESSED_GRAY_ALPHA;
+    return atlas;
+}
+
 static Font load_font_sharp(const unsigned char *data, int len, int size, const int *cps, int cpCount) {
     Font font = { 0 };
     font.baseSize = size;
     font.glyphs = LoadFontData(data, len, size, cps, cpCount, FONT_DEFAULT, &font.glyphCount);
     if (!font.glyphs) return font;
-    font.glyphPadding = 4;
-    Image atlas = GenImageFontAtlas(font.glyphs, &font.recs, font.glyphCount, size, font.glyphPadding, 0);
-    if (atlas.format == PIXELFORMAT_UNCOMPRESSED_GRAY_ALPHA && atlas.data) {
-        unsigned char lut[256];
-        for (int v = 0; v < 256; v++) lut[v] = (unsigned char)lroundf(powf((float)v / 255.0f, 1.0f / FONT_COVERAGE_GAMMA) * 255.0f);
-        unsigned char *px = (unsigned char *)atlas.data;
-        for (int i = 0, n = atlas.width * atlas.height; i < n; i++) px[i * 2 + 1] = lut[px[i * 2 + 1]];
-    }
-    font.texture = LoadTextureFromImage(atlas);
-    for (int i = 0; i < font.glyphCount; i++) {   // same bookkeeping as LoadFontFromMemory
+    font.glyphPadding = FONT_GLYPH_PADDING;
+    Image atlas = pack_font_atlas(font.glyphs, font.glyphCount, font.glyphPadding, &font.recs);
+    if (atlas.data) font.texture = LoadTextureFromImage(atlas);
+    // Drawing only needs the GPU atlas plus recs/offsets/advances. LoadFontFromMemory
+    // would keep a CPU copy of every glyph bitmap (5 fonts x ~950 glyphs) that nothing
+    // here reads, so free them instead. UnloadFont copes with the empty images.
+    for (int i = 0; i < font.glyphCount; i++) {
         UnloadImage(font.glyphs[i].image);
-        font.glyphs[i].image = ImageFromImage(atlas, font.recs[i]);
+        font.glyphs[i].image = (Image){ 0 };
     }
     UnloadImage(atlas);
     return font;
@@ -686,6 +750,15 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         RRectLines(b, 0.28f, 0.06f, 0.72f, 0.94f, 0.08f, c);
         L(b, 0.12f, 0.16f, 0.88f, 0.84f, c);
         break;
+    case ICON_CAMERA: {
+        RRectLines(b, 0.08f, 0.30f, 0.92f, 0.86f, 0.10f, c);
+        L(b, 0.32f, 0.30f, 0.39f, 0.17f, c);
+        L(b, 0.38f, 0.17f, 0.62f, 0.17f, c);
+        L(b, 0.61f, 0.17f, 0.68f, 0.30f, c);
+        Vector2 ctr = P(b, 0.50f, 0.575f);
+        DrawRing(ctr, 0.16f * s - b.t * 0.5f, 0.16f * s + b.t * 0.5f, 0, 360, 32, c);
+        Dot(b, 0.78f, 0.43f, 0.045f, c);
+    } break;
     }
 }
 

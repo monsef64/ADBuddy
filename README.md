@@ -42,6 +42,10 @@ Runs on **Linux** (X11) and **Windows**.
   paste between the computer and the phone.
 - Buttons for Back, Home, Recent apps, volume, power, notifications, rotate and
   turning the phone's display off while you keep using it here.
+- The camera button saves a screenshot to `Pictures/ADBuddy`
+  (`Screenshot_<phone>_<date>_<time>.png`). It is taken on the phone with
+  `screencap`, so it is full resolution and lossless, not a frame of the
+  compressed video stream.
 - **In this window** (the default) docks the screen to the right of the file
   panes, with a draggable divider. **Separate window** opens it in its own
   window; the dock button there attaches it back to the main window. The choice
@@ -94,6 +98,10 @@ Runs on **Linux** (X11) and **Windows**.
 **Devices**
 - The device picker lists every connected device. It refreshes 4× a second and
   shows unauthorized/offline devices with a hint.
+- With two or more phones connected, the phone pane gets a tab per phone
+  (Ctrl+Tab / Ctrl+Shift+Tab switch). Only the selected phone's files are shown,
+  each phone keeps the folder you were in, and a docked phone screen follows the
+  selected tab.
 - If no adb server is running, ADBuddy starts one with `adb start-server`.
 
 ### Keyboard
@@ -102,6 +110,7 @@ Runs on **Linux** (X11) and **Windows**.
 | --- | --- |
 | Ctrl+1 / Ctrl+2 / Ctrl+3 | Files / Install / Settings page |
 | Tab | Switch active pane |
+| Ctrl+Tab / Ctrl+Shift+Tab | Next / previous phone (when several are connected) |
 | ↑ ↓ PgUp PgDn Home End | Move selection |
 | Enter / Backspace | Open folder / go up |
 | Ctrl+A | Select all |

@@ -79,6 +79,7 @@ typedef enum IconId {
     ICON_POPOUT,         // move into its own window
     ICON_DOCK,           // attach to the main window
     ICON_SCREEN_OFF,
+    ICON_CAMERA,         // screenshot
     ICON_COUNT
 } IconId;
 

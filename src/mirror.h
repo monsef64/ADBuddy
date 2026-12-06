@@ -74,6 +74,15 @@ void        mirror_unlock_frame(Mirror *m);
 // Size of the phone screen as currently streamed (0 until known).
 void        mirror_screen_size(Mirror *m, int *width, int *height);
 
+// Screenshot: saves a full-resolution, lossless PNG of the phone screen (`screencap -p`)
+// to `path` on a background thread. When that fails and `m` is showing a picture, the
+// last mirrored picture is saved instead (stream resolution). Never blocks.
+typedef struct MirrorShot MirrorShot;
+MirrorShot *mirror_screenshot_start(const char *serial, Mirror *m, const char *path);
+// 0 while working; 1 = saved, -1 = failed (err filled). On a non-zero return the job
+// is freed. *fromStream is set when the mirrored picture had to be used.
+int         mirror_screenshot_poll(MirrorShot *s, char *err, size_t errCap, bool *fromStream);
+
 // Control. Coordinates are normalised to the picture (0..1 from the top left).
 void        mirror_touch(Mirror *m, int action, float nx, float ny);
 void        mirror_scroll(Mirror *m, float nx, float ny, float hscroll, float vscroll);

@@ -5,6 +5,10 @@
 #define RGB(r, g, b)      ((Clay_Color){ (r), (g), (b), 255 })
 #define RGBA(r, g, b, a)  ((Clay_Color){ (r), (g), (b), (a) })
 
+// Icon and accent colours: muted (saturation about 0.5-0.7) so they are easy on the
+// eyes, with distinct hues per file type, and at least 4:1 contrast against the
+// panels (3:1 on a selected row) so every icon stays clear. Folders are large
+// filled shapes and get a warmer, slightly lighter amber.
 static const Theme kDark = {
     .dark = true,
     .bg = RGB(16, 18, 23), .header = RGB(21, 24, 30), .panel = RGB(25, 28, 35), .panel2 = RGB(31, 35, 44),
@@ -14,16 +18,16 @@ static const Theme kDark = {
     .tipBg = RGB(8, 9, 12), .tipText = RGB(230, 233, 239),
     .scrollThumb = RGBA(140, 150, 170, 70), .scrollThumbHot = RGBA(160, 170, 190, 150),
     .btnSecondaryHover = RGB(48, 54, 67), .dropHover = RGB(27, 33, 36),
-    .text = RGB(230, 233, 239), .textDim = RGB(158, 166, 180), .textMute = RGB(106, 114, 129),
-    .iconDisabled = RGBA(106, 114, 129, 120),
-    .accent = RGB(61, 220, 132), .accentHi = RGB(94, 234, 158), .accentDk = RGB(30, 110, 70), .accentTxt = RGB(8, 32, 18),
-    .accentSoft = RGBA(61, 220, 132, 34), .accentStrong = RGBA(61, 220, 132, 70),
-    .danger = RGB(239, 83, 80), .dangerHi = RGB(248, 113, 113), .dangerSoft = RGBA(239, 83, 80, 40),
+    .text = RGB(230, 233, 239), .textDim = RGB(158, 166, 180), .textMute = RGB(118, 126, 142),
+    .iconDisabled = RGBA(118, 126, 142, 110), .icon = RGB(160, 169, 184),
+    .accent = RGB(74, 204, 136), .accentHi = RGB(104, 220, 160), .accentDk = RGB(30, 104, 68), .accentTxt = RGB(8, 32, 18),
+    .accentSoft = RGBA(74, 204, 136, 34), .accentStrong = RGBA(74, 204, 136, 70),
+    .danger = RGB(230, 100, 98), .dangerHi = RGB(240, 124, 122), .dangerSoft = RGBA(230, 100, 98, 40),
     .dangerText = RGB(252, 165, 165), .onDanger = RGB(255, 255, 255),
-    .warn = RGB(245, 176, 65), .blue = RGB(96, 165, 250), .blueSoft = RGBA(96, 165, 250, 36), .folder = RGB(240, 190, 80),
-    .fileImage = RGB(167, 139, 250), .fileVideo = RGB(248, 113, 113), .fileAudio = RGB(244, 114, 182),
-    .fileApk = RGB(52, 199, 116), .fileArchive = RGB(251, 146, 60), .fileText = RGB(129, 146, 170),
-    .fileDoc = RGB(96, 165, 250), .fileOther = RGB(118, 128, 145),
+    .warn = RGB(230, 178, 96), .blue = RGB(118, 168, 230), .blueSoft = RGBA(118, 168, 230, 36), .folder = RGB(215, 162, 57),
+    .fileImage = RGB(172, 143, 223), .fileVideo = RGB(226, 130, 136), .fileAudio = RGB(212, 132, 182),
+    .fileApk = RGB(69, 181, 121), .fileArchive = RGB(212, 141, 93), .fileText = RGB(146, 158, 176),
+    .fileDoc = RGB(114, 161, 214), .fileOther = RGB(130, 136, 149),
 };
 
 static const Theme kLight = {
@@ -36,15 +40,15 @@ static const Theme kLight = {
     .scrollThumb = RGBA(100, 110, 130, 80), .scrollThumbHot = RGBA(80, 90, 110, 160),
     .btnSecondaryHover = RGB(224, 228, 235), .dropHover = RGB(241, 250, 245),
     .text = RGB(22, 26, 33), .textDim = RGB(72, 82, 97), .textMute = RGB(128, 136, 149),
-    .iconDisabled = RGBA(128, 136, 149, 130),
-    .accent = RGB(22, 163, 90), .accentHi = RGB(28, 184, 103), .accentDk = RGB(163, 222, 188), .accentTxt = RGB(255, 255, 255),
-    .accentSoft = RGBA(22, 163, 90, 30), .accentStrong = RGBA(22, 163, 90, 60),
-    .danger = RGB(220, 50, 50), .dangerHi = RGB(236, 72, 72), .dangerSoft = RGBA(220, 50, 50, 28),
+    .iconDisabled = RGBA(128, 136, 149, 130), .icon = RGB(92, 104, 122),
+    .accent = RGB(22, 142, 80), .accentHi = RGB(26, 156, 88), .accentDk = RGB(163, 222, 188), .accentTxt = RGB(255, 255, 255),
+    .accentSoft = RGBA(22, 142, 80, 30), .accentStrong = RGBA(22, 142, 80, 60),
+    .danger = RGB(204, 55, 55), .dangerHi = RGB(220, 70, 70), .dangerSoft = RGBA(204, 55, 55, 28),
     .dangerText = RGB(185, 28, 28), .onDanger = RGB(255, 255, 255),
-    .warn = RGB(194, 120, 3), .blue = RGB(37, 99, 235), .blueSoft = RGBA(37, 99, 235, 30), .folder = RGB(236, 170, 36),
-    .fileImage = RGB(139, 92, 246), .fileVideo = RGB(239, 68, 68), .fileAudio = RGB(236, 72, 153),
-    .fileApk = RGB(22, 163, 74), .fileArchive = RGB(234, 88, 12), .fileText = RGB(100, 116, 139),
-    .fileDoc = RGB(59, 130, 246), .fileOther = RGB(120, 130, 145),
+    .warn = RGB(178, 112, 22), .blue = RGB(44, 104, 206), .blueSoft = RGBA(44, 104, 206, 30), .folder = RGB(222, 160, 46),
+    .fileImage = RGB(141, 100, 210), .fileVideo = RGB(210, 75, 84), .fileAudio = RGB(196, 78, 152),
+    .fileApk = RGB(35, 139, 83), .fileArchive = RGB(187, 98, 38), .fileText = RGB(107, 123, 148),
+    .fileDoc = RGB(50, 123, 207), .fileOther = RGB(123, 129, 142),
 };
 
 Theme g_theme = kLight;
