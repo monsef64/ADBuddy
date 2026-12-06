@@ -1,4 +1,16 @@
+Noto Sans fonts bundled with ADBuddy (subsets of the unhinted fonts from
+https://github.com/notofonts): Noto Sans Arabic UI, Noto Sans Hebrew,
+Noto Sans Devanagari UI, Noto Sans Bengali UI, Noto Sans Tamil UI, Noto Sans Thai
+and a small subset of Noto Sans CJK (language names and interface text).
+
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+Copyright 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/bengali)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+(Noto Sans CJK, https://github.com/notofonts/noto-cjk)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

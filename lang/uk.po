@@ -1,0 +1,1508 @@
+# ADBuddy - Ukrainian translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Не вдається підключитися до сервера adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "Сервер adb не запущено, а програму adb не знайдено. Встановіть Android platform-tools або покладіть adb поруч з ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Не вдалося запустити сервер adb (%s), код завершення %d"
+
+msgid "adb server did not come up"
+msgstr "Сервер adb не запустився"
+
+msgid "Failed to read device list"
+msgstr "Не вдалося прочитати список пристроїв"
+
+msgid "connection lost"
+msgstr "з'єднання втрачено"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "не вдається відкрити %s"
+
+msgid "Cancelled"
+msgstr "Скасовано"
+
+#, c-format
+msgid "read error on %s"
+msgstr "помилка читання %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "не вдається створити %s"
+
+msgid "write error (disk full?)"
+msgstr "помилка запису (диск заповнено?)"
+
+msgid "adb server is not running"
+msgstr "сервер adb не запущено"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Не тека: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Теки не існує (або немає доступу): %s"
+
+msgid "Failed to list directory"
+msgstr "Не вдалося отримати вміст теки"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Не вдалося створити теку: %s"
+
+msgid "unknown error"
+msgstr "невідома помилка"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Створено теку %s"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Не вдалося перейменувати: %s"
+
+msgid "Renamed"
+msgstr "Перейменовано"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Не вдалося видалити: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "Видалено %d елемент"
+msgstr[1] "Видалено %d елементи"
+msgstr[2] "Видалено %d елементів"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Очікується ваш вибір: це ім'я вже зайняте"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", пропущено %d наявний елемент"
+msgstr[1] ", пропущено %d наявні елементи"
+msgstr[2] ", пропущено %d наявних елементів"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Нічого не скопійовано: пропущено %d наявний елемент"
+msgstr[1] "Нічого не скопійовано: пропущено %d наявні елементи"
+msgstr[2] "Нічого не скопійовано: пропущено %d наявних елементів"
+
+msgid "Scanning files..."
+msgstr "Пошук файлів..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "Помилка: %d з %d файлу - %s"
+msgstr[1] "Помилка: %d з %d файлів - %s"
+msgstr[2] "Помилка: %d з %d файлів - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "Скопійовано %d файл (%s) до %s"
+msgstr[1] "Скопійовано %d файли (%s) до %s"
+msgstr[2] "Скопійовано %d файлів (%s) до %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Готово до перенесення: %d файл (%s)"
+msgstr[1] "Готово до перенесення: %d файли (%s)"
+msgstr[2] "Готово до перенесення: %d файлів (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Надіслати %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Надіслати %d елемент"
+msgstr[1] "Надіслати %d елементи"
+msgstr[2] "Надіслати %d елементів"
+
+#, c-format
+msgid "Download %s"
+msgstr "Завантажити %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Завантажити %d елемент"
+msgstr[1] "Завантажити %d елементи"
+msgstr[2] "Завантажити %d елементів"
+
+#, c-format
+msgid "Install %s"
+msgstr "Встановити %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Відкрити %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Підготувати %s до перетягування"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Підготувати %d елемент до перетягування"
+msgstr[1] "Підготувати %d елементи до перетягування"
+msgstr[2] "Підготувати %d елементів до перетягування"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "відеодекодер вимкнено (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "встановлена libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "відсутній %s; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "%s відсутній поруч із програмою, а libavcodec з FFmpeg не встановлено"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "%s відсутній поруч з ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation недоступний (для випусків Windows N потрібен Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "ця версія Windows Media Foundation застаріла"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Не вдалося запустити Windows Media Foundation"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Помилка підключення: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Помилка надсилання: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Надсилання APK на пристрій..."
+
+msgid "Installing (pm install)..."
+msgstr "Встановлення (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Помилка встановлення: %s"
+
+msgid "Installed successfully"
+msgstr "Успішно встановлено"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Не вдається створити тимчасовий файл %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Не вдалося розпакувати %s (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Не вдається відкрити %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Недійсний архів XAPK/APKS: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Цей архів зашифровано (наприклад, нові файли .apkm), його неможливо встановити"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "У %s не знайдено файлів APK"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Розпакування %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Забагато розділених APK (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Надсилання %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Встановлення розділених APK (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Запис частини %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Завершення сеансу встановлення..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Успішно встановлено (розділених APK: %d)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Копіювання OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d файл OBB"
+msgstr[1] " + %d/%d файли OBB"
+msgstr[2] " + %d/%d файлів OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Файл не знайдено: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Екран телефона - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Телефон закрив відеопотік"
+
+msgid "The phone refused to capture its screen"
+msgstr "Телефон відмовився захоплювати екран"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Не вдалося запустити відеокодер телефона%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Відеодекодер: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Відеодекодер постійно дає збій"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Трансляцію зупинено: %s"
+
+msgid "The phone disconnected"
+msgstr "Телефон від'єднано"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Не вдалося зробити знімки екрана телефона%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Не вдалося скопіювати службу трансляції на телефон: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Не вдалося запустити службу трансляції: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Телефон не запустив службу трансляції%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (потрібен Android 5.0 або новіший)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Не вдалося відкрити канал керування: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Служба трансляції не відповіла"
+
+msgid "Starting..."
+msgstr "Запуск..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Трансляція екрана недоступна: %s"
+
+msgid "Could not start a thread"
+msgstr "Не вдалося запустити потік"
+
+msgid "the phone did not return a screenshot"
+msgstr "телефон не повернув знімок екрана"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "не вдається створити %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "не вдається записати до %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "у кошику забагато елементів з таким ім'ям"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "не вдається записати до %s"
+
+msgid "it is on another drive"
+msgstr "він на іншому диску"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "неможливо перемістити кореневу теку до кошика"
+
+msgid "it contains the Trash"
+msgstr "він містить кошик"
+
+msgid "it is already in the Trash"
+msgstr "він уже в кошику"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "на цьому диску немає кошика (%s)"
+
+msgid "File system"
+msgstr "Файлова система"
+
+msgid "invalid path"
+msgstr "недійсний шлях"
+
+msgid "the file does not exist"
+msgstr "файл не існує"
+
+msgid "cannot find the drive of this file"
+msgstr "не вдається знайти диск цього файлу"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "неможливо перемістити до кошика весь диск"
+
+msgid "this drive has no Recycle Bin"
+msgstr "на цьому диску немає кошика"
+
+msgid "access denied"
+msgstr "доступ заборонено"
+
+msgid "it is open in another program"
+msgstr "він відкритий в іншій програмі"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "кошик відхилив його (помилка 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "він досі на місці (використовується?)"
+
+msgid "Local Disk"
+msgstr "Локальний диск"
+
+msgid "USB Drive"
+msgstr "USB-накопичувач"
+
+msgid "Network Drive"
+msgstr "Мережевий диск"
+
+msgid "DVD Drive"
+msgstr "DVD-дисковод"
+
+msgid "System"
+msgstr "Системна"
+
+msgid "Light"
+msgstr "Світла"
+
+msgid "Dark"
+msgstr "Темна"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Не вдається відкрити теку: %s"
+
+msgid "This PC"
+msgstr "Цей ПК"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Пристрій не вибрано. Підключіть телефон з увімкненим налагодженням USB."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Вибраний пристрій не готовий (перевірте запит на налагодження USB на телефоні)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Надсилання %d елемента до %s"
+msgstr[1] "Надсилання %d елементів до %s"
+msgstr[2] "Надсилання %d елементів до %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Спершу виберіть теку на комп'ютері (не список дисків)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Завантаження %d елемента до %s"
+msgstr[1] "Завантаження %d елементів до %s"
+msgstr[2] "Завантаження %d елементів до %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "У чергу на встановлення додано %d пакет (файли, що не є APK, пропущено)"
+msgstr[1] "У чергу на встановлення додано %d пакети (файли, що не є APK, пропущено)"
+msgstr[2] "У чергу на встановлення додано %d пакетів (файли, що не є APK, пропущено)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "У чергу на встановлення додано %d пакет"
+msgstr[1] "У чергу на встановлення додано %d пакети"
+msgstr[2] "У чергу на встановлення додано %d пакетів"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Встановлювати можна лише файли .apk, .xapk, .apks і .apkm."
+
+msgid "Select files first."
+msgstr "Спершу виберіть файли."
+
+msgid "Invalid name."
+msgstr "Недійсне ім'я."
+
+msgid "That name is taken - type a different one."
+msgstr "Це ім'я зайняте - введіть інше."
+
+msgid "New folder on phone"
+msgstr "Нова тека на телефоні"
+
+msgid "New folder"
+msgstr "Нова тека"
+
+msgid "Create"
+msgstr "Створити"
+
+msgid "Open a drive first."
+msgstr "Спершу відкрийте диск."
+
+msgid "New folder on computer"
+msgstr "Нова тека на комп'ютері"
+
+msgid "Select exactly one item to rename."
+msgstr "Виберіть рівно один елемент для перейменування."
+
+msgid "Rename"
+msgstr "Перейменувати"
+
+msgid "Select files to delete."
+msgstr "Виберіть файли для видалення."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Видалити «%s» з телефона назавжди? Цю дію не можна скасувати."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Видалити %d елемент з телефона назавжди? Цю дію не можна скасувати."
+msgstr[1] "Видалити %d елементи з телефона назавжди? Цю дію не можна скасувати."
+msgstr[2] "Видалити %d елементів з телефона назавжди? Цю дію не можна скасувати."
+
+msgid "Delete from phone"
+msgstr "Видалити з телефона"
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "it is in use or you lack permission"
+msgstr "він використовується, або у вас немає дозволу"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Видалення %d елемента..."
+msgstr[1] "Видалення %d елементів..."
+msgstr[2] "Видалення %d елементів..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Переміщення %d елемента до кошика..."
+msgstr[1] "Переміщення %d елементів до кошика..."
+msgstr[2] "Переміщення %d елементів до кошика..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Переміщення %d елемента до кошика..."
+msgstr[1] "Переміщення %d елементів до кошика..."
+msgstr[2] "Переміщення %d елементів до кошика..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " і ще %d"
+msgstr[1] " і ще %d"
+msgstr[2] " і ще %d"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "До кошика переміщено %d елемент"
+msgstr[1] "До кошика переміщено %d елементи"
+msgstr[2] "До кошика переміщено %d елементів"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "До кошика переміщено %d елемент"
+msgstr[1] "До кошика переміщено %d елементи"
+msgstr[2] "До кошика переміщено %d елементів"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Не вдалося видалити «%s»%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Не вдалося перемістити «%s»%s до кошика: %s. Shift+Delete видаляє назавжди."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Не вдалося перемістити «%s»%s до кошика: %s. Shift+Delete видаляє назавжди."
+
+msgid "Still deleting the previous items..."
+msgstr "Попередні елементи ще видаляються..."
+
+msgid "Drives cannot be deleted."
+msgstr "Диски не можна видалити."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Видалити «%s» з цього комп'ютера назавжди? Він не потрапить до кошика, і цю дію не можна скасувати."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Видалити «%s» з цього комп'ютера назавжди? Він не потрапить до кошика, і цю дію не можна скасувати."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Видалити %d елемент з цього комп'ютера назавжди? Він не потрапить до кошика, і цю дію не можна скасувати."
+msgstr[1] "Видалити %d елементи з цього комп'ютера назавжди? Вони не потраплять до кошика, і цю дію не можна скасувати."
+msgstr[2] "Видалити %d елементів з цього комп'ютера назавжди? Вони не потраплять до кошика, і цю дію не можна скасувати."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Видалити %d елемент з цього комп'ютера назавжди? Він не потрапить до кошика, і цю дію не можна скасувати."
+msgstr[1] "Видалити %d елементи з цього комп'ютера назавжди? Вони не потраплять до кошика, і цю дію не можна скасувати."
+msgstr[2] "Видалити %d елементів з цього комп'ютера назавжди? Вони не потраплять до кошика, і цю дію не можна скасувати."
+
+msgid "Delete permanently"
+msgstr "Видалити назавжди"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Перемістити «%s» до кошика? Його можна буде відновити звідти."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Перемістити «%s» до кошика? Його можна буде відновити звідти."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Перемістити %d елемент до кошика? Його можна буде відновити звідти."
+msgstr[1] "Перемістити %d елементи до кошика? Їх можна буде відновити звідти."
+msgstr[2] "Перемістити %d елементів до кошика? Їх можна буде відновити звідти."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Перемістити %d елемент до кошика? Його можна буде відновити звідти."
+msgstr[1] "Перемістити %d елементи до кошика? Їх можна буде відновити звідти."
+msgstr[2] "Перемістити %d елементів до кошика? Їх можна буде відновити звідти."
+
+msgid "Move to Recycle Bin"
+msgstr "Перемістити до кошика"
+
+msgid "Move to Trash"
+msgstr "Перемістити до кошика"
+
+msgid "Still copying other files to open..."
+msgstr "Інші файли для відкриття ще копіюються..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Не вдалося скопіювати %s з телефона."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Відкриття %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s відкрито в типовій програмі"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Не вдалося скопіювати %s з телефона: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Не вдалося створити теку %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Використовується adb: %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Підключено до %s"
+
+msgid "Device disconnected"
+msgstr "Пристрій від'єднано"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Екран телефона вже відкрито в окремому вікні"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Не вдалося відкрити окреме вікно - екран телефона показано тут"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Екран %s відкрито в окремому вікні"
+
+msgid "Stopped showing the phone screen"
+msgstr "Показ екрана телефона зупинено"
+
+msgid "Closed the phone screen window"
+msgstr "Вікно екрана телефона закрито"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Не вдалося створити теку %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Знімок екрана %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Не вдалося зробити знімок екрана"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Помилка знімка екрана: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Знімок екрана (у роздільності трансляції) збережено в %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Знімок екрана збережено в %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Показано екран %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Показ екрана попереднього телефона зупинено"
+
+msgid "The phone screen is back in the main window"
+msgstr "Екран телефона повернувся до головного вікна"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Показано екран %s - клацніть по ньому, щоб керувати телефоном"
+
+msgid "Copied from the phone"
+msgstr "Скопійовано з телефона"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d кадр/с  ·  %s"
+
+msgid "Connecting..."
+msgstr "Підключення..."
+
+msgid "Not connected"
+msgstr "Не підключено"
+
+msgid "Saving the screenshot..."
+msgstr "Збереження знімка екрана..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Зберегти знімок екрана до Зображення/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Повернути телефон"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Вимкнути екран телефона (трансляція триває)"
+
+msgid "Turn the phone's display back on"
+msgstr "Знову ввімкнути екран телефона"
+
+msgid "Attach to the main window"
+msgstr "Прикріпити до головного вікна"
+
+msgid "Open in a separate window"
+msgstr "Відкрити в окремому вікні"
+
+msgid "Stop showing the phone screen"
+msgstr "Приховати екран телефона"
+
+msgid "Starting screen mirroring..."
+msgstr "Запуск трансляції екрана..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Розблокуйте телефон, якщо він попросить дозвіл."
+
+msgid "The phone screen is not available"
+msgstr "Екран телефона недоступний"
+
+msgid "Try again"
+msgstr "Спробувати ще"
+
+msgid "Back (right click, Esc)"
+msgstr "Назад (правий клік, Esc)"
+
+msgid "Home"
+msgstr "Головний екран"
+
+msgid "Recent apps"
+msgstr "Недавні програми"
+
+msgid "Volume down"
+msgstr "Тихіше"
+
+msgid "Volume up"
+msgstr "Гучніше"
+
+msgid "Power (lock / wake)"
+msgstr "Живлення (заблокувати / розбудити)"
+
+msgid "Notifications"
+msgstr "Сповіщення"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Введення йде на телефон  ·  Ctrl+V вставляє  ·  Esc = Назад"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Клацніть по екрану, щоб керувати телефоном  ·  перетягніть файли, щоб скопіювати їх"
+
+msgid "Show and control the phone screen"
+msgstr "Показати екран телефона та керувати ним"
+
+msgid "Connect a phone to show its screen"
+msgstr "Підключіть телефон, щоб показати його екран"
+
+msgid "Screen"
+msgstr "Екран"
+
+msgid "No devices found"
+msgstr "Пристроїв не знайдено"
+
+msgid "Switch to light theme"
+msgstr "Увімкнути світлу тему"
+
+msgid "Switch to dark theme"
+msgstr "Увімкнути темну тему"
+
+msgid "Files"
+msgstr "Файли"
+
+msgid "Install APK"
+msgstr "Встановлення APK"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Немає пристрою"
+
+msgid "Connect a phone via USB"
+msgstr "Підключіть телефон через USB"
+
+msgid "adb server not running"
+msgstr "сервер adb не запущено"
+
+msgid "Loading..."
+msgstr "Завантаження..."
+
+msgid "Drives on this computer"
+msgstr "Диски цього комп'ютера"
+
+msgid "No drives found"
+msgstr "Дисків не знайдено"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  вільно %s з %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Виберіть диск: жорсткі диски, флешки й мережеві ресурси"
+
+msgid "Drives"
+msgstr "Диски"
+
+msgid "Storage on the phone"
+msgstr "Пам'ять телефона"
+
+msgid "No SD card or USB drive found"
+msgstr "SD-карту чи USB-накопичувач не знайдено"
+
+msgid "Internal storage"
+msgstr "Внутрішня пам'ять"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Виберіть пам'ять телефона: внутрішню або SD-карту"
+
+msgid "Phone storage"
+msgstr "Пам'ять телефона"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Завантаження"
+
+msgid "Pictures"
+msgstr "Зображення"
+
+msgid "Documents"
+msgstr "Документи"
+
+msgid "Music"
+msgstr "Музика"
+
+msgid "Desktop"
+msgstr "Робочий стіл"
+
+msgid "Downloads"
+msgstr "Завантаження"
+
+msgid "Set adb path..."
+msgstr "Вказати шлях до adb..."
+
+msgid "Path to adb executable"
+msgstr "Шлях до програми adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Повний шлях до adb (adb.exe у Windows) з Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Використовувати цей adb"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Показано файли %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: наступний телефон)"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "This computer"
+msgstr "Цей комп'ютер"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Локальні файли"
+
+msgid "Back (Alt+Left)"
+msgstr "Назад (Alt+Ліворуч)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Вперед (Alt+Праворуч)"
+
+msgid "Up one level (Backspace)"
+msgstr "На рівень вище (Backspace)"
+
+msgid "Home folder"
+msgstr "Домашня тека"
+
+msgid "Refresh (F5)"
+msgstr "Оновити (F5)"
+
+msgid "Rename (F2)"
+msgstr "Перейменувати (F2)"
+
+msgid "Delete (Del)"
+msgstr "Видалити (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "До кошика (Del)  -  Shift+Del видаляє назавжди"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "До кошика (Del)  -  Shift+Del видаляє назавжди"
+
+msgid "Download"
+msgstr "Завантажити"
+
+msgid "Upload"
+msgstr "Надіслати"
+
+msgid "adb is not available"
+msgstr "adb недоступний"
+
+msgid "Could not reach the adb server."
+msgstr "Не вдалося зв'язатися із сервером adb."
+
+msgid "Waiting for authorization"
+msgstr "Очікування авторизації"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Розблокуйте телефон і натисніть «Дозволити» в запиті на налагодження USB. Позначте «Завжди дозволяти з цього комп'ютера», щоб більше не підтверджувати."
+
+msgid "Device not ready"
+msgstr "Пристрій не готовий"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Пристрій повідомляє стан «%s». Спробуйте перепідключити кабель або перезапустити adb."
+
+msgid "No phone connected"
+msgstr "Телефон не підключено"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Підключіть телефон Android кабелем USB і ввімкніть налагодження USB (Налаштування > Про телефон > 7 разів торкніться «Номер збірки», потім Параметри розробника > Налагодження USB)."
+
+msgid "Name"
+msgstr "Ім'я"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "Modified"
+msgstr "Змінено"
+
+msgid "This folder is empty"
+msgstr "Ця тека порожня"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "Вибрано %d з %d  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "Вибрано %d з %d"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d елемент"
+msgstr[1] "%d елементи"
+msgstr[2] "%d елементів"
+
+msgid "Drop files here to upload"
+msgstr "Перетягніть сюди файли для надсилання"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Перетягніть на панель телефона для надсилання"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Надсилання до %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Завантаження до %s"
+
+msgid "Queued"
+msgstr "У черзі"
+
+msgid "Running"
+msgstr "Виконується"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Failed"
+msgstr "Помилка"
+
+msgid "Waiting..."
+msgstr "Очікування..."
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Transfers"
+msgstr "Передачі"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d активна"
+msgstr[1] "%d активні"
+msgstr[2] "%d активних"
+
+msgid "Clear finished"
+msgstr "Очистити завершені"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Перетягніть сюди файли APK / XAPK"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Їх буде встановлено на %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Підключіть телефон з увімкненим налагодженням USB для встановлення"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Підтримуються .apk, .xapk (з даними OBB), .apks і незашифровані пакети .apkm"
+
+msgid "Install from path..."
+msgstr "Встановити за шляхом..."
+
+msgid "Install from path"
+msgstr "Встановити за шляхом"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Вставте повний шлях до файлу .apk / .xapk / .apks на цьому комп'ютері."
+
+msgid "Install"
+msgstr "Встановити"
+
+msgid "Browse in Files tab"
+msgstr "Вибрати на вкладці «Файли»"
+
+msgid "Install options"
+msgstr "Параметри встановлення"
+
+msgid "Replace existing app (-r)"
+msgstr "Замінити наявну програму (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Оновити встановлену програму, зберігши її дані"
+
+msgid "Allow downgrade (-d)"
+msgstr "Дозволити пониження версії (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Встановити старішу версію поверх новішої"
+
+msgid "Grant all permissions (-g)"
+msgstr "Надати всі дозволи (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Надати всі дозволи під час встановлення"
+
+msgid "Allow test packages (-t)"
+msgstr "Дозволити тестові пакети (-t)"
+
+msgid "Target device"
+msgstr "Цільовий пристрій"
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Installations"
+msgstr "Встановлення"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Поки нічого не встановлено. Перетягнуті пакети з'являться тут."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Не вдалося завантажити переклад: %s"
+
+msgid "System language"
+msgstr "Мова системи"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Зберігається автоматично в %s"
+
+msgid "Appearance"
+msgstr "Вигляд"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Не вдалося визначити тему системи, тому «Системна» використовує світлу тему"
+
+msgid "System is currently using a dark theme"
+msgstr "Зараз у системі темна тема"
+
+msgid "System is currently using a light theme"
+msgstr "Зараз у системі світла тема"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Theme transition"
+msgstr "Зміна теми"
+
+msgid "Animation played when the theme changes"
+msgstr "Анімація під час зміни теми"
+
+msgid "Reveal"
+msgstr "Розкриття"
+
+msgid "Fade"
+msgstr "Згасання"
+
+msgid "Off"
+msgstr "Вимк."
+
+msgid "Interface size"
+msgstr "Розмір інтерфейсу"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + і Ctrl - працюють будь-де, Ctrl 0 скидає"
+
+msgid "Smaller"
+msgstr "Менше"
+
+msgid "Larger"
+msgstr "Більше"
+
+msgid "Reset"
+msgstr "Скинути"
+
+msgid "Language"
+msgstr "Мова"
+
+msgid "Interface language"
+msgstr "Мова інтерфейсу"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Переклади можуть бути неповними; відсутній текст показано англійською."
+
+msgid "Files & media"
+msgstr "Файли та медіа"
+
+msgid "Show hidden files"
+msgstr "Показувати приховані файли"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Файли й теки, ім'я яких починається з крапки (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Подвійний клік відкриває файли в типових програмах системи (фото, відео, PDF, текст, ...). Файли з телефона спершу копіюються до тимчасової теки."
+
+msgid "Phone screen"
+msgstr "Екран телефона"
+
+msgid "Show the phone screen"
+msgstr "Показувати екран телефона"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Де його відкриває кнопка «Екран». Окреме вікно можна будь-коли прикріпити назад."
+
+msgid "In this window"
+msgstr "У цьому вікні"
+
+msgid "Separate window"
+msgstr "В окремому вікні"
+
+msgid "Quality"
+msgstr "Якість"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Роздільність і бітрейт. Низька працює плавніше через повільні USB-кабелі. Застосовується під час наступного відкриття екрана."
+
+msgid "Low"
+msgstr "Низька"
+
+msgid "Balanced"
+msgstr "Збалансована"
+
+msgid "High"
+msgstr "Висока"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Вимикати екран телефона під час трансляції"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Заощаджує заряд телефона; екран і далі видно тут. Він увімкнеться знову, коли трансляція зупиниться."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Відео декодується за допомогою %s. На телефоні використовується scrcpy %s (Android 5.0 або новіший)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Немає декодера H.264 (%s): екран оновлюється знімками кілька разів на секунду. Перевстановіть ADBuddy (декодер входить до комплекту), щоб отримати плавне відео."
+
+msgid "Install defaults"
+msgstr "Типові параметри встановлення"
+
+msgid "Custom adb executable"
+msgstr "Власна програма adb"
+
+msgid "adb executable (auto-detected)"
+msgstr "Програма adb (знайдена автоматично)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Не знайдено - встановіть Android platform-tools або виберіть файл"
+
+msgid "Change..."
+msgstr "Змінити..."
+
+msgid "Auto-detect"
+msgstr "Автовизначення"
+
+msgid "adb will be detected automatically"
+msgstr "adb буде знайдено автоматично"
+
+msgid "About"
+msgstr "Про програму"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Файловий менеджер Android і встановлювач APK - Linux і Windows"
+
+msgid "Open settings folder"
+msgstr "Відкрити теку налаштувань"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "Install on phone"
+msgstr "Встановити на телефон"
+
+msgid "Open with default app"
+msgstr "Відкрити в типовій програмі"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Завантажити на комп'ютер (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Надіслати на телефон (%d)"
+
+msgid "Copy path"
+msgstr "Копіювати шлях"
+
+#, c-format
+msgid "Copied %s"
+msgstr "Скопійовано: %s"
+
+msgid "Refresh"
+msgstr "Оновити"
+
+msgid "Open in file manager"
+msgstr "Відкрити у файловому менеджері"
+
+msgid "Hide hidden files"
+msgstr "Приховати приховані файли"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Видалити вибране"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Тека  -  змінено %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  змінено %s"
+
+msgid "newer"
+msgstr "новіший"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "«%s» вже існує"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "У теці телефона %s вже є тека з таким ім'ям."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "У теці телефона %s вже є файл з таким ім'ям."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "У теці комп'ютера %s вже є тека з таким ім'ям."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "У теці комп'ютера %s вже є файл з таким ім'ям."
+
+msgid "From computer"
+msgstr "З комп'ютера"
+
+msgid "From phone"
+msgstr "З телефона"
+
+msgid "Already there"
+msgstr "Уже є"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Зробити так само для решти (%d)"
+msgstr[1] "Зробити так само для решти (%d)"
+msgstr[2] "Зробити так само для решти (%d)"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Замінити, автоматично перейменувати або пропустити всі інші зайняті імена в цій передачі"
+
+msgid "Cancel transfer"
+msgstr "Скасувати передачу"
+
+msgid "Skip"
+msgstr "Пропустити"
+
+msgid "Auto-rename"
+msgstr "Автоперейменування"
+
+msgid "Merge"
+msgstr "Об'єднати"
+
+msgid "Replace"
+msgstr "Замінити"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Файл і тека не можуть замінити одне одного. Автоперейменування збереже його як «%s»."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Об'єднання копіює до наявної теки й замінює файли з тими самими іменами. Автоперейменування: «%s»."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Автоперейменування збереже його як «%s»."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Підготовка до перенесення... %d%%"
+
+msgid "Release to copy here"
+msgstr "Відпустіть, щоб скопіювати сюди"
+
+msgid "Drag to another app"
+msgstr "Перетягніть до іншої програми"
+
+msgid "Release to upload to the phone"
+msgstr "Відпустіть, щоб надіслати на телефон"
+
+msgid "Release to download to this computer"
+msgstr "Відпустіть, щоб завантажити на цей комп'ютер"
+
+msgid "Drop on the phone to upload"
+msgstr "Перетягніть на телефон для надсилання"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Перетягніть на комп'ютер або за межі вікна"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb підключено  -  %d пристрій"
+msgstr[1] "adb підключено  -  %d пристрої"
+msgstr[2] "adb підключено  -  %d пристроїв"
+
+msgid "adb offline"
+msgstr "adb не в мережі"
+
+msgid "Phone paths must start with /"
+msgstr "Шляхи на телефоні мають починатися з /"
+
+msgid "Showing hidden files"
+msgstr "Приховані файли показано"
+
+msgid "Hiding hidden files"
+msgstr "Приховані файли приховано"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Показано %s - перетягніть на панель телефона для надсилання"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Надсилання до %s  (порада: для встановлення пакетів використовуйте вкладку «Встановлення APK»)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Не вдалося підготувати файли до перетягування: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Вітаємо в ADBuddy - пошук пристроїв..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Масштаб %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Не вдалося зберегти налаштування в %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "Скопійовано %d елемент до місця призначення"
+msgstr[1] "Скопійовано %d елементи до місця призначення"
+msgstr[2] "Скопійовано %d елементів до місця призначення"
+
+msgid "Drag cancelled"
+msgstr "Перетягування скасовано"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Перетягування за межі вікна не підтримується цим графічним сервером - використовуйте панель комп'ютера"
+
+msgid "Drag and drop failed"
+msgstr "Помилка перетягування"
+
+msgid "KB"
+msgstr "КБ"
+
+msgid "MB"
+msgstr "МБ"
+
+msgid "GB"
+msgstr "ГБ"
+
+msgid "TB"
+msgstr "ТБ"
+
+msgid "USB drive"
+msgstr "USB-накопичувач"
+
+msgid "SD card"
+msgstr "SD-карта"

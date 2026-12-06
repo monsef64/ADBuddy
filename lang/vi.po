@@ -1,0 +1,1448 @@
+# ADBuddy - Vietnamese translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Không thể kết nối với máy chủ adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "Máy chủ adb không chạy và không tìm thấy chương trình adb. Hãy cài đặt Android platform-tools hoặc đặt adb cạnh ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Không khởi động được máy chủ adb (%s), mã thoát %d"
+
+msgid "adb server did not come up"
+msgstr "Máy chủ adb không khởi động"
+
+msgid "Failed to read device list"
+msgstr "Không đọc được danh sách thiết bị"
+
+msgid "connection lost"
+msgstr "mất kết nối"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "không thể mở %s"
+
+msgid "Cancelled"
+msgstr "Đã hủy"
+
+#, c-format
+msgid "read error on %s"
+msgstr "lỗi đọc %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "không thể tạo %s"
+
+msgid "write error (disk full?)"
+msgstr "lỗi ghi (ổ đĩa đầy?)"
+
+msgid "adb server is not running"
+msgstr "Máy chủ adb không chạy"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Không phải thư mục: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Không có thư mục này (hoặc không có quyền): %s"
+
+msgid "Failed to list directory"
+msgstr "Không liệt kê được thư mục"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Không tạo được thư mục: %s"
+
+msgid "unknown error"
+msgstr "lỗi không xác định"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Đã tạo thư mục %s"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Không đổi tên được: %s"
+
+msgid "Renamed"
+msgstr "Đã đổi tên"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Không xóa được: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "Đã xóa %d mục"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Đang chờ bạn chọn: tên đã được sử dụng"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", đã bỏ qua %d mục đã tồn tại"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Không sao chép gì: đã bỏ qua %d mục đã tồn tại"
+
+msgid "Scanning files..."
+msgstr "Đang quét tệp..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d trong %d tệp bị lỗi - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "Đã sao chép %d tệp (%s) vào %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Sẵn sàng thả: %d tệp (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Tải lên %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Tải lên %d mục"
+
+#, c-format
+msgid "Download %s"
+msgstr "Tải xuống %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Tải xuống %d mục"
+
+#, c-format
+msgid "Install %s"
+msgstr "Cài đặt %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Mở %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Chuẩn bị kéo %s"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Chuẩn bị kéo %d mục"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "bộ giải mã video đã bị tắt (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "libavcodec đã cài đặt"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "thiếu %s; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "thiếu %s cạnh chương trình và libavcodec của FFmpeg chưa được cài đặt"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "thiếu %s cạnh ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation không khả dụng (phiên bản Windows N cần Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "phiên bản Windows Media Foundation này quá cũ"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Không khởi động được Windows Media Foundation"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Kết nối thất bại: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Tải lên thất bại: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Đang tải APK lên thiết bị..."
+
+msgid "Installing (pm install)..."
+msgstr "Đang cài đặt (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Cài đặt thất bại: %s"
+
+msgid "Installed successfully"
+msgstr "Đã cài đặt thành công"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Không thể tạo tệp tạm %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Không giải nén được %s (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Không thể mở %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Không phải tệp nén XAPK/APKS hợp lệ: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Tệp nén này đã được mã hóa (ví dụ các tệp .apkm mới) và không thể cài đặt"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "Không tìm thấy tệp APK nào trong %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Đang giải nén %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Quá nhiều APK phân tách (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Đang tải lên %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Đang cài đặt APK phân tách (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Đang ghi phần %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Đang hoàn tất phiên cài đặt..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Đã cài đặt thành công (%d APK phân tách)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Đang sao chép OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d tệp OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Không tìm thấy tệp: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Màn hình điện thoại - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Điện thoại đã đóng luồng video"
+
+msgid "The phone refused to capture its screen"
+msgstr "Điện thoại từ chối ghi màn hình"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Không thể khởi động bộ mã hóa video của điện thoại%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Bộ giải mã video: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Bộ giải mã video liên tục bị lỗi"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Đã dừng phản chiếu: %s"
+
+msgid "The phone disconnected"
+msgstr "Điện thoại đã ngắt kết nối"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Không thể chụp màn hình điện thoại%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Không thể sao chép dịch vụ phản chiếu sang điện thoại: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Không thể khởi động dịch vụ phản chiếu: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Điện thoại không khởi động dịch vụ phản chiếu%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (cần Android 5.0 trở lên)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Không thể mở kênh điều khiển: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Dịch vụ phản chiếu không phản hồi"
+
+msgid "Starting..."
+msgstr "Đang khởi động..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Không thể phản chiếu màn hình: %s"
+
+msgid "Could not start a thread"
+msgstr "Không thể khởi động luồng"
+
+msgid "the phone did not return a screenshot"
+msgstr "điện thoại không trả về ảnh chụp màn hình"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "không thể tạo %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "không thể ghi vào %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "có quá nhiều mục cùng tên trong Thùng rác"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "không thể ghi vào %s"
+
+msgid "it is on another drive"
+msgstr "nó nằm trên ổ đĩa khác"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "không thể chuyển thư mục gốc vào Thùng rác"
+
+msgid "it contains the Trash"
+msgstr "nó chứa Thùng rác"
+
+msgid "it is already in the Trash"
+msgstr "nó đã ở trong Thùng rác"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "ổ đĩa này không có Thùng rác (%s)"
+
+msgid "File system"
+msgstr "Hệ thống tệp"
+
+msgid "invalid path"
+msgstr "đường dẫn không hợp lệ"
+
+msgid "the file does not exist"
+msgstr "tệp không tồn tại"
+
+msgid "cannot find the drive of this file"
+msgstr "không tìm thấy ổ đĩa của tệp này"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "không thể chuyển cả ổ đĩa vào Thùng rác"
+
+msgid "this drive has no Recycle Bin"
+msgstr "ổ đĩa này không có Thùng rác"
+
+msgid "access denied"
+msgstr "truy cập bị từ chối"
+
+msgid "it is open in another program"
+msgstr "nó đang được mở trong chương trình khác"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "Thùng rác đã từ chối (lỗi 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "nó vẫn còn đó (đang được sử dụng?)"
+
+msgid "Local Disk"
+msgstr "Đĩa cục bộ"
+
+msgid "USB Drive"
+msgstr "Ổ USB"
+
+msgid "Network Drive"
+msgstr "Ổ mạng"
+
+msgid "DVD Drive"
+msgstr "Ổ DVD"
+
+msgid "System"
+msgstr "Hệ thống"
+
+msgid "Light"
+msgstr "Sáng"
+
+msgid "Dark"
+msgstr "Tối"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Không thể mở thư mục: %s"
+
+msgid "This PC"
+msgstr "PC này"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Chưa chọn thiết bị. Hãy kết nối điện thoại đã bật gỡ lỗi USB."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Thiết bị đã chọn chưa sẵn sàng (hãy kiểm tra lời nhắc gỡ lỗi USB trên điện thoại)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Đang tải %d mục lên %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Hãy chọn một thư mục trên máy tính trước (không phải danh sách ổ đĩa)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Đang tải %d mục xuống %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "Đã đưa %d gói vào hàng đợi cài đặt (bỏ qua các tệp không phải APK)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "Đã đưa %d gói vào hàng đợi cài đặt"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Chỉ có thể cài đặt tệp .apk, .xapk, .apks và .apkm."
+
+msgid "Select files first."
+msgstr "Hãy chọn tệp trước."
+
+msgid "Invalid name."
+msgstr "Tên không hợp lệ."
+
+msgid "That name is taken - type a different one."
+msgstr "Tên này đã được sử dụng - hãy nhập tên khác."
+
+msgid "New folder on phone"
+msgstr "Thư mục mới trên điện thoại"
+
+msgid "New folder"
+msgstr "Thư mục mới"
+
+msgid "Create"
+msgstr "Tạo"
+
+msgid "Open a drive first."
+msgstr "Hãy mở một ổ đĩa trước."
+
+msgid "New folder on computer"
+msgstr "Thư mục mới trên máy tính"
+
+msgid "Select exactly one item to rename."
+msgstr "Hãy chọn đúng một mục để đổi tên."
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "Select files to delete."
+msgstr "Hãy chọn tệp cần xóa."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Xóa vĩnh viễn \"%s\" khỏi điện thoại? Không thể hoàn tác."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Xóa vĩnh viễn %d mục khỏi điện thoại? Không thể hoàn tác."
+
+msgid "Delete from phone"
+msgstr "Xóa khỏi điện thoại"
+
+msgid "Delete"
+msgstr "Xóa"
+
+msgid "it is in use or you lack permission"
+msgstr "nó đang được sử dụng hoặc bạn không có quyền"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Đang xóa %d mục..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Đang chuyển %d mục vào Thùng rác..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Đang chuyển %d mục vào Thùng rác..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " và %d mục khác"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "Đã chuyển %d mục vào Thùng rác"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "Đã chuyển %d mục vào Thùng rác"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Không thể xóa \"%s\"%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Không thể chuyển \"%s\"%s vào Thùng rác: %s. Shift+Delete xóa vĩnh viễn."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Không thể chuyển \"%s\"%s vào Thùng rác: %s. Shift+Delete xóa vĩnh viễn."
+
+msgid "Still deleting the previous items..."
+msgstr "Vẫn đang xóa các mục trước đó..."
+
+msgid "Drives cannot be deleted."
+msgstr "Không thể xóa ổ đĩa."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Xóa vĩnh viễn \"%s\" khỏi máy tính này? Mục này không vào Thùng rác và không thể hoàn tác."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Xóa vĩnh viễn \"%s\" khỏi máy tính này? Mục này không vào Thùng rác và không thể hoàn tác."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Xóa vĩnh viễn %d mục khỏi máy tính này? Các mục không vào Thùng rác và không thể hoàn tác."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Xóa vĩnh viễn %d mục khỏi máy tính này? Các mục không vào Thùng rác và không thể hoàn tác."
+
+msgid "Delete permanently"
+msgstr "Xóa vĩnh viễn"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Chuyển \"%s\" vào Thùng rác? Bạn có thể khôi phục từ đó."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Chuyển \"%s\" vào Thùng rác? Bạn có thể khôi phục từ đó."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Chuyển %d mục vào Thùng rác? Bạn có thể khôi phục từ đó."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Chuyển %d mục vào Thùng rác? Bạn có thể khôi phục từ đó."
+
+msgid "Move to Recycle Bin"
+msgstr "Chuyển vào Thùng rác"
+
+msgid "Move to Trash"
+msgstr "Chuyển vào Thùng rác"
+
+msgid "Still copying other files to open..."
+msgstr "Vẫn đang sao chép các tệp khác để mở..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Không thể sao chép %s từ điện thoại."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Đang mở %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "Đã mở %s bằng ứng dụng mặc định"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Không thể sao chép %s từ điện thoại: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Không thể tạo thư mục %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Đang dùng adb tại %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Đã kết nối với %s"
+
+msgid "Device disconnected"
+msgstr "Thiết bị đã ngắt kết nối"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Màn hình điện thoại đã mở trong cửa sổ riêng"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Không thể mở cửa sổ riêng - hiển thị màn hình điện thoại tại đây"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Đã mở màn hình của %s trong cửa sổ riêng"
+
+msgid "Stopped showing the phone screen"
+msgstr "Đã ngừng hiển thị màn hình điện thoại"
+
+msgid "Closed the phone screen window"
+msgstr "Đã đóng cửa sổ màn hình điện thoại"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Không thể tạo thư mục %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Đang chụp màn hình %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Không thể chụp màn hình"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Chụp màn hình thất bại: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Đã lưu ảnh chụp màn hình (độ phân giải phản chiếu) vào %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Đã lưu ảnh chụp màn hình vào %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Đang hiển thị màn hình của %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Đã ngừng hiển thị màn hình của điện thoại trước"
+
+msgid "The phone screen is back in the main window"
+msgstr "Màn hình điện thoại đã trở lại cửa sổ chính"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Đang hiển thị màn hình của %s - nhấp vào để điều khiển điện thoại"
+
+msgid "Copied from the phone"
+msgstr "Đã sao chép từ điện thoại"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d khung/giây  ·  %s"
+
+msgid "Connecting..."
+msgstr "Đang kết nối..."
+
+msgid "Not connected"
+msgstr "Chưa kết nối"
+
+msgid "Saving the screenshot..."
+msgstr "Đang lưu ảnh chụp màn hình..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Lưu ảnh chụp màn hình vào Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Xoay điện thoại"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Tắt màn hình điện thoại (vẫn tiếp tục phản chiếu)"
+
+msgid "Turn the phone's display back on"
+msgstr "Bật lại màn hình điện thoại"
+
+msgid "Attach to the main window"
+msgstr "Gắn vào cửa sổ chính"
+
+msgid "Open in a separate window"
+msgstr "Mở trong cửa sổ riêng"
+
+msgid "Stop showing the phone screen"
+msgstr "Ngừng hiển thị màn hình điện thoại"
+
+msgid "Starting screen mirroring..."
+msgstr "Đang bắt đầu phản chiếu màn hình..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Hãy mở khóa điện thoại nếu nó yêu cầu cấp quyền."
+
+msgid "The phone screen is not available"
+msgstr "Màn hình điện thoại không khả dụng"
+
+msgid "Try again"
+msgstr "Thử lại"
+
+msgid "Back (right click, Esc)"
+msgstr "Quay lại (nhấp chuột phải, Esc)"
+
+msgid "Home"
+msgstr "Màn hình chính"
+
+msgid "Recent apps"
+msgstr "Ứng dụng gần đây"
+
+msgid "Volume down"
+msgstr "Giảm âm lượng"
+
+msgid "Volume up"
+msgstr "Tăng âm lượng"
+
+msgid "Power (lock / wake)"
+msgstr "Nguồn (khóa / đánh thức)"
+
+msgid "Notifications"
+msgstr "Thông báo"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Nội dung gõ được gửi tới điện thoại  ·  Ctrl+V để dán  ·  Esc = Quay lại"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Nhấp vào màn hình để dùng điện thoại  ·  thả tệp để sao chép"
+
+msgid "Show and control the phone screen"
+msgstr "Hiển thị và điều khiển màn hình điện thoại"
+
+msgid "Connect a phone to show its screen"
+msgstr "Kết nối điện thoại để hiển thị màn hình"
+
+msgid "Screen"
+msgstr "Màn hình"
+
+msgid "No devices found"
+msgstr "Không tìm thấy thiết bị"
+
+msgid "Switch to light theme"
+msgstr "Chuyển sang giao diện sáng"
+
+msgid "Switch to dark theme"
+msgstr "Chuyển sang giao diện tối"
+
+msgid "Files"
+msgstr "Tệp"
+
+msgid "Install APK"
+msgstr "Cài APK"
+
+msgid "Settings"
+msgstr "Cài đặt"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Không có thiết bị"
+
+msgid "Connect a phone via USB"
+msgstr "Kết nối điện thoại qua USB"
+
+msgid "adb server not running"
+msgstr "Máy chủ adb không chạy"
+
+msgid "Loading..."
+msgstr "Đang tải..."
+
+msgid "Drives on this computer"
+msgstr "Ổ đĩa trên máy tính này"
+
+msgid "No drives found"
+msgstr "Không tìm thấy ổ đĩa"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  trống %s / %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Chọn ổ đĩa: ổ cứng, USB và thư mục chia sẻ mạng"
+
+msgid "Drives"
+msgstr "Ổ đĩa"
+
+msgid "Storage on the phone"
+msgstr "Bộ nhớ trên điện thoại"
+
+msgid "No SD card or USB drive found"
+msgstr "Không tìm thấy thẻ SD hoặc ổ USB"
+
+msgid "Internal storage"
+msgstr "Bộ nhớ trong"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Chọn bộ nhớ điện thoại: bộ nhớ trong hoặc thẻ SD"
+
+msgid "Phone storage"
+msgstr "Bộ nhớ điện thoại"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Tải xuống"
+
+msgid "Pictures"
+msgstr "Ảnh"
+
+msgid "Documents"
+msgstr "Tài liệu"
+
+msgid "Music"
+msgstr "Nhạc"
+
+msgid "Desktop"
+msgstr "Màn hình nền"
+
+msgid "Downloads"
+msgstr "Tải xuống"
+
+msgid "Set adb path..."
+msgstr "Đặt đường dẫn adb..."
+
+msgid "Path to adb executable"
+msgstr "Đường dẫn tới chương trình adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Đường dẫn đầy đủ tới adb (adb.exe trên Windows) từ Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Dùng adb này"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Đang hiển thị các tệp của %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: điện thoại tiếp theo)"
+
+msgid "Phone"
+msgstr "Điện thoại"
+
+msgid "This computer"
+msgstr "Máy tính này"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Tệp cục bộ"
+
+msgid "Back (Alt+Left)"
+msgstr "Quay lại (Alt+Trái)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Tiến tới (Alt+Phải)"
+
+msgid "Up one level (Backspace)"
+msgstr "Lên một cấp (Backspace)"
+
+msgid "Home folder"
+msgstr "Thư mục chính"
+
+msgid "Refresh (F5)"
+msgstr "Làm mới (F5)"
+
+msgid "Rename (F2)"
+msgstr "Đổi tên (F2)"
+
+msgid "Delete (Del)"
+msgstr "Xóa (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Chuyển vào Thùng rác (Del)  -  Shift+Del xóa vĩnh viễn"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Chuyển vào Thùng rác (Del)  -  Shift+Del xóa vĩnh viễn"
+
+msgid "Download"
+msgstr "Tải xuống"
+
+msgid "Upload"
+msgstr "Tải lên"
+
+msgid "adb is not available"
+msgstr "adb không khả dụng"
+
+msgid "Could not reach the adb server."
+msgstr "Không thể kết nối tới máy chủ adb."
+
+msgid "Waiting for authorization"
+msgstr "Đang chờ cấp quyền"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Hãy mở khóa điện thoại và nhấn \"Cho phép\" trên lời nhắc gỡ lỗi USB. Đánh dấu \"Luôn cho phép từ máy tính này\" để bỏ qua bước này lần sau."
+
+msgid "Device not ready"
+msgstr "Thiết bị chưa sẵn sàng"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Thiết bị báo trạng thái \"%s\". Hãy thử cắm lại cáp hoặc khởi động lại adb."
+
+msgid "No phone connected"
+msgstr "Chưa kết nối điện thoại"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Kết nối điện thoại Android bằng cáp USB và bật gỡ lỗi USB (Cài đặt > Thông tin điện thoại > nhấn Số hiệu bản dựng 7 lần, sau đó Tùy chọn cho nhà phát triển > Gỡ lỗi USB)."
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "Modified"
+msgstr "Ngày sửa đổi"
+
+msgid "This folder is empty"
+msgstr "Thư mục này trống"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "Đã chọn %d / %d  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "Đã chọn %d / %d"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d mục"
+
+msgid "Drop files here to upload"
+msgstr "Thả tệp vào đây để tải lên"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Kéo vào khung điện thoại để tải lên"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Tải lên %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Tải xuống %s"
+
+msgid "Queued"
+msgstr "Đang chờ"
+
+msgid "Running"
+msgstr "Đang chạy"
+
+msgid "Done"
+msgstr "Xong"
+
+msgid "Failed"
+msgstr "Thất bại"
+
+msgid "Waiting..."
+msgstr "Đang chờ..."
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Transfers"
+msgstr "Truyền tệp"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d đang chạy"
+
+msgid "Clear finished"
+msgstr "Xóa mục đã xong"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Thả tệp APK / XAPK vào đây"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Sẽ được cài đặt trên %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Kết nối điện thoại đã bật gỡ lỗi USB để cài đặt"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Hỗ trợ .apk, .xapk (kèm dữ liệu OBB), .apks và gói .apkm không mã hóa"
+
+msgid "Install from path..."
+msgstr "Cài từ đường dẫn..."
+
+msgid "Install from path"
+msgstr "Cài từ đường dẫn"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Dán đường dẫn đầy đủ của tệp .apk / .xapk / .apks trên máy tính này."
+
+msgid "Install"
+msgstr "Cài đặt"
+
+msgid "Browse in Files tab"
+msgstr "Duyệt trong thẻ Tệp"
+
+msgid "Install options"
+msgstr "Tùy chọn cài đặt"
+
+msgid "Replace existing app (-r)"
+msgstr "Thay thế ứng dụng hiện có (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Cập nhật ứng dụng đã cài và giữ nguyên dữ liệu"
+
+msgid "Allow downgrade (-d)"
+msgstr "Cho phép hạ cấp (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Cài phiên bản cũ đè lên phiên bản mới"
+
+msgid "Grant all permissions (-g)"
+msgstr "Cấp mọi quyền (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Cấp mọi quyền thời gian chạy khi cài đặt"
+
+msgid "Allow test packages (-t)"
+msgstr "Cho phép gói thử nghiệm (-t)"
+
+msgid "Target device"
+msgstr "Thiết bị đích"
+
+msgid "None"
+msgstr "Không có"
+
+msgid "Installations"
+msgstr "Lịch sử cài đặt"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Chưa cài đặt gì. Các gói được thả vào sẽ hiện ở đây."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Không tải được bản dịch %s"
+
+msgid "System language"
+msgstr "Ngôn ngữ hệ thống"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Tự động lưu vào %s"
+
+msgid "Appearance"
+msgstr "Giao diện"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Không phát hiện được giao diện hệ thống, nên Hệ thống dùng giao diện sáng"
+
+msgid "System is currently using a dark theme"
+msgstr "Hệ thống hiện đang dùng giao diện tối"
+
+msgid "System is currently using a light theme"
+msgstr "Hệ thống hiện đang dùng giao diện sáng"
+
+msgid "Theme"
+msgstr "Chủ đề"
+
+msgid "Theme transition"
+msgstr "Hiệu ứng chuyển chủ đề"
+
+msgid "Animation played when the theme changes"
+msgstr "Hoạt ảnh phát khi đổi chủ đề"
+
+msgid "Reveal"
+msgstr "Hé lộ"
+
+msgid "Fade"
+msgstr "Mờ dần"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "Interface size"
+msgstr "Kích thước giao diện"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + và Ctrl - dùng được ở mọi nơi, Ctrl 0 để đặt lại"
+
+msgid "Smaller"
+msgstr "Nhỏ hơn"
+
+msgid "Larger"
+msgstr "Lớn hơn"
+
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Interface language"
+msgstr "Ngôn ngữ giao diện"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Bản dịch có thể chưa đầy đủ; phần còn thiếu sẽ hiển thị bằng tiếng Anh."
+
+msgid "Files & media"
+msgstr "Tệp và phương tiện"
+
+msgid "Show hidden files"
+msgstr "Hiện tệp ẩn"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Tệp và thư mục có tên bắt đầu bằng dấu chấm (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Nhấp đúp sẽ mở tệp bằng ứng dụng mặc định của hệ thống (ảnh, video, PDF, văn bản, ...). Tệp trên điện thoại được sao chép vào thư mục tạm trước."
+
+msgid "Phone screen"
+msgstr "Màn hình điện thoại"
+
+msgid "Show the phone screen"
+msgstr "Hiển thị màn hình điện thoại"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Nơi nút Màn hình mở nó. Cửa sổ riêng có thể được gắn lại bất cứ lúc nào."
+
+msgid "In this window"
+msgstr "Trong cửa sổ này"
+
+msgid "Separate window"
+msgstr "Cửa sổ riêng"
+
+msgid "Quality"
+msgstr "Chất lượng"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Độ phân giải và tốc độ bit. Thấp sẽ mượt hơn với cáp USB chậm. Áp dụng vào lần mở màn hình tiếp theo."
+
+msgid "Low"
+msgstr "Thấp"
+
+msgid "Balanced"
+msgstr "Cân bằng"
+
+msgid "High"
+msgstr "Cao"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Tắt màn hình điện thoại khi phản chiếu"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Tiết kiệm pin điện thoại; màn hình vẫn hiển thị ở đây. Màn hình sẽ bật lại khi ngừng phản chiếu."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Video được giải mã bằng %s. Dùng scrcpy %s trên điện thoại (Android 5.0 trở lên)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Không có bộ giải mã H.264 (%s): màn hình được cập nhật từ ảnh chụp màn hình vài lần mỗi giây. Hãy cài lại ADBuddy (đã kèm bộ giải mã) để có video mượt."
+
+msgid "Install defaults"
+msgstr "Mặc định khi cài đặt"
+
+msgid "Custom adb executable"
+msgstr "Chương trình adb tùy chỉnh"
+
+msgid "adb executable (auto-detected)"
+msgstr "Chương trình adb (tự động phát hiện)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Không tìm thấy - hãy cài Android platform-tools hoặc chọn tệp"
+
+msgid "Change..."
+msgstr "Thay đổi..."
+
+msgid "Auto-detect"
+msgstr "Tự động phát hiện"
+
+msgid "adb will be detected automatically"
+msgstr "adb sẽ được phát hiện tự động"
+
+msgid "About"
+msgstr "Giới thiệu"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Trình quản lý tệp Android và trình cài APK - Linux và Windows"
+
+msgid "Open settings folder"
+msgstr "Mở thư mục cài đặt"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Install on phone"
+msgstr "Cài lên điện thoại"
+
+msgid "Open with default app"
+msgstr "Mở bằng ứng dụng mặc định"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Tải xuống máy tính (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Tải lên điện thoại (%d)"
+
+msgid "Copy path"
+msgstr "Sao chép đường dẫn"
+
+#, c-format
+msgid "Copied %s"
+msgstr "Đã sao chép %s"
+
+msgid "Refresh"
+msgstr "Làm mới"
+
+msgid "Open in file manager"
+msgstr "Mở trong trình quản lý tệp"
+
+msgid "Hide hidden files"
+msgstr "Ẩn tệp ẩn"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Xóa mục đã chọn"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Thư mục  -  sửa đổi %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  sửa đổi %s"
+
+msgid "newer"
+msgstr "mới hơn"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "\"%s\" đã tồn tại"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "Thư mục điện thoại %s đã có một thư mục cùng tên."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "Thư mục điện thoại %s đã có một tệp cùng tên."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "Thư mục máy tính %s đã có một thư mục cùng tên."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "Thư mục máy tính %s đã có một tệp cùng tên."
+
+msgid "From computer"
+msgstr "Từ máy tính"
+
+msgid "From phone"
+msgstr "Từ điện thoại"
+
+msgid "Already there"
+msgstr "Đã có sẵn"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Làm tương tự cho %d mục còn lại"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Thay thế, tự động đổi tên hoặc bỏ qua mọi tên trùng khác trong lần truyền này"
+
+msgid "Cancel transfer"
+msgstr "Hủy truyền"
+
+msgid "Skip"
+msgstr "Bỏ qua"
+
+msgid "Auto-rename"
+msgstr "Tự động đổi tên"
+
+msgid "Merge"
+msgstr "Gộp"
+
+msgid "Replace"
+msgstr "Thay thế"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Tệp và thư mục không thể thay thế cho nhau. Tự động đổi tên sẽ lưu thành \"%s\"."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Gộp sẽ sao chép vào thư mục hiện có và thay thế các tệp cùng tên. Tự động đổi tên: \"%s\"."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Tự động đổi tên sẽ lưu thành \"%s\"."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Đang chuẩn bị thả... %d%%"
+
+msgid "Release to copy here"
+msgstr "Thả để sao chép vào đây"
+
+msgid "Drag to another app"
+msgstr "Kéo sang ứng dụng khác"
+
+msgid "Release to upload to the phone"
+msgstr "Thả để tải lên điện thoại"
+
+msgid "Release to download to this computer"
+msgstr "Thả để tải xuống máy tính này"
+
+msgid "Drop on the phone to upload"
+msgstr "Thả vào điện thoại để tải lên"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Thả vào máy tính hoặc ra ngoài cửa sổ"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb đã kết nối  -  %d thiết bị"
+
+msgid "adb offline"
+msgstr "adb ngoại tuyến"
+
+msgid "Phone paths must start with /"
+msgstr "Đường dẫn điện thoại phải bắt đầu bằng /"
+
+msgid "Showing hidden files"
+msgstr "Đang hiện tệp ẩn"
+
+msgid "Hiding hidden files"
+msgstr "Đang ẩn tệp ẩn"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Đang hiển thị %s - thả vào khung điện thoại để tải lên"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Đang tải lên %s  (mẹo: dùng thẻ Cài APK để cài gói)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Không thể chuẩn bị tệp để kéo: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Chào mừng đến với ADBuddy - đang tìm thiết bị..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Thu phóng %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Không thể lưu cài đặt vào %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "Đã sao chép %d mục tới đích thả"
+
+msgid "Drag cancelled"
+msgstr "Đã hủy kéo"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Máy chủ hiển thị này không hỗ trợ kéo ra ngoài cửa sổ - hãy dùng khung máy tính"
+
+msgid "Drag and drop failed"
+msgstr "Kéo và thả thất bại"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "Ổ USB"
+
+msgid "SD card"
+msgstr "Thẻ SD"

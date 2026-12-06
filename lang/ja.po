@@ -1,0 +1,1448 @@
+# ADBuddy - Japanese translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "adb サーバーに接続できません"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "adb サーバーが動作しておらず、adb 実行ファイルも見つかりません。Android platform-tools をインストールするか、adb を ADBuddy と同じ場所に置いてください。"
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "adb サーバーを起動できませんでした (%s)、終了コード %d"
+
+msgid "adb server did not come up"
+msgstr "adb サーバーが起動しませんでした"
+
+msgid "Failed to read device list"
+msgstr "デバイス一覧を読み取れませんでした"
+
+msgid "connection lost"
+msgstr "接続が切れました"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "%s を開けません"
+
+msgid "Cancelled"
+msgstr "キャンセルしました"
+
+#, c-format
+msgid "read error on %s"
+msgstr "%s の読み取りエラー"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "%s を作成できません"
+
+msgid "write error (disk full?)"
+msgstr "書き込みエラー（ディスクがいっぱい？）"
+
+msgid "adb server is not running"
+msgstr "adb サーバーが動作していません"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "フォルダーではありません: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "フォルダーがありません（または権限がありません）: %s"
+
+msgid "Failed to list directory"
+msgstr "フォルダーの一覧を取得できませんでした"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "フォルダーを作成できませんでした: %s"
+
+msgid "unknown error"
+msgstr "不明なエラー"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "フォルダー %s を作成しました"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "名前を変更できませんでした: %s"
+
+msgid "Renamed"
+msgstr "名前を変更しました"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "削除できませんでした: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "%d 個の項目を削除しました"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "選択を待っています: この名前は既に使われています"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] "、既存の %d 個の項目をスキップ"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "何もコピーされませんでした: 既存の %d 個の項目をスキップ"
+
+msgid "Scanning files..."
+msgstr "ファイルをスキャンしています..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d / %d 個のファイルが失敗 - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "%d 個のファイル (%s) を %s にコピーしました"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "ドロップの準備完了: %d 個のファイル (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "%s をアップロード"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "%d 個の項目をアップロード"
+
+#, c-format
+msgid "Download %s"
+msgstr "%s をダウンロード"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "%d 個の項目をダウンロード"
+
+#, c-format
+msgid "Install %s"
+msgstr "%s をインストール"
+
+#, c-format
+msgid "Open %s"
+msgstr "%s を開く"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "%s をドラッグ用に準備"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "%d 個の項目をドラッグ用に準備"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "ビデオデコーダーは無効です (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "インストール済みの libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s がありません。%s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "プログラムと同じ場所に %s がなく、FFmpeg の libavcodec もインストールされていません"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "ADBuddy.exe と同じ場所に %s がありません"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation を利用できません（Windows の N エディションには Media Feature Pack が必要です）"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "この Windows Media Foundation のバージョンは古すぎます"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation を起動できませんでした"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "接続に失敗しました: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "アップロードに失敗しました: %s"
+
+msgid "Uploading APK to device..."
+msgstr "APK をデバイスにアップロードしています..."
+
+msgid "Installing (pm install)..."
+msgstr "インストールしています (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "インストールに失敗しました: %s"
+
+msgid "Installed successfully"
+msgstr "インストールが完了しました"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "一時ファイル %s を作成できません"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "%s を展開できませんでした (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "%s を開けません"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "有効な XAPK/APKS アーカイブではありません: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "このアーカイブは暗号化されているため（新しい .apkm ファイルなど）インストールできません"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "%s の中に APK ファイルが見つかりません"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "%s を展開しています (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "分割 APK が多すぎます (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "%s をアップロードしています (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "分割 APK をインストールしています (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "分割 %d/%d を書き込んでいます..."
+
+msgid "Committing install session..."
+msgstr "インストールセッションを確定しています..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "インストールが完了しました（分割 APK %d 個）"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "OBB %s をコピーしています (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + OBB ファイル %d/%d 個"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "ファイルが見つかりません: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "スマートフォンの画面 - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "スマートフォンがビデオストリームを閉じました"
+
+msgid "The phone refused to capture its screen"
+msgstr "スマートフォンが画面の取得を拒否しました"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "スマートフォンのビデオエンコーダーを起動できませんでした%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "ビデオデコーダー: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "ビデオデコーダーが失敗し続けています"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "ミラーリングが停止しました: %s"
+
+msgid "The phone disconnected"
+msgstr "スマートフォンの接続が切れました"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "スマートフォンのスクリーンショットを取得できませんでした%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "ミラーリングサービスをスマートフォンにコピーできませんでした: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "ミラーリングサービスを起動できませんでした: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "スマートフォンがミラーリングサービスを起動しませんでした%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr "（Android 5.0 以降が必要です）"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "制御チャネルを開けませんでした: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "ミラーリングサービスが応答しませんでした"
+
+msgid "Starting..."
+msgstr "起動しています..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "画面ミラーリングを利用できません: %s"
+
+msgid "Could not start a thread"
+msgstr "スレッドを開始できませんでした"
+
+msgid "the phone did not return a screenshot"
+msgstr "スマートフォンからスクリーンショットが返されませんでした"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "%s を作成できません: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "%s に書き込めません: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "ゴミ箱にこの名前の項目が多すぎます"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "%s に書き込めません"
+
+msgid "it is on another drive"
+msgstr "別のドライブにあります"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "ルートフォルダーはゴミ箱に移動できません"
+
+msgid "it contains the Trash"
+msgstr "ゴミ箱が含まれています"
+
+msgid "it is already in the Trash"
+msgstr "既にゴミ箱にあります"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "このドライブにはゴミ箱がありません (%s)"
+
+msgid "File system"
+msgstr "ファイルシステム"
+
+msgid "invalid path"
+msgstr "無効なパス"
+
+msgid "the file does not exist"
+msgstr "ファイルが存在しません"
+
+msgid "cannot find the drive of this file"
+msgstr "このファイルのドライブが見つかりません"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "ドライブ全体をごみ箱に移動することはできません"
+
+msgid "this drive has no Recycle Bin"
+msgstr "このドライブにはごみ箱がありません"
+
+msgid "access denied"
+msgstr "アクセスが拒否されました"
+
+msgid "it is open in another program"
+msgstr "別のプログラムで開かれています"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "ごみ箱が受け付けませんでした（エラー 0x%x）"
+
+msgid "it is still there (in use?)"
+msgstr "まだ残っています（使用中？）"
+
+msgid "Local Disk"
+msgstr "ローカル ディスク"
+
+msgid "USB Drive"
+msgstr "USB ドライブ"
+
+msgid "Network Drive"
+msgstr "ネットワーク ドライブ"
+
+msgid "DVD Drive"
+msgstr "DVD ドライブ"
+
+msgid "System"
+msgstr "システム"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Dark"
+msgstr "ダーク"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "フォルダーを開けません: %s"
+
+msgid "This PC"
+msgstr "PC"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "デバイスが選択されていません。USB デバッグを有効にしたスマートフォンを接続してください。"
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "選択したデバイスは準備ができていません（スマートフォンの USB デバッグの確認を見てください）。"
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "%d 個の項目を %s にアップロードしています"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "まずコンピューター上のフォルダーを選択してください（ドライブ一覧ではなく）。"
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "%d 個の項目を %s にダウンロードしています"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d 個のパッケージをインストール待ちに追加しました（APK 以外のファイルは無視されました）"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d 個のパッケージをインストール待ちに追加しました"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "インストールできるのは .apk、.xapk、.apks、.apkm ファイルのみです。"
+
+msgid "Select files first."
+msgstr "先にファイルを選択してください。"
+
+msgid "Invalid name."
+msgstr "無効な名前です。"
+
+msgid "That name is taken - type a different one."
+msgstr "その名前は使われています - 別の名前を入力してください。"
+
+msgid "New folder on phone"
+msgstr "スマートフォンに新しいフォルダー"
+
+msgid "New folder"
+msgstr "新しいフォルダー"
+
+msgid "Create"
+msgstr "作成"
+
+msgid "Open a drive first."
+msgstr "先にドライブを開いてください。"
+
+msgid "New folder on computer"
+msgstr "コンピューターに新しいフォルダー"
+
+msgid "Select exactly one item to rename."
+msgstr "名前を変更する項目を 1 つだけ選択してください。"
+
+msgid "Rename"
+msgstr "名前の変更"
+
+msgid "Select files to delete."
+msgstr "削除するファイルを選択してください。"
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "「%s」をスマートフォンから完全に削除しますか？元に戻すことはできません。"
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "%d 個の項目をスマートフォンから完全に削除しますか？元に戻すことはできません。"
+
+msgid "Delete from phone"
+msgstr "スマートフォンから削除"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "it is in use or you lack permission"
+msgstr "使用中か、権限がありません"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "%d 個の項目を削除しています..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "%d 個の項目をごみ箱に移動しています..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "%d 個の項目をゴミ箱に移動しています..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " ほか %d 個"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d 個の項目をごみ箱に移動しました"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d 個の項目をゴミ箱に移動しました"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "「%s」%s を削除できませんでした: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "「%s」%s をごみ箱に移動できませんでした: %s。Shift+Delete で完全に削除します。"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "「%s」%s をゴミ箱に移動できませんでした: %s。Shift+Delete で完全に削除します。"
+
+msgid "Still deleting the previous items..."
+msgstr "前の項目をまだ削除しています..."
+
+msgid "Drives cannot be deleted."
+msgstr "ドライブは削除できません。"
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "「%s」をこのコンピューターから完全に削除しますか？ごみ箱には移動されず、元に戻すことはできません。"
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "「%s」をこのコンピューターから完全に削除しますか？ゴミ箱には移動されず、元に戻すことはできません。"
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "%d 個の項目をこのコンピューターから完全に削除しますか？ごみ箱には移動されず、元に戻すことはできません。"
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "%d 個の項目をこのコンピューターから完全に削除しますか？ゴミ箱には移動されず、元に戻すことはできません。"
+
+msgid "Delete permanently"
+msgstr "完全に削除"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "「%s」をごみ箱に移動しますか？そこから元に戻せます。"
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "「%s」をゴミ箱に移動しますか？そこから元に戻せます。"
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "%d 個の項目をごみ箱に移動しますか？そこから元に戻せます。"
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "%d 個の項目をゴミ箱に移動しますか？そこから元に戻せます。"
+
+msgid "Move to Recycle Bin"
+msgstr "ごみ箱に移動"
+
+msgid "Move to Trash"
+msgstr "ゴミ箱に移動"
+
+msgid "Still copying other files to open..."
+msgstr "開く対象の他のファイルをまだコピーしています..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "%s をスマートフォンからコピーできませんでした。"
+
+#, c-format
+msgid "Opening %s..."
+msgstr "%s を開いています..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s を既定のアプリで開きました"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "%s をスマートフォンからコピーできませんでした: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "フォルダー %s を作成できませんでした"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "使用中の adb: %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "%s に接続しました"
+
+msgid "Device disconnected"
+msgstr "デバイスの接続が切れました"
+
+msgid "The phone screen is already open in its own window"
+msgstr "スマートフォンの画面は既に別ウィンドウで開いています"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "別ウィンドウを開けませんでした - 代わりにここにスマートフォンの画面を表示します"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "%s の画面を別ウィンドウで開きました"
+
+msgid "Stopped showing the phone screen"
+msgstr "スマートフォンの画面の表示を停止しました"
+
+msgid "Closed the phone screen window"
+msgstr "スマートフォンの画面ウィンドウを閉じました"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "フォルダー %s を作成できませんでした"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "%s のスクリーンショットを撮影しています..."
+
+msgid "Could not take a screenshot"
+msgstr "スクリーンショットを撮影できませんでした"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "スクリーンショットに失敗しました: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "スクリーンショット（ミラーリング解像度）を %s に保存しました"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "スクリーンショットを %s に保存しました"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "%s の画面を表示しています"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "前のスマートフォンの画面の表示を停止しました"
+
+msgid "The phone screen is back in the main window"
+msgstr "スマートフォンの画面をメインウィンドウに戻しました"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "%s の画面を表示しています - クリックするとスマートフォンを操作できます"
+
+msgid "Copied from the phone"
+msgstr "スマートフォンからコピーしました"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d fps  ·  %s"
+
+msgid "Connecting..."
+msgstr "接続しています..."
+
+msgid "Not connected"
+msgstr "未接続"
+
+msgid "Saving the screenshot..."
+msgstr "スクリーンショットを保存しています..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "スクリーンショットを Pictures/ADBuddy に保存"
+
+msgid "Rotate the phone"
+msgstr "スマートフォンを回転"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "スマートフォンの画面をオフ（ミラーリングは継続）"
+
+msgid "Turn the phone's display back on"
+msgstr "スマートフォンの画面をオンに戻す"
+
+msgid "Attach to the main window"
+msgstr "メインウィンドウに戻す"
+
+msgid "Open in a separate window"
+msgstr "別ウィンドウで開く"
+
+msgid "Stop showing the phone screen"
+msgstr "スマートフォンの画面の表示を停止"
+
+msgid "Starting screen mirroring..."
+msgstr "画面ミラーリングを開始しています..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "許可を求められたらスマートフォンのロックを解除してください。"
+
+msgid "The phone screen is not available"
+msgstr "スマートフォンの画面を利用できません"
+
+msgid "Try again"
+msgstr "再試行"
+
+msgid "Back (right click, Esc)"
+msgstr "戻る（右クリック、Esc）"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Recent apps"
+msgstr "最近使ったアプリ"
+
+msgid "Volume down"
+msgstr "音量を下げる"
+
+msgid "Volume up"
+msgstr "音量を上げる"
+
+msgid "Power (lock / wake)"
+msgstr "電源（ロック / スリープ解除）"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "入力はスマートフォンに送られます  ·  Ctrl+V で貼り付け  ·  Esc = 戻る"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "画面をクリックしてスマートフォンを操作  ·  ファイルをドロップしてコピー"
+
+msgid "Show and control the phone screen"
+msgstr "スマートフォンの画面を表示して操作"
+
+msgid "Connect a phone to show its screen"
+msgstr "画面を表示するにはスマートフォンを接続してください"
+
+msgid "Screen"
+msgstr "画面"
+
+msgid "No devices found"
+msgstr "デバイスが見つかりません"
+
+msgid "Switch to light theme"
+msgstr "ライトテーマに切り替え"
+
+msgid "Switch to dark theme"
+msgstr "ダークテーマに切り替え"
+
+msgid "Files"
+msgstr "ファイル"
+
+msgid "Install APK"
+msgstr "APK のインストール"
+
+msgid "Settings"
+msgstr "設定"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "デバイスなし"
+
+msgid "Connect a phone via USB"
+msgstr "USB でスマートフォンを接続"
+
+msgid "adb server not running"
+msgstr "adb サーバーが動作していません"
+
+msgid "Loading..."
+msgstr "読み込んでいます..."
+
+msgid "Drives on this computer"
+msgstr "このコンピューターのドライブ"
+
+msgid "No drives found"
+msgstr "ドライブが見つかりません"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  空き %s / %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "ドライブの選択: ディスク、USB メモリ、ネットワーク共有"
+
+msgid "Drives"
+msgstr "ドライブ"
+
+msgid "Storage on the phone"
+msgstr "スマートフォンのストレージ"
+
+msgid "No SD card or USB drive found"
+msgstr "SD カードや USB ドライブが見つかりません"
+
+msgid "Internal storage"
+msgstr "内部ストレージ"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "スマートフォンのストレージを選択: 内部ストレージまたは SD カード"
+
+msgid "Phone storage"
+msgstr "スマートフォンのストレージ"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Pictures"
+msgstr "ピクチャ"
+
+msgid "Documents"
+msgstr "ドキュメント"
+
+msgid "Music"
+msgstr "ミュージック"
+
+msgid "Desktop"
+msgstr "デスクトップ"
+
+msgid "Downloads"
+msgstr "ダウンロード"
+
+msgid "Set adb path..."
+msgstr "adb のパスを設定..."
+
+msgid "Path to adb executable"
+msgstr "adb 実行ファイルのパス"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Android platform-tools に含まれる adb（Windows では adb.exe）のフルパス。"
+
+msgid "Use this adb"
+msgstr "この adb を使用"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "%s のファイルを表示しています"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  （Ctrl+Tab: 次のスマートフォン）"
+
+msgid "Phone"
+msgstr "スマートフォン"
+
+msgid "This computer"
+msgstr "このコンピューター"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "ローカル ファイル"
+
+msgid "Back (Alt+Left)"
+msgstr "戻る (Alt+←)"
+
+msgid "Forward (Alt+Right)"
+msgstr "進む (Alt+→)"
+
+msgid "Up one level (Backspace)"
+msgstr "1 つ上の階層へ (Backspace)"
+
+msgid "Home folder"
+msgstr "ホームフォルダー"
+
+msgid "Refresh (F5)"
+msgstr "更新 (F5)"
+
+msgid "Rename (F2)"
+msgstr "名前の変更 (F2)"
+
+msgid "Delete (Del)"
+msgstr "削除 (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "ごみ箱に移動 (Del)  -  Shift+Del で完全に削除"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "ゴミ箱に移動 (Del)  -  Shift+Del で完全に削除"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Upload"
+msgstr "アップロード"
+
+msgid "adb is not available"
+msgstr "adb を利用できません"
+
+msgid "Could not reach the adb server."
+msgstr "adb サーバーに接続できませんでした。"
+
+msgid "Waiting for authorization"
+msgstr "承認を待っています"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "スマートフォンのロックを解除し、USB デバッグの確認で「許可」をタップしてください。「このパソコンからのアクセスを常に許可する」にチェックを入れると、次回からは表示されません。"
+
+msgid "Device not ready"
+msgstr "デバイスの準備ができていません"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "デバイスの状態は「%s」です。ケーブルを接続し直すか、adb を再起動してください。"
+
+msgid "No phone connected"
+msgstr "スマートフォンが接続されていません"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Android スマートフォンを USB ケーブルで接続し、USB デバッグを有効にしてください（設定 > デバイス情報 > ビルド番号を 7 回タップし、開発者向けオプション > USB デバッグ）。"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Modified"
+msgstr "更新日時"
+
+msgid "This folder is empty"
+msgstr "このフォルダーは空です"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d / %d 個を選択  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d / %d 個を選択"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d 個の項目"
+
+msgid "Drop files here to upload"
+msgstr "ここにファイルをドロップしてアップロード"
+
+msgid "Drag to the phone panel to upload"
+msgstr "スマートフォンのパネルにドラッグしてアップロード"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "%s にアップロード"
+
+#, c-format
+msgid "Download to %s"
+msgstr "%s にダウンロード"
+
+msgid "Queued"
+msgstr "待機中"
+
+msgid "Running"
+msgstr "実行中"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Waiting..."
+msgstr "待機しています..."
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Transfers"
+msgstr "転送"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d 件実行中"
+
+msgid "Clear finished"
+msgstr "完了した項目を消去"
+
+msgid "Drop APK / XAPK files here"
+msgstr "ここに APK / XAPK ファイルをドロップ"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "%s にインストールされます"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "インストールするには USB デバッグを有効にしたスマートフォンを接続してください"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr ".apk、.xapk（OBB データ付き）、.apks、暗号化されていない .apkm バンドルに対応"
+
+msgid "Install from path..."
+msgstr "パスからインストール..."
+
+msgid "Install from path"
+msgstr "パスからインストール"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "このコンピューター上の .apk / .xapk / .apks ファイルのフルパスを貼り付けてください。"
+
+msgid "Install"
+msgstr "インストール"
+
+msgid "Browse in Files tab"
+msgstr "ファイルタブで参照"
+
+msgid "Install options"
+msgstr "インストール オプション"
+
+msgid "Replace existing app (-r)"
+msgstr "既存のアプリを置き換える (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "インストール済みのアプリをデータを残したまま更新します"
+
+msgid "Allow downgrade (-d)"
+msgstr "ダウングレードを許可 (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "新しいバージョンの上に古いバージョンをインストールします"
+
+msgid "Grant all permissions (-g)"
+msgstr "すべての権限を付与 (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "インストール時にすべての実行時権限を付与します"
+
+msgid "Allow test packages (-t)"
+msgstr "テスト パッケージを許可 (-t)"
+
+msgid "Target device"
+msgstr "インストール先デバイス"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Installations"
+msgstr "インストール履歴"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "まだ何もインストールされていません。ドロップしたパッケージがここに表示されます。"
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "%s の翻訳を読み込めませんでした"
+
+msgid "System language"
+msgstr "システムの言語"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "%s に自動保存されます"
+
+msgid "Appearance"
+msgstr "外観"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "システムのテーマを検出できないため、「システム」ではライトテーマを使用します"
+
+msgid "System is currently using a dark theme"
+msgstr "システムは現在ダークテーマを使用しています"
+
+msgid "System is currently using a light theme"
+msgstr "システムは現在ライトテーマを使用しています"
+
+msgid "Theme"
+msgstr "テーマ"
+
+msgid "Theme transition"
+msgstr "テーマの切り替え効果"
+
+msgid "Animation played when the theme changes"
+msgstr "テーマ変更時に再生されるアニメーション"
+
+msgid "Reveal"
+msgstr "リビール"
+
+msgid "Fade"
+msgstr "フェード"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Interface size"
+msgstr "表示サイズ"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + と Ctrl - はどこでも使えます。Ctrl 0 でリセット"
+
+msgid "Smaller"
+msgstr "小さく"
+
+msgid "Larger"
+msgstr "大きく"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Interface language"
+msgstr "表示言語"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "翻訳は不完全な場合があります。未翻訳の文字列は英語で表示されます。"
+
+msgid "Files & media"
+msgstr "ファイルとメディア"
+
+msgid "Show hidden files"
+msgstr "隠しファイルを表示"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "名前がドットで始まるファイルとフォルダー (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "ダブルクリックすると、システムの既定のアプリでファイルを開きます（写真、動画、PDF、テキストなど）。スマートフォンのファイルは先に一時フォルダーにコピーされます。"
+
+msgid "Phone screen"
+msgstr "スマートフォンの画面"
+
+msgid "Show the phone screen"
+msgstr "スマートフォンの画面の表示先"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "画面ボタンで開く場所。別ウィンドウはいつでもメインウィンドウに戻せます。"
+
+msgid "In this window"
+msgstr "このウィンドウ内"
+
+msgid "Separate window"
+msgstr "別ウィンドウ"
+
+msgid "Quality"
+msgstr "画質"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "解像度とビットレート。低速な USB ケーブルでは「低」の方が滑らかです。次回画面を開いたときに適用されます。"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Balanced"
+msgstr "標準"
+
+msgid "High"
+msgstr "高"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "ミラーリング中はスマートフォンの画面をオフにする"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "スマートフォンのバッテリーを節約します。画面はここに表示され続けます。ミラーリングを停止すると画面は再びオンになります。"
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "映像は %s でデコードされます。スマートフォンでは scrcpy %s を使用します（Android 5.0 以降）。"
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "H.264 デコーダーがありません (%s): 画面は毎秒数回のスクリーンショットで更新されます。滑らかな映像には ADBuddy を再インストールしてください（デコーダーが付属しています）。"
+
+msgid "Install defaults"
+msgstr "インストールの既定値"
+
+msgid "Custom adb executable"
+msgstr "カスタム adb 実行ファイル"
+
+msgid "adb executable (auto-detected)"
+msgstr "adb 実行ファイル（自動検出）"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "見つかりません - Android platform-tools をインストールするか、ファイルを選択してください"
+
+msgid "Change..."
+msgstr "変更..."
+
+msgid "Auto-detect"
+msgstr "自動検出"
+
+msgid "adb will be detected automatically"
+msgstr "adb は自動的に検出されます"
+
+msgid "About"
+msgstr "バージョン情報"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Android 用ファイルマネージャー兼 APK インストーラー - Linux および Windows"
+
+msgid "Open settings folder"
+msgstr "設定フォルダーを開く"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Install on phone"
+msgstr "スマートフォンにインストール"
+
+msgid "Open with default app"
+msgstr "既定のアプリで開く"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "コンピューターにダウンロード (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "スマートフォンにアップロード (%d)"
+
+msgid "Copy path"
+msgstr "パスをコピー"
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s をコピーしました"
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Open in file manager"
+msgstr "ファイルマネージャーで開く"
+
+msgid "Hide hidden files"
+msgstr "隠しファイルを非表示"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "選択した項目を削除"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "フォルダー  -  更新日時 %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  更新日時 %s"
+
+msgid "newer"
+msgstr "新しい"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "「%s」は既に存在します"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "スマートフォンのフォルダー %s には同じ名前のフォルダーが既にあります。"
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "スマートフォンのフォルダー %s には同じ名前のファイルが既にあります。"
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "コンピューターのフォルダー %s には同じ名前のフォルダーが既にあります。"
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "コンピューターのフォルダー %s には同じ名前のファイルが既にあります。"
+
+msgid "From computer"
+msgstr "コンピューターから"
+
+msgid "From phone"
+msgstr "スマートフォンから"
+
+msgid "Already there"
+msgstr "既存"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "残りの %d 個の項目にも同じ操作を行う"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "この転送で名前が重複する他のすべての項目を置き換え、自動で名前変更、またはスキップします"
+
+msgid "Cancel transfer"
+msgstr "転送をキャンセル"
+
+msgid "Skip"
+msgstr "スキップ"
+
+msgid "Auto-rename"
+msgstr "自動で名前変更"
+
+msgid "Merge"
+msgstr "統合"
+
+msgid "Replace"
+msgstr "置き換え"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "ファイルとフォルダーは互いに置き換えられません。自動で名前変更すると「%s」として保存されます。"
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "統合すると既存のフォルダーにコピーし、同じ名前のファイルを置き換えます。自動で名前変更:「%s」。"
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "自動で名前変更すると「%s」として保存されます。"
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "ドロップの準備中... %d%%"
+
+msgid "Release to copy here"
+msgstr "離すとここにコピー"
+
+msgid "Drag to another app"
+msgstr "他のアプリにドラッグ"
+
+msgid "Release to upload to the phone"
+msgstr "離すとスマートフォンにアップロード"
+
+msgid "Release to download to this computer"
+msgstr "離すとこのコンピューターにダウンロード"
+
+msgid "Drop on the phone to upload"
+msgstr "スマートフォンにドロップしてアップロード"
+
+msgid "Drop on the computer or outside the window"
+msgstr "コンピューター上またはウィンドウの外にドロップ"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb 接続中  -  %d 台のデバイス"
+
+msgid "adb offline"
+msgstr "adb オフライン"
+
+msgid "Phone paths must start with /"
+msgstr "スマートフォンのパスは / で始まる必要があります"
+
+msgid "Showing hidden files"
+msgstr "隠しファイルを表示しています"
+
+msgid "Hiding hidden files"
+msgstr "隠しファイルを非表示にしています"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "%s を表示しています - スマートフォンのパネルにドロップしてアップロード"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "%s にアップロードしています（ヒント: パッケージのインストールには「APK のインストール」タブを使用してください）"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "ドラッグ用にファイルを準備できませんでした: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "ADBuddy へようこそ - デバイスを探しています..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "ズーム %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "設定を %s に保存できませんでした"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d 個の項目をドロップ先にコピーしました"
+
+msgid "Drag cancelled"
+msgstr "ドラッグをキャンセルしました"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "このディスプレイサーバーではウィンドウ外へのドラッグはサポートされていません - 代わりにコンピューターのパネルを使用してください"
+
+msgid "Drag and drop failed"
+msgstr "ドラッグ＆ドロップに失敗しました"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "USB ドライブ"
+
+msgid "SD card"
+msgstr "SD カード"

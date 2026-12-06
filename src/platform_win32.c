@@ -23,6 +23,7 @@
 #include <wctype.h>
 
 #include "platform.h"
+#include "i18n.h"
 
 // ---------------------------------------------------------------------------
 // UTF-8 <-> UTF-16 helpers
@@ -364,18 +365,18 @@ bool plat_trash(const char *path, char *err, size_t cap) {
     wchar_t full[32768];
     DWORD n = GetFullPathNameW(w, 32767, full, NULL);
     free(w);
-    if (n == 0 || n >= 32767) { snprintf(err, cap, "invalid path"); return false; }
+    if (n == 0 || n >= 32767) { snprintf(err, cap, "%s", _("invalid path")); return false; }
     while (n > 3 && (full[n - 1] == L'\\' || full[n - 1] == L'/')) full[--n] = 0;
-    if (GetFileAttributesW(full) == INVALID_FILE_ATTRIBUTES) { snprintf(err, cap, "the file does not exist"); return false; }
+    if (GetFileAttributesW(full) == INVALID_FILE_ATTRIBUTES) { snprintf(err, cap, "%s", _("the file does not exist")); return false; }
     wchar_t root[MAX_PATH];
-    if (!GetVolumePathNameW(full, root, MAX_PATH)) { snprintf(err, cap, "cannot find the drive of this file"); return false; }
-    if (!wcscmp(full, root) || (n <= 3 && full[1] == L':')) { snprintf(err, cap, "cannot move a whole drive to the %s", PLAT_TRASH_NAME); return false; }
+    if (!GetVolumePathNameW(full, root, MAX_PATH)) { snprintf(err, cap, "%s", _("cannot find the drive of this file")); return false; }
+    if (!wcscmp(full, root) || (n <= 3 && full[1] == L':')) { snprintf(err, cap, "%s", _("cannot move a whole drive to the Recycle Bin")); return false; }
     UINT type = GetDriveTypeW(root);
     SHQUERYRBINFO q;
     memset(&q, 0, sizeof(q));
     q.cbSize = sizeof(q);
     if (type != DRIVE_FIXED || FAILED(SHQueryRecycleBinW(root, &q))) {
-        snprintf(err, cap, "this drive has no %s", PLAT_TRASH_NAME);
+        snprintf(err, cap, "%s", _("this drive has no Recycle Bin"));
         return false;
     }
     // pFrom is a double-NUL-terminated list
@@ -391,12 +392,12 @@ bool plat_trash(const char *path, char *err, size_t cap) {
     int r = SHFileOperationW(&op);
     free(from);
     if (r != 0 || op.fAnyOperationsAborted) {
-        if (r == 0x78 /* DE_ACCESSDENIEDSRC */ || r == ERROR_ACCESS_DENIED) snprintf(err, cap, "access denied");
-        else if (r == ERROR_SHARING_VIOLATION || r == 0x20) snprintf(err, cap, "it is open in another program");
-        else snprintf(err, cap, "the %s refused it (error 0x%x)", PLAT_TRASH_NAME, (unsigned)r);
+        if (r == 0x78 /* DE_ACCESSDENIEDSRC */ || r == ERROR_ACCESS_DENIED) snprintf(err, cap, "%s", _("access denied"));
+        else if (r == ERROR_SHARING_VIOLATION || r == 0x20) snprintf(err, cap, "%s", _("it is open in another program"));
+        else snprintf(err, cap, _("the Recycle Bin refused it (error 0x%x)"), (unsigned)r);
         return false;
     }
-    if (GetFileAttributesW(full) != INVALID_FILE_ATTRIBUTES) { snprintf(err, cap, "it is still there (in use?)"); return false; }
+    if (GetFileAttributesW(full) != INVALID_FILE_ATTRIBUTES) { snprintf(err, cap, "%s", _("it is still there (in use?)")); return false; }
     return true;
 }
 
@@ -501,8 +502,8 @@ int plat_list_drives(PlatDrive *out, int max) {
         }
         if (!hasMedia) continue;   // empty card reader / DVD drive
         if (!d->label[0]) {
-            const char *name = d->kind == PLAT_DRIVE_SYSTEM ? "Local Disk" : d->kind == PLAT_DRIVE_REMOVABLE ? "USB Drive"
-                             : d->kind == PLAT_DRIVE_NETWORK ? "Network Drive" : d->kind == PLAT_DRIVE_OPTICAL ? "DVD Drive" : "Local Disk";
+            const char *name = d->kind == PLAT_DRIVE_SYSTEM ? _("Local Disk") : d->kind == PLAT_DRIVE_REMOVABLE ? _("USB Drive")
+                             : d->kind == PLAT_DRIVE_NETWORK ? _("Network Drive") : d->kind == PLAT_DRIVE_OPTICAL ? _("DVD Drive") : _("Local Disk");
             snprintf(d->label, sizeof(d->label), "%s", name);
         }
         n++;

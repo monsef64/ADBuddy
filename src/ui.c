@@ -255,6 +255,12 @@ static void *arena_alloc(size_t n) {
     return p;
 }
 
+#if defined(__GNUC__) || defined(__clang__)
+#define UI_PRINTF(f, a) __attribute__((format(printf, f, a)))
+#else
+#define UI_PRINTF(f, a)
+#endif
+static Clay_String FMT(const char *fmt, ...) UI_PRINTF(1, 2);
 static Clay_String FMT(const char *fmt, ...) {
     char tmp[2048];
     va_list ap;
@@ -316,6 +322,7 @@ static Clay_TextElementConfig TW(FontId f, Clay_Color c) {
     return t;
 }
 
+static void set_status(bool error, const char *fmt, ...) UI_PRINTF(2, 3);
 static void set_status(bool error, const char *fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
@@ -588,12 +595,15 @@ static void tf_render(TextField *tf, bool focused, float height) {
             bool blink = fmod(U.time, 1.0) < 0.6;
             CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(2)), CLAY_SIZING_FIXED(SF(17)) } },
                            .backgroundColor = (focused && blink) ? C_ACCENT : C_TRANSPARENT }) {}
-        } else if (renderer_text_is_complex(tf->buf, len)) {
+        } else if (renderer_text_is_complex(tf->buf, len) || i18n_rtl()) {
             // Arabic / Hebrew: drawn in one piece (splitting at the caret would break
             // the letter joining and the right-to-left order); the caret floats at its
-            // visual position.
+            // visual position. Also used when the whole interface is mirrored, where
+            // split pieces would swap places.
             CLAY_TEXT(STR(tf->buf), T(FONT_BODY, C_TEXT));
-            float cx = renderer_caret_x(FONT_BODY, (float)renderer_font_size(FONT_BODY), tf->buf, len, tf->cursor);
+            float size = (float)renderer_font_size(FONT_BODY);
+            float cx = renderer_caret_x(FONT_BODY, size, tf->buf, len, tf->cursor);
+            if (i18n_rtl()) cx = renderer_text_width(FONT_BODY, size, tf->buf, len) - cx;   // mirrored back when drawn
             bool blink = fmod(U.time, 1.0) < 0.6;
             CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(2)), CLAY_SIZING_FIXED(SF(17)) } },
                            .backgroundColor = (focused && blink) ? C_ACCENT : C_TRANSPARENT,
@@ -829,7 +839,7 @@ static void pane_load_local(Pane *p, const char *path, bool keepSelection) {
     PlatDirEntry *entries = NULL;
     int n = plat_list_dir(path, &entries);
     if (n < 0) {
-        set_status(true, "Cannot open folder: %s", path[0] ? path : "This PC");
+        set_status(true, _("Cannot open folder: %s"), path[0] ? path : _("This PC"));
         if (!p->loaded) { str_copy(p->path, sizeof(p->path), plat_home_dir()); }
         pane_history_failed(p);
         return;
@@ -971,8 +981,8 @@ static const char *remote_home(void) { return "/sdcard"; }
 // Actions
 // ---------------------------------------------------------------------------
 static bool require_device(void) {
-    if (!U.serial[0]) { set_status(true, "No device selected. Connect a phone with USB debugging enabled."); return false; }
-    if (!U.deviceReady) { set_status(true, "The selected device is not ready (check the phone for the USB debugging prompt)."); return false; }
+    if (!U.serial[0]) { set_status(true, _("No device selected. Connect a phone with USB debugging enabled.")); return false; }
+    if (!U.deviceReady) { set_status(true, _("The selected device is not ready (check the phone for the USB debugging prompt).")); return false; }
     return true;
 }
 
@@ -980,15 +990,15 @@ static void act_upload_paths(char **paths, int count, const char *remoteDir) {
     if (!require_device() || count <= 0) return;
     core_add_push(U.serial, (const char *const *)paths, count, remoteDir);
     U.transfersCollapsed = false;
-    set_status(false, "Uploading %d item%s to %s", count, count == 1 ? "" : "s", remoteDir);
+    set_status(false, _n("Uploading %d item to %s", "Uploading %d items to %s", count), count, remoteDir);
 }
 
 static void act_download_paths(char **paths, int count, const char *localDir) {
     if (!require_device() || count <= 0) return;
-    if (!localDir[0]) { set_status(true, "Choose a folder on the computer first (not the drive list)."); return; }
+    if (!localDir[0]) { set_status(true, _("Choose a folder on the computer first (not the drive list).")); return; }
     core_add_pull(U.serial, (const char *const *)paths, count, localDir);
     U.transfersCollapsed = false;
-    set_status(false, "Downloading %d item%s to %s", count, count == 1 ? "" : "s", localDir);
+    set_status(false, _n("Downloading %d item to %s", "Downloading %d items to %s", count), count, localDir);
 }
 
 static void act_install_paths(char **paths, int count) {
@@ -998,15 +1008,16 @@ static void act_install_paths(char **paths, int count) {
         if (install_is_package_file(paths[i])) { core_add_install(U.serial, paths[i], U.installFlags); queued++; }
         else skipped++;
     }
-    if (queued) set_status(false, "Queued %d package%s for installation%s", queued, queued == 1 ? "" : "s", skipped ? " (non-APK files were ignored)" : "");
-    else set_status(true, "Only .apk, .xapk, .apks and .apkm files can be installed.");
+    if (queued && skipped) set_status(false, _n("Queued %d package for installation (non-APK files were ignored)", "Queued %d packages for installation (non-APK files were ignored)", queued), queued);
+    else if (queued) set_status(false, _n("Queued %d package for installation", "Queued %d packages for installation", queued), queued);
+    else set_status(true, _("Only .apk, .xapk, .apks and .apkm files can be installed."));
 }
 
 static void act_copy_to_other(int paneIdx) {
     Pane *p = &U.panes[paneIdx];
     int n = 0;
     char **paths = pane_selected_paths(p, &n);
-    if (n == 0) { set_status(true, "Select files first."); free_path_list(paths, n); return; }
+    if (n == 0) { set_status(true, _("Select files first.")); free_path_list(paths, n); return; }
     if (paneIdx == PANE_LOCAL) act_upload_paths(paths, n, P_remote()->path);
     else act_download_paths(paths, n, P_local()->path);
     free_path_list(paths, n);
@@ -1053,8 +1064,8 @@ static void answer_conflict(ConflictChoice choice) {
     str_copy(name, sizeof(name), U.modalField.buf);
     str_trim(name);
     if (choice == CONFLICT_RENAME) {
-        if (!is_valid_filename(name)) { set_status(true, "Invalid name."); return; }
-        if (!strcmp(name, U.conflict.conflictName)) { set_status(true, "That name is taken - type a different one."); return; }
+        if (!is_valid_filename(name)) { set_status(true, _("Invalid name.")); return; }
+        if (!strcmp(name, U.conflict.conflictName)) { set_status(true, _("That name is taken - type a different one.")); return; }
     }
     core_resolve_conflict(U.conflict.id, choice, name, U.conflictAll);
     U.modal = MODAL_NONE;
@@ -1085,22 +1096,22 @@ static void close_modal(void) {
 static void act_new_folder(int paneIdx) {
     if (paneIdx == PANE_REMOTE) {
         if (!require_device()) return;
-        open_input_modal(INPUT_NEW_FOLDER_REMOTE, "New folder on phone", P_remote()->path, "New folder", "Create");
+        open_input_modal(INPUT_NEW_FOLDER_REMOTE, _("New folder on phone"), P_remote()->path, _("New folder"), _("Create"));
     } else {
-        if (!P_local()->path[0]) { set_status(true, "Open a drive first."); return; }
-        open_input_modal(INPUT_NEW_FOLDER_LOCAL, "New folder on computer", P_local()->path, "New folder", "Create");
+        if (!P_local()->path[0]) { set_status(true, _("Open a drive first.")); return; }
+        open_input_modal(INPUT_NEW_FOLDER_LOCAL, _("New folder on computer"), P_local()->path, _("New folder"), _("Create"));
     }
 }
 
 static void act_rename_remote(void) {
     Pane *p = P_remote();
     if (!require_device()) return;
-    if (pane_selected_count(p, NULL) != 1) { set_status(true, "Select exactly one item to rename."); return; }
+    if (pane_selected_count(p, NULL) != 1) { set_status(true, _("Select exactly one item to rename.")); return; }
     for (int v = 0; v < p->visCount; v++) {
         int i = p->vis[v];
         if (!p->items[i].selected) continue;
         pane_full_path(p, i, U.renameFrom, sizeof(U.renameFrom));
-        open_input_modal(INPUT_RENAME_REMOTE, "Rename", U.renameFrom, p->items[i].name, "Rename");
+        open_input_modal(INPUT_RENAME_REMOTE, _("Rename"), U.renameFrom, p->items[i].name, _("Rename"));
         break;
     }
 }
@@ -1110,11 +1121,11 @@ static void act_delete_remote(void) {
     if (!require_device()) return;
     int n = 0;
     char **paths = pane_selected_paths(p, &n);
-    if (n == 0) { free_path_list(paths, n); set_status(true, "Select files to delete."); return; }
+    if (n == 0) { free_path_list(paths, n); set_status(true, _("Select files to delete.")); return; }
     char msg[1024];
-    if (n == 1) snprintf(msg, sizeof(msg), "Permanently delete \"%s\" from the phone? This cannot be undone.", path_basename(paths[0]));
-    else snprintf(msg, sizeof(msg), "Permanently delete %d items from the phone? This cannot be undone.", n);
-    open_confirm_modal(CONFIRM_DELETE_REMOTE, "Delete from phone", msg, "Delete", paths, n);
+    if (n == 1) snprintf(msg, sizeof(msg), _("Permanently delete \"%s\" from the phone? This cannot be undone."), path_basename(paths[0]));
+    else snprintf(msg, sizeof(msg), _n("Permanently delete %d item from the phone? This cannot be undone.", "Permanently delete %d items from the phone? This cannot be undone.", n), n);
+    open_confirm_modal(CONFIRM_DELETE_REMOTE, _("Delete from phone"), msg, _("Delete"), paths, n);
 }
 
 // ---- Deleting computer files -----------------------------------------------
@@ -1141,7 +1152,7 @@ static void local_delete_worker(void *arg) {
         bool done;
         if (j->permanent) {
             done = plat_remove_tree(j->paths[i]) && !plat_exists(j->paths[i]);
-            if (!done) snprintf(e, sizeof(e), "it is in use or you lack permission");
+            if (!done) snprintf(e, sizeof(e), _("it is in use or you lack permission"));
         } else {
             done = plat_trash(j->paths[i], e, sizeof(e));
         }
@@ -1168,7 +1179,9 @@ static void local_delete_start(char **paths, int count, bool permanent) {
     j->permanent = permanent;
     j->mu = plat_mutex_create();
     g_localDel = j;
-    set_status(false, permanent ? "Deleting %d item%s..." : "Moving %d item%s to the " PLAT_TRASH_NAME "...", count, count == 1 ? "" : "s");
+    set_status(false, permanent ? _n("Deleting %d item...", "Deleting %d items...", count)
+                                 : TRASHS(_n("Moving %d item to the Recycle Bin...", "Moving %d items to the Recycle Bin...", count),
+                                          _n("Moving %d item to the Trash...", "Moving %d items to the Trash...", count)), count);
     if (!plat_thread_start(local_delete_worker, j)) local_delete_worker(j);
 }
 
@@ -1181,15 +1194,17 @@ static void local_delete_poll(void) {
     plat_mutex_unlock(j->mu);
     if (!done) return;
     char more[48] = "";
-    if (j->failed > 1) snprintf(more, sizeof(more), " and %d more", j->failed - 1);
+    if (j->failed > 1) snprintf(more, sizeof(more), _n(" and %d more", " and %d more", j->failed - 1), j->failed - 1);
     if (j->failed == 0) {
-        if (j->permanent) set_status(false, "Deleted %d item%s", j->ok, j->ok == 1 ? "" : "s");
-        else set_status(false, "Moved %d item%s to the " PLAT_TRASH_NAME, j->ok, j->ok == 1 ? "" : "s");
+        if (j->permanent) set_status(false, _n("Deleted %d item", "Deleted %d items", j->ok), j->ok);
+        else set_status(false, TRASHS(_n("Moved %d item to the Recycle Bin", "Moved %d items to the Recycle Bin", j->ok),
+                                      _n("Moved %d item to the Trash", "Moved %d items to the Trash", j->ok)), j->ok);
     } else if (j->permanent) {
-        set_status(true, "Could not delete \"%s\"%s: %s", j->firstFail,
+        set_status(true, _("Could not delete \"%s\"%s: %s"), j->firstFail,
                    more, j->err);
     } else {
-        set_status(true, "Could not move \"%s\"%s to the " PLAT_TRASH_NAME ": %s. Shift+Delete deletes permanently.", j->firstFail,
+        set_status(true, TRASHS(_("Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."),
+                               _("Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently.")), j->firstFail,
                    more, j->err);
     }
     pane_refresh(P_local());
@@ -1201,20 +1216,27 @@ static void local_delete_poll(void) {
 
 static void act_delete_local(bool permanent) {
     Pane *p = P_local();
-    if (g_localDel) { set_status(true, "Still deleting the previous items..."); return; }
-    if (plat_is_root_path(p->path)) { set_status(true, "Drives cannot be deleted."); return; }
+    if (g_localDel) { set_status(true, _("Still deleting the previous items...")); return; }
+    if (plat_is_root_path(p->path)) { set_status(true, _("Drives cannot be deleted.")); return; }
     int n = 0;
     char **paths = pane_selected_paths(p, &n);
-    if (n == 0) { free_path_list(paths, n); set_status(true, "Select files to delete."); return; }
+    if (n == 0) { free_path_list(paths, n); set_status(true, _("Select files to delete.")); return; }
     char msg[1024];
     if (permanent) {
-        if (n == 1) snprintf(msg, sizeof(msg), "Permanently delete \"%s\" from this computer? It does not go to the " PLAT_TRASH_NAME " and cannot be undone.", path_basename(paths[0]));
-        else snprintf(msg, sizeof(msg), "Permanently delete %d items from this computer? They do not go to the " PLAT_TRASH_NAME " and this cannot be undone.", n);
-        open_confirm_modal(CONFIRM_DELETE_LOCAL, "Delete permanently", msg, "Delete", paths, n);
+        if (n == 1) snprintf(msg, sizeof(msg), TRASHS(_("Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."),
+                                                      _("Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone.")), path_basename(paths[0]));
+        else snprintf(msg, sizeof(msg), TRASHS(_n("Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone.",
+                                                  "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone.", n),
+                                               _n("Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone.",
+                                                  "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone.", n)), n);
+        open_confirm_modal(CONFIRM_DELETE_LOCAL, _("Delete permanently"), msg, _("Delete"), paths, n);
     } else {
-        if (n == 1) snprintf(msg, sizeof(msg), "Move \"%s\" to the " PLAT_TRASH_NAME "? You can restore it from there.", path_basename(paths[0]));
-        else snprintf(msg, sizeof(msg), "Move %d items to the " PLAT_TRASH_NAME "? You can restore them from there.", n);
-        open_confirm_modal(CONFIRM_TRASH_LOCAL, "Move to " PLAT_TRASH_NAME, msg, "Move to " PLAT_TRASH_NAME, paths, n);
+        if (n == 1) snprintf(msg, sizeof(msg), TRASHS(_("Move \"%s\" to the Recycle Bin? You can restore it from there."),
+                                                      _("Move \"%s\" to the Trash? You can restore it from there.")), path_basename(paths[0]));
+        else snprintf(msg, sizeof(msg), TRASHS(_n("Move %d item to the Recycle Bin? You can restore it from there.", "Move %d items to the Recycle Bin? You can restore them from there.", n),
+                                               _n("Move %d item to the Trash? You can restore it from there.", "Move %d items to the Trash? You can restore them from there.", n)), n);
+        const char *title = TRASHS(_("Move to Recycle Bin"), _("Move to Trash"));
+        open_confirm_modal(CONFIRM_TRASH_LOCAL, title, msg, title, paths, n);
     }
 }
 
@@ -1275,18 +1297,18 @@ static void opened_files_cleanup(void) {
 
 static void open_remote_file(const char *remotePath) {
     if (!require_device()) return;
-    if (g_openingCount >= OPEN_MAX_PENDING) { set_status(true, "Still copying other files to open..."); return; }
+    if (g_openingCount >= OPEN_MAX_PENDING) { set_status(true, _("Still copying other files to open...")); return; }
     // a fresh sub-folder per open, so the file keeps its own name
     static unsigned seq;
     char dir[PLAT_PATH_MAX], sub[64];
     snprintf(sub, sizeof(sub), "%lld-%u", (long long)plat_unix_time(), ++seq);
     path_join_local(dir, sizeof(dir), opened_files_dir(), sub);
     int task = core_add_open_export(U.serial, remotePath, dir);
-    if (task <= 0) { set_status(true, "Could not copy %s from the phone.", path_basename(remotePath)); return; }
+    if (task <= 0) { set_status(true, _("Could not copy %s from the phone."), path_basename(remotePath)); return; }
     g_opening[g_openingCount].task = task;
     str_copy(g_opening[g_openingCount].name, sizeof(g_opening[0].name), path_basename(remotePath));
     g_openingCount++;
-    set_status(false, "Opening %s...", path_basename(remotePath));
+    set_status(false, _("Opening %s..."), path_basename(remotePath));
 }
 
 // Once per frame: opens phone files whose copy has finished.
@@ -1301,13 +1323,13 @@ static void open_update(void) {
             int n = 0;
             if (core_take_export_paths(g_opening[i].task, &paths, &n) && n > 0) {
                 plat_open_path(paths[0]);
-                set_status(false, "Opened %s with the default app", g_opening[i].name);
+                set_status(false, _("Opened %s with the default app"), g_opening[i].name);
             } else {
-                set_status(true, "Could not copy %s from the phone.", g_opening[i].name);
+                set_status(true, _("Could not copy %s from the phone."), g_opening[i].name);
             }
             free_path_list(paths, n);
         } else if (known && tv.state == TS_FAILED) {
-            set_status(true, "Could not copy %s from the phone: %s", g_opening[i].name, tv.message);
+            set_status(true, _("Could not copy %s from the phone: %s"), g_opening[i].name, tv.message);
         }
         g_opening[i] = g_opening[--g_openingCount];
         i--;
@@ -1327,7 +1349,7 @@ static void act_open_row(int paneIdx, int row) {
             act_install_paths(paths, 1);
         } else {
             plat_open_path(full);
-            set_status(false, "Opened %s with the default app", it->name);
+            set_status(false, _("Opened %s with the default app"), it->name);
         }
     } else {
         open_remote_file(full);
@@ -1346,7 +1368,7 @@ static void submit_modal(void) {
     if (U.modal == MODAL_CONFIRM) {
         if (U.confirmPurpose == CONFIRM_DELETE_REMOTE && require_device()) {
             core_request_delete(U.serial, (const char *const *)U.confirmPaths, U.confirmCount);
-            set_status(false, "Deleting %d item%s...", U.confirmCount, U.confirmCount == 1 ? "" : "s");
+            set_status(false, _n("Deleting %d item...", "Deleting %d items...", U.confirmCount), U.confirmCount);
         } else if ((U.confirmPurpose == CONFIRM_TRASH_LOCAL || U.confirmPurpose == CONFIRM_DELETE_LOCAL) && !g_localDel) {
             // the job takes over the path list
             local_delete_start(U.confirmPaths, U.confirmCount, U.confirmPurpose == CONFIRM_DELETE_LOCAL);
@@ -1363,7 +1385,7 @@ static void submit_modal(void) {
     case INPUT_NEW_FOLDER_REMOTE:
     case INPUT_NEW_FOLDER_LOCAL:
     case INPUT_RENAME_REMOTE:
-        if (!is_valid_filename(value)) { set_status(true, "Invalid name."); return; }
+        if (!is_valid_filename(value)) { set_status(true, _("Invalid name.")); return; }
         break;
     default: break;
     }
@@ -1376,8 +1398,8 @@ static void submit_modal(void) {
     case INPUT_NEW_FOLDER_LOCAL: {
         char full[PLAT_PATH_MAX];
         path_join_local(full, sizeof(full), P_local()->path, value);
-        if (plat_mkdir(full)) { set_status(false, "Created folder %s", value); str_copy(P_local()->selectName, sizeof(P_local()->selectName), value); pane_refresh(P_local()); }
-        else set_status(true, "Could not create folder %s", full);
+        if (plat_mkdir(full)) { set_status(false, _("Created folder %s"), value); str_copy(P_local()->selectName, sizeof(P_local()->selectName), value); pane_refresh(P_local()); }
+        else set_status(true, _("Could not create folder %s"), full);
     } break;
     case INPUT_RENAME_REMOTE: {
         char parent[PLAT_PATH_MAX], dest[PLAT_PATH_MAX];
@@ -1389,18 +1411,18 @@ static void submit_modal(void) {
         }
     } break;
     case INPUT_ADB_PATH:
-        if (!plat_exists(value)) { set_status(true, "File not found: %s", value); return; }
+        if (!plat_exists(value)) { set_status(true, _("File not found: %s"), value); return; }
         core_set_adb_path(value);
         str_copy(g_settings.adbPath, sizeof(g_settings.adbPath), value);
         U.settingsDirty = true;
         U.settingsChangedAt = U.time;
-        set_status(false, "Using adb at %s", value);
+        set_status(false, _("Using adb at %s"), value);
         break;
     case INPUT_INSTALL_PATH: {
         // allow surrounding quotes from "copy as path"
         size_t n = strlen(value);
         if (n >= 2 && value[0] == '"' && value[n - 1] == '"') { memmove(value, value + 1, n - 2); value[n - 2] = 0; }
-        if (!plat_exists(value)) { set_status(true, "File not found: %s", value); return; }
+        if (!plat_exists(value)) { set_status(true, _("File not found: %s"), value); return; }
         char *paths[1] = { value };
         act_install_paths(paths, 1);
     } break;
@@ -1464,10 +1486,10 @@ static void update_devices(void) {
         if (pick >= 0) {
             select_device(U.devices[pick].serial);
             sel = pick;
-            set_status(false, "Connected to %s", U.devices[pick].model[0] ? U.devices[pick].model : U.devices[pick].serial);
+            set_status(false, _("Connected to %s"), U.devices[pick].model[0] ? U.devices[pick].model : U.devices[pick].serial);
         } else if (U.serial[0]) {
             select_device("");
-            set_status(true, "Device disconnected");
+            set_status(true, _("Device disconnected"));
         }
     }
     bool ready = sel >= 0 && !strcmp(U.devices[sel].state, "device");
@@ -1576,7 +1598,7 @@ static void mirror_ui_close_child(void) {
 }
 
 static void mirror_ui_spawn(const char *serial) {
-    if (M.child) { set_status(false, "The phone screen is already open in its own window"); return; }
+    if (M.child) { set_status(false, _("The phone screen is already open in its own window")); return; }
     char adb[PLAT_PATH_MAX];
     core_get_adb_path(adb, sizeof(adb));
     const char *args[8];
@@ -1589,18 +1611,18 @@ static void mirror_ui_spawn(const char *serial) {
     args[n] = NULL;
     M.child = plat_spawn(plat_self_exe(), args);
     if (!M.child) {
-        set_status(true, "Could not open a separate window - showing the phone screen here instead");
+        set_status(true, _("Could not open a separate window - showing the phone screen here instead"));
         mirror_ui_start(serial);
         return;
     }
     str_copy(M.childSerial, sizeof(M.childSerial), serial);
-    set_status(false, "Opened the screen of %s in its own window", mirror_device_label(serial));
+    set_status(false, _("Opened the screen of %s in its own window"), mirror_device_label(serial));
 }
 
 // Header button: show / hide the phone screen the way the settings say.
 static void mirror_ui_toggle(void) {
-    if (M.m) { mirror_ui_stop(); set_status(false, "Stopped showing the phone screen"); return; }
-    if (M.child) { mirror_ui_close_child(); set_status(false, "Closed the phone screen window"); return; }
+    if (M.m) { mirror_ui_stop(); set_status(false, _("Stopped showing the phone screen")); return; }
+    if (M.child) { mirror_ui_close_child(); set_status(false, _("Closed the phone screen window")); return; }
     if (!require_device()) return;
     if (g_settings.mirrorAttach == MIRROR_ATTACH_SEPARATE) mirror_ui_spawn(U.serial);
     else mirror_ui_start(U.serial);
@@ -1610,9 +1632,9 @@ static void mirror_ui_toggle(void) {
 static void mirror_ui_screenshot(void) {
     if (M.shot || !M.m) return;
     char dir[PLAT_PATH_MAX], pics[PLAT_PATH_MAX];
-    path_join_local(pics, sizeof(pics), plat_home_dir(), "Pictures");
+    path_join_local(pics, sizeof(pics), plat_home_dir(), "Pictures");   // real folder name, not translated
     path_join_local(dir, sizeof(dir), pics, "ADBuddy");
-    if (!plat_mkdirs(dir)) { set_status(true, "Could not create the folder %s", dir); return; }
+    if (!plat_mkdirs(dir)) { set_status(true, _("Could not create the folder %s"), dir); return; }
     // file name: phone model (letters, digits, - and _ only) and local time
     char model[64];
     size_t k = 0;
@@ -1634,8 +1656,8 @@ static void mirror_ui_screenshot(void) {
         if (!plat_stat(M.shotPath, NULL, NULL, NULL)) break;
     }
     M.shot = mirror_screenshot_start(M.serial, M.m, M.shotPath);
-    if (M.shot) set_status(false, "Taking a screenshot of %s...", mirror_device_label(M.serial));
-    else set_status(true, "Could not take a screenshot");
+    if (M.shot) set_status(false, _("Taking a screenshot of %s..."), mirror_device_label(M.serial));
+    else set_status(true, _("Could not take a screenshot"));
 }
 
 static void mirror_ui_poll_screenshot(void) {
@@ -1645,8 +1667,8 @@ static void mirror_ui_poll_screenshot(void) {
     int r = mirror_screenshot_poll(M.shot, err, sizeof(err), &fromStream);
     if (r == 0) return;
     M.shot = NULL;
-    if (r < 0) { set_status(true, "Screenshot failed: %s", err); return; }
-    set_status(false, fromStream ? "Screenshot saved (mirror resolution) to %s" : "Screenshot saved to %s", M.shotPath);
+    if (r < 0) { set_status(true, _("Screenshot failed: %s"), err); return; }
+    set_status(false, fromStream ? _("Screenshot saved (mirror resolution) to %s") : _("Screenshot saved to %s"), M.shotPath);
     // show it if the computer pane is looking at that folder
     Pane *lp = P_local();
     char dir[PLAT_PATH_MAX];
@@ -1695,16 +1717,16 @@ static void mirror_ui_update(void) {
             char s[128];
             str_copy(s, sizeof(s), U.serial);
             mirror_ui_start(s);
-            set_status(false, "Showing the screen of %s", device_display_name(d));
+            set_status(false, _("Showing the screen of %s"), device_display_name(d));
         } else {
-            set_status(false, "Stopped showing the screen of the previous phone");
+            set_status(false, _("Stopped showing the screen of the previous phone"));
         }
     }
     if (M.stopRequested) {
         M.stopRequested = false;
         mirror_ui_stop();
         if (M.windowOnly) { M.quit = true; M.exitCode = 0; }   // closing the phone window ends it
-        else set_status(false, "Stopped showing the phone screen");
+        else set_status(false, _("Stopped showing the phone screen"));
     }
     if (M.child) {
         int code = 0;
@@ -1713,7 +1735,7 @@ static void mirror_ui_update(void) {
             M.child = NULL;
             if (code == MIRROR_EXIT_ATTACH && !M.m) {
                 mirror_ui_start(M.childSerial);
-                set_status(false, "The phone screen is back in the main window");
+                set_status(false, _("The phone screen is back in the main window"));
             }
         }
     }
@@ -1721,7 +1743,7 @@ static void mirror_ui_update(void) {
     char msg[512];
     MirrorState st = mirror_state(M.m, msg, sizeof(msg));
     if (st != M.state) {
-        if (st == MIRROR_RUNNING) set_status(false, "Showing the screen of %s - click it to control the phone", mirror_device_label(M.serial));
+        if (st == MIRROR_RUNNING) set_status(false, _("Showing the screen of %s - click it to control the phone"), mirror_device_label(M.serial));
         else if (st == MIRROR_FAILED || st == MIRROR_ENDED) set_status(st == MIRROR_FAILED, "%s", msg);
         M.state = st;
     }
@@ -1735,7 +1757,7 @@ static void mirror_ui_update(void) {
     char *clip = mirror_take_clipboard(M.m);
     if (clip && M.copyAt > 0) {
         SetClipboardText(clip);
-        set_status(false, "Copied from the phone");
+        set_status(false, _("Copied from the phone"));
         M.copyAt = 0;
     }
     free(clip);
@@ -1753,6 +1775,7 @@ static bool mirror_point(float mx, float my, float *nx, float *ny, bool clamp) {
     Clay_ElementData d = Clay_GetElementData(CLAY_ID("MirrorScreen"));
     if (!d.found || d.boundingBox.width < 2 || d.boundingBox.height < 2) return false;
     float x = (mx - d.boundingBox.x) / d.boundingBox.width, y = (my - d.boundingBox.y) / d.boundingBox.height;
+    if (i18n_rtl()) x = 1.0f - x;   // the layout is drawn mirrored, the phone picture is not
     bool inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
     if (clamp) { x = x < 0 ? 0 : x > 1 ? 1 : x; y = y < 0 ? 0 : y > 1 ? 1 : y; }
     *nx = x;
@@ -1895,23 +1918,23 @@ static void MirrorPanel(bool fill) {
                     float fps = mirror_fps(M.m);
                     if (Clay_Hovered()) note_tooltip(desc);   // the line can be clipped in a narrow panel
                     // frame rate first: it stays visible when the decoder name is clipped
-                    if (fps >= 1) CLAY_TEXT(FMT("%d fps  ·  %s", (int)lroundf(fps), desc), T(FONT_SMALL, C_TEXT_MUTE));
+                    if (fps >= 1) CLAY_TEXT(FMT(_("%d fps  ·  %s"), (int)lroundf(fps), desc), T(FONT_SMALL, C_TEXT_MUTE));
                     else CLAY_TEXT(STR(desc), T(FONT_SMALL, C_TEXT_MUTE));
                 } else {
-                    CLAY_TEXT(M.state == MIRROR_CONNECTING ? CLAY_STRING("Connecting...") : CLAY_STRING("Not connected"), T(FONT_SMALL, C_TEXT_MUTE));
+                    CLAY_TEXT(M.state == MIRROR_CONNECTING ? STR(_("Connecting...")) : STR(_("Not connected")), T(FONT_SMALL, C_TEXT_MUTE));
                 }
             }
-            if (MirrorButton(ICON_CAMERA, M.shot ? "Saving the screenshot..." : "Save a screenshot to Pictures/ADBuddy", running && !M.shot, M.shot != NULL))
+            if (MirrorButton(ICON_CAMERA, M.shot ? _("Saving the screenshot...") : _("Save a screenshot to Pictures/ADBuddy"), running && !M.shot, M.shot != NULL))
                 mirror_ui_screenshot();
-            if (MirrorButton(ICON_ROTATE, "Rotate the phone", running, false)) mirror_rotate(M.m);
+            if (MirrorButton(ICON_ROTATE, _("Rotate the phone"), running, false)) mirror_rotate(M.m);
             bool on = M.m ? mirror_display_on(M.m) : true;
-            if (MirrorButton(ICON_SCREEN_OFF, on ? "Turn the phone's display off (mirroring continues)" : "Turn the phone's display back on", running, !on))
+            if (MirrorButton(ICON_SCREEN_OFF, on ? _("Turn the phone's display off (mirroring continues)") : _("Turn the phone's display back on"), running, !on))
                 mirror_set_display_power(M.m, !on);
             if (M.windowOnly) {
-                if (MirrorButton(ICON_DOCK, "Attach to the main window", true, false)) { M.quit = true; M.exitCode = MIRROR_EXIT_ATTACH; }
+                if (MirrorButton(ICON_DOCK, _("Attach to the main window"), true, false)) { M.quit = true; M.exitCode = MIRROR_EXIT_ATTACH; }
             } else {
-                if (MirrorButton(ICON_POPOUT, "Open in a separate window", true, false)) mirror_ui_popout();
-                if (MirrorButton(ICON_CLOSE, "Stop showing the phone screen", true, false)) M.stopRequested = true;
+                if (MirrorButton(ICON_POPOUT, _("Open in a separate window"), true, false)) mirror_ui_popout();
+                if (MirrorButton(ICON_CLOSE, _("Stop showing the phone screen"), true, false)) M.stopRequested = true;
             }
         }
 
@@ -1948,36 +1971,36 @@ static void MirrorPanel(bool fill) {
                 }
             } else if (!M.m || M.state == MIRROR_CONNECTING) {
                 Spinner(SF(34), C_ACCENT);
-                CLAY_TEXT(CLAY_STRING("Starting screen mirroring..."), T(FONT_BODY, C_TEXT_DIM));
+                CLAY_TEXT(STR(_("Starting screen mirroring...")), T(FONT_BODY, C_TEXT_DIM));
                 CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIT(0, SF(300)) } } }) {
-                    CLAY_TEXT(CLAY_STRING("Unlock the phone if it asks for permission."), TW(FONT_SMALL, C_TEXT_MUTE));
+                    CLAY_TEXT(STR(_("Unlock the phone if it asks for permission.")), TW(FONT_SMALL, C_TEXT_MUTE));
                 }
             } else {
                 Icon(ICON_WARNING, C_WARN, SF(36));
                 CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIT(0, SF(320)) } } }) {
-                    CLAY_TEXT(STR(M.msg[0] ? M.msg : "The phone screen is not available"), TW(FONT_BODY, C_TEXT));
+                    CLAY_TEXT(STR(M.msg[0] ? M.msg : _("The phone screen is not available")), TW(FONT_BODY, C_TEXT));
                 }
-                if (Button("Try again", ICON_REFRESH, BTN_PRIMARY, true)) { char s[128]; str_copy(s, sizeof(s), M.serial); mirror_ui_start(s); }
+                if (Button(_("Try again"), ICON_REFRESH, BTN_PRIMARY, true)) { char s[128]; str_copy(s, sizeof(s), M.serial); mirror_ui_start(s); }
             }
         }
 
         // Android navigation + hardware keys
         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(8), S(8), 0, 0 }, .childGap = S(2),
                                    .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } } }) {
-            if (MirrorButton(ICON_NAV_BACK, "Back (right click, Esc)", running, false)) mirror_back(M.m);
-            if (MirrorButton(ICON_NAV_HOME, "Home", running, false)) mirror_key(M.m, AKEYCODE_HOME, 0);
-            if (MirrorButton(ICON_NAV_RECENTS, "Recent apps", running, false)) mirror_key(M.m, AKEYCODE_APP_SWITCH, 0);
+            if (MirrorButton(ICON_NAV_BACK, _("Back (right click, Esc)"), running, false)) mirror_back(M.m);
+            if (MirrorButton(ICON_NAV_HOME, _("Home"), running, false)) mirror_key(M.m, AKEYCODE_HOME, 0);
+            if (MirrorButton(ICON_NAV_RECENTS, _("Recent apps"), running, false)) mirror_key(M.m, AKEYCODE_APP_SWITCH, 0);
             CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(1)), CLAY_SIZING_FIXED(SF(20)) } }, .backgroundColor = C_BORDER }) {}
-            if (MirrorButton(ICON_VOLUME_DOWN, "Volume down", running, false)) mirror_key(M.m, AKEYCODE_VOLUME_DOWN, 0);
-            if (MirrorButton(ICON_VOLUME_UP, "Volume up", running, false)) mirror_key(M.m, AKEYCODE_VOLUME_UP, 0);
-            if (MirrorButton(ICON_POWER, "Power (lock / wake)", running, false)) mirror_key(M.m, AKEYCODE_POWER, 0);
-            if (MirrorButton(ICON_BELL, "Notifications", running, false)) mirror_expand_notifications(M.m);
+            if (MirrorButton(ICON_VOLUME_DOWN, _("Volume down"), running, false)) mirror_key(M.m, AKEYCODE_VOLUME_DOWN, 0);
+            if (MirrorButton(ICON_VOLUME_UP, _("Volume up"), running, false)) mirror_key(M.m, AKEYCODE_VOLUME_UP, 0);
+            if (MirrorButton(ICON_POWER, _("Power (lock / wake)"), running, false)) mirror_key(M.m, AKEYCODE_POWER, 0);
+            if (MirrorButton(ICON_BELL, _("Notifications"), running, false)) mirror_expand_notifications(M.m);
         }
         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(12), S(12), 0, 0 }, .childAlignment = { .x = CLAY_ALIGN_X_CENTER } },
                        .clip = { .horizontal = true } }) {
             if (running)
-                CLAY_TEXT(M.focus ? CLAY_STRING("Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back")
-                                  : CLAY_STRING("Click the screen to use the phone  ·  drop files to copy them"), T(FONT_SMALL, C_TEXT_MUTE));
+                CLAY_TEXT(M.focus ? STR(_("Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"))
+                                  : STR(_("Click the screen to use the phone  ·  drop files to copy them")), T(FONT_SMALL, C_TEXT_MUTE));
         }
     }
 }
@@ -2009,36 +2032,41 @@ static void MirrorDock(void) {
 }
 
 // Header button.
-static void MirrorToggle(void) {
+static void MirrorToggle(bool compact) {
     bool active = M.m || M.child;
     bool enabled = active || U.deviceReady;
     CLAY(CLAY_ID("MirrorToggle"), {
-        .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(40)) }, .padding = { S(12), S(14), 0, 0 }, .childGap = S(8), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(40)) }, .padding = { compact ? S(10) : S(12), compact ? S(10) : S(14), 0, 0 }, .childGap = S(8), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
         .backgroundColor = active ? g_theme.accentSoft : ((enabled && Clay_Hovered()) ? C_PANEL3 : C_PANEL2),
         .cornerRadius = CLAY_CORNER_RADIUS(SF(9)),
         .border = { .color = active ? C_ACCENT : C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
     }) {
         if (Clay_Hovered()) {
-            note_tooltip(active ? "Stop showing the phone screen" : (enabled ? "Show and control the phone screen" : "Connect a phone to show its screen"));
+            note_tooltip(active ? _("Stop showing the phone screen") : (enabled ? _("Show and control the phone screen") : _("Connect a phone to show its screen")));
             if (enabled) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) mirror_ui_toggle(); }
         }
         Icon(ICON_MIRROR, active ? C_ACCENT : (enabled ? C_TEXT_DIM : C_TEXT_MUTE), SF(19));
-        CLAY_TEXT(CLAY_STRING("Screen"), T(FONT_MEDIUM, active ? C_ACCENT : (enabled ? C_TEXT : C_TEXT_MUTE)));
+        if (!compact) CLAY_TEXT(STR(_("Screen")), T(FONT_MEDIUM, active ? C_ACCENT : (enabled ? C_TEXT : C_TEXT_MUTE)));
     }
 }
 
 // ---------------------------------------------------------------------------
 // Layout: header
 // ---------------------------------------------------------------------------
-static void TabButton(const char *label, IconId icon, Tab tab) {
+// iconOnly: the header is too narrow for every label (long translations, small windows)
+static void TabButton(const char *label, IconId icon, Tab tab, bool iconOnly) {
     bool active = U.tab == tab;
-    CLAY_AUTO_ID({ .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(32)) }, .padding = { S(14), S(14), 0, 0 }, .childGap = S(8),
+    CLAY_AUTO_ID({ .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(32)) }, .padding = { iconOnly ? S(10) : S(14), iconOnly ? S(10) : S(14), 0, 0 }, .childGap = S(8),
                                .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
                    .backgroundColor = active ? C_PANEL3 : (Clay_Hovered() ? C_HOVER : C_TRANSPARENT),
                    .cornerRadius = CLAY_CORNER_RADIUS(SF(8)) }) {
-        if (Clay_Hovered()) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) U.tab = tab; }
+        if (Clay_Hovered()) {
+            U.cursor = MOUSE_CURSOR_POINTING_HAND;
+            if (U.in->mousePressed) U.tab = tab;
+            if (iconOnly) note_tooltip(label);
+        }
         Icon(icon, active ? C_ACCENT : C_TEXT_DIM, SF(16));
-        CLAY_TEXT(STR(label), T(FONT_MEDIUM, active ? C_TEXT : C_TEXT_DIM));
+        if (!iconOnly) CLAY_TEXT(STR(label), T(FONT_MEDIUM, active ? C_TEXT : C_TEXT_DIM));
     }
 }
 
@@ -2059,7 +2087,7 @@ static void DeviceMenu(void) {
     }) {
         if (U.deviceCount == 0) {
             CLAY_AUTO_ID({ .layout = { .padding = CLAY_PADDING_ALL(S(10)) } }) {
-                CLAY_TEXT(CLAY_STRING("No devices found"), T(FONT_BODY, C_TEXT_DIM));
+                CLAY_TEXT(STR(_("No devices found")), T(FONT_BODY, C_TEXT_DIM));
             }
         }
         for (int i = 0; i < U.deviceCount; i++) {
@@ -2113,7 +2141,7 @@ static void ThemeToggle(void) {
     }) {
         bool hot = Clay_Hovered();
         if (hot) {
-            note_tooltip(dark ? "Switch to light theme" : "Switch to dark theme");
+            note_tooltip(dark ? _("Switch to light theme") : _("Switch to dark theme"));
             U.cursor = MOUSE_CURSOR_POINTING_HAND;
             if (U.in->mousePressed) {
                 Clay_ElementData d = Clay_GetElementData(CLAY_ID("ThemeToggle"));
@@ -2126,10 +2154,41 @@ static void ThemeToggle(void) {
     }
 }
 
+static float text_w(FontId f, const char *s) {
+    return renderer_text_width(f, (float)renderer_font_size(f), s, (int)strlen(s));
+}
+
+// How much the header has to collapse to fit the window: 0 = everything,
+// 1 = only the active tab keeps its label, 2 = icons only (tabs and Screen).
+static int header_compact_level(const AdbDevice *d) {
+    static const char *tabs[3] = { N_("Files"), N_("Install APK"), N_("Settings") };
+    float fixed = SF(16) * 2 + SF(18) * 4;                                    // padding + gaps
+    fixed += SF(32) + SF(10) + text_w(FONT_TITLE, "ADBuddy");                 // logo
+    fixed += SF(6) + SF(4) * 2 + 3 * (SF(20) + SF(16));                       // tab strip, icon-only tabs
+    fixed += SF(20) + SF(19);                                                 // Screen button, icon only
+    char sub[160];
+    const char *name = d ? device_display_name(d) : _("No device");
+    if (d) snprintf(sub, sizeof(sub), _("Android %s  -  %s"), U.info.valid ? U.info.android : "00", d->serial);
+    else str_copy(sub, sizeof(sub), _("Connect a phone via USB"));
+    float dw = text_w(FONT_MEDIUM, name), sw = text_w(FONT_SMALL, sub);
+    fixed += SF(22) + SF(20) + SF(10) + (dw > sw ? dw : sw) + SF(10) + SF(16) + (U.deviceCount > 1 ? SF(34) : 0);
+    fixed += SF(40);                                                          // theme toggle
+    float avail = U.in->windowW - SF(12);                                     // a little slack
+    float labels[3], all = 0;
+    for (int i = 0; i < 3; i++) { labels[i] = SF(12) + text_w(FONT_MEDIUM, _(tabs[i])); all += labels[i]; }
+    float screen = SF(10) + text_w(FONT_MEDIUM, _("Screen"));
+    if (fixed + all + screen <= avail) return 0;
+    if (fixed + labels[U.tab] + screen <= avail) return 1;
+    return 2;
+}
+
 static void Header(void) {
+    const AdbDevice *hd = selected_device();
+    int compact = header_compact_level(hd);
     CLAY(CLAY_ID("Header"), {
         .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(56)) }, .padding = { S(16), S(16), 0, 0 }, .childGap = S(18),
                     .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        .clip = { .horizontal = true },   // never widen the window, whatever the translation
         .backgroundColor = C_HEADER,
         .border = { .color = C_BORDER, .width = { 0, 0, 0, 1, 0 } },
     }) {
@@ -2142,12 +2201,12 @@ static void Header(void) {
         }
         CLAY_AUTO_ID({ .layout = { .childGap = S(4), .padding = CLAY_PADDING_ALL(S(3)), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
                        .backgroundColor = C_PANEL, .cornerRadius = CLAY_CORNER_RADIUS(SF(10)) }) {
-            TabButton("Files", ICON_FILES, TAB_FILES);
-            TabButton("Install APK", ICON_PACKAGE, TAB_INSTALL);
-            TabButton("Settings", ICON_GEAR, TAB_SETTINGS);
+            TabButton(_("Files"), ICON_FILES, TAB_FILES, compact == 2 || (compact == 1 && U.tab != TAB_FILES));
+            TabButton(_("Install APK"), ICON_PACKAGE, TAB_INSTALL, compact == 2 || (compact == 1 && U.tab != TAB_INSTALL));
+            TabButton(_("Settings"), ICON_GEAR, TAB_SETTINGS, compact == 2 || (compact == 1 && U.tab != TAB_SETTINGS));
         }
         Spacer();
-        MirrorToggle();
+        MirrorToggle(compact == 2);
 
         const AdbDevice *d = selected_device();
         CLAY(CLAY_ID("DeviceButton"), {
@@ -2166,12 +2225,12 @@ static void Header(void) {
                 if (d) {
                     CLAY_TEXT(STR(device_display_name(d)), T(FONT_MEDIUM, C_TEXT));
                     if (!strcmp(d->state, "device") && U.info.valid)
-                        CLAY_TEXT(FMT("Android %s  -  %s", U.info.android, d->serial), T(FONT_SMALL, C_TEXT_MUTE));
+                        CLAY_TEXT(FMT(_("Android %s  -  %s"), U.info.android, d->serial), T(FONT_SMALL, C_TEXT_MUTE));
                     else
                         CLAY_TEXT(FMT("%s  -  %s", d->serial, d->state), T(FONT_SMALL, state_color(d->state)));
                 } else {
-                    CLAY_TEXT(CLAY_STRING("No device"), T(FONT_MEDIUM, C_TEXT_DIM));
-                    CLAY_TEXT(U.serverOk ? CLAY_STRING("Connect a phone via USB") : CLAY_STRING("adb server not running"), T(FONT_SMALL, C_TEXT_MUTE));
+                    CLAY_TEXT(STR(_("No device")), T(FONT_MEDIUM, C_TEXT_DIM));
+                    CLAY_TEXT(U.serverOk ? STR(_("Connect a phone via USB")) : STR(_("adb server not running")), T(FONT_SMALL, C_TEXT_MUTE));
                 }
             }
             if (U.deviceCount > 1) Badge(FMT("%d", U.deviceCount).chars, C_TEXT_DIM, C_PANEL3);
@@ -2241,7 +2300,7 @@ static void PathBar(int paneIdx) {
                 bool barHot = Clay_Hovered();
                 const char *shown = p->path;
 #if defined(_WIN32)
-                if (paneIdx == PANE_LOCAL && !shown[0]) shown = "This PC";
+                if (paneIdx == PANE_LOCAL && !shown[0]) shown = _("This PC");
                 bool unc = paneIdx == PANE_LOCAL && shown[0] == '\\' && shown[1] == '\\';
 #else
                 bool unc = false;
@@ -2278,7 +2337,7 @@ static void PathBar(int paneIdx) {
                     s = *e ? e + 1 : e;
                 }
                 Spacer();
-                if (p->loading) CLAY_TEXT(CLAY_STRING("Loading..."), T(FONT_SMALL, C_TEXT_MUTE));
+                if (p->loading) CLAY_TEXT(STR(_("Loading...")), T(FONT_SMALL, C_TEXT_MUTE));
                 // empty part of the bar: edit the path as text
                 if (barHot && !crumbHot) {
                     U.cursor = MOUSE_CURSOR_IBEAM;
@@ -2333,11 +2392,11 @@ static void DrivesMenu(int paneIdx) {
                       .offset = { 0, SF(6) }, .zIndex = 60, .clipTo = CLAY_CLIP_TO_NONE },
     }) {
         CLAY_AUTO_ID({ .layout = { .padding = { S(10), S(10), S(6), S(4) } } }) {
-            CLAY_TEXT(CLAY_STRING("Drives on this computer"), T(FONT_SMALL, C_TEXT_MUTE));
+            CLAY_TEXT(STR(_("Drives on this computer")), T(FONT_SMALL, C_TEXT_MUTE));
         }
         if (g_driveCount == 0) {
             CLAY_AUTO_ID({ .layout = { .padding = CLAY_PADDING_ALL(S(10)) } }) {
-                CLAY_TEXT(CLAY_STRING("No drives found"), T(FONT_BODY, C_TEXT_DIM));
+                CLAY_TEXT(STR(_("No drives found")), T(FONT_BODY, C_TEXT_DIM));
             }
         }
         for (int i = 0; i < g_driveCount; i++) {
@@ -2366,7 +2425,7 @@ static void DrivesMenu(int paneIdx) {
                         char a[32], t[32];
                         fmt_size(dr->avail, a, sizeof(a));
                         fmt_size(dr->total, t, sizeof(t));
-                        snprintf(sizeTxt, sizeof(sizeTxt), "  ·  %s free of %s", a, t);
+                        snprintf(sizeTxt, sizeof(sizeTxt), _("  ·  %s free of %s"), a, t);
                     }
                     CLAY_TEXT(FMT("%s%s%s%s", dr->path, dr->fs[0] ? "  ·  " : "", dr->fs, sizeTxt), T(FONT_SMALL, C_TEXT_MUTE));
                     if (dr->total > 0) {
@@ -2388,14 +2447,14 @@ static void DrivesChip(int paneIdx) {
     }) {
         if (Clay_Hovered()) {
             U.cursor = MOUSE_CURSOR_POINTING_HAND;
-            note_tooltip("Choose a drive: disks, USB sticks and network shares");
+            note_tooltip(_("Choose a drive: disks, USB sticks and network shares"));
             if (U.in->mousePressed) {
                 g_drivesOpen = !g_drivesOpen;
                 if (g_drivesOpen) { g_driveCount = plat_list_drives(g_drives, (int)ARRAY_COUNT(g_drives)); U.deviceMenuOpen = false; U.ctxOpen = false; }
             }
         }
         Icon(ICON_DRIVE, C_TEXT_DIM, SF(14));
-        CLAY_TEXT(CLAY_STRING("Drives"), T(FONT_SMALL, C_TEXT_DIM));
+        CLAY_TEXT(STR(_("Drives")), T(FONT_SMALL, C_TEXT_DIM));
         Icon(ICON_CHEVRON_DOWN, C_TEXT_MUTE, SF(12));
         if (g_drivesOpen) DrivesMenu(paneIdx);
     }
@@ -2421,7 +2480,7 @@ static void StorageMenu(const PhoneVolume *vols, int n, int current) {
                       .offset = { 0, SF(6) }, .zIndex = 60, .clipTo = CLAY_CLIP_TO_NONE },
     }) {
         CLAY_AUTO_ID({ .layout = { .padding = { S(10), S(10), S(6), S(4) } } }) {
-            CLAY_TEXT(CLAY_STRING("Storage on the phone"), T(FONT_SMALL, C_TEXT_MUTE));
+            CLAY_TEXT(STR(_("Storage on the phone")), T(FONT_SMALL, C_TEXT_MUTE));
         }
         for (int i = 0; i < n; i++) {
             const PhoneVolume *v = &vols[i];
@@ -2449,7 +2508,7 @@ static void StorageMenu(const PhoneVolume *vols, int n, int current) {
                         char a[32], t[32];
                         fmt_size(v->avail, a, sizeof(a));
                         fmt_size(v->total, t, sizeof(t));
-                        snprintf(sizeTxt, sizeof(sizeTxt), "  ·  %s free of %s", a, t);
+                        snprintf(sizeTxt, sizeof(sizeTxt), _("  ·  %s free of %s"), a, t);
                     }
                     CLAY_TEXT(FMT("%s%s", v->path, sizeTxt), T(FONT_SMALL, C_TEXT_MUTE));
                     if (v->total > 0) {
@@ -2462,7 +2521,7 @@ static void StorageMenu(const PhoneVolume *vols, int n, int current) {
         }
         if (n <= 1) {
             CLAY_AUTO_ID({ .layout = { .padding = { S(10), S(10), S(4), S(6) } } }) {
-                CLAY_TEXT(CLAY_STRING("No SD card or USB drive found"), T(FONT_SMALL, C_TEXT_MUTE));
+                CLAY_TEXT(STR(_("No SD card or USB drive found")), T(FONT_SMALL, C_TEXT_MUTE));
             }
         }
     }
@@ -2474,7 +2533,7 @@ static void StorageChip(void) {
     if (n == 0) {   // not asked yet / no answer: internal storage only
         memset(&vols[0], 0, sizeof(vols[0]));
         str_copy(vols[0].path, sizeof(vols[0].path), "/sdcard");
-        str_copy(vols[0].label, sizeof(vols[0].label), "Internal storage");
+        str_copy(vols[0].label, sizeof(vols[0].label), _("Internal storage"));
         n = 1;
     }
     Pane *p = P_remote();
@@ -2487,7 +2546,7 @@ static void StorageChip(void) {
     }) {
         if (Clay_Hovered()) {
             U.cursor = MOUSE_CURSOR_POINTING_HAND;
-            note_tooltip(n > 1 ? "Choose the phone storage: internal storage or SD card" : "Phone storage");
+            note_tooltip(n > 1 ? _("Choose the phone storage: internal storage or SD card") : _("Phone storage"));
             if (U.in->mousePressed && U.deviceReady) {
                 g_storageOpen = !g_storageOpen;
                 if (g_storageOpen) { core_request_volumes(U.serial); U.deviceMenuOpen = false; U.ctxOpen = false; g_drivesOpen = false; }
@@ -2511,17 +2570,17 @@ static void PlacesRow(int paneIdx) {
                    .clip = { .horizontal = true } }) {
         if (paneIdx == PANE_REMOTE) {
             StorageChip();
-            PlaceChip("Download", "/sdcard/Download", paneIdx);
+            PlaceChip(_c("folder", "Download"), "/sdcard/Download", paneIdx);
             PlaceChip("DCIM", "/sdcard/DCIM", paneIdx);
-            PlaceChip("Pictures", "/sdcard/Pictures", paneIdx);
-            PlaceChip("Documents", "/sdcard/Documents", paneIdx);
-            PlaceChip("Music", "/sdcard/Music", paneIdx);
+            PlaceChip(_("Pictures"), "/sdcard/Pictures", paneIdx);
+            PlaceChip(_("Documents"), "/sdcard/Documents", paneIdx);
+            PlaceChip(_("Music"), "/sdcard/Music", paneIdx);
             PlaceChip("tmp", "/data/local/tmp", paneIdx);
         } else {
             static char home[PLAT_PATH_MAX], desk[PLAT_PATH_MAX], down[PLAT_PATH_MAX], docs[PLAT_PATH_MAX], pics[PLAT_PATH_MAX];
             if (!home[0]) {
                 str_copy(home, sizeof(home), plat_home_dir());
-                path_join_local(desk, sizeof(desk), home, "Desktop");
+                path_join_local(desk, sizeof(desk), home, "Desktop");   // real folder names
                 path_join_local(down, sizeof(down), home, "Downloads");
                 path_join_local(docs, sizeof(docs), home, "Documents");
                 path_join_local(pics, sizeof(pics), home, "Pictures");
@@ -2534,13 +2593,13 @@ static void PlacesRow(int paneIdx) {
                 exists[2] = plat_exists(docs); exists[3] = plat_exists(pics);
             }
             DrivesChip(paneIdx);
-            PlaceChip("Home", home, paneIdx);
-            if (exists[0]) PlaceChip("Desktop", desk, paneIdx);
-            if (exists[1]) PlaceChip("Downloads", down, paneIdx);
-            if (exists[2]) PlaceChip("Documents", docs, paneIdx);
-            if (exists[3]) PlaceChip("Pictures", pics, paneIdx);
+            PlaceChip(_("Home"), home, paneIdx);
+            if (exists[0]) PlaceChip(_("Desktop"), desk, paneIdx);
+            if (exists[1]) PlaceChip(_("Downloads"), down, paneIdx);
+            if (exists[2]) PlaceChip(_("Documents"), docs, paneIdx);
+            if (exists[3]) PlaceChip(_("Pictures"), pics, paneIdx);
 #if defined(_WIN32)
-            PlaceChip("This PC", "", paneIdx);
+            PlaceChip(_("This PC"), "", paneIdx);
 #else
             PlaceChip("/", "/", paneIdx);
 #endif
@@ -2655,8 +2714,8 @@ static void EmptyState(IconId icon, Clay_Color iconColor, const char *title, con
             CLAY_TEXT(STR(body), tc);
         }
         if (action == 1) {
-            if (Button("Set adb path...", ICON_PENCIL, BTN_SECONDARY, true))
-                open_input_modal(INPUT_ADB_PATH, "Path to adb executable", "Full path to adb (adb.exe on Windows) from Android platform-tools.", "", "Use this adb");
+            if (Button(_("Set adb path..."), ICON_PENCIL, BTN_SECONDARY, true))
+                open_input_modal(INPUT_ADB_PATH, _("Path to adb executable"), _("Full path to adb (adb.exe on Windows) from Android platform-tools."), "", _("Use this adb"));
         }
     }
 }
@@ -2666,7 +2725,7 @@ static void switch_device(int index) {
     if (index < 0 || index >= U.deviceCount || !strcmp(U.devices[index].serial, U.serial)) return;
     select_device(U.devices[index].serial);
     update_devices();
-    set_status(false, "Showing the files of %s", device_display_name(&U.devices[index]));
+    set_status(false, _("Showing the files of %s"), device_display_name(&U.devices[index]));
 }
 
 static void cycle_device(int dir) {
@@ -2700,7 +2759,7 @@ static void DeviceTabs(void) {
                 .clip = { .horizontal = true },
             }) {
                 if (Clay_Hovered()) {
-                    note_tooltip(FMT("%s  -  %s  (Ctrl+Tab: next phone)", d->serial, d->state).chars);
+                    note_tooltip(FMT(_("%s  -  %s  (Ctrl+Tab: next phone)"), d->serial, d->state).chars);
                     U.cursor = MOUSE_CURSOR_POINTING_HAND;
                     if (U.in->mousePressed && !sel) switch_device(i);
                 }
@@ -2743,53 +2802,54 @@ static void FilePane(int paneIdx) {
                            .clip = { .horizontal = true } }) {
                 Icon(remote ? ICON_PHONE : ICON_COMPUTER, remote ? (dev ? state_color(dev->state) : C_TEXT_MUTE) : C_BLUE, SF(20));
                 CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .childGap = S(1) } }) {
-                    if (remote) CLAY_TEXT(dev ? STR(device_display_name(dev)) : CLAY_STRING("Phone"), T(FONT_MEDIUM, C_TEXT));
-                    else CLAY_TEXT(CLAY_STRING("This computer"), T(FONT_MEDIUM, C_TEXT));
-                    if (remote && U.deviceReady && U.info.valid) CLAY_TEXT(FMT("%s  -  Android %s (API %s)", U.info.manufacturer, U.info.android, U.info.sdk), T(FONT_SMALL, C_TEXT_MUTE));
-                    else if (!remote) CLAY_TEXT(CLAY_STRING("Local files"), T(FONT_SMALL, C_TEXT_MUTE));
-                    else CLAY_TEXT(CLAY_STRING("Not connected"), T(FONT_SMALL, C_TEXT_MUTE));
+                    if (remote) CLAY_TEXT(dev ? STR(device_display_name(dev)) : STR(_("Phone")), T(FONT_MEDIUM, C_TEXT));
+                    else CLAY_TEXT(STR(_("This computer")), T(FONT_MEDIUM, C_TEXT));
+                    if (remote && U.deviceReady && U.info.valid) CLAY_TEXT(FMT(_("%s  -  Android %s (API %s)"), U.info.manufacturer, U.info.android, U.info.sdk), T(FONT_SMALL, C_TEXT_MUTE));
+                    else if (!remote) CLAY_TEXT(STR(_("Local files")), T(FONT_SMALL, C_TEXT_MUTE));
+                    else CLAY_TEXT(STR(_("Not connected")), T(FONT_SMALL, C_TEXT_MUTE));
                 }
             }
             bool en = remote ? U.deviceReady : true;
             g_toolPane = paneIdx;
-            if (IconButton(ICON_ARROW_LEFT, "Back (Alt+Left)", en && pane_can_go(p, -1), false)) pane_go(p, -1);
-            if (IconButton(ICON_ARROW_RIGHT, "Forward (Alt+Right)", en && pane_can_go(p, 1), false)) pane_go(p, 1);
-            if (IconButton(ICON_UP, "Up one level (Backspace)", en, false)) act_up(paneIdx);
-            if (IconButton(ICON_HOME, remote ? "Internal storage" : "Home folder", en, false)) pane_navigate(p, remote ? remote_home() : plat_home_dir());
-            if (IconButton(ICON_REFRESH, "Refresh (F5)", en, false)) pane_refresh(p);
-            if (IconButton(ICON_FOLDER_PLUS, "New folder", en, false)) act_new_folder(paneIdx);
+            if (IconButton(ICON_ARROW_LEFT, _("Back (Alt+Left)"), en && pane_can_go(p, -1), false)) pane_go(p, -1);
+            if (IconButton(ICON_ARROW_RIGHT, _("Forward (Alt+Right)"), en && pane_can_go(p, 1), false)) pane_go(p, 1);
+            if (IconButton(ICON_UP, _("Up one level (Backspace)"), en, false)) act_up(paneIdx);
+            if (IconButton(ICON_HOME, remote ? _("Internal storage") : _("Home folder"), en, false)) pane_navigate(p, remote ? remote_home() : plat_home_dir());
+            if (IconButton(ICON_REFRESH, _("Refresh (F5)"), en, false)) pane_refresh(p);
+            if (IconButton(ICON_FOLDER_PLUS, _("New folder"), en, false)) act_new_folder(paneIdx);
             int selCount = pane_selected_count(p, NULL);
             if (remote) {
-                if (IconButton(ICON_PENCIL, "Rename (F2)", en && selCount == 1, false)) act_rename_remote();
-                if (IconButton(ICON_TRASH, "Delete (Del)", en && selCount > 0, false)) act_delete_remote();
+                if (IconButton(ICON_PENCIL, _("Rename (F2)"), en && selCount == 1, false)) act_rename_remote();
+                if (IconButton(ICON_TRASH, _("Delete (Del)"), en && selCount > 0, false)) act_delete_remote();
             } else {
-                if (IconButton(ICON_TRASH, "Move to the " PLAT_TRASH_NAME " (Del)  -  Shift+Del deletes permanently",
+                if (IconButton(ICON_TRASH, TRASHS(_("Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"),
+                                                  _("Move to the Trash (Del)  -  Shift+Del deletes permanently")),
                                selCount > 0 && !g_localDel && !plat_is_root_path(p->path), false))
                     act_delete_local(U.in->shift);
             }
             g_toolPane = -1;
             CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(8)), CLAY_SIZING_FIXED(1) } } }) {}
             if (remote) {
-                if (Button(narrow ? "" : "Download", ICON_DOWNLOAD, BTN_SECONDARY, en && selCount > 0)) act_copy_to_other(PANE_REMOTE);
+                if (Button(narrow ? "" : _("Download"), ICON_DOWNLOAD, BTN_SECONDARY, en && selCount > 0)) act_copy_to_other(PANE_REMOTE);
             } else {
-                if (Button(narrow ? "" : "Upload", ICON_UPLOAD, BTN_PRIMARY, U.deviceReady && selCount > 0)) act_copy_to_other(PANE_LOCAL);
+                if (Button(narrow ? "" : _("Upload"), ICON_UPLOAD, BTN_PRIMARY, U.deviceReady && selCount > 0)) act_copy_to_other(PANE_LOCAL);
             }
         }
 
         if (remote && !U.deviceReady) {
             const AdbDevice *d = selected_device();
             if (!U.serverOk) {
-                EmptyState(ICON_WARNING, C_WARN, "adb is not available",
-                           U.adbErr[0] ? U.adbErr : "Could not reach the adb server.", 1);
+                EmptyState(ICON_WARNING, C_WARN, _("adb is not available"),
+                           U.adbErr[0] ? U.adbErr : _("Could not reach the adb server."), 1);
             } else if (d && (!strcmp(d->state, "unauthorized") || !strcmp(d->state, "authorizing"))) {
-                EmptyState(ICON_PHONE, C_WARN, "Waiting for authorization",
-                           "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time.", 0);
+                EmptyState(ICON_PHONE, C_WARN, _("Waiting for authorization"),
+                           _("Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."), 0);
             } else if (d) {
-                EmptyState(ICON_WARNING, C_DANGER, "Device not ready",
-                           FMT("The device reports state \"%s\". Try reconnecting the cable or restarting adb.", d->state).chars, 0);
+                EmptyState(ICON_WARNING, C_DANGER, _("Device not ready"),
+                           FMT(_("The device reports state \"%s\". Try reconnecting the cable or restarting adb."), d->state).chars, 0);
             } else {
-                EmptyState(ICON_PHONE, C_TEXT_MUTE, "No phone connected",
-                           "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging).", 0);
+                EmptyState(ICON_PHONE, C_TEXT_MUTE, _("No phone connected"),
+                           _("Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."), 0);
             }
         } else {
             PathBar(paneIdx);
@@ -2801,14 +2861,14 @@ static void FilePane(int paneIdx) {
                            .backgroundColor = C_PANEL2,
                            .border = { .color = C_BORDER, .width = { 0, 0, 1, 1, 0 } } }) {
                 CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(28), 0, 0, 0 } } }) {
-                    CLAY_TEXT(CLAY_STRING("Name"), T(FONT_SMALL, C_TEXT_MUTE));
+                    CLAY_TEXT(STR(_("Name")), T(FONT_SMALL, C_TEXT_MUTE));
                 }
                 CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIXED(SF(78)) }, .childAlignment = { .x = CLAY_ALIGN_X_RIGHT } } }) {
-                    CLAY_TEXT(CLAY_STRING("Size"), T(FONT_SMALL, C_TEXT_MUTE));
+                    CLAY_TEXT(STR(_("Size")), T(FONT_SMALL, C_TEXT_MUTE));
                 }
                 if (!narrow) {
                     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIXED(SF(118)) }, .childAlignment = { .x = CLAY_ALIGN_X_RIGHT } } }) {
-                        CLAY_TEXT(CLAY_STRING("Modified"), T(FONT_SMALL, C_TEXT_MUTE));
+                        CLAY_TEXT(STR(_("Modified")), T(FONT_SMALL, C_TEXT_MUTE));
                     }
                 }
             }
@@ -2832,7 +2892,7 @@ static void FilePane(int paneIdx) {
 
                 if (p->visCount == 0 && p->loaded) {
                     CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(120)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } } }) {
-                        CLAY_TEXT(p->error[0] ? STR(p->error) : CLAY_STRING("This folder is empty"), T(FONT_BODY, C_TEXT_MUTE));
+                        CLAY_TEXT(p->error[0] ? STR(p->error) : STR(_("This folder is empty")), T(FONT_BODY, C_TEXT_MUTE));
                     }
                 } else if (!p->loaded && p->error[0]) {
                     CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(120)) }, .padding = CLAY_PADDING_ALL(S(16)), .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } } }) {
@@ -2868,14 +2928,17 @@ static void FilePane(int paneIdx) {
                 if (selCount > 0) {
                     char sz[32];
                     fmt_size(selBytes, sz, sizeof(sz));
-                    if (selBytes > 0) CLAY_TEXT(FMT("%d of %d selected  -  %s", selCount, p->visCount, sz), T(FONT_SMALL, C_TEXT_DIM));
-                    else CLAY_TEXT(FMT("%d of %d selected", selCount, p->visCount), T(FONT_SMALL, C_TEXT_DIM));
+                    if (selBytes > 0) CLAY_TEXT(FMT(_("%d of %d selected  -  %s"), selCount, p->visCount, sz), T(FONT_SMALL, C_TEXT_DIM));
+                    else CLAY_TEXT(FMT(_("%d of %d selected"), selCount, p->visCount), T(FONT_SMALL, C_TEXT_DIM));
                 } else {
-                    CLAY_TEXT(FMT("%d item%s", p->visCount, p->visCount == 1 ? "" : "s"), T(FONT_SMALL, C_TEXT_MUTE));
+                    CLAY_TEXT(FMT(_n("%d item", "%d items", p->visCount), p->visCount), T(FONT_SMALL, C_TEXT_MUTE));
                 }
-                Spacer();
-                if (remote) CLAY_TEXT(CLAY_STRING("Drop files here to upload"), T(FONT_SMALL, C_TEXT_MUTE));
-                else CLAY_TEXT(CLAY_STRING("Drag to the phone panel to upload"), T(FONT_SMALL, C_TEXT_MUTE));
+                // the hint gives way (clipped) when a translation is longer than the pane is wide
+                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .childAlignment = { .x = CLAY_ALIGN_X_RIGHT, .y = CLAY_ALIGN_Y_CENTER } },
+                               .clip = { .horizontal = true } }) {
+                    if (remote) CLAY_TEXT(STR(_("Drop files here to upload")), T(FONT_SMALL, C_TEXT_MUTE));
+                    else CLAY_TEXT(STR(_("Drag to the phone panel to upload")), T(FONT_SMALL, C_TEXT_MUTE));
+                }
             }
         }
 
@@ -2888,7 +2951,7 @@ static void FilePane(int paneIdx) {
                 Icon(remote ? ICON_UPLOAD : ICON_DOWNLOAD, C_ACCENT_TXT, SF(16));
                 const char *target = p->path;
                 if (p->hoverRow >= 0 && p->hoverRow < p->visCount && p->items[p->vis[p->hoverRow]].isDir) target = p->items[p->vis[p->hoverRow]].name;
-                CLAY_TEXT(FMT("%s to %s", remote ? "Upload" : "Download", path_basename(target)[0] ? path_basename(target) : target), T(FONT_MEDIUM, C_ACCENT_TXT));
+                CLAY_TEXT(FMT(remote ? _("Upload to %s") : _("Download to %s"), path_basename(target)[0] ? path_basename(target) : target), T(FONT_MEDIUM, C_ACCENT_TXT));
             }
         }
     }
@@ -2919,11 +2982,11 @@ static Clay_Color task_color(const TaskView *t) {
 
 static const char *task_state_label(TaskState s) {
     switch (s) {
-    case TS_QUEUED: return "Queued";
-    case TS_RUNNING: return "Running";
-    case TS_DONE: return "Done";
-    case TS_FAILED: return "Failed";
-    case TS_CANCELLED: return "Cancelled";
+    case TS_QUEUED: return _("Queued");
+    case TS_RUNNING: return _("Running");
+    case TS_DONE: return _("Done");
+    case TS_FAILED: return _("Failed");
+    case TS_CANCELLED: return _("Cancelled");
     }
     return "";
 }
@@ -2961,7 +3024,7 @@ static void TaskRow(const TaskView *t, bool large) {
                 double frac = t->total ? (double)t->done / (double)t->total : 0;
                 ProgressBar(frac, t->kind == TASK_INSTALL ? C_ACCENT : C_BLUE, SF(5));
                 CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } }, .clip = { .horizontal = true } }) {
-                    CLAY_TEXT(t->detail[0] ? STR(t->detail) : (t->state == TS_QUEUED ? CLAY_STRING("Waiting...") : CLAY_STRING("Starting...")), T(FONT_SMALL, C_TEXT_MUTE));
+                    CLAY_TEXT(t->detail[0] ? STR(t->detail) : (t->state == TS_QUEUED ? STR(_("Waiting...")) : STR(_("Starting..."))), T(FONT_SMALL, C_TEXT_MUTE));
                 }
             } else if (t->message[0]) {
                 CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
@@ -2970,7 +3033,7 @@ static void TaskRow(const TaskView *t, bool large) {
             }
         }
         if (t->state == TS_RUNNING || t->state == TS_QUEUED) {
-            if (IconButton(ICON_CLOSE, "Cancel", true, false)) core_cancel_task(t->id);
+            if (IconButton(ICON_CLOSE, _("Cancel"), true, false)) core_cancel_task(t->id);
         }
     }
 }
@@ -3001,8 +3064,8 @@ static void TransfersPanel(void) {
                            .backgroundColor = Clay_Hovered() ? C_HOVER : C_TRANSPARENT, .cornerRadius = CLAY_CORNER_RADIUS(SF(6)) }) {
                 if (Clay_Hovered()) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) U.transfersCollapsed = !U.transfersCollapsed; }
                 Icon(U.transfersCollapsed ? ICON_CHEVRON_RIGHT : ICON_CHEVRON_DOWN, C_TEXT_DIM, SF(14));
-                CLAY_TEXT(CLAY_STRING("Transfers"), T(FONT_MEDIUM, C_TEXT));
-                if (activeShown > 0) Badge(FMT("%d active", activeShown).chars, C_BLUE, g_theme.blueSoft);
+                CLAY_TEXT(STR(_("Transfers")), T(FONT_MEDIUM, C_TEXT));
+                if (activeShown > 0) Badge(FMT(_n("%d active", "%d active", activeShown), activeShown).chars, C_BLUE, g_theme.blueSoft);
             }
             // overall progress
             if (activeShown > 0) {
@@ -3011,7 +3074,7 @@ static void TransfersPanel(void) {
                 CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIXED(SF(180)) } } }) { ProgressBar(tt ? (double)d / (double)tt : 0, C_BLUE, SF(5)); }
             }
             Spacer();
-            if (Button("Clear finished", ICON_NONE, BTN_GHOST, activeShown < shown)) core_clear_finished();
+            if (Button(_("Clear finished"), ICON_NONE, BTN_GHOST, activeShown < shown)) core_clear_finished();
         }
         if (!U.transfersCollapsed) {
             float listH = fminf((float)shown * SF(50), SF(190));
@@ -3051,33 +3114,33 @@ static void InstallPage(void) {
                                .backgroundColor = g_theme.accentSoft, .cornerRadius = CLAY_CORNER_RADIUS(SF(42)) }) {
                     Icon(ICON_ANDROID, C_ACCENT, SF(46));
                 }
-                CLAY_TEXT(CLAY_STRING("Drop APK / XAPK files here"), T(FONT_HUGE, C_TEXT));
-                if (dev && U.deviceReady) CLAY_TEXT(FMT("They will be installed on %s", device_display_name(dev)), T(FONT_BODY, C_TEXT_DIM));
-                else CLAY_TEXT(CLAY_STRING("Connect a phone with USB debugging enabled to install"), T(FONT_BODY, C_WARN));
-                CLAY_TEXT(CLAY_STRING("Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"), T(FONT_SMALL, C_TEXT_MUTE));
+                CLAY_TEXT(STR(_("Drop APK / XAPK files here")), T(FONT_HUGE, C_TEXT));
+                if (dev && U.deviceReady) CLAY_TEXT(FMT(_("They will be installed on %s"), device_display_name(dev)), T(FONT_BODY, C_TEXT_DIM));
+                else CLAY_TEXT(STR(_("Connect a phone with USB debugging enabled to install")), T(FONT_BODY, C_WARN));
+                CLAY_TEXT(STR(_("Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles")), T(FONT_SMALL, C_TEXT_MUTE));
                 CLAY_AUTO_ID({ .layout = { .padding = { 0, 0, S(6), 0 }, .childGap = S(8) } }) {
-                    if (Button("Install from path...", ICON_PENCIL, BTN_SECONDARY, U.deviceReady))
-                        open_input_modal(INPUT_INSTALL_PATH, "Install from path", "Paste the full path of an .apk / .xapk / .apks file on this computer.", "", "Install");
-                    if (Button("Browse in Files tab", ICON_FILES, BTN_GHOST, true)) U.tab = TAB_FILES;
+                    if (Button(_("Install from path..."), ICON_PENCIL, BTN_SECONDARY, U.deviceReady))
+                        open_input_modal(INPUT_INSTALL_PATH, _("Install from path"), _("Paste the full path of an .apk / .xapk / .apks file on this computer."), "", _("Install"));
+                    if (Button(_("Browse in Files tab"), ICON_FILES, BTN_GHOST, true)) U.tab = TAB_FILES;
                 }
             }
             // Options card
             CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_FIXED(SF(330)), CLAY_SIZING_FIT(SF(300)) }, .padding = CLAY_PADDING_ALL(S(14)), .childGap = S(4) },
                            .backgroundColor = C_PANEL, .cornerRadius = CLAY_CORNER_RADIUS(SF(16)),
                            .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) } }) {
-                CLAY_AUTO_ID({ .layout = { .padding = { S(8), S(8), S(2), S(8) } } }) { CLAY_TEXT(CLAY_STRING("Install options"), T(FONT_TITLE, C_TEXT)); }
-                if (Checkbox(U.installFlags & INSTALL_REPLACE, "Replace existing app (-r)", "Update an installed app, keeping its data")) U.installFlags ^= INSTALL_REPLACE;
-                if (Checkbox(U.installFlags & INSTALL_DOWNGRADE, "Allow downgrade (-d)", "Install an older version over a newer one")) U.installFlags ^= INSTALL_DOWNGRADE;
-                if (Checkbox(U.installFlags & INSTALL_GRANT, "Grant all permissions (-g)", "Grant every runtime permission on install")) U.installFlags ^= INSTALL_GRANT;
-                if (Checkbox(U.installFlags & INSTALL_TEST, "Allow test packages (-t)", NULL)) U.installFlags ^= INSTALL_TEST;
+                CLAY_AUTO_ID({ .layout = { .padding = { S(8), S(8), S(2), S(8) } } }) { CLAY_TEXT(STR(_("Install options")), T(FONT_TITLE, C_TEXT)); }
+                if (Checkbox(U.installFlags & INSTALL_REPLACE, _("Replace existing app (-r)"), _("Update an installed app, keeping its data"))) U.installFlags ^= INSTALL_REPLACE;
+                if (Checkbox(U.installFlags & INSTALL_DOWNGRADE, _("Allow downgrade (-d)"), _("Install an older version over a newer one"))) U.installFlags ^= INSTALL_DOWNGRADE;
+                if (Checkbox(U.installFlags & INSTALL_GRANT, _("Grant all permissions (-g)"), _("Grant every runtime permission on install"))) U.installFlags ^= INSTALL_GRANT;
+                if (Checkbox(U.installFlags & INSTALL_TEST, _("Allow test packages (-t)"), NULL)) U.installFlags ^= INSTALL_TEST;
                 VSpacer();
                 CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(10)), .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
                                .backgroundColor = C_PANEL2, .cornerRadius = CLAY_CORNER_RADIUS(SF(10)) }) {
                     Icon(ICON_PHONE, dev ? state_color(dev->state) : C_TEXT_MUTE, SF(20));
                     CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .childGap = S(2) } }) {
-                        CLAY_TEXT(CLAY_STRING("Target device"), T(FONT_SMALL, C_TEXT_MUTE));
-                        CLAY_TEXT(dev ? STR(device_display_name(dev)) : CLAY_STRING("None"), T(FONT_MEDIUM, C_TEXT));
-                        if (dev && U.info.valid) CLAY_TEXT(FMT("Android %s  -  %s", U.info.android, U.info.abi), T(FONT_SMALL, C_TEXT_MUTE));
+                        CLAY_TEXT(STR(_("Target device")), T(FONT_SMALL, C_TEXT_MUTE));
+                        CLAY_TEXT(dev ? STR(device_display_name(dev)) : STR(_("None")), T(FONT_MEDIUM, C_TEXT));
+                        if (dev && U.info.valid) CLAY_TEXT(FMT(_("Android %s  -  %s"), U.info.android, U.info.abi), T(FONT_SMALL, C_TEXT_MUTE));
                     }
                 }
             }
@@ -3087,12 +3150,12 @@ static void InstallPage(void) {
         int installs = 0;
         for (int i = 0; i < U.taskCount; i++) if (U.tasks[i].kind == TASK_INSTALL) installs++;
         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(8), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
-            CLAY_TEXT(CLAY_STRING("Installations"), T(FONT_TITLE, C_TEXT));
+            CLAY_TEXT(STR(_("Installations")), T(FONT_TITLE, C_TEXT));
             if (installs) Badge(FMT("%d", installs).chars, C_TEXT_DIM, C_PANEL3);
             Spacer();
             int finishedInstalls = 0;
             for (int i = 0; i < U.taskCount; i++) if (U.tasks[i].kind == TASK_INSTALL && U.tasks[i].state >= TS_DONE) finishedInstalls++;
-            if (finishedInstalls && Button("Clear finished", ICON_NONE, BTN_GHOST, true)) core_clear_finished();
+            if (finishedInstalls && Button(_("Clear finished"), ICON_NONE, BTN_GHOST, true)) core_clear_finished();
         }
         CLAY(CLAY_ID("InstallList"), {
             .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .childGap = S(8) },
@@ -3101,7 +3164,7 @@ static void InstallPage(void) {
             if (installs == 0) {
                 CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(70)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
                                .backgroundColor = C_PANEL, .cornerRadius = CLAY_CORNER_RADIUS(SF(10)) }) {
-                    CLAY_TEXT(CLAY_STRING("Nothing installed yet. Dropped packages will show up here."), T(FONT_BODY, C_TEXT_MUTE));
+                    CLAY_TEXT(STR(_("Nothing installed yet. Dropped packages will show up here.")), T(FONT_BODY, C_TEXT_MUTE));
                 }
             }
             for (int i = U.taskCount - 1; i >= 0; i--) if (U.tasks[i].kind == TASK_INSTALL) TaskRow(&U.tasks[i], true);
@@ -3260,6 +3323,62 @@ static void ThemeGallery(void) {
     }
 }
 
+// Switches the interface language: choice 0 = follow the system, else language index + 1.
+static void set_language(int choice) {
+    int idx = choice == 0 ? i18n_system() : choice - 1;
+    const I18nLang *l = i18n_lang(idx);
+    if (!l || !i18n_set(idx)) {
+        set_status(true, _("The %s translation could not be loaded"), l ? l->english : "?");
+        return;
+    }
+    str_copy(g_settings.language, sizeof(g_settings.language), choice == 0 ? "" : l->code);
+    settings_touch();
+}
+
+// Language picker: a card per language with its own name and the English one. Card
+// ids are "Lang" 0 (system language) and "Lang" index + 1.
+static void LanguageGallery(void) {
+    const int perRow = 4;
+    const int count = i18n_count() + 1;
+    // the saved choice, unless --lang / ADBUDDY_LANG picked another language
+    int active = i18n_current() + 1;
+    if (!g_settings.language[0] && i18n_current() == i18n_system()) active = 0;
+    CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(6) } }) {
+        for (int row = 0; row * perRow < count; row++) {
+            CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(6) } }) {
+                for (int k = row * perRow; k < row * perRow + perRow; k++) {
+                    if (k >= count) {   // keep the columns aligned on the last row
+                        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {}
+                        continue;
+                    }
+                    bool on = k == active;
+                    const I18nLang *l = i18n_lang(k == 0 ? i18n_system() : k - 1);
+                    const char *title = k == 0 ? _("System language") : l->native;
+                    const char *sub = k == 0 ? (l ? l->native : "English") : l->english;
+                    CLAY(CLAY_IDI("Lang", (uint32_t)k), {
+                        .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(10), S(8), S(7), S(7) }, .childGap = S(6),
+                                    .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                        .backgroundColor = on ? g_theme.accentSoft : (Clay_Hovered() ? C_HOVER : C_PANEL2),
+                        .cornerRadius = CLAY_CORNER_RADIUS(SF(9)),
+                        .border = { .color = on ? C_ACCENT : C_BORDER, .width = CLAY_BORDER_OUTSIDE((uint16_t)(on ? 2 : 1)) },
+                        .clip = { .horizontal = true },
+                    }) {
+                        if (Clay_Hovered()) {
+                            U.cursor = MOUSE_CURSOR_POINTING_HAND;
+                            if (U.in->mousePressed && !on) set_language(k);
+                        }
+                        CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(1) } }) {
+                            CLAY_TEXT(STR(title), T(FONT_MEDIUM, on ? C_TEXT : C_TEXT_DIM));
+                            CLAY_TEXT(STR(sub), T(FONT_SMALL, C_TEXT_MUTE));
+                        }
+                        if (on) Icon(ICON_CHECK, C_ACCENT, SF(14));
+                    }
+                }
+            }
+        }
+    }
+}
+
 static void SettingsPage(void) {
     Clay_ElementData content = Clay_GetElementData(CLAY_ID("Content"));
     float colW = fminf(SF(780), (content.found ? content.boundingBox.width : U.in->windowW) - SF(32));
@@ -3270,44 +3389,54 @@ static void SettingsPage(void) {
     }) {
         CLAY(CLAY_ID("SettingsColumn"), { .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_FIXED(colW) }, .childGap = S(14) } }) {
             CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .childGap = S(4), .padding = { S(4), 0, 0, S(4) } } }) {
-                CLAY_TEXT(CLAY_STRING("Settings"), T(FONT_HUGE, C_TEXT));
-                CLAY_TEXT(FMT("Saved automatically to %s", settings_path()), T(FONT_SMALL, C_TEXT_MUTE));
+                CLAY_TEXT(STR(_("Settings")), T(FONT_HUGE, C_TEXT));
+                CLAY_TEXT(FMT(_("Saved automatically to %s"), settings_path()), T(FONT_SMALL, C_TEXT_MUTE));
             }
 
             // ---- Appearance
             SETTINGS_CARD("SetAppearance") {
-                SettingsCardTitle(ICON_SUN, "Appearance");
+                SettingsCardTitle(ICON_SUN, _("Appearance"));
                 CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) },
                                            .padding = { S(8), S(8), S(9), S(9) }, .childGap = S(12) } }) {
                     int sys = theme_system();
-                    const char *desc = sys < 0 ? "Your system theme could not be detected, so System uses the light theme"
-                                               : (sys ? "System is currently using a dark theme" : "System is currently using a light theme");
-                    SettingLabel("Theme", desc);
+                    const char *desc = sys < 0 ? _("Your system theme could not be detected, so System uses the light theme")
+                                               : (sys ? _("System is currently using a dark theme") : _("System is currently using a light theme"));
+                    SettingLabel(_("Theme"), desc);
                     ThemeGallery();
                 }
                 SETTING_ROW {
-                    SettingLabel("Theme transition", "Animation played when the theme changes");
-                    static const char *labels[] = { "Reveal", "Fade", "Off" };
+                    SettingLabel(_("Theme transition"), _("Animation played when the theme changes"));
+                    const char *labels[] = { _("Reveal"), _("Fade"), _("Off") };
                     int c = Segmented(2, labels, NULL, 3, g_settings.themeFx);
                     if (c >= 0) { g_settings.themeFx = c; settings_touch(); }
                 }
                 SETTING_ROW {
-                    SettingLabel("Interface size", "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets");
+                    SettingLabel(_("Interface size"), _("Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"));
                     CLAY_AUTO_ID({ .layout = { .childGap = S(4), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
-                        if (IconButton(ICON_MINUS, "Smaller", U.zoom > 0.71f, false)) apply_zoom(U.zoom - 0.1f);
+                        if (IconButton(ICON_MINUS, _("Smaller"), U.zoom > 0.71f, false)) apply_zoom(U.zoom - 0.1f);
                         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIXED(SF(54)) }, .childAlignment = { .x = CLAY_ALIGN_X_CENTER } } }) {
                             CLAY_TEXT(FMT("%d%%", (int)lroundf(U.zoom * 100)), T(FONT_MEDIUM, C_TEXT));
                         }
-                        if (IconButton(ICON_PLUS, "Larger", U.zoom < 1.99f, false)) apply_zoom(U.zoom + 0.1f);
-                        if (Button("Reset", ICON_NONE, BTN_GHOST, fabsf(U.zoom - 1.0f) > 0.01f)) apply_zoom(1.0f);
+                        if (IconButton(ICON_PLUS, _("Larger"), U.zoom < 1.99f, false)) apply_zoom(U.zoom + 0.1f);
+                        if (Button(_("Reset"), ICON_NONE, BTN_GHOST, fabsf(U.zoom - 1.0f) > 0.01f)) apply_zoom(1.0f);
                     }
+                }
+            }
+
+            // ---- Language
+            SETTINGS_CARD("SetLanguage") {
+                SettingsCardTitle(ICON_GLOBE, _("Language"));
+                CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) },
+                                           .padding = { S(8), S(8), S(9), S(9) }, .childGap = S(12) } }) {
+                    SettingLabel(_("Interface language"), _("Translations may be incomplete; missing text is shown in English."));
+                    LanguageGallery();
                 }
             }
 
             // ---- Files & media
             SETTINGS_CARD("SetFiles") {
-                SettingsCardTitle(ICON_FILES, "Files & media");
-                if (Checkbox(U.showHidden, "Show hidden files", "Files and folders whose name starts with a dot (Ctrl+H)")) {
+                SettingsCardTitle(ICON_FILES, _("Files & media"));
+                if (Checkbox(U.showHidden, _("Show hidden files"), _("Files and folders whose name starts with a dot (Ctrl+H)"))) {
                     U.showHidden = !U.showHidden;
                     pane_rebuild_visible(P_local());
                     pane_rebuild_visible(P_remote());
@@ -3316,7 +3445,7 @@ static void SettingsPage(void) {
                                            .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
                     Icon(ICON_EXTERNAL, C_TEXT_DIM, SF(16));
                     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
-                        CLAY_TEXT(CLAY_STRING("Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."),
+                        CLAY_TEXT(STR(_("Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first.")),
                                   TW(FONT_SMALL, C_TEXT_DIM));
                     }
                 }
@@ -3324,22 +3453,22 @@ static void SettingsPage(void) {
 
             // ---- Phone screen
             SETTINGS_CARD("SetMirror") {
-                SettingsCardTitle(ICON_MIRROR, "Phone screen");
+                SettingsCardTitle(ICON_MIRROR, _("Phone screen"));
                 SETTING_ROW {
-                    SettingLabel("Show the phone screen", "Where the Screen button opens it. A separate window can be attached back at any time.");
-                    static const char *labels[] = { "In this window", "Separate window" };
+                    SettingLabel(_("Show the phone screen"), _("Where the Screen button opens it. A separate window can be attached back at any time."));
+                    const char *labels[] = { _("In this window"), _("Separate window") };
                     static const IconId icons[] = { ICON_DOCK, ICON_POPOUT };
                     int c = Segmented(4, labels, icons, 2, g_settings.mirrorAttach == MIRROR_ATTACH_SEPARATE ? 1 : 0);
                     if (c >= 0) { g_settings.mirrorAttach = c; settings_touch(); }
                 }
                 SETTING_ROW {
-                    SettingLabel("Quality", "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens.");
-                    static const char *labels[] = { "Low", "Balanced", "High" };
+                    SettingLabel(_("Quality"), _("Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."));
+                    const char *labels[] = { _("Low"), _("Balanced"), _("High") };
                     int c = Segmented(5, labels, NULL, 3, g_settings.mirrorQuality);
                     if (c >= 0) { g_settings.mirrorQuality = c; settings_touch(); }
                 }
-                if (Checkbox(g_settings.mirrorScreenOff, "Turn the phone's display off while mirroring",
-                             "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops.")) {
+                if (Checkbox(g_settings.mirrorScreenOff, _("Turn the phone's display off while mirroring"),
+                             _("Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."))) {
                     g_settings.mirrorScreenOff = !g_settings.mirrorScreenOff;
                     settings_touch();
                 }
@@ -3351,21 +3480,21 @@ static void SettingsPage(void) {
                                            .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
                     Icon(dec ? ICON_CHECK : ICON_WARNING, dec ? C_ACCENT : C_WARN, SF(16));
                     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
-                        if (!srv) CLAY_TEXT(FMT("Screen mirroring is unavailable: %s", why), TW(FONT_SMALL, C_WARN));
-                        else if (dec) CLAY_TEXT(FMT("Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer).", h264dec_backend(), mirror_server_version()), TW(FONT_SMALL, C_TEXT_DIM));
-                        else CLAY_TEXT(FMT("No H.264 decoder (%s): the screen is updated from screenshots a few times per second. "
-                                           "Reinstall ADBuddy (the decoder comes with it) for smooth video.", dwhy), TW(FONT_SMALL, C_WARN));
+                        if (!srv) CLAY_TEXT(FMT(_("Screen mirroring is unavailable: %s"), why), TW(FONT_SMALL, C_WARN));
+                        else if (dec) CLAY_TEXT(FMT(_("Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."), h264dec_backend(), mirror_server_version()), TW(FONT_SMALL, C_TEXT_DIM));
+                        else CLAY_TEXT(FMT(_("No H.264 decoder (%s): the screen is updated from screenshots a few times per second. "
+                                           "Reinstall ADBuddy (the decoder comes with it) for smooth video."), dwhy), TW(FONT_SMALL, C_WARN));
                     }
                 }
             }
 
             // ---- Install defaults
             SETTINGS_CARD("SetInstall") {
-                SettingsCardTitle(ICON_PACKAGE, "Install defaults");
-                if (Checkbox(U.installFlags & INSTALL_REPLACE, "Replace existing app (-r)", "Update an installed app, keeping its data")) U.installFlags ^= INSTALL_REPLACE;
-                if (Checkbox(U.installFlags & INSTALL_DOWNGRADE, "Allow downgrade (-d)", "Install an older version over a newer one")) U.installFlags ^= INSTALL_DOWNGRADE;
-                if (Checkbox(U.installFlags & INSTALL_GRANT, "Grant all permissions (-g)", "Grant every runtime permission on install")) U.installFlags ^= INSTALL_GRANT;
-                if (Checkbox(U.installFlags & INSTALL_TEST, "Allow test packages (-t)", NULL)) U.installFlags ^= INSTALL_TEST;
+                SettingsCardTitle(ICON_PACKAGE, _("Install defaults"));
+                if (Checkbox(U.installFlags & INSTALL_REPLACE, _("Replace existing app (-r)"), _("Update an installed app, keeping its data"))) U.installFlags ^= INSTALL_REPLACE;
+                if (Checkbox(U.installFlags & INSTALL_DOWNGRADE, _("Allow downgrade (-d)"), _("Install an older version over a newer one"))) U.installFlags ^= INSTALL_DOWNGRADE;
+                if (Checkbox(U.installFlags & INSTALL_GRANT, _("Grant all permissions (-g)"), _("Grant every runtime permission on install"))) U.installFlags ^= INSTALL_GRANT;
+                if (Checkbox(U.installFlags & INSTALL_TEST, _("Allow test packages (-t)"), NULL)) U.installFlags ^= INSTALL_TEST;
             }
 
             // ---- adb
@@ -3375,26 +3504,26 @@ static void SettingsPage(void) {
                     char adb[PLAT_PATH_MAX];
                     core_get_adb_path(adb, sizeof(adb));
                     CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .childGap = S(3), .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
-                        CLAY_TEXT(g_settings.adbPath[0] ? CLAY_STRING("Custom adb executable") : CLAY_STRING("adb executable (auto-detected)"), T(FONT_MEDIUM, C_TEXT));
-                        CLAY_TEXT(adb[0] ? STR(adb) : CLAY_STRING("Not found - install Android platform-tools or choose the file"), TW(FONT_SMALL, adb[0] ? C_TEXT_MUTE : C_WARN));
+                        CLAY_TEXT(g_settings.adbPath[0] ? STR(_("Custom adb executable")) : STR(_("adb executable (auto-detected)")), T(FONT_MEDIUM, C_TEXT));
+                        CLAY_TEXT(adb[0] ? STR(adb) : STR(_("Not found - install Android platform-tools or choose the file")), TW(FONT_SMALL, adb[0] ? C_TEXT_MUTE : C_WARN));
                     }
-                    if (Button("Change...", ICON_PENCIL, BTN_SECONDARY, true))
-                        open_input_modal(INPUT_ADB_PATH, "Path to adb executable", "Full path to adb (adb.exe on Windows) from Android platform-tools.", adb, "Use this adb");
-                    if (g_settings.adbPath[0] && Button("Auto-detect", ICON_REFRESH, BTN_GHOST, true)) {
+                    if (Button(_("Change..."), ICON_PENCIL, BTN_SECONDARY, true))
+                        open_input_modal(INPUT_ADB_PATH, _("Path to adb executable"), _("Full path to adb (adb.exe on Windows) from Android platform-tools."), adb, _("Use this adb"));
+                    if (g_settings.adbPath[0] && Button(_("Auto-detect"), ICON_REFRESH, BTN_GHOST, true)) {
                         g_settings.adbPath[0] = 0;
                         core_set_adb_path("");
                         settings_touch();
-                        set_status(false, "adb will be detected automatically");
+                        set_status(false, _("adb will be detected automatically"));
                     }
                 }
             }
 
             // ---- About
             SETTINGS_CARD("SetAbout") {
-                SettingsCardTitle(ICON_INFO, "About");
+                SettingsCardTitle(ICON_INFO, _("About"));
                 SETTING_ROW {
-                    SettingLabel(FMT("ADBuddy %s", ADBUDDY_VERSION).chars, "Android file manager and APK installer - Linux and Windows");
-                    if (Button("Open settings folder", ICON_EXTERNAL, BTN_GHOST, true)) plat_open_path(plat_config_dir());
+                    SettingLabel(FMT(_("ADBuddy %s"), ADBUDDY_VERSION).chars, _("Android file manager and APK installer - Linux and Windows"));
+                    if (Button(_("Open settings folder"), ICON_EXTERNAL, BTN_GHOST, true)) plat_open_path(plat_config_dir());
                 }
             }
         }
@@ -3456,19 +3585,19 @@ static void ContextMenu(void) {
         bool close = false;
         bool en = !remote || U.deviceReady;
         if (single >= 0) {
-            if (MenuItem(singleDir ? ICON_FOLDER : ICON_EXTERNAL, singleDir ? "Open" : (!remote && singlePkg ? "Install on phone" : "Open with default app"), "Enter", en, false)) {
+            if (MenuItem(singleDir ? ICON_FOLDER : ICON_EXTERNAL, singleDir ? _("Open") : (!remote && singlePkg ? _("Install on phone") : _("Open with default app")), _c("key", "Enter"), en, false)) {
                 act_open_row(U.ctxPane, single);
                 close = true;
             }
         }
         if (selCount > 0) {
             if (remote) {
-                if (MenuItem(ICON_DOWNLOAD, FMT("Download to computer (%d)", selCount).chars, NULL, en, false)) { act_copy_to_other(PANE_REMOTE); close = true; }
+                if (MenuItem(ICON_DOWNLOAD, FMT(_("Download to computer (%d)"), selCount).chars, NULL, en, false)) { act_copy_to_other(PANE_REMOTE); close = true; }
             } else {
-                if (MenuItem(ICON_UPLOAD, FMT("Upload to phone (%d)", selCount).chars, NULL, U.deviceReady, false)) { act_copy_to_other(PANE_LOCAL); close = true; }
+                if (MenuItem(ICON_UPLOAD, FMT(_("Upload to phone (%d)"), selCount).chars, NULL, U.deviceReady, false)) { act_copy_to_other(PANE_LOCAL); close = true; }
                 bool anyPkg = false;
                 for (int v = 0; v < p->visCount; v++) if (p->items[p->vis[v]].selected && install_is_package_file(p->items[p->vis[v]].name)) anyPkg = true;
-                if (anyPkg && MenuItem(ICON_PACKAGE, "Install on phone", NULL, U.deviceReady, false)) {
+                if (anyPkg && MenuItem(ICON_PACKAGE, _("Install on phone"), NULL, U.deviceReady, false)) {
                     int n = 0;
                     char **paths = pane_selected_paths(p, &n);
                     act_install_paths(paths, n);
@@ -3476,22 +3605,22 @@ static void ContextMenu(void) {
                     close = true;
                 }
             }
-            if (single >= 0 && MenuItem(ICON_FILES, "Copy path", NULL, true, false)) {
+            if (single >= 0 && MenuItem(ICON_FILES, _("Copy path"), NULL, true, false)) {
                 char full[PLAT_PATH_MAX];
                 pane_full_path(p, p->vis[single], full, sizeof(full));
                 SetClipboardText(full);
-                set_status(false, "Copied %s", full);
+                set_status(false, _("Copied %s"), full);
                 close = true;
             }
             if (remote) {
-                if (MenuItem(ICON_PENCIL, "Rename", "F2", en && selCount == 1, false)) { act_rename_remote(); close = true; }
+                if (MenuItem(ICON_PENCIL, _("Rename"), "F2", en && selCount == 1, false)) { act_rename_remote(); close = true; }
             }
             MenuSeparator();
         }
-        if (MenuItem(ICON_FOLDER_PLUS, "New folder", NULL, en, false)) { act_new_folder(U.ctxPane); close = true; }
-        if (MenuItem(ICON_REFRESH, "Refresh", "F5", en, false)) { pane_refresh(p); close = true; }
-        if (!remote && MenuItem(ICON_EXTERNAL, "Open in file manager", NULL, p->path[0] != 0, false)) { plat_open_path(p->path); close = true; }
-        if (MenuItem(ICON_EYE, U.showHidden ? "Hide hidden files" : "Show hidden files", "Ctrl+H", true, false)) {
+        if (MenuItem(ICON_FOLDER_PLUS, _("New folder"), NULL, en, false)) { act_new_folder(U.ctxPane); close = true; }
+        if (MenuItem(ICON_REFRESH, _("Refresh"), "F5", en, false)) { pane_refresh(p); close = true; }
+        if (!remote && MenuItem(ICON_EXTERNAL, _("Open in file manager"), NULL, p->path[0] != 0, false)) { plat_open_path(p->path); close = true; }
+        if (MenuItem(ICON_EYE, U.showHidden ? _("Hide hidden files") : _("Show hidden files"), _("Ctrl+H"), true, false)) {
             U.showHidden = !U.showHidden;
             pane_rebuild_visible(P_local());
             pane_rebuild_visible(P_remote());
@@ -3499,12 +3628,12 @@ static void ContextMenu(void) {
         }
         if (remote && selCount > 0) {
             MenuSeparator();
-            if (MenuItem(ICON_TRASH, selCount == 1 ? "Delete" : "Delete selected", "Del", en, true)) { act_delete_remote(); close = true; }
+            if (MenuItem(ICON_TRASH, selCount == 1 ? _("Delete") : _("Delete selected"), _("Del"), en, true)) { act_delete_remote(); close = true; }
         }
         if (!remote && selCount > 0 && !plat_is_root_path(p->path)) {
             MenuSeparator();
-            if (MenuItem(ICON_TRASH, "Move to " PLAT_TRASH_NAME, "Del", !g_localDel, false)) { act_delete_local(false); close = true; }
-            if (MenuItem(ICON_TRASH, "Delete permanently", "Shift+Del", !g_localDel, true)) { act_delete_local(true); close = true; }
+            if (MenuItem(ICON_TRASH, TRASHS(_("Move to Recycle Bin"), _("Move to Trash")), _("Del"), !g_localDel, false)) { act_delete_local(false); close = true; }
+            if (MenuItem(ICON_TRASH, _("Delete permanently"), _("Shift+Del"), !g_localDel, true)) { act_delete_local(true); close = true; }
         }
         if (close) U.ctxOpen = false;
     }
@@ -3522,10 +3651,10 @@ static void ConflictFileRow(const char *label, bool isDir, uint64_t size, int64_
         char sz[32], tm[64];
         fmt_size(size, sz, sizeof(sz));
         fmt_time(mtime, tm, sizeof(tm));
-        CLAY_TEXT(isDir ? FMT("Folder  -  modified %s", tm) : FMT("%s  -  modified %s", sz, tm), T(FONT_BODY, C_TEXT_DIM));
+        CLAY_TEXT(isDir ? FMT(_("Folder  -  modified %s"), tm) : FMT(_("%s  -  modified %s"), sz, tm), T(FONT_BODY, C_TEXT_DIM));
         if (newer) {
             CLAY_AUTO_ID({ .layout = { .padding = { S(6), S(6), S(2), S(2) } }, .backgroundColor = g_theme.accentSoft, .cornerRadius = CLAY_CORNER_RADIUS(SF(5)) }) {
-                CLAY_TEXT(CLAY_STRING("newer"), T(FONT_SMALL, C_ACCENT));
+                CLAY_TEXT(STR(_("newer")), T(FONT_SMALL, C_ACCENT));
             }
         }
     }
@@ -3557,12 +3686,15 @@ static void ConflictModal(void) {
         CLAY_AUTO_ID({ .layout = { .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER }, .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
             Icon(ICON_WARNING, C_WARN, SF(22));
             CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } }, .clip = { .horizontal = true } }) {
-                CLAY_TEXT(FMT("\"%s\" already exists", c->conflictName), T(FONT_TITLE, C_TEXT));
+                CLAY_TEXT(FMT(_("\"%s\" already exists"), c->conflictName), T(FONT_TITLE, C_TEXT));
             }
         }
         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
-            CLAY_TEXT(FMT("The %s folder %s already has a %s with this name.", upload ? "phone" : "computer", c->conflictDir,
-                          c->conflictDstDir ? "folder" : "file"), TW(FONT_BODY, C_TEXT_DIM));
+            const char *why = upload ? (c->conflictDstDir ? _("The phone folder %s already has a folder with this name.")
+                                                          : _("The phone folder %s already has a file with this name."))
+                                     : (c->conflictDstDir ? _("The computer folder %s already has a folder with this name.")
+                                                          : _("The computer folder %s already has a file with this name."));
+            CLAY_TEXT(FMT(why, c->conflictDir), TW(FONT_BODY, C_TEXT_DIM));
         }
         CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(12)),
                                    .childGap = S(10) },
@@ -3570,31 +3702,31 @@ static void ConflictModal(void) {
                        .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) } }) {
             bool srcNewer = !c->conflictSrcDir && !c->conflictDstDir && c->conflictSrcMtime > c->conflictDstMtime + 1;
             bool dstNewer = !c->conflictSrcDir && !c->conflictDstDir && c->conflictDstMtime > c->conflictSrcMtime + 1;
-            ConflictFileRow(upload ? "From computer" : "From phone", c->conflictSrcDir, c->conflictSrcSize, c->conflictSrcMtime, srcNewer);
-            ConflictFileRow("Already there", c->conflictDstDir, c->conflictDstSize, c->conflictDstMtime, dstNewer);
+            ConflictFileRow(upload ? _("From computer") : _("From phone"), c->conflictSrcDir, c->conflictSrcSize, c->conflictSrcMtime, srcNewer);
+            ConflictFileRow(_("Already there"), c->conflictDstDir, c->conflictDstSize, c->conflictDstMtime, dstNewer);
         }
         // rename: the field starts with a free name, so Enter keeps both
         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(8), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
             CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) { g_tfLayer = 91; tf_render(&U.modalField, true, SF(34)); g_tfLayer = 0; }
-            CONFLICT_BTN(1) { if (Button("Rename", ICON_PENCIL, BTN_SECONDARY, U.modalField.buf[0] != 0)) pick = CONFLICT_RENAME; }
+            CONFLICT_BTN(1) { if (Button(_("Rename"), ICON_PENCIL, BTN_SECONDARY, U.modalField.buf[0] != 0)) pick = CONFLICT_RENAME; }
         }
         if (c->conflictLeft > 0) CLAY(CLAY_ID("ConflictAll"), { .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
-            if (Checkbox(U.conflictAll, FMT("Do the same for the other %d item%s", c->conflictLeft, c->conflictLeft == 1 ? "" : "s").chars,
-                         "Replace, auto-rename or skip every other name that is taken in this transfer"))
+            if (Checkbox(U.conflictAll, FMT(_n("Do the same for the other %d item", "Do the same for the other %d items", c->conflictLeft), c->conflictLeft).chars,
+                         _("Replace, auto-rename or skip every other name that is taken in this transfer")))
                 U.conflictAll = !U.conflictAll;
         }
         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(8), .padding = { 0, 0, S(4), 0 } } }) {
-            CONFLICT_BTN(0) { if (Button("Cancel transfer", ICON_NONE, BTN_GHOST, true)) { core_cancel_task(c->id); U.modal = MODAL_NONE; } }
+            CONFLICT_BTN(0) { if (Button(_("Cancel transfer"), ICON_NONE, BTN_GHOST, true)) { core_cancel_task(c->id); U.modal = MODAL_NONE; } }
             Spacer();
-            CONFLICT_BTN(4) { if (Button("Skip", ICON_NONE, BTN_SECONDARY, true)) pick = CONFLICT_SKIP; }
-            CONFLICT_BTN(3) { if (Button("Auto-rename", ICON_NONE, BTN_SECONDARY, c->conflictSuggest[0] != 0)) pick = CONFLICT_AUTO_RENAME; }
-            CONFLICT_BTN(2) { if (Button(merge ? "Merge" : "Replace", ICON_NONE, BTN_PRIMARY, !typeClash)) pick = CONFLICT_REPLACE; }
+            CONFLICT_BTN(4) { if (Button(_("Skip"), ICON_NONE, BTN_SECONDARY, true)) pick = CONFLICT_SKIP; }
+            CONFLICT_BTN(3) { if (Button(_("Auto-rename"), ICON_NONE, BTN_SECONDARY, c->conflictSuggest[0] != 0)) pick = CONFLICT_AUTO_RENAME; }
+            CONFLICT_BTN(2) { if (Button(merge ? _("Merge") : _("Replace"), ICON_NONE, BTN_PRIMARY, !typeClash)) pick = CONFLICT_REPLACE; }
         }
         if (c->conflictSuggest[0]) {
             CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childAlignment = { .x = CLAY_ALIGN_X_RIGHT } } }) {
-                CLAY_TEXT(typeClash ? FMT("A file and a folder can't replace each other. Auto-rename saves it as \"%s\".", c->conflictSuggest)
-                                    : merge ? FMT("Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\".", c->conflictSuggest)
-                                            : FMT("Auto-rename saves it as \"%s\".", c->conflictSuggest),
+                CLAY_TEXT(typeClash ? FMT(_("A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."), c->conflictSuggest)
+                                    : merge ? FMT(_("Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."), c->conflictSuggest)
+                                            : FMT(_("Auto-rename saves it as \"%s\"."), c->conflictSuggest),
                           TW(FONT_SMALL, C_TEXT_MUTE));
             }
         }
@@ -3630,7 +3762,7 @@ static void Modal(void) {
         if (U.modal == MODAL_INPUT) { g_tfLayer = 91; tf_render(&U.modalField, true, SF(36)); g_tfLayer = 0; }
         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(8), .padding = { 0, 0, S(4), 0 } } }) {
             Spacer();
-            if (Button("Cancel", ICON_NONE, BTN_SECONDARY, true)) cancelClicked = true;
+            if (Button(_("Cancel"), ICON_NONE, BTN_SECONDARY, true)) cancelClicked = true;
             if (Button(U.modalOk, ICON_NONE, U.modal == MODAL_CONFIRM ? BTN_DANGER : BTN_PRIMARY, true)) okClicked = true;
         }
     }
@@ -3665,20 +3797,20 @@ static void DragGhost(void) {
         } else { ic = ICON_FILES; col = C_TEXT; }
         Icon(ic, col, SF(20));
         CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .childGap = S(2) } }) {
-            CLAY_TEXT(label ? STR(label) : FMT("%d items", n), T(FONT_MEDIUM, C_TEXT));
+            CLAY_TEXT(label ? STR(label) : FMT(_n("%d item", "%d items", n), n), T(FONT_MEDIUM, C_TEXT));
             if (outside && U.drag.pane == PANE_REMOTE) {
                 if (exporting && exp.state != TS_DONE) {
                     double f = exp.total ? (double)exp.done / (double)exp.total : 0;
-                    CLAY_TEXT(FMT("Preparing for drop... %d%%", (int)(f * 100)), T(FONT_SMALL, C_WARN));
+                    CLAY_TEXT(FMT(_("Preparing for drop... %d%%"), (int)(f * 100)), T(FONT_SMALL, C_WARN));
                 } else {
-                    CLAY_TEXT(CLAY_STRING("Release to copy here"), T(FONT_SMALL, C_ACCENT));
+                    CLAY_TEXT(STR(_("Release to copy here")), T(FONT_SMALL, C_ACCENT));
                 }
             } else if (outside) {
-                CLAY_TEXT(CLAY_STRING("Drag to another app"), T(FONT_SMALL, C_ACCENT));
+                CLAY_TEXT(STR(_("Drag to another app")), T(FONT_SMALL, C_ACCENT));
             } else if (Clay_PointerOver(pane_id(1 - U.drag.pane))) {
-                CLAY_TEXT(U.drag.pane == PANE_LOCAL ? CLAY_STRING("Release to upload to the phone") : CLAY_STRING("Release to download to this computer"), T(FONT_SMALL, C_ACCENT));
+                CLAY_TEXT(U.drag.pane == PANE_LOCAL ? STR(_("Release to upload to the phone")) : STR(_("Release to download to this computer")), T(FONT_SMALL, C_ACCENT));
             } else {
-                CLAY_TEXT(U.drag.pane == PANE_LOCAL ? CLAY_STRING("Drop on the phone to upload") : CLAY_STRING("Drop on the computer or outside the window"), T(FONT_SMALL, C_TEXT_DIM));
+                CLAY_TEXT(U.drag.pane == PANE_LOCAL ? STR(_("Drop on the phone to upload")) : STR(_("Drop on the computer or outside the window")), T(FONT_SMALL, C_TEXT_DIM));
             }
         }
     }
@@ -3716,7 +3848,7 @@ static void StatusBar(void) {
         }
         CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(8)), CLAY_SIZING_FIXED(SF(8)) } },
                        .backgroundColor = U.serverOk ? C_ACCENT : C_DANGER, .cornerRadius = CLAY_CORNER_RADIUS(SF(4)) }) {}
-        CLAY_TEXT(U.serverOk ? FMT("adb connected  -  %d device%s", U.deviceCount, U.deviceCount == 1 ? "" : "s") : CLAY_STRING("adb offline"),
+        CLAY_TEXT(U.serverOk ? FMT(_n("adb connected  -  %d device", "adb connected  -  %d devices", U.deviceCount), U.deviceCount) : STR(_("adb offline")),
                   T(FONT_SMALL, C_TEXT_MUTE));
     }
 }
@@ -3774,7 +3906,7 @@ static void handle_keyboard(void) {
             char path[PLAT_PATH_MAX];
             str_copy(path, sizeof(path), p->pathField.buf);
             str_trim(path);
-            if (i == PANE_REMOTE && path[0] != '/') { set_status(true, "Phone paths must start with /"); }
+            if (i == PANE_REMOTE && path[0] != '/') { set_status(true, _("Phone paths must start with /")); }
             else pane_navigate(p, path);
             p->editingPath = false;
         } else if (in->kEscape) {
@@ -3790,7 +3922,7 @@ static void handle_keyboard(void) {
         U.showHidden = !U.showHidden;
         pane_rebuild_visible(P_local());
         pane_rebuild_visible(P_remote());
-        set_status(false, U.showHidden ? "Showing hidden files" : "Hiding hidden files");
+        set_status(false, U.showHidden ? _("Showing hidden files") : _("Hiding hidden files"));
     }
     if (in->kF5) { pane_refresh(P_local()); pane_refresh(P_remote()); }
     if (U.tab != TAB_FILES) return;
@@ -3877,11 +4009,11 @@ static void handle_dropped_files(void) {
                 if (isDir) str_copy(target, sizeof(target), paths[0]);
                 else if (!path_parent_local(target, sizeof(target), paths[0])) str_copy(target, sizeof(target), paths[0]);
                 pane_navigate(P_local(), target);
-                set_status(false, "Showing %s - drop on the phone panel to upload", target);
+                set_status(false, _("Showing %s - drop on the phone panel to upload"), target);
             }
         } else {
             act_upload_paths(paths, n, dest);
-            if (allPkgs && U.deviceReady) set_status(false, "Uploading to %s  (tip: use the Install APK tab to install packages)", dest);
+            if (allPkgs && U.deviceReady) set_status(false, _("Uploading to %s  (tip: use the Install APK tab to install packages)"), dest);
         }
     }
     free(paths);
@@ -3967,7 +4099,7 @@ static void update_drag(void) {
             d->startOsDrag = d->osCount > 0;
         }
     } else if (tv.state == TS_FAILED || tv.state == TS_CANCELLED) {
-        set_status(true, "Could not prepare files for dragging: %s", tv.message);
+        set_status(true, _("Could not prepare files for dragging: %s"), tv.message);
         drag_reset();
     }
 }
@@ -4065,7 +4197,7 @@ void ui_init(float scale) {
     }
     pane_navigate(P_local(), plat_home_dir());
     str_copy(P_remote()->path, sizeof(P_remote()->path), remote_home());
-    set_status(false, "Welcome to ADBuddy - looking for devices...");
+    set_status(false, _("Welcome to ADBuddy - looking for devices..."));
 }
 
 void ui_set_dpi_scale(float dpi) {
@@ -4105,7 +4237,7 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
         U.scale = U.pendingScale;
         renderer_load_fonts(U.scale);
         Clay_ResetMeasureTextCache();
-        if (U.zoomChanged) set_status(false, "Zoom %d%%", (int)lroundf(U.zoom * 100));
+        if (U.zoomChanged) set_status(false, _("Zoom %d%%"), (int)lroundf(U.zoom * 100));
         U.zoomChanged = false;
     }
 
@@ -4196,7 +4328,7 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
 
     sync_settings();
     if (U.settingsDirty && U.time - U.settingsChangedAt > 0.4) {
-        if (!settings_save()) set_status(true, "Could not save settings to %s", settings_path());
+        if (!settings_save()) set_status(true, _("Could not save settings to %s"), settings_path());
         U.settingsDirty = false;
     }
     if (U.drag.active) U.cursor = MOUSE_CURSOR_POINTING_HAND;
@@ -4211,16 +4343,16 @@ void ui_after_frame(void) {
     DragOutResult r = dragout_files((const char *const *)d->osPaths, d->osCount);
     switch (r) {
     case DRAGOUT_DROPPED:
-        set_status(false, "Copied %d item%s to the drop target", count, count == 1 ? "" : "s");
+        set_status(false, _n("Copied %d item to the drop target", "Copied %d items to the drop target", count), count);
         break;
     case DRAGOUT_CANCELLED:
-        set_status(false, "Drag cancelled");
+        set_status(false, _("Drag cancelled"));
         break;
     case DRAGOUT_UNSUPPORTED:
-        set_status(true, "Dragging out of the window is not supported on this display server - use the computer panel instead");
+        set_status(true, _("Dragging out of the window is not supported on this display server - use the computer panel instead"));
         break;
     default:
-        set_status(true, "Drag and drop failed");
+        set_status(true, _("Drag and drop failed"));
         break;
     }
     // don't delete exported temp files immediately: the target may still be copying them

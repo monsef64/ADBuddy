@@ -1,5 +1,6 @@
 // ADBuddy - colour themes and system theme detection
 #include "theme.h"
+#include "i18n.h"
 #include "platform.h"
 
 #include <string.h>
@@ -124,9 +125,9 @@ static const Theme kSolarized = {
 Theme g_theme = kLight;
 
 static const struct { const char *key, *name; const Theme *pal; } kModes[THEME_MODE_COUNT] = {
-    [THEME_SYSTEM]    = { "system", "System", NULL },
-    [THEME_LIGHT]     = { "light", "Light", &kLight },
-    [THEME_DARK]      = { "dark", "Dark", &kDark },
+    [THEME_SYSTEM]    = { "system", N_("System"), NULL },
+    [THEME_LIGHT]     = { "light", N_("Light"), &kLight },
+    [THEME_DARK]      = { "dark", N_("Dark"), &kDark },
     [THEME_MOCHA]     = { "mocha", "Catppuccin Mocha", &kMocha },
     [THEME_DRACULA]   = { "dracula", "Dracula", &kDracula },
     [THEME_SOLARIZED] = { "solarized", "Solarized Light", &kSolarized },
@@ -135,7 +136,7 @@ static const struct { const char *key, *name; const Theme *pal; } kModes[THEME_M
 static ThemeMode valid_mode(ThemeMode m) { return (int)m >= 0 && m < THEME_MODE_COUNT ? m : THEME_SYSTEM; }
 
 const char *theme_mode_key(ThemeMode mode) { return kModes[valid_mode(mode)].key; }
-const char *theme_mode_name(ThemeMode mode) { return kModes[valid_mode(mode)].name; }
+const char *theme_mode_name(ThemeMode mode) { return tr(kModes[valid_mode(mode)].name); }
 
 int theme_mode_from_key(const char *key) {
     if (!key) return -1;

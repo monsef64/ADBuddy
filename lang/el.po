@@ -1,0 +1,1478 @@
+# ADBuddy - Greek translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Δεν είναι δυνατή η σύνδεση με τον διακομιστή adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "Ο διακομιστής adb δεν εκτελείται και το πρόγραμμα adb δεν βρέθηκε. Εγκαταστήστε το Android platform-tools ή τοποθετήστε το adb δίπλα στο ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Η εκκίνηση του διακομιστή adb απέτυχε (%s), κωδικός εξόδου %d"
+
+msgid "adb server did not come up"
+msgstr "Ο διακομιστής adb δεν ξεκίνησε"
+
+msgid "Failed to read device list"
+msgstr "Η ανάγνωση της λίστας συσκευών απέτυχε"
+
+msgid "connection lost"
+msgstr "η σύνδεση χάθηκε"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "δεν είναι δυνατό το άνοιγμα του %s"
+
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
+#, c-format
+msgid "read error on %s"
+msgstr "σφάλμα ανάγνωσης στο %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "δεν είναι δυνατή η δημιουργία του %s"
+
+msgid "write error (disk full?)"
+msgstr "σφάλμα εγγραφής (γεμάτος δίσκος;)"
+
+msgid "adb server is not running"
+msgstr "Ο διακομιστής adb δεν εκτελείται"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Δεν είναι φάκελος: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Ο φάκελος δεν υπάρχει (ή δεν υπάρχει άδεια): %s"
+
+msgid "Failed to list directory"
+msgstr "Η εμφάνιση του φακέλου απέτυχε"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Η δημιουργία φακέλου απέτυχε: %s"
+
+msgid "unknown error"
+msgstr "άγνωστο σφάλμα"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Δημιουργήθηκε ο φάκελος %s"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Η μετονομασία απέτυχε: %s"
+
+msgid "Renamed"
+msgstr "Μετονομάστηκε"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Η διαγραφή απέτυχε: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "Διαγράφηκε %d στοιχείο"
+msgstr[1] "Διαγράφηκαν %d στοιχεία"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Αναμονή για την επιλογή σας: το όνομα χρησιμοποιείται ήδη"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", παραλείφθηκε %d υπάρχον στοιχείο"
+msgstr[1] ", παραλείφθηκαν %d υπάρχοντα στοιχεία"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Δεν αντιγράφηκε τίποτα: παραλείφθηκε %d υπάρχον στοιχείο"
+msgstr[1] "Δεν αντιγράφηκε τίποτα: παραλείφθηκαν %d υπάρχοντα στοιχεία"
+
+msgid "Scanning files..."
+msgstr "Σάρωση αρχείων..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "Απέτυχε %d από %d αρχείο - %s"
+msgstr[1] "Απέτυχαν %d από %d αρχεία - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "Αντιγράφηκε %d αρχείο (%s) στο %s"
+msgstr[1] "Αντιγράφηκαν %d αρχεία (%s) στο %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Έτοιμο για απόθεση: %d αρχείο (%s)"
+msgstr[1] "Έτοιμα για απόθεση: %d αρχεία (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Μεταφόρτωση %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Μεταφόρτωση %d στοιχείου"
+msgstr[1] "Μεταφόρτωση %d στοιχείων"
+
+#, c-format
+msgid "Download %s"
+msgstr "Λήψη %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Λήψη %d στοιχείου"
+msgstr[1] "Λήψη %d στοιχείων"
+
+#, c-format
+msgid "Install %s"
+msgstr "Εγκατάσταση %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Άνοιγμα %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Προετοιμασία του %s για μεταφορά"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Προετοιμασία %d στοιχείου για μεταφορά"
+msgstr[1] "Προετοιμασία %d στοιχείων για μεταφορά"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "ο αποκωδικοποιητής βίντεο είναι απενεργοποιημένος (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "η εγκατεστημένη libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "λείπει το %s· %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "λείπει το %s δίπλα στο πρόγραμμα και η libavcodec του FFmpeg δεν είναι εγκατεστημένη"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "λείπει το %s δίπλα στο ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Το Windows Media Foundation δεν είναι διαθέσιμο (οι εκδόσεις N των Windows χρειάζονται το Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "αυτή η έκδοση του Windows Media Foundation είναι πολύ παλιά"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Το Windows Media Foundation δεν ξεκίνησε"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Η σύνδεση απέτυχε: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Η μεταφόρτωση απέτυχε: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Μεταφόρτωση APK στη συσκευή..."
+
+msgid "Installing (pm install)..."
+msgstr "Εγκατάσταση (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Η εγκατάσταση απέτυχε: %s"
+
+msgid "Installed successfully"
+msgstr "Η εγκατάσταση ολοκληρώθηκε"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Δεν είναι δυνατή η δημιουργία του προσωρινού αρχείου %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Η αποσυμπίεση του %s απέτυχε (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Δεν είναι δυνατό το άνοιγμα του %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Δεν είναι έγκυρο αρχείο XAPK/APKS: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Αυτό το αρχείο είναι κρυπτογραφημένο (π.χ. νεότερα αρχεία .apkm) και δεν μπορεί να εγκατασταθεί"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "Δεν βρέθηκαν αρχεία APK στο %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Αποσυμπίεση %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Πάρα πολλά διαιρεμένα APK (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Μεταφόρτωση %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Εγκατάσταση διαιρεμένων APK (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Εγγραφή τμήματος %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Ολοκλήρωση της συνεδρίας εγκατάστασης..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Η εγκατάσταση ολοκληρώθηκε (%d διαιρεμένα APK)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Αντιγραφή OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d αρχείο OBB"
+msgstr[1] " + %d/%d αρχεία OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Το αρχείο δεν βρέθηκε: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Οθόνη τηλεφώνου - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Το τηλέφωνο έκλεισε τη ροή βίντεο"
+
+msgid "The phone refused to capture its screen"
+msgstr "Το τηλέφωνο αρνήθηκε να καταγράψει την οθόνη του"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Δεν ήταν δυνατή η εκκίνηση του κωδικοποιητή βίντεο του τηλεφώνου%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Αποκωδικοποιητής βίντεο: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Ο αποκωδικοποιητής βίντεο αποτυγχάνει συνεχώς"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Ο κατοπτρισμός σταμάτησε: %s"
+
+msgid "The phone disconnected"
+msgstr "Το τηλέφωνο αποσυνδέθηκε"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Δεν ήταν δυνατή η λήψη στιγμιότυπων οθόνης του τηλεφώνου%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Δεν ήταν δυνατή η αντιγραφή της υπηρεσίας κατοπτρισμού στο τηλέφωνο: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Δεν ήταν δυνατή η εκκίνηση της υπηρεσίας κατοπτρισμού: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Το τηλέφωνο δεν ξεκίνησε την υπηρεσία κατοπτρισμού%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (απαιτείται Android 5.0 ή νεότερο)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Δεν ήταν δυνατό το άνοιγμα του καναλιού ελέγχου: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Η υπηρεσία κατοπτρισμού δεν απάντησε"
+
+msgid "Starting..."
+msgstr "Εκκίνηση..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Ο κατοπτρισμός οθόνης δεν είναι διαθέσιμος: %s"
+
+msgid "Could not start a thread"
+msgstr "Δεν ήταν δυνατή η εκκίνηση νήματος"
+
+msgid "the phone did not return a screenshot"
+msgstr "το τηλέφωνο δεν επέστρεψε στιγμιότυπο οθόνης"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "δεν είναι δυνατή η δημιουργία του %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "δεν είναι δυνατή η εγγραφή στο %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "πάρα πολλά στοιχεία με αυτό το όνομα στα Απορρίμματα"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "δεν είναι δυνατή η εγγραφή στο %s"
+
+msgid "it is on another drive"
+msgstr "βρίσκεται σε άλλη μονάδα δίσκου"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "ο ριζικός φάκελος δεν μπορεί να μετακινηθεί στα Απορρίμματα"
+
+msgid "it contains the Trash"
+msgstr "περιέχει τα Απορρίμματα"
+
+msgid "it is already in the Trash"
+msgstr "βρίσκεται ήδη στα Απορρίμματα"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "αυτή η μονάδα δεν έχει Απορρίμματα (%s)"
+
+msgid "File system"
+msgstr "Σύστημα αρχείων"
+
+msgid "invalid path"
+msgstr "μη έγκυρη διαδρομή"
+
+msgid "the file does not exist"
+msgstr "το αρχείο δεν υπάρχει"
+
+msgid "cannot find the drive of this file"
+msgstr "δεν βρέθηκε η μονάδα δίσκου αυτού του αρχείου"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "δεν είναι δυνατή η μετακίνηση ολόκληρης μονάδας στον Κάδο Ανακύκλωσης"
+
+msgid "this drive has no Recycle Bin"
+msgstr "αυτή η μονάδα δεν έχει Κάδο Ανακύκλωσης"
+
+msgid "access denied"
+msgstr "δεν επιτρέπεται η πρόσβαση"
+
+msgid "it is open in another program"
+msgstr "είναι ανοιχτό σε άλλο πρόγραμμα"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "ο Κάδος Ανακύκλωσης το απέρριψε (σφάλμα 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "βρίσκεται ακόμα εκεί (σε χρήση;)"
+
+msgid "Local Disk"
+msgstr "Τοπικός δίσκος"
+
+msgid "USB Drive"
+msgstr "Μονάδα USB"
+
+msgid "Network Drive"
+msgstr "Μονάδα δικτύου"
+
+msgid "DVD Drive"
+msgstr "Μονάδα DVD"
+
+msgid "System"
+msgstr "Σύστημα"
+
+msgid "Light"
+msgstr "Φωτεινό"
+
+msgid "Dark"
+msgstr "Σκοτεινό"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Δεν είναι δυνατό το άνοιγμα του φακέλου: %s"
+
+msgid "This PC"
+msgstr "Αυτός ο υπολογιστής"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Δεν έχει επιλεγεί συσκευή. Συνδέστε ένα τηλέφωνο με ενεργό τον εντοπισμό σφαλμάτων USB."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Η επιλεγμένη συσκευή δεν είναι έτοιμη (ελέγξτε το αίτημα εντοπισμού σφαλμάτων USB στο τηλέφωνο)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Μεταφόρτωση %d στοιχείου στο %s"
+msgstr[1] "Μεταφόρτωση %d στοιχείων στο %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Επιλέξτε πρώτα έναν φάκελο στον υπολογιστή (όχι τη λίστα μονάδων)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Λήψη %d στοιχείου στο %s"
+msgstr[1] "Λήψη %d στοιχείων στο %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "Προστέθηκε %d πακέτο στην ουρά εγκατάστασης (τα αρχεία που δεν είναι APK αγνοήθηκαν)"
+msgstr[1] "Προστέθηκαν %d πακέτα στην ουρά εγκατάστασης (τα αρχεία που δεν είναι APK αγνοήθηκαν)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "Προστέθηκε %d πακέτο στην ουρά εγκατάστασης"
+msgstr[1] "Προστέθηκαν %d πακέτα στην ουρά εγκατάστασης"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Μπορούν να εγκατασταθούν μόνο αρχεία .apk, .xapk, .apks και .apkm."
+
+msgid "Select files first."
+msgstr "Επιλέξτε πρώτα αρχεία."
+
+msgid "Invalid name."
+msgstr "Μη έγκυρο όνομα."
+
+msgid "That name is taken - type a different one."
+msgstr "Αυτό το όνομα χρησιμοποιείται - πληκτρολογήστε άλλο."
+
+msgid "New folder on phone"
+msgstr "Νέος φάκελος στο τηλέφωνο"
+
+msgid "New folder"
+msgstr "Νέος φάκελος"
+
+msgid "Create"
+msgstr "Δημιουργία"
+
+msgid "Open a drive first."
+msgstr "Ανοίξτε πρώτα μια μονάδα δίσκου."
+
+msgid "New folder on computer"
+msgstr "Νέος φάκελος στον υπολογιστή"
+
+msgid "Select exactly one item to rename."
+msgstr "Επιλέξτε ακριβώς ένα στοιχείο για μετονομασία."
+
+msgid "Rename"
+msgstr "Μετονομασία"
+
+msgid "Select files to delete."
+msgstr "Επιλέξτε αρχεία για διαγραφή."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Οριστική διαγραφή του «%s» από το τηλέφωνο; Η ενέργεια δεν αναιρείται."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Οριστική διαγραφή %d στοιχείου από το τηλέφωνο; Η ενέργεια δεν αναιρείται."
+msgstr[1] "Οριστική διαγραφή %d στοιχείων από το τηλέφωνο; Η ενέργεια δεν αναιρείται."
+
+msgid "Delete from phone"
+msgstr "Διαγραφή από το τηλέφωνο"
+
+msgid "Delete"
+msgstr "Διαγραφή"
+
+msgid "it is in use or you lack permission"
+msgstr "είναι σε χρήση ή δεν έχετε άδεια"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Διαγραφή %d στοιχείου..."
+msgstr[1] "Διαγραφή %d στοιχείων..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Μετακίνηση %d στοιχείου στον Κάδο Ανακύκλωσης..."
+msgstr[1] "Μετακίνηση %d στοιχείων στον Κάδο Ανακύκλωσης..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Μετακίνηση %d στοιχείου στα Απορρίμματα..."
+msgstr[1] "Μετακίνηση %d στοιχείων στα Απορρίμματα..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " και %d ακόμα"
+msgstr[1] " και %d ακόμα"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "Μετακινήθηκε %d στοιχείο στον Κάδο Ανακύκλωσης"
+msgstr[1] "Μετακινήθηκαν %d στοιχεία στον Κάδο Ανακύκλωσης"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "Μετακινήθηκε %d στοιχείο στα Απορρίμματα"
+msgstr[1] "Μετακινήθηκαν %d στοιχεία στα Απορρίμματα"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Δεν ήταν δυνατή η διαγραφή του «%s»%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Δεν ήταν δυνατή η μετακίνηση του «%s»%s στον Κάδο Ανακύκλωσης: %s. Το Shift+Delete διαγράφει οριστικά."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Δεν ήταν δυνατή η μετακίνηση του «%s»%s στα Απορρίμματα: %s. Το Shift+Delete διαγράφει οριστικά."
+
+msgid "Still deleting the previous items..."
+msgstr "Τα προηγούμενα στοιχεία διαγράφονται ακόμα..."
+
+msgid "Drives cannot be deleted."
+msgstr "Οι μονάδες δίσκου δεν μπορούν να διαγραφούν."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Οριστική διαγραφή του «%s» από αυτόν τον υπολογιστή; Δεν θα πάει στον Κάδο Ανακύκλωσης και η ενέργεια δεν αναιρείται."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Οριστική διαγραφή του «%s» από αυτόν τον υπολογιστή; Δεν θα πάει στα Απορρίμματα και η ενέργεια δεν αναιρείται."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Οριστική διαγραφή %d στοιχείου από αυτόν τον υπολογιστή; Δεν θα πάει στον Κάδο Ανακύκλωσης και η ενέργεια δεν αναιρείται."
+msgstr[1] "Οριστική διαγραφή %d στοιχείων από αυτόν τον υπολογιστή; Δεν θα πάνε στον Κάδο Ανακύκλωσης και η ενέργεια δεν αναιρείται."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Οριστική διαγραφή %d στοιχείου από αυτόν τον υπολογιστή; Δεν θα πάει στα Απορρίμματα και η ενέργεια δεν αναιρείται."
+msgstr[1] "Οριστική διαγραφή %d στοιχείων από αυτόν τον υπολογιστή; Δεν θα πάνε στα Απορρίμματα και η ενέργεια δεν αναιρείται."
+
+msgid "Delete permanently"
+msgstr "Οριστική διαγραφή"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Μετακίνηση του «%s» στον Κάδο Ανακύκλωσης; Μπορείτε να το επαναφέρετε από εκεί."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Μετακίνηση του «%s» στα Απορρίμματα; Μπορείτε να το επαναφέρετε από εκεί."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Μετακίνηση %d στοιχείου στον Κάδο Ανακύκλωσης; Μπορείτε να το επαναφέρετε από εκεί."
+msgstr[1] "Μετακίνηση %d στοιχείων στον Κάδο Ανακύκλωσης; Μπορείτε να τα επαναφέρετε από εκεί."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Μετακίνηση %d στοιχείου στα Απορρίμματα; Μπορείτε να το επαναφέρετε από εκεί."
+msgstr[1] "Μετακίνηση %d στοιχείων στα Απορρίμματα; Μπορείτε να τα επαναφέρετε από εκεί."
+
+msgid "Move to Recycle Bin"
+msgstr "Μετακίνηση στον Κάδο Ανακύκλωσης"
+
+msgid "Move to Trash"
+msgstr "Μετακίνηση στα Απορρίμματα"
+
+msgid "Still copying other files to open..."
+msgstr "Αντιγράφονται ακόμα άλλα αρχεία για άνοιγμα..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Δεν ήταν δυνατή η αντιγραφή του %s από το τηλέφωνο."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Άνοιγμα %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "Το %s άνοιξε με την προεπιλεγμένη εφαρμογή"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Δεν ήταν δυνατή η αντιγραφή του %s από το τηλέφωνο: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Δεν ήταν δυνατή η δημιουργία του φακέλου %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Χρήση adb από %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Συνδέθηκε με %s"
+
+msgid "Device disconnected"
+msgstr "Η συσκευή αποσυνδέθηκε"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Η οθόνη του τηλεφώνου είναι ήδη ανοιχτή σε ξεχωριστό παράθυρο"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Δεν ήταν δυνατό το άνοιγμα ξεχωριστού παραθύρου - η οθόνη του τηλεφώνου εμφανίζεται εδώ"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Η οθόνη του %s άνοιξε σε ξεχωριστό παράθυρο"
+
+msgid "Stopped showing the phone screen"
+msgstr "Η εμφάνιση της οθόνης του τηλεφώνου σταμάτησε"
+
+msgid "Closed the phone screen window"
+msgstr "Το παράθυρο της οθόνης του τηλεφώνου έκλεισε"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Δεν ήταν δυνατή η δημιουργία του φακέλου %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Λήψη στιγμιότυπου οθόνης του %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Δεν ήταν δυνατή η λήψη στιγμιότυπου οθόνης"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Το στιγμιότυπο οθόνης απέτυχε: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Το στιγμιότυπο οθόνης (σε ανάλυση κατοπτρισμού) αποθηκεύτηκε στο %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Το στιγμιότυπο οθόνης αποθηκεύτηκε στο %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Εμφανίζεται η οθόνη του %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Η εμφάνιση της οθόνης του προηγούμενου τηλεφώνου σταμάτησε"
+
+msgid "The phone screen is back in the main window"
+msgstr "Η οθόνη του τηλεφώνου επέστρεψε στο κύριο παράθυρο"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Εμφανίζεται η οθόνη του %s - κάντε κλικ για να ελέγξετε το τηλέφωνο"
+
+msgid "Copied from the phone"
+msgstr "Αντιγράφηκε από το τηλέφωνο"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d καρέ/δ  ·  %s"
+
+msgid "Connecting..."
+msgstr "Σύνδεση..."
+
+msgid "Not connected"
+msgstr "Δεν υπάρχει σύνδεση"
+
+msgid "Saving the screenshot..."
+msgstr "Αποθήκευση στιγμιότυπου οθόνης..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Αποθήκευση στιγμιότυπου οθόνης στο Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Περιστροφή τηλεφώνου"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Απενεργοποίηση οθόνης τηλεφώνου (ο κατοπτρισμός συνεχίζεται)"
+
+msgid "Turn the phone's display back on"
+msgstr "Ενεργοποίηση ξανά της οθόνης του τηλεφώνου"
+
+msgid "Attach to the main window"
+msgstr "Επισύναψη στο κύριο παράθυρο"
+
+msgid "Open in a separate window"
+msgstr "Άνοιγμα σε ξεχωριστό παράθυρο"
+
+msgid "Stop showing the phone screen"
+msgstr "Διακοπή εμφάνισης της οθόνης του τηλεφώνου"
+
+msgid "Starting screen mirroring..."
+msgstr "Εκκίνηση κατοπτρισμού οθόνης..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Ξεκλειδώστε το τηλέφωνο αν ζητήσει άδεια."
+
+msgid "The phone screen is not available"
+msgstr "Η οθόνη του τηλεφώνου δεν είναι διαθέσιμη"
+
+msgid "Try again"
+msgstr "Δοκιμή ξανά"
+
+msgid "Back (right click, Esc)"
+msgstr "Πίσω (δεξί κλικ, Esc)"
+
+msgid "Home"
+msgstr "Αρχική"
+
+msgid "Recent apps"
+msgstr "Πρόσφατες εφαρμογές"
+
+msgid "Volume down"
+msgstr "Μείωση έντασης"
+
+msgid "Volume up"
+msgstr "Αύξηση έντασης"
+
+msgid "Power (lock / wake)"
+msgstr "Λειτουργία (κλείδωμα / αφύπνιση)"
+
+msgid "Notifications"
+msgstr "Ειδοποιήσεις"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Η πληκτρολόγηση πηγαίνει στο τηλέφωνο  ·  Ctrl+V επικόλληση  ·  Esc = Πίσω"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Κάντε κλικ στην οθόνη για να χρησιμοποιήσετε το τηλέφωνο  ·  αφήστε αρχεία για αντιγραφή"
+
+msgid "Show and control the phone screen"
+msgstr "Εμφάνιση και έλεγχος της οθόνης του τηλεφώνου"
+
+msgid "Connect a phone to show its screen"
+msgstr "Συνδέστε ένα τηλέφωνο για να εμφανιστεί η οθόνη του"
+
+msgid "Screen"
+msgstr "Οθόνη"
+
+msgid "No devices found"
+msgstr "Δεν βρέθηκαν συσκευές"
+
+msgid "Switch to light theme"
+msgstr "Μετάβαση σε φωτεινό θέμα"
+
+msgid "Switch to dark theme"
+msgstr "Μετάβαση σε σκοτεινό θέμα"
+
+msgid "Files"
+msgstr "Αρχεία"
+
+msgid "Install APK"
+msgstr "Εγκατάσταση APK"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Καμία συσκευή"
+
+msgid "Connect a phone via USB"
+msgstr "Συνδέστε ένα τηλέφωνο μέσω USB"
+
+msgid "adb server not running"
+msgstr "Ο διακομιστής adb δεν εκτελείται"
+
+msgid "Loading..."
+msgstr "Φόρτωση..."
+
+msgid "Drives on this computer"
+msgstr "Μονάδες δίσκου σε αυτόν τον υπολογιστή"
+
+msgid "No drives found"
+msgstr "Δεν βρέθηκαν μονάδες δίσκου"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s ελεύθερα από %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Επιλέξτε μονάδα: δίσκοι, USB stick και κοινόχρηστοι πόροι δικτύου"
+
+msgid "Drives"
+msgstr "Μονάδες"
+
+msgid "Storage on the phone"
+msgstr "Αποθηκευτικός χώρος στο τηλέφωνο"
+
+msgid "No SD card or USB drive found"
+msgstr "Δεν βρέθηκε κάρτα SD ή μονάδα USB"
+
+msgid "Internal storage"
+msgstr "Εσωτερικός αποθηκευτικός χώρος"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Επιλέξτε τον αποθηκευτικό χώρο του τηλεφώνου: εσωτερικός ή κάρτα SD"
+
+msgid "Phone storage"
+msgstr "Αποθηκευτικός χώρος τηλεφώνου"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Λήψεις"
+
+msgid "Pictures"
+msgstr "Εικόνες"
+
+msgid "Documents"
+msgstr "Έγγραφα"
+
+msgid "Music"
+msgstr "Μουσική"
+
+msgid "Desktop"
+msgstr "Επιφάνεια εργασίας"
+
+msgid "Downloads"
+msgstr "Λήψεις"
+
+msgid "Set adb path..."
+msgstr "Ορισμός διαδρομής adb..."
+
+msgid "Path to adb executable"
+msgstr "Διαδρομή προς το πρόγραμμα adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Πλήρης διαδρομή προς το adb (adb.exe στα Windows) από το Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Χρήση αυτού του adb"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Εμφανίζονται τα αρχεία του %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: επόμενο τηλέφωνο)"
+
+msgid "Phone"
+msgstr "Τηλέφωνο"
+
+msgid "This computer"
+msgstr "Αυτός ο υπολογιστής"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Τοπικά αρχεία"
+
+msgid "Back (Alt+Left)"
+msgstr "Πίσω (Alt+Αριστερά)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Εμπρός (Alt+Δεξιά)"
+
+msgid "Up one level (Backspace)"
+msgstr "Ένα επίπεδο πάνω (Backspace)"
+
+msgid "Home folder"
+msgstr "Προσωπικός φάκελος"
+
+msgid "Refresh (F5)"
+msgstr "Ανανέωση (F5)"
+
+msgid "Rename (F2)"
+msgstr "Μετονομασία (F2)"
+
+msgid "Delete (Del)"
+msgstr "Διαγραφή (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Μετακίνηση στον Κάδο Ανακύκλωσης (Del)  -  Το Shift+Del διαγράφει οριστικά"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Μετακίνηση στα Απορρίμματα (Del)  -  Το Shift+Del διαγράφει οριστικά"
+
+msgid "Download"
+msgstr "Λήψη"
+
+msgid "Upload"
+msgstr "Μεταφόρτωση"
+
+msgid "adb is not available"
+msgstr "Το adb δεν είναι διαθέσιμο"
+
+msgid "Could not reach the adb server."
+msgstr "Δεν ήταν δυνατή η πρόσβαση στον διακομιστή adb."
+
+msgid "Waiting for authorization"
+msgstr "Αναμονή για εξουσιοδότηση"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Ξεκλειδώστε το τηλέφωνο και πατήστε «Να επιτρέπεται» στο αίτημα εντοπισμού σφαλμάτων USB. Επιλέξτε «Να επιτρέπεται πάντα από αυτόν τον υπολογιστή» για να μην ερωτηθείτε ξανά."
+
+msgid "Device not ready"
+msgstr "Η συσκευή δεν είναι έτοιμη"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Η συσκευή αναφέρει κατάσταση «%s». Δοκιμάστε να συνδέσετε ξανά το καλώδιο ή να επανεκκινήσετε το adb."
+
+msgid "No phone connected"
+msgstr "Δεν υπάρχει συνδεδεμένο τηλέφωνο"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Συνδέστε το τηλέφωνο Android με καλώδιο USB και ενεργοποιήστε τον εντοπισμό σφαλμάτων USB (Ρυθμίσεις > Σχετικά με το τηλέφωνο > πατήστε 7 φορές τον Αριθμό έκδοσης, μετά Επιλογές για προγραμματιστές > Εντοπισμός σφαλμάτων USB)."
+
+msgid "Name"
+msgstr "Όνομα"
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Modified"
+msgstr "Τροποποίηση"
+
+msgid "This folder is empty"
+msgstr "Αυτός ο φάκελος είναι κενός"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "Επιλέχθηκαν %d από %d  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "Επιλέχθηκαν %d από %d"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d στοιχείο"
+msgstr[1] "%d στοιχεία"
+
+msgid "Drop files here to upload"
+msgstr "Αφήστε αρχεία εδώ για μεταφόρτωση"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Σύρετε στο πλαίσιο του τηλεφώνου για μεταφόρτωση"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Μεταφόρτωση στο %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Λήψη στο %s"
+
+msgid "Queued"
+msgstr "Σε αναμονή"
+
+msgid "Running"
+msgstr "Σε εξέλιξη"
+
+msgid "Done"
+msgstr "Ολοκληρώθηκε"
+
+msgid "Failed"
+msgstr "Απέτυχε"
+
+msgid "Waiting..."
+msgstr "Αναμονή..."
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Transfers"
+msgstr "Μεταφορές"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d ενεργή"
+msgstr[1] "%d ενεργές"
+
+msgid "Clear finished"
+msgstr "Απαλοιφή ολοκληρωμένων"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Αφήστε εδώ αρχεία APK / XAPK"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Θα εγκατασταθούν στο %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Συνδέστε ένα τηλέφωνο με ενεργό τον εντοπισμό σφαλμάτων USB για εγκατάσταση"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Υποστηρίζει .apk, .xapk (με δεδομένα OBB), .apks και μη κρυπτογραφημένα πακέτα .apkm"
+
+msgid "Install from path..."
+msgstr "Εγκατάσταση από διαδρομή..."
+
+msgid "Install from path"
+msgstr "Εγκατάσταση από διαδρομή"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Επικολλήστε την πλήρη διαδρομή ενός αρχείου .apk / .xapk / .apks σε αυτόν τον υπολογιστή."
+
+msgid "Install"
+msgstr "Εγκατάσταση"
+
+msgid "Browse in Files tab"
+msgstr "Περιήγηση στην καρτέλα Αρχεία"
+
+msgid "Install options"
+msgstr "Επιλογές εγκατάστασης"
+
+msgid "Replace existing app (-r)"
+msgstr "Αντικατάσταση υπάρχουσας εφαρμογής (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Ενημέρωση εγκατεστημένης εφαρμογής διατηρώντας τα δεδομένα της"
+
+msgid "Allow downgrade (-d)"
+msgstr "Να επιτρέπεται παλαιότερη έκδοση (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Εγκατάσταση παλαιότερης έκδοσης πάνω από νεότερη"
+
+msgid "Grant all permissions (-g)"
+msgstr "Παραχώρηση όλων των αδειών (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Παραχώρηση κάθε άδειας χρόνου εκτέλεσης κατά την εγκατάσταση"
+
+msgid "Allow test packages (-t)"
+msgstr "Να επιτρέπονται δοκιμαστικά πακέτα (-t)"
+
+msgid "Target device"
+msgstr "Συσκευή προορισμού"
+
+msgid "None"
+msgstr "Καμία"
+
+msgid "Installations"
+msgstr "Εγκαταστάσεις"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Δεν έχει εγκατασταθεί τίποτα ακόμα. Τα πακέτα που αφήνετε θα εμφανίζονται εδώ."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Δεν ήταν δυνατή η φόρτωση της μετάφρασης %s"
+
+msgid "System language"
+msgstr "Γλώσσα συστήματος"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Αποθηκεύεται αυτόματα στο %s"
+
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Το θέμα του συστήματος δεν εντοπίστηκε, οπότε το Σύστημα χρησιμοποιεί το φωτεινό θέμα"
+
+msgid "System is currently using a dark theme"
+msgstr "Το σύστημα χρησιμοποιεί αυτήν τη στιγμή σκοτεινό θέμα"
+
+msgid "System is currently using a light theme"
+msgstr "Το σύστημα χρησιμοποιεί αυτήν τη στιγμή φωτεινό θέμα"
+
+msgid "Theme"
+msgstr "Θέμα"
+
+msgid "Theme transition"
+msgstr "Μετάβαση θέματος"
+
+msgid "Animation played when the theme changes"
+msgstr "Κίνηση που αναπαράγεται όταν αλλάζει το θέμα"
+
+msgid "Reveal"
+msgstr "Αποκάλυψη"
+
+msgid "Fade"
+msgstr "Σβήσιμο"
+
+msgid "Off"
+msgstr "Ανενεργό"
+
+msgid "Interface size"
+msgstr "Μέγεθος διεπαφής"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Τα Ctrl + και Ctrl - λειτουργούν παντού, το Ctrl 0 επαναφέρει"
+
+msgid "Smaller"
+msgstr "Μικρότερο"
+
+msgid "Larger"
+msgstr "Μεγαλύτερο"
+
+msgid "Reset"
+msgstr "Επαναφορά"
+
+msgid "Language"
+msgstr "Γλώσσα"
+
+msgid "Interface language"
+msgstr "Γλώσσα διεπαφής"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Οι μεταφράσεις μπορεί να είναι ελλιπείς· το κείμενο που λείπει εμφανίζεται στα Αγγλικά."
+
+msgid "Files & media"
+msgstr "Αρχεία και πολυμέσα"
+
+msgid "Show hidden files"
+msgstr "Εμφάνιση κρυφών αρχείων"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Αρχεία και φάκελοι των οποίων το όνομα αρχίζει με τελεία (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Το διπλό κλικ ανοίγει τα αρχεία με τις προεπιλεγμένες εφαρμογές του συστήματος (φωτογραφίες, βίντεο, PDF, κείμενο, ...). Τα αρχεία του τηλεφώνου αντιγράφονται πρώτα σε προσωρινό φάκελο."
+
+msgid "Phone screen"
+msgstr "Οθόνη τηλεφώνου"
+
+msgid "Show the phone screen"
+msgstr "Εμφάνιση οθόνης τηλεφώνου"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Πού την ανοίγει το κουμπί Οθόνη. Ένα ξεχωριστό παράθυρο μπορεί να επισυναφθεί ξανά οποιαδήποτε στιγμή."
+
+msgid "In this window"
+msgstr "Σε αυτό το παράθυρο"
+
+msgid "Separate window"
+msgstr "Ξεχωριστό παράθυρο"
+
+msgid "Quality"
+msgstr "Ποιότητα"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Ανάλυση και ρυθμός bit. Η Χαμηλή είναι πιο ομαλή σε αργά καλώδια USB. Εφαρμόζεται την επόμενη φορά που θα ανοίξει η οθόνη."
+
+msgid "Low"
+msgstr "Χαμηλή"
+
+msgid "Balanced"
+msgstr "Ισορροπημένη"
+
+msgid "High"
+msgstr "Υψηλή"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Απενεργοποίηση οθόνης τηλεφώνου κατά τον κατοπτρισμό"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Εξοικονομεί μπαταρία στο τηλέφωνο· η οθόνη εξακολουθεί να εμφανίζεται εδώ. Ενεργοποιείται ξανά όταν σταματήσει ο κατοπτρισμός."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Το βίντεο αποκωδικοποιείται με %s. Στο τηλέφωνο χρησιμοποιείται το scrcpy %s (Android 5.0 ή νεότερο)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Δεν υπάρχει αποκωδικοποιητής H.264 (%s): η οθόνη ενημερώνεται από στιγμιότυπα μερικές φορές το δευτερόλεπτο. Εγκαταστήστε ξανά το ADBuddy (ο αποκωδικοποιητής περιλαμβάνεται) για ομαλό βίντεο."
+
+msgid "Install defaults"
+msgstr "Προεπιλογές εγκατάστασης"
+
+msgid "Custom adb executable"
+msgstr "Προσαρμοσμένο πρόγραμμα adb"
+
+msgid "adb executable (auto-detected)"
+msgstr "Πρόγραμμα adb (εντοπίστηκε αυτόματα)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Δεν βρέθηκε - εγκαταστήστε το Android platform-tools ή επιλέξτε το αρχείο"
+
+msgid "Change..."
+msgstr "Αλλαγή..."
+
+msgid "Auto-detect"
+msgstr "Αυτόματος εντοπισμός"
+
+msgid "adb will be detected automatically"
+msgstr "Το adb θα εντοπιστεί αυτόματα"
+
+msgid "About"
+msgstr "Πληροφορίες"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Διαχείριση αρχείων Android και εγκατάσταση APK - Linux και Windows"
+
+msgid "Open settings folder"
+msgstr "Άνοιγμα φακέλου ρυθμίσεων"
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Install on phone"
+msgstr "Εγκατάσταση στο τηλέφωνο"
+
+msgid "Open with default app"
+msgstr "Άνοιγμα με την προεπιλεγμένη εφαρμογή"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Λήψη στον υπολογιστή (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Μεταφόρτωση στο τηλέφωνο (%d)"
+
+msgid "Copy path"
+msgstr "Αντιγραφή διαδρομής"
+
+#, c-format
+msgid "Copied %s"
+msgstr "Αντιγράφηκε: %s"
+
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+msgid "Open in file manager"
+msgstr "Άνοιγμα στη διαχείριση αρχείων"
+
+msgid "Hide hidden files"
+msgstr "Απόκρυψη κρυφών αρχείων"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Διαγραφή επιλεγμένων"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Φάκελος  -  τροποποιήθηκε %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  τροποποιήθηκε %s"
+
+msgid "newer"
+msgstr "νεότερο"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "Το «%s» υπάρχει ήδη"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "Ο φάκελος του τηλεφώνου %s έχει ήδη φάκελο με αυτό το όνομα."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "Ο φάκελος του τηλεφώνου %s έχει ήδη αρχείο με αυτό το όνομα."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "Ο φάκελος του υπολογιστή %s έχει ήδη φάκελο με αυτό το όνομα."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "Ο φάκελος του υπολογιστή %s έχει ήδη αρχείο με αυτό το όνομα."
+
+msgid "From computer"
+msgstr "Από τον υπολογιστή"
+
+msgid "From phone"
+msgstr "Από το τηλέφωνο"
+
+msgid "Already there"
+msgstr "Υπάρχει ήδη"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Το ίδιο και για το άλλο %d στοιχείο"
+msgstr[1] "Το ίδιο και για τα άλλα %d στοιχεία"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Αντικατάσταση, αυτόματη μετονομασία ή παράλειψη κάθε άλλου κατειλημμένου ονόματος σε αυτήν τη μεταφορά"
+
+msgid "Cancel transfer"
+msgstr "Ακύρωση μεταφοράς"
+
+msgid "Skip"
+msgstr "Παράλειψη"
+
+msgid "Auto-rename"
+msgstr "Αυτόματη μετονομασία"
+
+msgid "Merge"
+msgstr "Συγχώνευση"
+
+msgid "Replace"
+msgstr "Αντικατάσταση"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Ένα αρχείο και ένας φάκελος δεν μπορούν να αντικαταστήσουν το ένα το άλλο. Η αυτόματη μετονομασία το αποθηκεύει ως «%s»."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Η συγχώνευση αντιγράφει στον υπάρχοντα φάκελο και αντικαθιστά τα αρχεία με το ίδιο όνομα. Αυτόματη μετονομασία: «%s»."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Η αυτόματη μετονομασία το αποθηκεύει ως «%s»."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Προετοιμασία για απόθεση... %d%%"
+
+msgid "Release to copy here"
+msgstr "Αφήστε για αντιγραφή εδώ"
+
+msgid "Drag to another app"
+msgstr "Σύρετε σε άλλη εφαρμογή"
+
+msgid "Release to upload to the phone"
+msgstr "Αφήστε για μεταφόρτωση στο τηλέφωνο"
+
+msgid "Release to download to this computer"
+msgstr "Αφήστε για λήψη σε αυτόν τον υπολογιστή"
+
+msgid "Drop on the phone to upload"
+msgstr "Αφήστε στο τηλέφωνο για μεταφόρτωση"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Αφήστε στον υπολογιστή ή έξω από το παράθυρο"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb συνδεδεμένο  -  %d συσκευή"
+msgstr[1] "adb συνδεδεμένο  -  %d συσκευές"
+
+msgid "adb offline"
+msgstr "adb εκτός σύνδεσης"
+
+msgid "Phone paths must start with /"
+msgstr "Οι διαδρομές στο τηλέφωνο πρέπει να αρχίζουν με /"
+
+msgid "Showing hidden files"
+msgstr "Εμφανίζονται τα κρυφά αρχεία"
+
+msgid "Hiding hidden files"
+msgstr "Αποκρύπτονται τα κρυφά αρχεία"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Εμφανίζεται %s - αφήστε στο πλαίσιο του τηλεφώνου για μεταφόρτωση"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Μεταφόρτωση στο %s  (συμβουλή: χρησιμοποιήστε την καρτέλα Εγκατάσταση APK για εγκατάσταση πακέτων)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Δεν ήταν δυνατή η προετοιμασία αρχείων για μεταφορά: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Καλώς ορίσατε στο ADBuddy - αναζήτηση συσκευών..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Ζουμ %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων στο %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "Αντιγράφηκε %d στοιχείο στον προορισμό"
+msgstr[1] "Αντιγράφηκαν %d στοιχεία στον προορισμό"
+
+msgid "Drag cancelled"
+msgstr "Η μεταφορά ακυρώθηκε"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Η μεταφορά έξω από το παράθυρο δεν υποστηρίζεται σε αυτόν τον διακομιστή οθόνης - χρησιμοποιήστε το πλαίσιο του υπολογιστή"
+
+msgid "Drag and drop failed"
+msgstr "Η μεταφορά και απόθεση απέτυχε"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "Μονάδα USB"
+
+msgid "SD card"
+msgstr "Κάρτα SD"

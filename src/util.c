@@ -171,7 +171,7 @@ bool path_is_inside(const char *path, const char *dir) {
 }
 
 void fmt_size(uint64_t bytes, char *buf, size_t cap) {
-    const char *units[] = { "B", "KB", "MB", "GB", "TB" };
+    const char *units[] = { "B", _("KB"), _("MB"), _("GB"), _("TB") };
     double v = (double)bytes;
     int u = 0;
     while (v >= 1024.0 && u < 4) { v /= 1024.0; u++; }
@@ -237,7 +237,7 @@ int parse_phone_volumes(const char *text, PhoneVolume *out, int max) {
     int n = 0;
     memset(&out[0], 0, sizeof(out[0]));
     str_copy(out[0].path, sizeof(out[0].path), "/sdcard");
-    str_copy(out[0].label, sizeof(out[0].label), "Internal storage");
+    str_copy(out[0].label, sizeof(out[0].label), _("Internal storage"));
     out[0].kind = VOL_INTERNAL;
     n = 1;
     char internalMount[256] = { 0 };
@@ -295,7 +295,7 @@ int parse_phone_volumes(const char *text, PhoneVolume *out, int max) {
     for (int i = 1; i < n; i++) {
         int same = 0, idx = 0;
         for (int j = 1; j < n; j++) if (out[j].kind == out[i].kind) { same++; if (j <= i) idx++; }
-        const char *base = out[i].kind == VOL_USB ? "USB drive" : "SD card";
+        const char *base = out[i].kind == VOL_USB ? _("USB drive") : _("SD card");
         if (same > 1) snprintf(out[i].label, sizeof(out[i].label), "%s %d", base, idx);
         else str_copy(out[i].label, sizeof(out[i].label), base);
     }

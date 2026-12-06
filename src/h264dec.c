@@ -4,6 +4,7 @@
 // Linux the system's), then on Windows the Media Foundation decoder. The
 // choice is made once; $ADBUDDY_MIRROR_DECODER = none | ffmpeg | mf forces it.
 #include "h264dec_impl.h"
+#include "i18n.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -24,7 +25,7 @@ static void choose(void) {
     if (force && !force[0]) force = NULL;
     if (force && !strcmp(force, "none")) {
         g_kind = KIND_NONE;
-        snprintf(g_why, sizeof(g_why), "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)");
+        snprintf(g_why, sizeof(g_why), _("the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"));
         return;
     }
     char avWhy[300] = "", mfWhy[300] = "";

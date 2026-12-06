@@ -194,6 +194,7 @@ jobs:
           v=$(/usr/bin/adbuddy --version); [ "$v" = "ADBuddy $VERSION" ]
           d=$(/usr/bin/adbuddy --decoder); [[ "$d" == *"(built in)"* ]]
           test -f /usr/share/doc/adbuddy/NOTICE-ffmpeg.txt
+          test -f /usr/share/doc/adbuddy/LICENSE
           test -f /usr/share/applications/adbuddy.desktop
           test -f /usr/share/icons/hicolor/256x256/apps/adbuddy.png
           sudo apt-get remove -y adbuddy
@@ -349,8 +350,8 @@ jobs:
       # The decoder test (not built by CMake when cross-compiling) next to the DLL, run under Wine
       - name: Test the H.264 decoder (Wine)
         run: |
-          python3 -m ziglang cc -target ${{ matrix.zig_target }} -O2 -Isrc -o build/test_h264dec.exe \
-            tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/yuv.c -lole32 -luuid
+          python3 -m ziglang cc -target ${{ matrix.zig_target }} -O2 -Isrc -Ibuild/generated -o build/test_h264dec.exe \
+            tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/yuv.c src/i18n.c -lole32 -luuid
           export WINEPREFIX="$RUNNER_TEMP/wine" WINEDEBUG=-all ADBUDDY_MIRROR_DECODER=ffmpeg
           wine wineboot --init >/dev/null 2>&1 || true
           {
@@ -363,8 +364,8 @@ jobs:
       - name: Package
         run: |
           mkdir -p "dist/$PKG"
-          cp build/ADBuddy.exe build/adbuddy-h264.dll README.md assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt \
-             assets/NOTICE-ffmpeg.txt assets/LICENSE-LGPL-2.1.txt assets/LICENSE-NotoSansArabic-OFL.txt \
+          cp build/ADBuddy.exe build/adbuddy-h264.dll README.md LICENSE assets/LICENSE-Roboto.txt assets/NOTICE-scrcpy.txt \
+             assets/NOTICE-ffmpeg.txt assets/LICENSE-LGPL-2.1.txt assets/LICENSE-Noto-OFL.txt \
              assets/LICENSE-HarfBuzz.txt "dist/$PKG/"
           (cd dist && zip -9r "../$PKG.zip" "$PKG")
           ls -l "$PKG.zip"
@@ -404,6 +405,13 @@ jobs:
 
       - name: Build
         run: cmake --build build --parallel 2>&1 | tee build.log
+
+      - name: Check the translations
+        run: |
+          python3 tools/i18n.py extract
+          git diff --exit-code -I '^"POT-Creation-Date' lang/adbuddy.pot \
+            || { echo "::error::lang/adbuddy.pot is out of date: run tools/i18n.py extract + update"; exit 1; }
+          python3 tools/i18n.py check --strict
 
       - name: Unit + end-to-end tests
         run: ctest --test-dir build --output-on-failure 2>&1 | tee test.log

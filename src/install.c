@@ -65,11 +65,11 @@ static void build_flags(int flags, char *dst, size_t cap) {
 
 static bool push_file(InstallCtx *ctx, const char *local, const char *remote, Progress *pr) {
     AdbConn c;
-    if (!adb_sync_open(&c, ctx->serial, ctx->features)) { set_msg(ctx, "Connection failed: %s", c.err); return false; }
+    if (!adb_sync_open(&c, ctx->serial, ctx->features)) { set_msg(ctx, _("Connection failed: %s"), c.err); return false; }
     bool ok = adb_sync_push(&c, local, remote, 0100644, 0, push_progress, pr);
     if (!ok) {
-        if (ctx->is_cancelled(ctx->ud)) set_msg(ctx, "Cancelled%s", "");
-        else set_msg(ctx, "Upload failed: %s", c.err);
+        if (ctx->is_cancelled(ctx->ud)) set_msg(ctx, "%s", _("Cancelled"));
+        else set_msg(ctx, _("Upload failed: %s"), c.err);
     }
     adb_sync_close(&c);
     return ok;
@@ -86,20 +86,20 @@ static void remote_rm(InstallCtx *ctx, const char *path) {
 static bool install_single(InstallCtx *ctx, const char *localApk, uint64_t size, uint64_t baseDone, uint64_t total) {
     char remote[256];
     snprintf(remote, sizeof(remote), REMOTE_TMP_DIR "/adbuddy-%d.apk", ctx->taskId);
-    ctx->set_detail(ctx->ud, "Uploading APK to device...");
+    ctx->set_detail(ctx->ud, _("Uploading APK to device..."));
     Progress pr = { ctx, baseDone, total ? total : size };
     if (!push_file(ctx, localApk, remote, &pr)) { remote_rm(ctx, remote); return false; }
-    if (ctx->is_cancelled(ctx->ud)) { remote_rm(ctx, remote); set_msg(ctx, "Cancelled%s", ""); return false; }
+    if (ctx->is_cancelled(ctx->ud)) { remote_rm(ctx, remote); set_msg(ctx, "%s", _("Cancelled")); return false; }
 
-    ctx->set_detail(ctx->ud, "Installing (pm install)...");
+    ctx->set_detail(ctx->ud, _("Installing (pm install)..."));
     char flags[32], cmd[512], out[4096], err[ADB_ERR_MAX];
     build_flags(ctx->flags, flags, sizeof(flags));
     snprintf(cmd, sizeof(cmd), "pm install%s", flags);
     shell_append_arg(cmd, sizeof(cmd), remote);
     bool okShell = adb_shell(ctx->serial, cmd, out, sizeof(out), err, sizeof(err));
     remote_rm(ctx, remote);
-    if (!okShell) { set_msg(ctx, "Install failed: %s", err); return false; }
-    if (strstr(out, "Success")) { set_msg(ctx, "Installed successfully%s", ""); return true; }
+    if (!okShell) { set_msg(ctx, _("Install failed: %s"), err); return false; }
+    if (strstr(out, "Success")) { set_msg(ctx, "%s", _("Installed successfully")); return true; }
     char sum[400];
     summarize_pm_output(out, sum, sizeof(sum));
     // show the user's file name instead of our temporary path
@@ -143,13 +143,13 @@ static size_t extract_write(void *opaque, mz_uint64 ofs, const void *buf, size_t
 
 static bool extract_entry(InstallCtx *ctx, mz_zip_archive *zip, ZipItem *it, const char *dest, uint64_t base, uint64_t total) {
     FILE *f = plat_fopen(dest, "wb");
-    if (!f) { set_msg(ctx, "Cannot create temp file %s", dest); return false; }
+    if (!f) { set_msg(ctx, _("Cannot create temp file %s"), dest); return false; }
     ExtractCtx e = { f, ctx, base, total, 0 };
     mz_bool ok = mz_zip_reader_extract_to_callback(zip, it->index, extract_write, &e, 0);
     fclose(f);
     if (!ok) {
-        if (ctx->is_cancelled(ctx->ud)) set_msg(ctx, "Cancelled%s", "");
-        else snprintf(ctx->message, sizeof(ctx->message), "Failed to extract %s (%s)", it->name, mz_zip_get_error_string(mz_zip_get_last_error(zip)));
+        if (ctx->is_cancelled(ctx->ud)) set_msg(ctx, "%s", _("Cancelled"));
+        else snprintf(ctx->message, sizeof(ctx->message), _("Failed to extract %s (%s)"), it->name, mz_zip_get_error_string(mz_zip_get_last_error(zip)));
         return false;
     }
     return true;
@@ -186,7 +186,7 @@ static bool valid_package_name(const char *s) {
 
 static bool install_bundle(InstallCtx *ctx) {
     FILE *zf = plat_fopen(ctx->path, "rb");
-    if (!zf) { set_msg(ctx, "Cannot open %s", ctx->path); return false; }
+    if (!zf) { set_msg(ctx, _("Cannot open %s"), ctx->path); return false; }
     plat_fseek64(zf, 0, SEEK_END);
     int64_t zsize = plat_ftell64(zf);
     plat_fseek64(zf, 0, SEEK_SET);
@@ -195,7 +195,7 @@ static bool install_bundle(InstallCtx *ctx) {
     memset(&zip, 0, sizeof(zip));
     if (!mz_zip_reader_init_cfile(&zip, zf, (mz_uint64)zsize, 0)) {
         fclose(zf);
-        set_msg(ctx, "Not a valid XAPK/APKS archive: %s", mz_zip_get_error_string(mz_zip_get_last_error(&zip)));
+        set_msg(ctx, _("Not a valid XAPK/APKS archive: %s"), mz_zip_get_error_string(mz_zip_get_last_error(&zip)));
         return false;
     }
 
@@ -242,8 +242,8 @@ static bool install_bundle(InstallCtx *ctx) {
     snprintf(remoteDir, sizeof(remoteDir), REMOTE_TMP_DIR "/adbuddy-install-%d", ctx->taskId);
 
     if (apkCount == 0) {
-        if (encrypted) set_msg(ctx, "This archive is encrypted (e.g. newer .apkm files) and cannot be installed%s", "");
-        else set_msg(ctx, "No APK files found inside %s", path_basename(ctx->path));
+        if (encrypted) set_msg(ctx, "%s", _("This archive is encrypted (e.g. newer .apkm files) and cannot be installed"));
+        else set_msg(ctx, _("No APK files found inside %s"), path_basename(ctx->path));
         goto done;
     }
     if (pkg[0] && !valid_package_name(pkg)) pkg[0] = 0;
@@ -258,7 +258,7 @@ static bool install_bundle(InstallCtx *ctx) {
     char **localApks = (char **)calloc((size_t)apkCount, sizeof(char *));
     for (int i = 0; i < apkCount; i++) {
         char detail[256];
-        snprintf(detail, sizeof(detail), "Extracting %s (%d/%d)", path_basename(apks[i].name), i + 1, apkCount);
+        snprintf(detail, sizeof(detail), _("Extracting %s (%d/%d)"), path_basename(apks[i].name), i + 1, apkCount);
         ctx->set_detail(ctx->ud, detail);
         char dest[PLAT_PATH_MAX];
         snprintf(dest, sizeof(dest), "%s%s%02d.apk", localDir, PLAT_SEP_STR, i);
@@ -281,10 +281,10 @@ static bool install_bundle(InstallCtx *ctx) {
         ok = true;
         char remoteApk[64][320];
         int maxSplits = apkCount < 64 ? apkCount : 64;
-        if (apkCount > 64) { snprintf(ctx->message, sizeof(ctx->message), "Too many split APKs (%d)", apkCount); ok = false; }
+        if (apkCount > 64) { snprintf(ctx->message, sizeof(ctx->message), _("Too many split APKs (%d)"), apkCount); ok = false; }
         for (int i = 0; ok && i < maxSplits; i++) {
             char detail[256];
-            snprintf(detail, sizeof(detail), "Uploading %s (%d/%d)", path_basename(apks[i].name), i + 1, apkCount);
+            snprintf(detail, sizeof(detail), _("Uploading %s (%d/%d)"), path_basename(apks[i].name), i + 1, apkCount);
             ctx->set_detail(ctx->ud, detail);
             snprintf(remoteApk[i], sizeof(remoteApk[i]), "%s/%02d.apk", remoteDir, i);
             Progress pr = { ctx, doneBytes, total };
@@ -293,7 +293,7 @@ static bool install_bundle(InstallCtx *ctx) {
         }
         // 3) install session
         if (ok && !ctx->is_cancelled(ctx->ud)) {
-            ctx->set_detail(ctx->ud, "Installing split APKs (pm install-create)...");
+            ctx->set_detail(ctx->ud, _("Installing split APKs (pm install-create)..."));
             char flags[32], cmd[1024], out[4096], err[ADB_ERR_MAX];
             build_flags(ctx->flags, flags, sizeof(flags));
             snprintf(cmd, sizeof(cmd), "pm install-create%s -S %llu", flags, (unsigned long long)apkBytes);
@@ -310,7 +310,7 @@ static bool install_bundle(InstallCtx *ctx) {
             }
             for (int i = 0; ok && i < maxSplits; i++) {
                 char detail[128];
-                snprintf(detail, sizeof(detail), "Writing split %d/%d...", i + 1, apkCount);
+                snprintf(detail, sizeof(detail), _("Writing split %d/%d..."), i + 1, apkCount);
                 ctx->set_detail(ctx->ud, detail);
                 snprintf(cmd, sizeof(cmd), "pm install-write -S %llu %d split_%02d.apk",
                          (unsigned long long)apks[i].size, session, i);
@@ -320,17 +320,17 @@ static bool install_bundle(InstallCtx *ctx) {
                     set_msg(ctx, "install-write failed: %s", sum);
                     ok = false;
                 }
-                if (ctx->is_cancelled(ctx->ud)) { set_msg(ctx, "Cancelled%s", ""); ok = false; }
+                if (ctx->is_cancelled(ctx->ud)) { set_msg(ctx, "%s", _("Cancelled")); ok = false; }
             }
             if (ok) {
-                ctx->set_detail(ctx->ud, "Committing install session...");
+                ctx->set_detail(ctx->ud, _("Committing install session..."));
                 snprintf(cmd, sizeof(cmd), "pm install-commit %d", session);
                 if (!adb_shell(ctx->serial, cmd, out, sizeof(out), err, sizeof(err)) || !strstr(out, "Success")) {
                     char sum[400]; summarize_pm_output(out, sum, sizeof(sum));
                     set_msg(ctx, "%s", sum);
                     ok = false;
                 } else {
-                    snprintf(ctx->message, sizeof(ctx->message), "Installed successfully (%d split APKs)", apkCount);
+                    snprintf(ctx->message, sizeof(ctx->message), _("Installed successfully (%d split APKs)"), apkCount);
                 }
             } else if (session > 0) {
                 snprintf(cmd, sizeof(cmd), "pm install-abandon %d", session);
@@ -353,7 +353,7 @@ static bool install_bundle(InstallCtx *ctx) {
             else if (pkg[0]) snprintf(remote, sizeof(remote), "/sdcard/Android/obb/%s/%s", pkg, path_basename(name));
             else continue;
             char detail[256];
-            snprintf(detail, sizeof(detail), "Copying OBB %s (%d/%d)", path_basename(name), i + 1, obbCount);
+            snprintf(detail, sizeof(detail), _("Copying OBB %s (%d/%d)"), path_basename(name), i + 1, obbCount);
             ctx->set_detail(ctx->ud, detail);
             char dest[PLAT_PATH_MAX];
             snprintf(dest, sizeof(dest), "%s%sobb-%02d.obb", localDir, PLAT_SEP_STR, i);
@@ -369,7 +369,7 @@ static bool install_bundle(InstallCtx *ctx) {
             plat_remove_file(dest);
         }
         size_t len = strlen(ctx->message);
-        snprintf(ctx->message + len, sizeof(ctx->message) - len, " + %d/%d OBB file%s", obbOk, obbCount, obbCount == 1 ? "" : "s");
+        snprintf(ctx->message + len, sizeof(ctx->message) - len, _n(" + %d/%d OBB file", " + %d/%d OBB files", obbCount), obbOk, obbCount);
         if (obbOk != obbCount && !ctx->is_cancelled(ctx->ud)) ok = false;
     }
     ctx->set_progress(ctx->ud, total, total);
@@ -387,7 +387,7 @@ bool install_run(InstallCtx *ctx) {
     bool isDir = false;
     uint64_t size = 0;
     if (!plat_stat(ctx->path, &isDir, &size, NULL) || isDir) {
-        set_msg(ctx, "File not found: %s", ctx->path);
+        set_msg(ctx, _("File not found: %s"), ctx->path);
         return false;
     }
     if (str_ends_with_ci(ctx->path, ".apk")) {

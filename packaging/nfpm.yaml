@@ -20,6 +20,7 @@ priority: optional
 maintainer: ADBuddy <https://github.com/monsef64/ADBuddy/issues>
 vendor: ADBuddy
 homepage: https://github.com/monsef64/ADBuddy
+license: MIT
 description: |
   Android phone file manager and APK installer.
   ADBuddy browses the files of an Android phone over adb, copies files and folders
@@ -47,6 +48,10 @@ contents:
     dst: /usr/share/doc/adbuddy/README.md
     file_info:
       mode: 0644
+  - src: LICENSE
+    dst: /usr/share/doc/adbuddy/LICENSE
+    file_info:
+      mode: 0644
   - src: assets/LICENSE-Roboto.txt
     dst: /usr/share/doc/adbuddy/LICENSE-Roboto.txt
     file_info:
@@ -55,8 +60,8 @@ contents:
     dst: /usr/share/doc/adbuddy/NOTICE-scrcpy.txt
     file_info:
       mode: 0644
-  - src: assets/LICENSE-NotoSansArabic-OFL.txt
-    dst: /usr/share/doc/adbuddy/LICENSE-NotoSansArabic-OFL.txt
+  - src: assets/LICENSE-Noto-OFL.txt
+    dst: /usr/share/doc/adbuddy/LICENSE-Noto-OFL.txt
     file_info:
       mode: 0644
   - src: assets/LICENSE-HarfBuzz.txt

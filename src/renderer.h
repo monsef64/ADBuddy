@@ -81,6 +81,7 @@ typedef enum IconId {
     ICON_SCREEN_OFF,
     ICON_CAMERA,         // screenshot
     ICON_SD_CARD,        // phone memory card
+    ICON_GLOBE,          // language
     ICON_COUNT
 } IconId;
 
@@ -114,11 +115,19 @@ void renderer_unload_fonts(void);
 int  renderer_font_size(FontId id);   // pixel size for the current scale
 // Text with Arabic / Hebrew letters is laid out right-to-left where needed and shaped.
 bool renderer_text_is_complex(const char *text, int len);
+float renderer_text_width(FontId fontId, float size, const char *text, int len);   // one line
+// Language of the UI text (BCP 47): picks the regional style of Han characters
+// (Japanese, Korean, Simplified / Traditional Chinese) and HarfBuzz language rules.
+void renderer_set_text_language(const char *lang);
 // x of the caret before byte `pos` of a single-line `text` (visual position, bidi aware)
 float renderer_caret_x(FontId fontId, float size, const char *text, int len, int pos);
 
 Clay_Dimensions renderer_measure_text(Clay_StringSlice text, Clay_TextElementConfig *config, void *userData);
 void renderer_draw(Clay_RenderCommandArray commands);
+// Right-to-left interface: > 0 mirrors every following renderer_draw horizontally in a
+// window this wide (the layout itself stays left to right; mouse x is mirrored to
+// match). Text, pictures and icons keep their own orientation except arrows. 0 = off.
+void renderer_set_mirror(float windowWidth);
 // Sets the embedded application icon on the window.
 void renderer_set_window_icon(void);
 

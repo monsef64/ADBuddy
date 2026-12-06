@@ -1,0 +1,1478 @@
+# ADBuddy - Filipino translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: fil\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 || n % 10 == 6 || n % 10 == 9);\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "Hindi makakonekta sa adb server"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "Hindi tumatakbo ang adb server at hindi nahanap ang adb program. I-install ang Android platform-tools o ilagay ang adb katabi ng ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "Hindi nasimulan ang adb server (%s), exit code %d"
+
+msgid "adb server did not come up"
+msgstr "Hindi nagsimula ang adb server"
+
+msgid "Failed to read device list"
+msgstr "Hindi nabasa ang listahan ng mga device"
+
+msgid "connection lost"
+msgstr "naputol ang koneksyon"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "hindi mabuksan ang %s"
+
+msgid "Cancelled"
+msgstr "Kinansela"
+
+#, c-format
+msgid "read error on %s"
+msgstr "error sa pagbasa ng %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "hindi magawa ang %s"
+
+msgid "write error (disk full?)"
+msgstr "error sa pagsulat (puno ang disk?)"
+
+msgid "adb server is not running"
+msgstr "Hindi tumatakbo ang adb server"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Hindi folder: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Walang ganitong folder (o walang pahintulot): %s"
+
+msgid "Failed to list directory"
+msgstr "Hindi nailista ang folder"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Hindi nagawa ang folder: %s"
+
+msgid "unknown error"
+msgstr "hindi kilalang error"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Nagawa ang folder na %s"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Hindi napalitan ang pangalan: %s"
+
+msgid "Renamed"
+msgstr "Napalitan ang pangalan"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Hindi nabura: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "Nabura: %d item"
+msgstr[1] "Nabura: %d item"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Hinihintay ang iyong pasya: ginagamit na ang pangalan"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", nilaktawan ang %d umiiral na item"
+msgstr[1] ", nilaktawan ang %d umiiral na item"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Walang nakopya: nilaktawan ang %d umiiral na item"
+msgstr[1] "Walang nakopya: nilaktawan ang %d umiiral na item"
+
+msgid "Scanning files..."
+msgstr "Sini-scan ang mga file..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d sa %d file ang nabigo - %s"
+msgstr[1] "%d sa %d file ang nabigo - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "Nakopya ang %d file (%s) sa %s"
+msgstr[1] "Nakopya ang %d file (%s) sa %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Handa nang i-drop: %d file (%s)"
+msgstr[1] "Handa nang i-drop: %d file (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "I-upload ang %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "I-upload ang %d item"
+msgstr[1] "I-upload ang %d item"
+
+#, c-format
+msgid "Download %s"
+msgstr "I-download ang %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "I-download ang %d item"
+msgstr[1] "I-download ang %d item"
+
+#, c-format
+msgid "Install %s"
+msgstr "I-install ang %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Buksan ang %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Inihahanda ang %s para i-drag"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Inihahanda ang %d item para i-drag"
+msgstr[1] "Inihahanda ang %d item para i-drag"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "naka-off ang video decoder (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "ang naka-install na libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "nawawala ang %s; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "nawawala ang %s sa tabi ng program at hindi naka-install ang FFmpeg libavcodec"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "nawawala ang %s sa tabi ng ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Hindi available ang Windows Media Foundation (kailangan ng N edition ng Windows ang Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "masyadong luma ang bersyong ito ng Windows Media Foundation"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Hindi nagsimula ang Windows Media Foundation"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Nabigo ang koneksyon: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Nabigo ang pag-upload: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Ina-upload ang APK sa device..."
+
+msgid "Installing (pm install)..."
+msgstr "Ini-install (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Nabigo ang pag-install: %s"
+
+msgid "Installed successfully"
+msgstr "Matagumpay na na-install"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Hindi magawa ang pansamantalang file na %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Hindi na-extract ang %s (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Hindi mabuksan ang %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Hindi valid na XAPK/APKS archive: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Naka-encrypt ang archive na ito (hal. mga mas bagong .apkm file) at hindi ma-install"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "Walang nahanap na APK file sa %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Ine-extract ang %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Masyadong maraming split APK (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Ina-upload ang %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Ini-install ang mga split APK (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Isinusulat ang bahagi %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Tinatapos ang install session..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Matagumpay na na-install (%d split APK)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Kinokopya ang OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d OBB file"
+msgstr[1] " + %d/%d OBB file"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Hindi nahanap ang file: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Screen ng telepono - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Isinara ng telepono ang video stream"
+
+msgid "The phone refused to capture its screen"
+msgstr "Tumanggi ang telepono na i-record ang screen nito"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Hindi nagsimula ang video encoder ng telepono%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Video decoder: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Paulit-ulit na nabibigo ang video decoder"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Huminto ang mirroring: %s"
+
+msgid "The phone disconnected"
+msgstr "Nadiskonekta ang telepono"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Hindi makakuha ng screenshot ng telepono%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Hindi makopya ang mirroring service sa telepono: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Hindi masimulan ang mirroring service: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Hindi sinimulan ng telepono ang mirroring service%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (kailangan ang Android 5.0 o mas bago)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Hindi mabuksan ang control channel: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Hindi sumagot ang mirroring service"
+
+msgid "Starting..."
+msgstr "Sinisimulan..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Hindi available ang screen mirroring: %s"
+
+msgid "Could not start a thread"
+msgstr "Hindi makapagsimula ng thread"
+
+msgid "the phone did not return a screenshot"
+msgstr "walang ibinalik na screenshot ang telepono"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "hindi magawa ang %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "hindi makasulat sa %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "masyadong maraming item na may ganitong pangalan sa Trash"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "hindi makasulat sa %s"
+
+msgid "it is on another drive"
+msgstr "nasa ibang drive ito"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "hindi maililipat sa Trash ang root folder"
+
+msgid "it contains the Trash"
+msgstr "naglalaman ito ng Trash"
+
+msgid "it is already in the Trash"
+msgstr "nasa Trash na ito"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "walang Trash ang drive na ito (%s)"
+
+msgid "File system"
+msgstr "File System"
+
+msgid "invalid path"
+msgstr "hindi valid na path"
+
+msgid "the file does not exist"
+msgstr "hindi umiiral ang file"
+
+msgid "cannot find the drive of this file"
+msgstr "hindi mahanap ang drive ng file na ito"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "hindi maililipat sa Recycle Bin ang buong drive"
+
+msgid "this drive has no Recycle Bin"
+msgstr "walang Recycle Bin ang drive na ito"
+
+msgid "access denied"
+msgstr "tinanggihan ang access"
+
+msgid "it is open in another program"
+msgstr "bukas ito sa ibang program"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "tinanggihan ito ng Recycle Bin (error 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "nandoon pa rin (ginagamit?)"
+
+msgid "Local Disk"
+msgstr "Lokal na Disk"
+
+msgid "USB Drive"
+msgstr "USB Drive"
+
+msgid "Network Drive"
+msgstr "Network Drive"
+
+msgid "DVD Drive"
+msgstr "DVD Drive"
+
+msgid "System"
+msgstr "System"
+
+msgid "Light"
+msgstr "Maliwanag"
+
+msgid "Dark"
+msgstr "Madilim"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Hindi mabuksan ang folder: %s"
+
+msgid "This PC"
+msgstr "Itong PC"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Walang napiling device. Magkonekta ng telepono na naka-on ang USB debugging."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Hindi pa handa ang napiling device (tingnan ang USB debugging prompt sa telepono)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Ina-upload ang %d item sa %s"
+msgstr[1] "Ina-upload ang %d item sa %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Pumili muna ng folder sa PC (hindi ang listahan ng mga drive)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Dina-download ang %d item sa %s"
+msgstr[1] "Dina-download ang %d item sa %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "Naidagdag ang %d package sa install queue (binalewala ang mga file na hindi APK)"
+msgstr[1] "Naidagdag ang %d package sa install queue (binalewala ang mga file na hindi APK)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "Naidagdag ang %d package sa install queue"
+msgstr[1] "Naidagdag ang %d package sa install queue"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Mga .apk, .xapk, .apks at .apkm file lang ang maaaring i-install."
+
+msgid "Select files first."
+msgstr "Pumili muna ng mga file."
+
+msgid "Invalid name."
+msgstr "Hindi valid na pangalan."
+
+msgid "That name is taken - type a different one."
+msgstr "Ginagamit na ang pangalang iyan - mag-type ng iba."
+
+msgid "New folder on phone"
+msgstr "Bagong folder sa telepono"
+
+msgid "New folder"
+msgstr "Bagong folder"
+
+msgid "Create"
+msgstr "Gumawa"
+
+msgid "Open a drive first."
+msgstr "Magbukas muna ng drive."
+
+msgid "New folder on computer"
+msgstr "Bagong folder sa PC"
+
+msgid "Select exactly one item to rename."
+msgstr "Pumili ng eksaktong isang item na papalitan ng pangalan."
+
+msgid "Rename"
+msgstr "Palitan ang pangalan"
+
+msgid "Select files to delete."
+msgstr "Pumili ng mga file na buburahin."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Permanenteng burahin ang \"%s\" sa telepono? Hindi na ito maibabalik."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Permanenteng burahin ang %d item sa telepono? Hindi na ito maibabalik."
+msgstr[1] "Permanenteng burahin ang %d item sa telepono? Hindi na ito maibabalik."
+
+msgid "Delete from phone"
+msgstr "Burahin sa telepono"
+
+msgid "Delete"
+msgstr "Burahin"
+
+msgid "it is in use or you lack permission"
+msgstr "ginagamit ito o wala kang pahintulot"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Binubura ang %d item..."
+msgstr[1] "Binubura ang %d item..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Inililipat ang %d item sa Recycle Bin..."
+msgstr[1] "Inililipat ang %d item sa Recycle Bin..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Inililipat ang %d item sa Trash..."
+msgstr[1] "Inililipat ang %d item sa Trash..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " at %d pa"
+msgstr[1] " at %d pa"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "Nailipat ang %d item sa Recycle Bin"
+msgstr[1] "Nailipat ang %d item sa Recycle Bin"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "Nailipat ang %d item sa Trash"
+msgstr[1] "Nailipat ang %d item sa Trash"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Hindi mabura ang \"%s\"%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Hindi mailipat ang \"%s\"%s sa Recycle Bin: %s. Permanenteng binubura ng Shift+Delete."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Hindi mailipat ang \"%s\"%s sa Trash: %s. Permanenteng binubura ng Shift+Delete."
+
+msgid "Still deleting the previous items..."
+msgstr "Binubura pa ang mga naunang item..."
+
+msgid "Drives cannot be deleted."
+msgstr "Hindi mabubura ang mga drive."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Permanenteng burahin ang \"%s\" sa PC na ito? Hindi ito mapupunta sa Recycle Bin at hindi na maibabalik."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Permanenteng burahin ang \"%s\" sa PC na ito? Hindi ito mapupunta sa Trash at hindi na maibabalik."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Permanenteng burahin ang %d item sa PC na ito? Hindi mapupunta sa Recycle Bin at hindi na maibabalik."
+msgstr[1] "Permanenteng burahin ang %d item sa PC na ito? Hindi mapupunta sa Recycle Bin at hindi na maibabalik."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Permanenteng burahin ang %d item sa PC na ito? Hindi mapupunta sa Trash at hindi na maibabalik."
+msgstr[1] "Permanenteng burahin ang %d item sa PC na ito? Hindi mapupunta sa Trash at hindi na maibabalik."
+
+msgid "Delete permanently"
+msgstr "Permanenteng burahin"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Ilipat ang \"%s\" sa Recycle Bin? Maibabalik mo ito mula roon."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Ilipat ang \"%s\" sa Trash? Maibabalik mo ito mula roon."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Ilipat ang %d item sa Recycle Bin? Maibabalik mo ang mga ito mula roon."
+msgstr[1] "Ilipat ang %d item sa Recycle Bin? Maibabalik mo ang mga ito mula roon."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Ilipat ang %d item sa Trash? Maibabalik mo ang mga ito mula roon."
+msgstr[1] "Ilipat ang %d item sa Trash? Maibabalik mo ang mga ito mula roon."
+
+msgid "Move to Recycle Bin"
+msgstr "Ilipat sa Recycle Bin"
+
+msgid "Move to Trash"
+msgstr "Ilipat sa Trash"
+
+msgid "Still copying other files to open..."
+msgstr "Kinokopya pa ang ibang file na bubuksan..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Hindi makopya ang %s mula sa telepono."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Binubuksan ang %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "Binuksan ang %s sa default na app"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Hindi makopya ang %s mula sa telepono: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Hindi magawa ang folder na %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Ginagamit ang adb mula sa %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Nakakonekta sa %s"
+
+msgid "Device disconnected"
+msgstr "Nadiskonekta ang device"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Bukas na ang screen ng telepono sa hiwalay na window"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Hindi makapagbukas ng hiwalay na window - dito ipinapakita ang screen ng telepono"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Binuksan ang screen ng %s sa hiwalay na window"
+
+msgid "Stopped showing the phone screen"
+msgstr "Huminto ang pagpapakita ng screen ng telepono"
+
+msgid "Closed the phone screen window"
+msgstr "Isinara ang window ng screen ng telepono"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Hindi magawa ang folder na %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Kumukuha ng screenshot ng %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Hindi makakuha ng screenshot"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Nabigo ang screenshot: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Na-save ang screenshot (sa resolution ng mirroring) sa %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Na-save ang screenshot sa %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Ipinapakita ang screen ng %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Huminto ang pagpapakita ng screen ng naunang telepono"
+
+msgid "The phone screen is back in the main window"
+msgstr "Bumalik ang screen ng telepono sa pangunahing window"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Ipinapakita ang screen ng %s - i-click ito para kontrolin ang telepono"
+
+msgid "Copied from the phone"
+msgstr "Nakopya mula sa telepono"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d fps  ·  %s"
+
+msgid "Connecting..."
+msgstr "Kumokonekta..."
+
+msgid "Not connected"
+msgstr "Hindi nakakonekta"
+
+msgid "Saving the screenshot..."
+msgstr "Sine-save ang screenshot..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "I-save ang screenshot sa Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "I-rotate ang telepono"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "I-off ang display ng telepono (tuloy ang mirroring)"
+
+msgid "Turn the phone's display back on"
+msgstr "I-on muli ang display ng telepono"
+
+msgid "Attach to the main window"
+msgstr "Ikabit sa pangunahing window"
+
+msgid "Open in a separate window"
+msgstr "Buksan sa hiwalay na window"
+
+msgid "Stop showing the phone screen"
+msgstr "Ihinto ang pagpapakita ng screen ng telepono"
+
+msgid "Starting screen mirroring..."
+msgstr "Sinisimulan ang screen mirroring..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "I-unlock ang telepono kung humingi ito ng pahintulot."
+
+msgid "The phone screen is not available"
+msgstr "Hindi available ang screen ng telepono"
+
+msgid "Try again"
+msgstr "Subukan muli"
+
+msgid "Back (right click, Esc)"
+msgstr "Bumalik (right-click, Esc)"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "Recent apps"
+msgstr "Mga kamakailang app"
+
+msgid "Volume down"
+msgstr "Hinaan ang volume"
+
+msgid "Volume up"
+msgstr "Lakasan ang volume"
+
+msgid "Power (lock / wake)"
+msgstr "Power (i-lock / gisingin)"
+
+msgid "Notifications"
+msgstr "Mga notification"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Sa telepono napupunta ang tina-type  ·  Ctrl+V para mag-paste  ·  Esc = Bumalik"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "I-click ang screen para gamitin ang telepono  ·  mag-drop ng mga file para kopyahin"
+
+msgid "Show and control the phone screen"
+msgstr "Ipakita at kontrolin ang screen ng telepono"
+
+msgid "Connect a phone to show its screen"
+msgstr "Magkonekta ng telepono para ipakita ang screen nito"
+
+msgid "Screen"
+msgstr "Screen"
+
+msgid "No devices found"
+msgstr "Walang nahanap na device"
+
+msgid "Switch to light theme"
+msgstr "Lumipat sa maliwanag na tema"
+
+msgid "Switch to dark theme"
+msgstr "Lumipat sa madilim na tema"
+
+msgid "Files"
+msgstr "Mga File"
+
+msgid "Install APK"
+msgstr "I-install ang APK"
+
+msgid "Settings"
+msgstr "Mga Setting"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Walang device"
+
+msgid "Connect a phone via USB"
+msgstr "Magkonekta ng telepono gamit ang USB"
+
+msgid "adb server not running"
+msgstr "Hindi tumatakbo ang adb server"
+
+msgid "Loading..."
+msgstr "Naglo-load..."
+
+msgid "Drives on this computer"
+msgstr "Mga drive sa PC na ito"
+
+msgid "No drives found"
+msgstr "Walang nahanap na drive"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s libre sa %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Pumili ng drive: mga disk, USB stick at network share"
+
+msgid "Drives"
+msgstr "Mga Drive"
+
+msgid "Storage on the phone"
+msgstr "Storage ng telepono"
+
+msgid "No SD card or USB drive found"
+msgstr "Walang nahanap na SD card o USB drive"
+
+msgid "Internal storage"
+msgstr "Internal storage"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Pumili ng storage ng telepono: internal storage o SD card"
+
+msgid "Phone storage"
+msgstr "Storage ng telepono"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Download"
+
+msgid "Pictures"
+msgstr "Mga Larawan"
+
+msgid "Documents"
+msgstr "Mga Dokumento"
+
+msgid "Music"
+msgstr "Musika"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Downloads"
+msgstr "Mga Download"
+
+msgid "Set adb path..."
+msgstr "Itakda ang path ng adb..."
+
+msgid "Path to adb executable"
+msgstr "Path ng adb program"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Buong path ng adb (adb.exe sa Windows) mula sa Android platform-tools."
+
+msgid "Use this adb"
+msgstr "Gamitin ang adb na ito"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Ipinapakita ang mga file ng %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: susunod na telepono)"
+
+msgid "Phone"
+msgstr "Telepono"
+
+msgid "This computer"
+msgstr "Itong PC"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Mga lokal na file"
+
+msgid "Back (Alt+Left)"
+msgstr "Bumalik (Alt+Kaliwa)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Pasulong (Alt+Kanan)"
+
+msgid "Up one level (Backspace)"
+msgstr "Pataas ng isang antas (Backspace)"
+
+msgid "Home folder"
+msgstr "Home folder"
+
+msgid "Refresh (F5)"
+msgstr "I-refresh (F5)"
+
+msgid "Rename (F2)"
+msgstr "Palitan ang pangalan (F2)"
+
+msgid "Delete (Del)"
+msgstr "Burahin (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Ilipat sa Recycle Bin (Del)  -  Permanenteng binubura ng Shift+Del"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Ilipat sa Trash (Del)  -  Permanenteng binubura ng Shift+Del"
+
+msgid "Download"
+msgstr "I-download"
+
+msgid "Upload"
+msgstr "I-upload"
+
+msgid "adb is not available"
+msgstr "Hindi available ang adb"
+
+msgid "Could not reach the adb server."
+msgstr "Hindi maabot ang adb server."
+
+msgid "Waiting for authorization"
+msgstr "Hinihintay ang pahintulot"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "I-unlock ang iyong telepono at i-tap ang \"Payagan\" sa USB debugging prompt. Lagyan ng tsek ang \"Palaging payagan mula sa computer na ito\" para malaktawan ito sa susunod."
+
+msgid "Device not ready"
+msgstr "Hindi pa handa ang device"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Iniuulat ng device ang estadong \"%s\". Subukang ikonekta muli ang cable o i-restart ang adb."
+
+msgid "No phone connected"
+msgstr "Walang nakakonektang telepono"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Ikonekta ang iyong Android phone gamit ang USB cable at i-on ang USB debugging (Mga Setting > Tungkol sa telepono > i-tap nang 7 beses ang Build number, pagkatapos ay Mga opsyon ng developer > USB debugging)."
+
+msgid "Name"
+msgstr "Pangalan"
+
+msgid "Size"
+msgstr "Laki"
+
+msgid "Modified"
+msgstr "Binago"
+
+msgid "This folder is empty"
+msgstr "Walang laman ang folder na ito"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d sa %d ang napili  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d sa %d ang napili"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d item"
+msgstr[1] "%d item"
+
+msgid "Drop files here to upload"
+msgstr "Mag-drop ng mga file dito para i-upload"
+
+msgid "Drag to the phone panel to upload"
+msgstr "I-drag sa panel ng telepono para i-upload"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "I-upload sa %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "I-download sa %s"
+
+msgid "Queued"
+msgstr "Nakapila"
+
+msgid "Running"
+msgstr "Isinasagawa"
+
+msgid "Done"
+msgstr "Tapos na"
+
+msgid "Failed"
+msgstr "Nabigo"
+
+msgid "Waiting..."
+msgstr "Naghihintay..."
+
+msgid "Cancel"
+msgstr "Kanselahin"
+
+msgid "Transfers"
+msgstr "Mga Paglilipat"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d aktibo"
+msgstr[1] "%d aktibo"
+
+msgid "Clear finished"
+msgstr "I-clear ang mga natapos"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Mag-drop ng mga APK / XAPK file dito"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Ii-install ang mga ito sa %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Magkonekta ng telepono na naka-on ang USB debugging para makapag-install"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Sinusuportahan ang .apk, .xapk (may OBB data), .apks at hindi naka-encrypt na .apkm bundle"
+
+msgid "Install from path..."
+msgstr "I-install mula sa path..."
+
+msgid "Install from path"
+msgstr "I-install mula sa path"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "I-paste ang buong path ng isang .apk / .xapk / .apks file sa PC na ito."
+
+msgid "Install"
+msgstr "I-install"
+
+msgid "Browse in Files tab"
+msgstr "Mag-browse sa tab na Mga File"
+
+msgid "Install options"
+msgstr "Mga opsyon sa pag-install"
+
+msgid "Replace existing app (-r)"
+msgstr "Palitan ang kasalukuyang app (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "I-update ang naka-install na app nang hindi nawawala ang data nito"
+
+msgid "Allow downgrade (-d)"
+msgstr "Payagan ang mas lumang bersyon (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "I-install ang mas lumang bersyon sa ibabaw ng mas bago"
+
+msgid "Grant all permissions (-g)"
+msgstr "Ibigay ang lahat ng pahintulot (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Ibigay ang bawat runtime permission sa pag-install"
+
+msgid "Allow test packages (-t)"
+msgstr "Payagan ang mga test package (-t)"
+
+msgid "Target device"
+msgstr "Target na device"
+
+msgid "None"
+msgstr "Wala"
+
+msgid "Installations"
+msgstr "Mga Pag-install"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Wala pang na-install. Lalabas dito ang mga package na i-drop mo."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Hindi ma-load ang %s na salin"
+
+msgid "System language"
+msgstr "Wika ng system"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Awtomatikong sine-save sa %s"
+
+msgid "Appearance"
+msgstr "Hitsura"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Hindi matukoy ang tema ng system, kaya maliwanag na tema ang ginagamit ng System"
+
+msgid "System is currently using a dark theme"
+msgstr "Kasalukuyang gumagamit ng madilim na tema ang system"
+
+msgid "System is currently using a light theme"
+msgstr "Kasalukuyang gumagamit ng maliwanag na tema ang system"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Theme transition"
+msgstr "Paglipat ng tema"
+
+msgid "Animation played when the theme changes"
+msgstr "Animation na tumutugtog kapag nagbago ang tema"
+
+msgid "Reveal"
+msgstr "Reveal"
+
+msgid "Fade"
+msgstr "Fade"
+
+msgid "Off"
+msgstr "Naka-off"
+
+msgid "Interface size"
+msgstr "Laki ng interface"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Gumagana kahit saan ang Ctrl + at Ctrl -, ibinabalik ng Ctrl 0"
+
+msgid "Smaller"
+msgstr "Mas maliit"
+
+msgid "Larger"
+msgstr "Mas malaki"
+
+msgid "Reset"
+msgstr "I-reset"
+
+msgid "Language"
+msgstr "Wika"
+
+msgid "Interface language"
+msgstr "Wika ng interface"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Maaaring hindi kumpleto ang mga salin; sa Ingles ipinapakita ang kulang na teksto."
+
+msgid "Files & media"
+msgstr "Mga file at media"
+
+msgid "Show hidden files"
+msgstr "Ipakita ang mga nakatagong file"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Mga file at folder na nagsisimula sa tuldok ang pangalan (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Binubuksan ng double-click ang mga file sa mga default na app ng system (larawan, video, PDF, teksto, ...). Kinokopya muna ang mga file ng telepono sa pansamantalang folder."
+
+msgid "Phone screen"
+msgstr "Screen ng telepono"
+
+msgid "Show the phone screen"
+msgstr "Ipakita ang screen ng telepono"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Kung saan ito binubuksan ng button na Screen. Maaaring ikabit muli ang hiwalay na window anumang oras."
+
+msgid "In this window"
+msgstr "Sa window na ito"
+
+msgid "Separate window"
+msgstr "Hiwalay na window"
+
+msgid "Quality"
+msgstr "Kalidad"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Resolution at bitrate. Mas maayos ang Mababa sa mabagal na USB cable. Ilalapat sa susunod na pagbukas ng screen."
+
+msgid "Low"
+msgstr "Mababa"
+
+msgid "Balanced"
+msgstr "Balanse"
+
+msgid "High"
+msgstr "Mataas"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "I-off ang display ng telepono habang nagmi-mirror"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Nakakatipid ng baterya ng telepono; ipinapakita pa rin dito ang screen. Bumabalik ito kapag huminto ang mirroring."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Dine-decode ang video gamit ang %s. Ginagamit ang scrcpy %s sa telepono (Android 5.0 o mas bago)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Walang H.264 decoder (%s): ina-update ang screen mula sa mga screenshot nang ilang beses bawat segundo. I-install muli ang ADBuddy (kasama ang decoder) para sa maayos na video."
+
+msgid "Install defaults"
+msgstr "Mga default sa pag-install"
+
+msgid "Custom adb executable"
+msgstr "Custom na adb program"
+
+msgid "adb executable (auto-detected)"
+msgstr "adb program (awtomatikong natukoy)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Hindi nahanap - i-install ang Android platform-tools o piliin ang file"
+
+msgid "Change..."
+msgstr "Baguhin..."
+
+msgid "Auto-detect"
+msgstr "Awtomatikong tukuyin"
+
+msgid "adb will be detected automatically"
+msgstr "Awtomatikong matutukoy ang adb"
+
+msgid "About"
+msgstr "Tungkol sa"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "File manager para sa Android at installer ng APK - Linux at Windows"
+
+msgid "Open settings folder"
+msgstr "Buksan ang folder ng mga setting"
+
+msgid "Open"
+msgstr "Buksan"
+
+msgid "Install on phone"
+msgstr "I-install sa telepono"
+
+msgid "Open with default app"
+msgstr "Buksan sa default na app"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "I-download sa PC (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "I-upload sa telepono (%d)"
+
+msgid "Copy path"
+msgstr "Kopyahin ang path"
+
+#, c-format
+msgid "Copied %s"
+msgstr "Nakopya: %s"
+
+msgid "Refresh"
+msgstr "I-refresh"
+
+msgid "Open in file manager"
+msgstr "Buksan sa file manager"
+
+msgid "Hide hidden files"
+msgstr "Itago ang mga nakatagong file"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Burahin ang napili"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Folder  -  binago noong %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  binago noong %s"
+
+msgid "newer"
+msgstr "mas bago"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "Umiiral na ang \"%s\""
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "May folder nang ganito ang pangalan sa folder ng telepono na %s."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "May file nang ganito ang pangalan sa folder ng telepono na %s."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "May folder nang ganito ang pangalan sa folder ng PC na %s."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "May file nang ganito ang pangalan sa folder ng PC na %s."
+
+msgid "From computer"
+msgstr "Mula sa PC"
+
+msgid "From phone"
+msgstr "Mula sa telepono"
+
+msgid "Already there"
+msgstr "Umiiral na"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Gawin din ito sa natitirang %d item"
+msgstr[1] "Gawin din ito sa natitirang %d item"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Palitan, awtomatikong palitan ang pangalan, o laktawan ang bawat iba pang ginagamit na pangalan sa paglilipat na ito"
+
+msgid "Cancel transfer"
+msgstr "Kanselahin ang paglilipat"
+
+msgid "Skip"
+msgstr "Laktawan"
+
+msgid "Auto-rename"
+msgstr "Awtomatikong palitan ang pangalan"
+
+msgid "Merge"
+msgstr "Pagsamahin"
+
+msgid "Replace"
+msgstr "Palitan"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Hindi maaaring palitan ng file at folder ang isa't isa. Sine-save ito ng awtomatikong pagpapalit ng pangalan bilang \"%s\"."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Kinokopya ng Pagsamahin sa kasalukuyang folder at pinapalitan ang mga file na pareho ang pangalan. Awtomatikong pangalan: \"%s\"."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Sine-save ito ng awtomatikong pagpapalit ng pangalan bilang \"%s\"."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Inihahanda ang pag-drop... %d%%"
+
+msgid "Release to copy here"
+msgstr "Bitawan para kopyahin dito"
+
+msgid "Drag to another app"
+msgstr "I-drag sa ibang app"
+
+msgid "Release to upload to the phone"
+msgstr "Bitawan para i-upload sa telepono"
+
+msgid "Release to download to this computer"
+msgstr "Bitawan para i-download sa PC na ito"
+
+msgid "Drop on the phone to upload"
+msgstr "I-drop sa telepono para i-upload"
+
+msgid "Drop on the computer or outside the window"
+msgstr "I-drop sa PC o sa labas ng window"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "Nakakonekta ang adb  -  %d device"
+msgstr[1] "Nakakonekta ang adb  -  %d device"
+
+msgid "adb offline"
+msgstr "Offline ang adb"
+
+msgid "Phone paths must start with /"
+msgstr "Dapat magsimula sa / ang mga path sa telepono"
+
+msgid "Showing hidden files"
+msgstr "Ipinapakita ang mga nakatagong file"
+
+msgid "Hiding hidden files"
+msgstr "Nakatago ang mga nakatagong file"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Ipinapakita ang %s - i-drop sa panel ng telepono para i-upload"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Ina-upload sa %s  (tip: gamitin ang tab na I-install ang APK para mag-install ng mga package)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Hindi maihanda ang mga file para i-drag: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Maligayang pagdating sa ADBuddy - naghahanap ng mga device..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Zoom %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Hindi ma-save ang mga setting sa %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "Nakopya ang %d item sa destinasyon"
+msgstr[1] "Nakopya ang %d item sa destinasyon"
+
+msgid "Drag cancelled"
+msgstr "Kinansela ang pag-drag"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Hindi suportado ang pag-drag palabas ng window sa display server na ito - gamitin ang panel ng PC"
+
+msgid "Drag and drop failed"
+msgstr "Nabigo ang drag and drop"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "USB drive"
+
+msgid "SD card"
+msgstr "SD card"

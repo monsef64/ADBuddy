@@ -42,7 +42,7 @@ static void collect_input(UiInput *in, double startTime, char **droppedStorage, 
     in->windowW = (float)GetScreenWidth();
     in->windowH = (float)GetScreenHeight();
     Vector2 m = GetMousePosition();
-    in->mouseX = m.x;
+    in->mouseX = i18n_rtl() ? in->windowW - m.x : m.x;   // the UI lays out left to right; see renderer_set_mirror
     in->mouseY = m.y;
     in->mouseDown = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
     in->mousePressed = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
@@ -58,6 +58,7 @@ static void collect_input(UiInput *in, double startTime, char **droppedStorage, 
         // shift + wheel scrolls horizontally on most platforms
         if (in->wheelX == 0) { in->wheelX = in->wheelY; in->wheelY = 0; }
     }
+    if (i18n_rtl()) in->wheelX = -in->wheelX;   // horizontal scrolling follows the mirrored layout
     in->dt = GetFrameTime();
     if (in->dt > 0.1f) in->dt = 0.1f;
     in->time = GetTime() - startTime;
@@ -413,6 +414,7 @@ int main(int argc, char **argv) {
     bool adbGiven = false;
     const char *mirrorSerial = NULL;     // --mirror SERIAL: the separate phone-screen window
     const char *themeArg = getenv("ADBUDDY_THEME");   // same values as --theme (session override)
+    const char *langArg = getenv("ADBUDDY_LANG");     // same values as --lang (session override)
     settings_load();
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--screenshot") && i + 1 < argc) screenshotPath = argv[++i];
@@ -422,6 +424,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--adb") && i + 1 < argc) { core_set_adb_path(argv[++i]); adbGiven = true; }
         else if (!strcmp(argv[i], "--theme") && i + 1 < argc) themeArg = argv[++i];
         else if (!strcmp(argv[i], "--mirror") && i + 1 < argc) mirrorSerial = argv[++i];
+        else if (!strcmp(argv[i], "--lang") && i + 1 < argc) langArg = argv[++i];
         else if (!strcmp(argv[i], "--version")) { printf("ADBuddy %s\n", ADBUDDY_VERSION); return 0; }
         else if (!strcmp(argv[i], "--decoder")) {   // which H.264 decoder screen mirroring would use
             char why[600];
@@ -430,11 +433,13 @@ int main(int argc, char **argv) {
             return 1;
         }
         else if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) {
-            printf("Usage: adbuddy [--adb PATH_TO_ADB] [--theme THEME] [--mirror SERIAL]\n\n"
+            printf("Usage: adbuddy [--adb PATH_TO_ADB] [--theme THEME] [--lang CODE] [--mirror SERIAL]\n\n"
                    "  --theme THEME            " THEME_KEYS " (this session only)\n"
+                   "  --lang CODE              interface language for this session: fr, ar, pt-BR, zh-TW, ...\n"
                    "  --mirror SERIAL          only show (and control) the screen of that phone\n"
                    "  --decoder                print the H.264 decoder screen mirroring uses, and exit\n\n"
                    "Environment:\n  ADBUDDY_SCALE            UI scale factor (e.g. 1.25)\n  ADBUDDY_THEME            same as --theme\n"
+                   "  ADBUDDY_LANG             same as --lang\n"
                    "  ADBUDDY_CONFIG           settings file (default: %s)\n"
                    "  ADB                      path to the adb executable\n  ANDROID_ADB_SERVER_PORT  adb server port (default 5037)\n"
                    "  ADBUDDY_LIBAVCODEC       libavcodec library to decode the phone screen with\n",
@@ -454,6 +459,17 @@ int main(int argc, char **argv) {
         if (t >= 0) settings_override_theme(t);
         else fprintf(stderr, "Unknown theme '%s' (use " THEME_KEYS ")\n", themeArg);
     }
+    {   // interface language: --lang / ADBUDDY_LANG, then the saved choice, then the system's
+        int lang = -1;
+        if (langArg && langArg[0]) {
+            lang = i18n_match(langArg);
+            if (lang < 0 && !strcmp(langArg, "en")) lang = 0;
+            if (lang < 0) fprintf(stderr, "Unknown language '%s'\n", langArg);
+        }
+        if (lang < 0 && g_settings.language[0]) lang = i18n_match(g_settings.language);
+        if (lang < 0) lang = i18n_system();
+        if (!i18n_set(lang)) i18n_set(0);
+    }
     theme_watch_start();   // detects the system theme now, then follows changes
     theme_apply((ThemeMode)g_settings.theme);
     const char *envPort = getenv("ANDROID_ADB_SERVER_PORT");   // same variable the adb tool uses
@@ -464,7 +480,7 @@ int main(int argc, char **argv) {
     // result by the DPI factor on the GPU, which blurs text. Instead we draw 1:1 in
     // physical pixels and scale the UI (fonts are rasterized at the final pixel size).
     SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_MSAA_4X_HINT | FLAG_VSYNC_HINT);
-    InitWindow(winW, winH, mirrorSerial ? "Phone screen - ADBuddy" : "ADBuddy");
+    InitWindow(winW, winH, mirrorSerial ? _("Phone screen - ADBuddy") : "ADBuddy");
     if (!IsWindowReady()) {
         fprintf(stderr, "ADBuddy: could not create a window\n");
         return 1;
@@ -534,6 +550,7 @@ int main(int argc, char **argv) {
         int cursor = ui_cursor();
         if (cursor != lastCursor) { SetMouseCursor(cursor); lastCursor = cursor; }
 
+        renderer_set_mirror(i18n_rtl() ? (float)GetScreenWidth() : 0);
         draw_frame(cmds);
         if (g_fx.active) {
             g_fx.t += in.dt;
@@ -568,7 +585,10 @@ int main(int argc, char **argv) {
         // theme change requested by the UI (button, settings, or the OS theme changed)
         int want;
         float ox, oy;
-        if (ui_take_theme_request(&want, &ox, &oy)) fx_start((ThemeMode)want, ox, oy, cmds);
+        if (ui_take_theme_request(&want, &ox, &oy)) {
+            if (i18n_rtl()) ox = (float)GetScreenWidth() - ox;   // UI coordinates are mirrored
+            fx_start((ThemeMode)want, ox, oy, cmds);
+        }
 
         frame++;
         if (screenshotPath && frame == screenshotFrames) {

@@ -10,6 +10,7 @@
 #define WIN32_LEAN_AND_MEAN
 #endif
 #include <windows.h>
+#include "i18n.h"
 #include <initguid.h>
 #include <mfapi.h>
 #include <mfidl.h>
@@ -62,7 +63,7 @@ bool mf_dec_available(char *why, size_t cap) {
         M.tried = true;
         HMODULE plat = LoadLibraryW(L"mfplat.dll");
         if (!plat) {
-            snprintf(M.why, sizeof(M.why), "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)");
+            snprintf(M.why, sizeof(M.why), _("Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"));
         } else {
             PFN_MFStartup startup = (PFN_MFStartup)(void *)GetProcAddress(plat, "MFStartup");
             M.createMediaType = (PFN_MFCreateMediaType)(void *)GetProcAddress(plat, "MFCreateMediaType");
@@ -70,9 +71,9 @@ bool mf_dec_available(char *why, size_t cap) {
             M.createBuffer = (PFN_MFCreateMemoryBuffer)(void *)GetProcAddress(plat, "MFCreateMemoryBuffer");
             M.enumEx = (PFN_MFTEnumEx)(void *)GetProcAddress(plat, "MFTEnumEx");
             if (!startup || !M.createMediaType || !M.createSample || !M.createBuffer) {
-                snprintf(M.why, sizeof(M.why), "this version of Windows Media Foundation is too old");
+                snprintf(M.why, sizeof(M.why), _("this version of Windows Media Foundation is too old"));
             } else if (FAILED(startup(MF_VERSION, 1 /* MFSTARTUP_LITE */))) {
-                snprintf(M.why, sizeof(M.why), "Windows Media Foundation failed to start");
+                snprintf(M.why, sizeof(M.why), _("Windows Media Foundation failed to start"));
             } else {
                 M.ok = true;
             }

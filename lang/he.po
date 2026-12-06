@@ -1,0 +1,1508 @@
+# ADBuddy - Hebrew translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n==2 ? 1 : 2;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "לא ניתן להתחבר לשרת adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "שרת adb אינו פועל וקובץ ההפעלה של adb לא נמצא. התקינו את Android platform-tools או הניחו את adb ליד ADBuddy."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "הפעלת שרת adb נכשלה (%s), קוד יציאה %d"
+
+msgid "adb server did not come up"
+msgstr "שרת adb לא עלה"
+
+msgid "Failed to read device list"
+msgstr "קריאת רשימת המכשירים נכשלה"
+
+msgid "connection lost"
+msgstr "החיבור אבד"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "לא ניתן לפתוח את %s"
+
+msgid "Cancelled"
+msgstr "בוטל"
+
+#, c-format
+msgid "read error on %s"
+msgstr "שגיאת קריאה ב-%s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "לא ניתן ליצור את %s"
+
+msgid "write error (disk full?)"
+msgstr "שגיאת כתיבה (הדיסק מלא?)"
+
+msgid "adb server is not running"
+msgstr "שרת adb אינו פועל"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "זו אינה תיקייה: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "אין תיקייה כזו (או שאין הרשאה): %s"
+
+msgid "Failed to list directory"
+msgstr "הצגת תוכן התיקייה נכשלה"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "יצירת התיקייה נכשלה: %s"
+
+msgid "unknown error"
+msgstr "שגיאה לא ידועה"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "התיקייה %s נוצרה"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "שינוי השם נכשל: %s"
+
+msgid "Renamed"
+msgstr "השם שונה"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "המחיקה נכשלה: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "נמחק פריט %d"
+msgstr[1] "נמחקו %d פריטים"
+msgstr[2] "נמחקו %d פריטים"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "ממתין לבחירתך: השם כבר תפוס"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", דולג על פריט קיים %d"
+msgstr[1] ", דולגו %d פריטים קיימים"
+msgstr[2] ", דולגו %d פריטים קיימים"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "לא הועתק דבר: דולג על פריט קיים %d"
+msgstr[1] "לא הועתק דבר: דולגו %d פריטים קיימים"
+msgstr[2] "לא הועתק דבר: דולגו %d פריטים קיימים"
+
+msgid "Scanning files..."
+msgstr "סורק קבצים..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d מתוך %d קובץ נכשל - %s"
+msgstr[1] "%d מתוך %d קבצים נכשלו - %s"
+msgstr[2] "%d מתוך %d קבצים נכשלו - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "הועתק קובץ %d (%s) אל %s"
+msgstr[1] "הועתקו %d קבצים (%s) אל %s"
+msgstr[2] "הועתקו %d קבצים (%s) אל %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "מוכן לשחרור: קובץ %d (%s)"
+msgstr[1] "מוכן לשחרור: %d קבצים (%s)"
+msgstr[2] "מוכן לשחרור: %d קבצים (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "העלאת %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "העלאת פריט %d"
+msgstr[1] "העלאת %d פריטים"
+msgstr[2] "העלאת %d פריטים"
+
+#, c-format
+msgid "Download %s"
+msgstr "הורדת %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "הורדת פריט %d"
+msgstr[1] "הורדת %d פריטים"
+msgstr[2] "הורדת %d פריטים"
+
+#, c-format
+msgid "Install %s"
+msgstr "התקנת %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "פתיחת %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "הכנת %s לגרירה"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "הכנת פריט %d לגרירה"
+msgstr[1] "הכנת %d פריטים לגרירה"
+msgstr[2] "הכנת %d פריטים לגרירה"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "מפענח הווידאו מושבת (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "libavcodec המותקנת"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s חסר; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "%s חסר ליד התוכנה ו-libavcodec של FFmpeg אינה מותקנת"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "%s חסר ליד ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation אינו זמין (גרסאות N של Windows דורשות את Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "גרסה זו של Windows Media Foundation ישנה מדי"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "הפעלת Windows Media Foundation נכשלה"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "החיבור נכשל: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "ההעלאה נכשלה: %s"
+
+msgid "Uploading APK to device..."
+msgstr "מעלה APK למכשיר..."
+
+msgid "Installing (pm install)..."
+msgstr "מתקין (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "ההתקנה נכשלה: %s"
+
+msgid "Installed successfully"
+msgstr "ההתקנה הצליחה"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "לא ניתן ליצור קובץ זמני %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "חילוץ %s נכשל (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "לא ניתן לפתוח את %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "אינו ארכיון XAPK/APKS תקין: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "ארכיון זה מוצפן (למשל קובצי .apkm חדשים) ולא ניתן להתקין אותו"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "לא נמצאו קובצי APK בתוך %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "מחלץ את %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "יותר מדי קובצי APK מפוצלים (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "מעלה את %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "מתקין קובצי APK מפוצלים (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "כותב חלק %d/%d..."
+
+msgid "Committing install session..."
+msgstr "משלים את סשן ההתקנה..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "ההתקנה הצליחה (%d קובצי APK מפוצלים)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "מעתיק OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + קובץ OBB %d/%d"
+msgstr[1] " + %d/%d קובצי OBB"
+msgstr[2] " + %d/%d קובצי OBB"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "הקובץ לא נמצא: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "מסך הטלפון - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "הטלפון סגר את זרם הווידאו"
+
+msgid "The phone refused to capture its screen"
+msgstr "הטלפון סירב לצלם את המסך שלו"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "לא ניתן היה להפעיל את מקודד הווידאו של הטלפון%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "מפענח וידאו: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "מפענח הווידאו נכשל שוב ושוב"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "השיקוף הופסק: %s"
+
+msgid "The phone disconnected"
+msgstr "הטלפון התנתק"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "לא ניתן היה לצלם את מסך הטלפון%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "לא ניתן היה להעתיק את שירות השיקוף לטלפון: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "לא ניתן היה להפעיל את שירות השיקוף: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "הטלפון לא הפעיל את שירות השיקוף%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (נדרשת גרסת Android 5.0 ומעלה)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "לא ניתן היה לפתוח את ערוץ הבקרה: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "שירות השיקוף לא הגיב"
+
+msgid "Starting..."
+msgstr "מתחיל..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "שיקוף המסך אינו זמין: %s"
+
+msgid "Could not start a thread"
+msgstr "לא ניתן היה להפעיל תהליכון"
+
+msgid "the phone did not return a screenshot"
+msgstr "הטלפון לא החזיר צילום מסך"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "לא ניתן ליצור את %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "לא ניתן לכתוב אל %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "יותר מדי פריטים בשם זה באשפה"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "לא ניתן לכתוב אל %s"
+
+msgid "it is on another drive"
+msgstr "הוא נמצא בכונן אחר"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "לא ניתן להעביר את תיקיית השורש לאשפה"
+
+msgid "it contains the Trash"
+msgstr "הוא מכיל את האשפה"
+
+msgid "it is already in the Trash"
+msgstr "הוא כבר באשפה"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "לכונן זה אין אשפה (%s)"
+
+msgid "File system"
+msgstr "מערכת הקבצים"
+
+msgid "invalid path"
+msgstr "נתיב לא חוקי"
+
+msgid "the file does not exist"
+msgstr "הקובץ אינו קיים"
+
+msgid "cannot find the drive of this file"
+msgstr "לא ניתן למצוא את הכונן של קובץ זה"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "לא ניתן להעביר כונן שלם לסל המיחזור"
+
+msgid "this drive has no Recycle Bin"
+msgstr "לכונן זה אין סל מיחזור"
+
+msgid "access denied"
+msgstr "הגישה נדחתה"
+
+msgid "it is open in another program"
+msgstr "הוא פתוח בתוכנה אחרת"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "סל המיחזור דחה אותו (שגיאה 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "הוא עדיין שם (בשימוש?)"
+
+msgid "Local Disk"
+msgstr "דיסק מקומי"
+
+msgid "USB Drive"
+msgstr "כונן USB"
+
+msgid "Network Drive"
+msgstr "כונן רשת"
+
+msgid "DVD Drive"
+msgstr "כונן DVD"
+
+msgid "System"
+msgstr "מערכת"
+
+msgid "Light"
+msgstr "בהיר"
+
+msgid "Dark"
+msgstr "כהה"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "לא ניתן לפתוח את התיקייה: %s"
+
+msgid "This PC"
+msgstr "מחשב זה"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "לא נבחר מכשיר. חברו טלפון עם ניפוי באגים ב-USB מופעל."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "המכשיר שנבחר אינו מוכן (בדקו בטלפון את בקשת ניפוי הבאגים ב-USB)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "מעלה פריט %d אל %s"
+msgstr[1] "מעלה %d פריטים אל %s"
+msgstr[2] "מעלה %d פריטים אל %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "בחרו קודם תיקייה במחשב (לא את רשימת הכוננים)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "מוריד פריט %d אל %s"
+msgstr[1] "מוריד %d פריטים אל %s"
+msgstr[2] "מוריד %d פריטים אל %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "חבילה %d נוספה לתור ההתקנה (קבצים שאינם APK לא נכללו)"
+msgstr[1] "%d חבילות נוספו לתור ההתקנה (קבצים שאינם APK לא נכללו)"
+msgstr[2] "%d חבילות נוספו לתור ההתקנה (קבצים שאינם APK לא נכללו)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "חבילה %d נוספה לתור ההתקנה"
+msgstr[1] "%d חבילות נוספו לתור ההתקנה"
+msgstr[2] "%d חבילות נוספו לתור ההתקנה"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "ניתן להתקין רק קובצי .apk, .xapk, .apks ו-.apkm."
+
+msgid "Select files first."
+msgstr "בחרו קבצים קודם."
+
+msgid "Invalid name."
+msgstr "שם לא חוקי."
+
+msgid "That name is taken - type a different one."
+msgstr "השם תפוס - הקלידו שם אחר."
+
+msgid "New folder on phone"
+msgstr "תיקייה חדשה בטלפון"
+
+msgid "New folder"
+msgstr "תיקייה חדשה"
+
+msgid "Create"
+msgstr "יצירה"
+
+msgid "Open a drive first."
+msgstr "פתחו כונן קודם."
+
+msgid "New folder on computer"
+msgstr "תיקייה חדשה במחשב"
+
+msgid "Select exactly one item to rename."
+msgstr "בחרו פריט אחד בדיוק לשינוי שם."
+
+msgid "Rename"
+msgstr "שינוי שם"
+
+msgid "Select files to delete."
+msgstr "בחרו קבצים למחיקה."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "למחוק לצמיתות את \"%s\" מהטלפון? לא ניתן לבטל פעולה זו."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "למחוק לצמיתות פריט %d מהטלפון? לא ניתן לבטל פעולה זו."
+msgstr[1] "למחוק לצמיתות %d פריטים מהטלפון? לא ניתן לבטל פעולה זו."
+msgstr[2] "למחוק לצמיתות %d פריטים מהטלפון? לא ניתן לבטל פעולה זו."
+
+msgid "Delete from phone"
+msgstr "מחיקה מהטלפון"
+
+msgid "Delete"
+msgstr "מחיקה"
+
+msgid "it is in use or you lack permission"
+msgstr "הוא בשימוש או שאין לך הרשאה"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "מוחק פריט %d..."
+msgstr[1] "מוחק %d פריטים..."
+msgstr[2] "מוחק %d פריטים..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "מעביר פריט %d לסל המיחזור..."
+msgstr[1] "מעביר %d פריטים לסל המיחזור..."
+msgstr[2] "מעביר %d פריטים לסל המיחזור..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "מעביר פריט %d לאשפה..."
+msgstr[1] "מעביר %d פריטים לאשפה..."
+msgstr[2] "מעביר %d פריטים לאשפה..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " ועוד %d"
+msgstr[1] " ועוד %d"
+msgstr[2] " ועוד %d"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "פריט %d הועבר לסל המיחזור"
+msgstr[1] "%d פריטים הועברו לסל המיחזור"
+msgstr[2] "%d פריטים הועברו לסל המיחזור"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "פריט %d הועבר לאשפה"
+msgstr[1] "%d פריטים הועברו לאשפה"
+msgstr[2] "%d פריטים הועברו לאשפה"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "לא ניתן היה למחוק את \"%s\"%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "לא ניתן היה להעביר את \"%s\"%s לסל המיחזור: %s. Shift+Delete מוחק לצמיתות."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "לא ניתן היה להעביר את \"%s\"%s לאשפה: %s. Shift+Delete מוחק לצמיתות."
+
+msgid "Still deleting the previous items..."
+msgstr "עדיין מוחק את הפריטים הקודמים..."
+
+msgid "Drives cannot be deleted."
+msgstr "לא ניתן למחוק כוננים."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "למחוק לצמיתות את \"%s\" ממחשב זה? הוא לא יועבר לסל המיחזור ולא ניתן לבטל זאת."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "למחוק לצמיתות את \"%s\" ממחשב זה? הוא לא יועבר לאשפה ולא ניתן לבטל זאת."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "למחוק לצמיתות פריט %d ממחשב זה? הוא לא יועבר לסל המיחזור ולא ניתן לבטל זאת."
+msgstr[1] "למחוק לצמיתות %d פריטים ממחשב זה? הם לא יועברו לסל המיחזור ולא ניתן לבטל זאת."
+msgstr[2] "למחוק לצמיתות %d פריטים ממחשב זה? הם לא יועברו לסל המיחזור ולא ניתן לבטל זאת."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "למחוק לצמיתות פריט %d ממחשב זה? הוא לא יועבר לאשפה ולא ניתן לבטל זאת."
+msgstr[1] "למחוק לצמיתות %d פריטים ממחשב זה? הם לא יועברו לאשפה ולא ניתן לבטל זאת."
+msgstr[2] "למחוק לצמיתות %d פריטים ממחשב זה? הם לא יועברו לאשפה ולא ניתן לבטל זאת."
+
+msgid "Delete permanently"
+msgstr "מחיקה לצמיתות"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "להעביר את \"%s\" לסל המיחזור? ניתן לשחזר אותו משם."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "להעביר את \"%s\" לאשפה? ניתן לשחזר אותו משם."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "להעביר פריט %d לסל המיחזור? ניתן לשחזר אותו משם."
+msgstr[1] "להעביר %d פריטים לסל המיחזור? ניתן לשחזר אותם משם."
+msgstr[2] "להעביר %d פריטים לסל המיחזור? ניתן לשחזר אותם משם."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "להעביר פריט %d לאשפה? ניתן לשחזר אותו משם."
+msgstr[1] "להעביר %d פריטים לאשפה? ניתן לשחזר אותם משם."
+msgstr[2] "להעביר %d פריטים לאשפה? ניתן לשחזר אותם משם."
+
+msgid "Move to Recycle Bin"
+msgstr "העברה לסל המיחזור"
+
+msgid "Move to Trash"
+msgstr "העברה לאשפה"
+
+msgid "Still copying other files to open..."
+msgstr "עדיין מעתיק קבצים אחרים לפתיחה..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "לא ניתן היה להעתיק את %s מהטלפון."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "פותח את %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s נפתח באפליקציית ברירת המחדל"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "לא ניתן היה להעתיק את %s מהטלפון: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "לא ניתן היה ליצור את התיקייה %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "משתמש ב-adb בנתיב %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "מחובר אל %s"
+
+msgid "Device disconnected"
+msgstr "המכשיר התנתק"
+
+msgid "The phone screen is already open in its own window"
+msgstr "מסך הטלפון כבר פתוח בחלון נפרד"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "לא ניתן היה לפתוח חלון נפרד - מסך הטלפון מוצג כאן במקום זאת"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "המסך של %s נפתח בחלון נפרד"
+
+msgid "Stopped showing the phone screen"
+msgstr "הצגת מסך הטלפון הופסקה"
+
+msgid "Closed the phone screen window"
+msgstr "חלון מסך הטלפון נסגר"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "לא ניתן היה ליצור את התיקייה %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "מצלם את המסך של %s..."
+
+msgid "Could not take a screenshot"
+msgstr "לא ניתן היה לצלם את המסך"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "צילום המסך נכשל: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "צילום המסך נשמר (ברזולוציית השיקוף) אל %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "צילום המסך נשמר אל %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "מציג את המסך של %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "הצגת המסך של הטלפון הקודם הופסקה"
+
+msgid "The phone screen is back in the main window"
+msgstr "מסך הטלפון חזר לחלון הראשי"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "מציג את המסך של %s - לחצו עליו כדי לשלוט בטלפון"
+
+msgid "Copied from the phone"
+msgstr "הועתק מהטלפון"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d פריימים/שנ׳  ·  %s"
+
+msgid "Connecting..."
+msgstr "מתחבר..."
+
+msgid "Not connected"
+msgstr "לא מחובר"
+
+msgid "Saving the screenshot..."
+msgstr "שומר את צילום המסך..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "שמירת צילום מסך אל Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "סיבוב הטלפון"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "כיבוי תצוגת הטלפון (השיקוף ממשיך)"
+
+msgid "Turn the phone's display back on"
+msgstr "הדלקת תצוגת הטלפון מחדש"
+
+msgid "Attach to the main window"
+msgstr "הצמדה לחלון הראשי"
+
+msgid "Open in a separate window"
+msgstr "פתיחה בחלון נפרד"
+
+msgid "Stop showing the phone screen"
+msgstr "הפסקת הצגת מסך הטלפון"
+
+msgid "Starting screen mirroring..."
+msgstr "מתחיל את שיקוף המסך..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "בטלו את נעילת הטלפון אם הוא מבקש הרשאה."
+
+msgid "The phone screen is not available"
+msgstr "מסך הטלפון אינו זמין"
+
+msgid "Try again"
+msgstr "ניסיון חוזר"
+
+msgid "Back (right click, Esc)"
+msgstr "חזרה (לחיצה ימנית, Esc)"
+
+msgid "Home"
+msgstr "דף הבית"
+
+msgid "Recent apps"
+msgstr "אפליקציות אחרונות"
+
+msgid "Volume down"
+msgstr "הנמכת עוצמה"
+
+msgid "Volume up"
+msgstr "הגברת עוצמה"
+
+msgid "Power (lock / wake)"
+msgstr "הפעלה (נעילה / השכמה)"
+
+msgid "Notifications"
+msgstr "התראות"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "ההקלדה נשלחת לטלפון  ·  Ctrl+V מדביק  ·  Esc = חזרה"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "לחצו על המסך כדי להשתמש בטלפון  ·  שחררו קבצים כדי להעתיק אותם"
+
+msgid "Show and control the phone screen"
+msgstr "הצגת מסך הטלפון ושליטה בו"
+
+msgid "Connect a phone to show its screen"
+msgstr "חברו טלפון כדי להציג את המסך שלו"
+
+msgid "Screen"
+msgstr "מסך"
+
+msgid "No devices found"
+msgstr "לא נמצאו מכשירים"
+
+msgid "Switch to light theme"
+msgstr "מעבר לערכת נושא בהירה"
+
+msgid "Switch to dark theme"
+msgstr "מעבר לערכת נושא כהה"
+
+msgid "Files"
+msgstr "קבצים"
+
+msgid "Install APK"
+msgstr "התקנת APK"
+
+msgid "Settings"
+msgstr "הגדרות"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "אין מכשיר"
+
+msgid "Connect a phone via USB"
+msgstr "חברו טלפון באמצעות USB"
+
+msgid "adb server not running"
+msgstr "שרת adb אינו פועל"
+
+msgid "Loading..."
+msgstr "טוען..."
+
+msgid "Drives on this computer"
+msgstr "כוננים במחשב זה"
+
+msgid "No drives found"
+msgstr "לא נמצאו כוננים"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s פנויים מתוך %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "בחירת כונן: דיסקים, החסני USB ושיתופי רשת"
+
+msgid "Drives"
+msgstr "כוננים"
+
+msgid "Storage on the phone"
+msgstr "אחסון בטלפון"
+
+msgid "No SD card or USB drive found"
+msgstr "לא נמצאו כרטיס SD או כונן USB"
+
+msgid "Internal storage"
+msgstr "אחסון פנימי"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "בחירת אחסון הטלפון: אחסון פנימי או כרטיס SD"
+
+msgid "Phone storage"
+msgstr "אחסון הטלפון"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "הורדות"
+
+msgid "Pictures"
+msgstr "תמונות"
+
+msgid "Documents"
+msgstr "מסמכים"
+
+msgid "Music"
+msgstr "מוזיקה"
+
+msgid "Desktop"
+msgstr "שולחן העבודה"
+
+msgid "Downloads"
+msgstr "הורדות"
+
+msgid "Set adb path..."
+msgstr "הגדרת נתיב adb..."
+
+msgid "Path to adb executable"
+msgstr "הנתיב לקובץ ההפעלה של adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "הנתיב המלא ל-adb (adb.exe ב-Windows) מתוך Android platform-tools."
+
+msgid "Use this adb"
+msgstr "שימוש ב-adb זה"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "מציג את הקבצים של %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: הטלפון הבא)"
+
+msgid "Phone"
+msgstr "טלפון"
+
+msgid "This computer"
+msgstr "מחשב זה"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "קבצים מקומיים"
+
+msgid "Back (Alt+Left)"
+msgstr "חזרה (Alt+שמאלה)"
+
+msgid "Forward (Alt+Right)"
+msgstr "קדימה (Alt+ימינה)"
+
+msgid "Up one level (Backspace)"
+msgstr "רמה אחת למעלה (Backspace)"
+
+msgid "Home folder"
+msgstr "תיקיית הבית"
+
+msgid "Refresh (F5)"
+msgstr "רענון (F5)"
+
+msgid "Rename (F2)"
+msgstr "שינוי שם (F2)"
+
+msgid "Delete (Del)"
+msgstr "מחיקה (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "העברה לסל המיחזור (Del)  -  Shift+Del מוחק לצמיתות"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "העברה לאשפה (Del)  -  Shift+Del מוחק לצמיתות"
+
+msgid "Download"
+msgstr "הורדה"
+
+msgid "Upload"
+msgstr "העלאה"
+
+msgid "adb is not available"
+msgstr "adb אינו זמין"
+
+msgid "Could not reach the adb server."
+msgstr "לא ניתן היה להגיע לשרת adb."
+
+msgid "Waiting for authorization"
+msgstr "ממתין לאישור"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "בטלו את נעילת הטלפון והקישו \"אישור\" בבקשת ניפוי הבאגים ב-USB. סמנו \"תמיד לאשר ממחשב זה\" כדי לדלג על כך בפעם הבאה."
+
+msgid "Device not ready"
+msgstr "המכשיר אינו מוכן"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "המכשיר מדווח על המצב \"%s\". נסו לחבר מחדש את הכבל או להפעיל מחדש את adb."
+
+msgid "No phone connected"
+msgstr "אין טלפון מחובר"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "חברו את טלפון ה-Android בכבל USB והפעילו ניפוי באגים ב-USB (הגדרות > מידע על הטלפון > הקישו 7 פעמים על מספר Build, ואז אפשרויות למפתחים > ניפוי באגים ב-USB)."
+
+msgid "Name"
+msgstr "שם"
+
+msgid "Size"
+msgstr "גודל"
+
+msgid "Modified"
+msgstr "שונה"
+
+msgid "This folder is empty"
+msgstr "תיקייה זו ריקה"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d מתוך %d נבחרו  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d מתוך %d נבחרו"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "פריט %d"
+msgstr[1] "%d פריטים"
+msgstr[2] "%d פריטים"
+
+msgid "Drop files here to upload"
+msgstr "שחררו קבצים כאן כדי להעלות"
+
+msgid "Drag to the phone panel to upload"
+msgstr "גררו ללוח הטלפון כדי להעלות"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "העלאה אל %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "הורדה אל %s"
+
+msgid "Queued"
+msgstr "בתור"
+
+msgid "Running"
+msgstr "פועל"
+
+msgid "Done"
+msgstr "הושלם"
+
+msgid "Failed"
+msgstr "נכשל"
+
+msgid "Waiting..."
+msgstr "ממתין..."
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Transfers"
+msgstr "העברות"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d פעילה"
+msgstr[1] "%d פעילות"
+msgstr[2] "%d פעילות"
+
+msgid "Clear finished"
+msgstr "ניקוי שהסתיימו"
+
+msgid "Drop APK / XAPK files here"
+msgstr "שחררו כאן קובצי APK / XAPK"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "הם יותקנו ב-%s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "חברו טלפון עם ניפוי באגים ב-USB מופעל כדי להתקין"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "תמיכה ב-.apk, .xapk (עם נתוני OBB), .apks ובחבילות .apkm לא מוצפנות"
+
+msgid "Install from path..."
+msgstr "התקנה מנתיב..."
+
+msgid "Install from path"
+msgstr "התקנה מנתיב"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "הדביקו את הנתיב המלא של קובץ .apk / .xapk / .apks במחשב זה."
+
+msgid "Install"
+msgstr "התקנה"
+
+msgid "Browse in Files tab"
+msgstr "עיון בלשונית הקבצים"
+
+msgid "Install options"
+msgstr "אפשרויות התקנה"
+
+msgid "Replace existing app (-r)"
+msgstr "החלפת אפליקציה קיימת (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "עדכון אפליקציה מותקנת תוך שמירת הנתונים שלה"
+
+msgid "Allow downgrade (-d)"
+msgstr "התרת שנמוך גרסה (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "התקנת גרסה ישנה מעל גרסה חדשה"
+
+msgid "Grant all permissions (-g)"
+msgstr "מתן כל ההרשאות (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "מתן כל הרשאות זמן הריצה בעת ההתקנה"
+
+msgid "Allow test packages (-t)"
+msgstr "התרת חבילות בדיקה (-t)"
+
+msgid "Target device"
+msgstr "מכשיר יעד"
+
+msgid "None"
+msgstr "אין"
+
+msgid "Installations"
+msgstr "התקנות"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "עדיין לא הותקן דבר. חבילות ששוחררו יופיעו כאן."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "לא ניתן היה לטעון את התרגום ל%s"
+
+msgid "System language"
+msgstr "שפת המערכת"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "נשמר אוטומטית אל %s"
+
+msgid "Appearance"
+msgstr "מראה"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "לא ניתן היה לזהות את ערכת הנושא של המערכת, ולכן \"מערכת\" משתמשת בערכה הבהירה"
+
+msgid "System is currently using a dark theme"
+msgstr "המערכת משתמשת כעת בערכת נושא כהה"
+
+msgid "System is currently using a light theme"
+msgstr "המערכת משתמשת כעת בערכת נושא בהירה"
+
+msgid "Theme"
+msgstr "ערכת נושא"
+
+msgid "Theme transition"
+msgstr "מעבר ערכת נושא"
+
+msgid "Animation played when the theme changes"
+msgstr "אנימציה שמוצגת כשערכת הנושא משתנה"
+
+msgid "Reveal"
+msgstr "חשיפה"
+
+msgid "Fade"
+msgstr "דהייה"
+
+msgid "Off"
+msgstr "כבוי"
+
+msgid "Interface size"
+msgstr "גודל הממשק"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + ו-Ctrl - פועלים בכל מקום, Ctrl 0 מאפס"
+
+msgid "Smaller"
+msgstr "קטן יותר"
+
+msgid "Larger"
+msgstr "גדול יותר"
+
+msgid "Reset"
+msgstr "איפוס"
+
+msgid "Language"
+msgstr "שפה"
+
+msgid "Interface language"
+msgstr "שפת הממשק"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "ייתכן שהתרגומים חלקיים; טקסט חסר מוצג באנגלית."
+
+msgid "Files & media"
+msgstr "קבצים ומדיה"
+
+msgid "Show hidden files"
+msgstr "הצגת קבצים מוסתרים"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "קבצים ותיקיות ששמם מתחיל בנקודה (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "לחיצה כפולה פותחת קבצים באפליקציות ברירת המחדל של המערכת (תמונות, סרטונים, PDF, טקסט, ...). קובצי הטלפון מועתקים קודם לתיקייה זמנית."
+
+msgid "Phone screen"
+msgstr "מסך הטלפון"
+
+msgid "Show the phone screen"
+msgstr "הצגת מסך הטלפון"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "היכן כפתור המסך פותח אותו. ניתן להצמיד חלון נפרד בחזרה בכל עת."
+
+msgid "In this window"
+msgstr "בחלון זה"
+
+msgid "Separate window"
+msgstr "חלון נפרד"
+
+msgid "Quality"
+msgstr "איכות"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "רזולוציה וקצב סיביות. נמוכה חלקה יותר בכבלי USB איטיים. תחול בפעם הבאה שהמסך ייפתח."
+
+msgid "Low"
+msgstr "נמוכה"
+
+msgid "Balanced"
+msgstr "מאוזנת"
+
+msgid "High"
+msgstr "גבוהה"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "כיבוי תצוגת הטלפון בזמן השיקוף"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "חוסך בסוללת הטלפון; המסך עדיין מוצג כאן. התצוגה נדלקת שוב כשהשיקוף נעצר."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "הווידאו מפוענח באמצעות %s. בטלפון נעשה שימוש ב-scrcpy %s (Android 5.0 ומעלה)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "אין מפענח H.264 (%s): המסך מתעדכן מצילומי מסך כמה פעמים בשנייה. התקינו מחדש את ADBuddy (המפענח כלול בו) לקבלת וידאו חלק."
+
+msgid "Install defaults"
+msgstr "ברירות מחדל להתקנה"
+
+msgid "Custom adb executable"
+msgstr "קובץ הפעלה מותאם של adb"
+
+msgid "adb executable (auto-detected)"
+msgstr "קובץ ההפעלה של adb (זוהה אוטומטית)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "לא נמצא - התקינו את Android platform-tools או בחרו את הקובץ"
+
+msgid "Change..."
+msgstr "שינוי..."
+
+msgid "Auto-detect"
+msgstr "זיהוי אוטומטי"
+
+msgid "adb will be detected automatically"
+msgstr "adb יזוהה אוטומטית"
+
+msgid "About"
+msgstr "אודות"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "מנהל קבצים ומתקין APK ל-Android - Linux ו-Windows"
+
+msgid "Open settings folder"
+msgstr "פתיחת תיקיית ההגדרות"
+
+msgid "Open"
+msgstr "פתיחה"
+
+msgid "Install on phone"
+msgstr "התקנה בטלפון"
+
+msgid "Open with default app"
+msgstr "פתיחה באפליקציית ברירת המחדל"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "הורדה למחשב (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "העלאה לטלפון (%d)"
+
+msgid "Copy path"
+msgstr "העתקת נתיב"
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s הועתק"
+
+msgid "Refresh"
+msgstr "רענון"
+
+msgid "Open in file manager"
+msgstr "פתיחה במנהל הקבצים"
+
+msgid "Hide hidden files"
+msgstr "הסתרת קבצים מוסתרים"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "מחיקת הנבחרים"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "תיקייה  -  שונתה %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  שונה %s"
+
+msgid "newer"
+msgstr "חדש יותר"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "\"%s\" כבר קיים"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "בתיקיית הטלפון %s כבר יש תיקייה בשם זה."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "בתיקיית הטלפון %s כבר יש קובץ בשם זה."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "בתיקיית המחשב %s כבר יש תיקייה בשם זה."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "בתיקיית המחשב %s כבר יש קובץ בשם זה."
+
+msgid "From computer"
+msgstr "מהמחשב"
+
+msgid "From phone"
+msgstr "מהטלפון"
+
+msgid "Already there"
+msgstr "כבר קיים"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "לעשות אותו דבר עבור הפריט האחר %d"
+msgstr[1] "לעשות אותו דבר עבור %d הפריטים האחרים"
+msgstr[2] "לעשות אותו דבר עבור %d הפריטים האחרים"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "החלפה, שינוי שם אוטומטי או דילוג על כל שם תפוס אחר בהעברה זו"
+
+msgid "Cancel transfer"
+msgstr "ביטול ההעברה"
+
+msgid "Skip"
+msgstr "דילוג"
+
+msgid "Auto-rename"
+msgstr "שינוי שם אוטומטי"
+
+msgid "Merge"
+msgstr "מיזוג"
+
+msgid "Replace"
+msgstr "החלפה"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "קובץ ותיקייה אינם יכולים להחליף זה את זה. שינוי שם אוטומטי ישמור אותו בשם \"%s\"."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "מיזוג מעתיק לתוך התיקייה הקיימת ומחליף קבצים בעלי אותו שם. שינוי שם אוטומטי: \"%s\"."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "שינוי שם אוטומטי ישמור אותו בשם \"%s\"."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "מכין לשחרור... %d%%"
+
+msgid "Release to copy here"
+msgstr "שחררו כדי להעתיק לכאן"
+
+msgid "Drag to another app"
+msgstr "גררו לאפליקציה אחרת"
+
+msgid "Release to upload to the phone"
+msgstr "שחררו כדי להעלות לטלפון"
+
+msgid "Release to download to this computer"
+msgstr "שחררו כדי להוריד למחשב זה"
+
+msgid "Drop on the phone to upload"
+msgstr "שחררו על הטלפון כדי להעלות"
+
+msgid "Drop on the computer or outside the window"
+msgstr "שחררו על המחשב או מחוץ לחלון"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb מחובר  -  מכשיר %d"
+msgstr[1] "adb מחובר  -  %d מכשירים"
+msgstr[2] "adb מחובר  -  %d מכשירים"
+
+msgid "adb offline"
+msgstr "adb לא מקוון"
+
+msgid "Phone paths must start with /"
+msgstr "נתיבים בטלפון חייבים להתחיל ב-/"
+
+msgid "Showing hidden files"
+msgstr "מציג קבצים מוסתרים"
+
+msgid "Hiding hidden files"
+msgstr "מסתיר קבצים מוסתרים"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "מציג את %s - שחררו על לוח הטלפון כדי להעלות"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "מעלה אל %s  (טיפ: השתמשו בלשונית התקנת APK כדי להתקין חבילות)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "לא ניתן היה להכין קבצים לגרירה: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "ברוכים הבאים ל-ADBuddy - מחפש מכשירים..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "מרחק תצוגה %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "לא ניתן היה לשמור את ההגדרות אל %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "פריט %d הועתק ליעד השחרור"
+msgstr[1] "%d פריטים הועתקו ליעד השחרור"
+msgstr[2] "%d פריטים הועתקו ליעד השחרור"
+
+msgid "Drag cancelled"
+msgstr "הגרירה בוטלה"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "גרירה אל מחוץ לחלון אינה נתמכת בשרת תצוגה זה - השתמשו בלוח המחשב במקום זאת"
+
+msgid "Drag and drop failed"
+msgstr "הגרירה והשחרור נכשלו"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "כונן USB"
+
+msgid "SD card"
+msgstr "כרטיס SD"

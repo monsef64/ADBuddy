@@ -1,0 +1,1478 @@
+# ADBuddy - Tamil translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "adb சேவையகத்துடன் இணைக்க முடியவில்லை"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "adb சேவையகம் இயங்கவில்லை, adb நிரலும் கிடைக்கவில்லை. Android platform-tools-ஐ நிறுவவும் அல்லது adb-ஐ ADBuddy-க்கு அருகில் வைக்கவும்."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "adb சேவையகத்தைத் தொடங்க முடியவில்லை (%s), வெளியேறும் குறியீடு %d"
+
+msgid "adb server did not come up"
+msgstr "adb சேவையகம் தொடங்கவில்லை"
+
+msgid "Failed to read device list"
+msgstr "சாதனப் பட்டியலைப் படிக்க முடியவில்லை"
+
+msgid "connection lost"
+msgstr "இணைப்பு துண்டிக்கப்பட்டது"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "%s-ஐத் திறக்க முடியவில்லை"
+
+msgid "Cancelled"
+msgstr "ரத்துசெய்யப்பட்டது"
+
+#, c-format
+msgid "read error on %s"
+msgstr "%s-ஐப் படிப்பதில் பிழை"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "%s-ஐ உருவாக்க முடியவில்லை"
+
+msgid "write error (disk full?)"
+msgstr "எழுதுவதில் பிழை (வட்டு நிரம்பியதா?)"
+
+msgid "adb server is not running"
+msgstr "adb சேவையகம் இயங்கவில்லை"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "கோப்புறை அல்ல: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "அத்தகைய கோப்புறை இல்லை (அல்லது அனுமதி இல்லை): %s"
+
+msgid "Failed to list directory"
+msgstr "கோப்புறையைப் பட்டியலிட முடியவில்லை"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "கோப்புறையை உருவாக்க முடியவில்லை: %s"
+
+msgid "unknown error"
+msgstr "அறியப்படாத பிழை"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "%s கோப்புறை உருவாக்கப்பட்டது"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "பெயரை மாற்ற முடியவில்லை: %s"
+
+msgid "Renamed"
+msgstr "பெயர் மாற்றப்பட்டது"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "நீக்க முடியவில்லை: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "%d உருப்படி நீக்கப்பட்டது"
+msgstr[1] "%d உருப்படிகள் நீக்கப்பட்டன"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "உங்கள் தேர்வுக்காகக் காத்திருக்கிறது: பெயர் ஏற்கனவே பயன்பாட்டில் உள்ளது"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", ஏற்கனவே உள்ள %d உருப்படி தவிர்க்கப்பட்டது"
+msgstr[1] ", ஏற்கனவே உள்ள %d உருப்படிகள் தவிர்க்கப்பட்டன"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "எதுவும் நகலெடுக்கப்படவில்லை: ஏற்கனவே உள்ள %d உருப்படி தவிர்க்கப்பட்டது"
+msgstr[1] "எதுவும் நகலெடுக்கப்படவில்லை: ஏற்கனவே உள்ள %d உருப்படிகள் தவிர்க்கப்பட்டன"
+
+msgid "Scanning files..."
+msgstr "கோப்புகள் ஸ்கேன் செய்யப்படுகின்றன..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d / %d கோப்பு தோல்வியடைந்தது - %s"
+msgstr[1] "%d / %d கோப்புகள் தோல்வியடைந்தன - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "%d கோப்பு (%s) %s-க்கு நகலெடுக்கப்பட்டது"
+msgstr[1] "%d கோப்புகள் (%s) %s-க்கு நகலெடுக்கப்பட்டன"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "விடத் தயார்: %d கோப்பு (%s)"
+msgstr[1] "விடத் தயார்: %d கோப்புகள் (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "%s-ஐப் பதிவேற்று"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "%d உருப்படியைப் பதிவேற்று"
+msgstr[1] "%d உருப்படிகளைப் பதிவேற்று"
+
+#, c-format
+msgid "Download %s"
+msgstr "%s-ஐப் பதிவிறக்கு"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "%d உருப்படியைப் பதிவிறக்கு"
+msgstr[1] "%d உருப்படிகளைப் பதிவிறக்கு"
+
+#, c-format
+msgid "Install %s"
+msgstr "%s-ஐ நிறுவு"
+
+#, c-format
+msgid "Open %s"
+msgstr "%s-ஐத் திற"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "இழுப்பதற்காக %s தயாராகிறது"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "இழுப்பதற்காக %d உருப்படி தயாராகிறது"
+msgstr[1] "இழுப்பதற்காக %d உருப்படிகள் தயாராகின்றன"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "வீடியோ டிகோடர் முடக்கப்பட்டுள்ளது (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "நிறுவப்பட்ட libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s இல்லை; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "நிரலுக்கு அருகில் %s இல்லை, FFmpeg libavcodec-உம் நிறுவப்படவில்லை"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "ADBuddy.exe-க்கு அருகில் %s இல்லை"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation கிடைக்கவில்லை (Windows-இன் N பதிப்புகளுக்கு Media Feature Pack தேவை)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "Windows Media Foundation-இன் இந்தப் பதிப்பு மிகவும் பழையது"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation தொடங்கவில்லை"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "இணைப்பு தோல்வியடைந்தது: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "பதிவேற்றம் தோல்வியடைந்தது: %s"
+
+msgid "Uploading APK to device..."
+msgstr "சாதனத்தில் APK பதிவேற்றப்படுகிறது..."
+
+msgid "Installing (pm install)..."
+msgstr "நிறுவப்படுகிறது (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "நிறுவல் தோல்வியடைந்தது: %s"
+
+msgid "Installed successfully"
+msgstr "வெற்றிகரமாக நிறுவப்பட்டது"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "தற்காலிகக் கோப்பு %s-ஐ உருவாக்க முடியவில்லை"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "%s-ஐப் பிரித்தெடுக்க முடியவில்லை (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "%s-ஐத் திறக்க முடியவில்லை"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "சரியான XAPK/APKS காப்பகம் அல்ல: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "இந்தக் காப்பகம் மறையாக்கப்பட்டுள்ளது (எ.கா. புதிய .apkm கோப்புகள்), எனவே நிறுவ முடியாது"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "%s-இல் APK கோப்புகள் எதுவும் இல்லை"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "%s பிரித்தெடுக்கப்படுகிறது (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "அதிகமான பிரிக்கப்பட்ட APK-கள் (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "%s பதிவேற்றப்படுகிறது (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "பிரிக்கப்பட்ட APK-கள் நிறுவப்படுகின்றன (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "பகுதி %d/%d எழுதப்படுகிறது..."
+
+msgid "Committing install session..."
+msgstr "நிறுவல் அமர்வு முடிக்கப்படுகிறது..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "வெற்றிகரமாக நிறுவப்பட்டது (%d பிரிக்கப்பட்ட APK-கள்)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "OBB %s நகலெடுக்கப்படுகிறது (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d OBB கோப்பு"
+msgstr[1] " + %d/%d OBB கோப்புகள்"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "கோப்பு கிடைக்கவில்லை: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "ஃபோன் திரை - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "ஃபோன் வீடியோ ஸ்ட்ரீமை மூடியது"
+
+msgid "The phone refused to capture its screen"
+msgstr "ஃபோன் தன் திரையைப் பதிவுசெய்ய மறுத்தது"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "ஃபோனின் வீடியோ என்கோடரைத் தொடங்க முடியவில்லை%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "வீடியோ டிகோடர்: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "வீடியோ டிகோடர் தொடர்ந்து தோல்வியடைகிறது"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "மிரரிங் நின்றது: %s"
+
+msgid "The phone disconnected"
+msgstr "ஃபோன் துண்டிக்கப்பட்டது"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "ஃபோனின் ஸ்கிரீன்ஷாட்களை எடுக்க முடியவில்லை%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "மிரரிங் சேவையை ஃபோனுக்கு நகலெடுக்க முடியவில்லை: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "மிரரிங் சேவையைத் தொடங்க முடியவில்லை: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "ஃபோன் மிரரிங் சேவையைத் தொடங்கவில்லை%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (Android 5.0 அல்லது புதியது தேவை)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "கட்டுப்பாட்டுச் சேனலைத் திறக்க முடியவில்லை: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "மிரரிங் சேவை பதிலளிக்கவில்லை"
+
+msgid "Starting..."
+msgstr "தொடங்குகிறது..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "திரை மிரரிங் கிடைக்கவில்லை: %s"
+
+msgid "Could not start a thread"
+msgstr "திரெட்டைத் தொடங்க முடியவில்லை"
+
+msgid "the phone did not return a screenshot"
+msgstr "ஃபோன் ஸ்கிரீன்ஷாட் எதையும் திருப்பி அனுப்பவில்லை"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "%s-ஐ உருவாக்க முடியவில்லை: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "%s-இல் எழுத முடியவில்லை: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "குப்பையில் இந்தப் பெயரில் அதிகமான உருப்படிகள் உள்ளன"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "%s-இல் எழுத முடியவில்லை"
+
+msgid "it is on another drive"
+msgstr "இது வேறொரு டிரைவில் உள்ளது"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "மூலக் கோப்புறையைக் குப்பைக்கு நகர்த்த முடியாது"
+
+msgid "it contains the Trash"
+msgstr "இதில் குப்பை உள்ளது"
+
+msgid "it is already in the Trash"
+msgstr "இது ஏற்கனவே குப்பையில் உள்ளது"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "இந்த டிரைவில் குப்பை இல்லை (%s)"
+
+msgid "File system"
+msgstr "கோப்பு முறைமை"
+
+msgid "invalid path"
+msgstr "தவறான பாதை"
+
+msgid "the file does not exist"
+msgstr "கோப்பு இல்லை"
+
+msgid "cannot find the drive of this file"
+msgstr "இந்தக் கோப்பின் டிரைவைக் கண்டறிய முடியவில்லை"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "முழு டிரைவையும் மறுசுழற்சித் தொட்டிக்கு நகர்த்த முடியாது"
+
+msgid "this drive has no Recycle Bin"
+msgstr "இந்த டிரைவில் மறுசுழற்சித் தொட்டி இல்லை"
+
+msgid "access denied"
+msgstr "அணுகல் மறுக்கப்பட்டது"
+
+msgid "it is open in another program"
+msgstr "இது வேறொரு நிரலில் திறந்துள்ளது"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "மறுசுழற்சித் தொட்டி இதை மறுத்தது (பிழை 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "இது இன்னும் அங்கேயே உள்ளது (பயன்பாட்டில் உள்ளதா?)"
+
+msgid "Local Disk"
+msgstr "உள்ளூர் வட்டு"
+
+msgid "USB Drive"
+msgstr "USB டிரைவ்"
+
+msgid "Network Drive"
+msgstr "நெட்வொர்க் டிரைவ்"
+
+msgid "DVD Drive"
+msgstr "DVD டிரைவ்"
+
+msgid "System"
+msgstr "சிஸ்டம்"
+
+msgid "Light"
+msgstr "ஒளி"
+
+msgid "Dark"
+msgstr "இருள்"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "கோப்புறையைத் திறக்க முடியவில்லை: %s"
+
+msgid "This PC"
+msgstr "இந்த PC"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "சாதனம் எதுவும் தேர்ந்தெடுக்கப்படவில்லை. USB பிழைத்திருத்தம் இயக்கப்பட்ட ஃபோனை இணைக்கவும்."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "தேர்ந்தெடுத்த சாதனம் தயாராக இல்லை (ஃபோனில் USB பிழைத்திருத்தக் கோரிக்கையைச் சரிபார்க்கவும்)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "%d உருப்படி %s-க்குப் பதிவேற்றப்படுகிறது"
+msgstr[1] "%d உருப்படிகள் %s-க்குப் பதிவேற்றப்படுகின்றன"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "முதலில் PC-இல் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும் (டிரைவ் பட்டியல் அல்ல)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "%d உருப்படி %s-க்குப் பதிவிறக்கப்படுகிறது"
+msgstr[1] "%d உருப்படிகள் %s-க்குப் பதிவிறக்கப்படுகின்றன"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d தொகுப்பு நிறுவல் வரிசையில் சேர்க்கப்பட்டது (APK அல்லாத கோப்புகள் புறக்கணிக்கப்பட்டன)"
+msgstr[1] "%d தொகுப்புகள் நிறுவல் வரிசையில் சேர்க்கப்பட்டன (APK அல்லாத கோப்புகள் புறக்கணிக்கப்பட்டன)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d தொகுப்பு நிறுவல் வரிசையில் சேர்க்கப்பட்டது"
+msgstr[1] "%d தொகுப்புகள் நிறுவல் வரிசையில் சேர்க்கப்பட்டன"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr ".apk, .xapk, .apks, .apkm கோப்புகளை மட்டுமே நிறுவ முடியும்."
+
+msgid "Select files first."
+msgstr "முதலில் கோப்புகளைத் தேர்ந்தெடுக்கவும்."
+
+msgid "Invalid name."
+msgstr "தவறான பெயர்."
+
+msgid "That name is taken - type a different one."
+msgstr "அந்தப் பெயர் ஏற்கனவே உள்ளது - வேறொன்றை உள்ளிடவும்."
+
+msgid "New folder on phone"
+msgstr "ஃபோனில் புதிய கோப்புறை"
+
+msgid "New folder"
+msgstr "புதிய கோப்புறை"
+
+msgid "Create"
+msgstr "உருவாக்கு"
+
+msgid "Open a drive first."
+msgstr "முதலில் ஒரு டிரைவைத் திறக்கவும்."
+
+msgid "New folder on computer"
+msgstr "PC-இல் புதிய கோப்புறை"
+
+msgid "Select exactly one item to rename."
+msgstr "பெயர் மாற்ற ஒரே ஒரு உருப்படியைத் தேர்ந்தெடுக்கவும்."
+
+msgid "Rename"
+msgstr "பெயர் மாற்று"
+
+msgid "Select files to delete."
+msgstr "நீக்க வேண்டிய கோப்புகளைத் தேர்ந்தெடுக்கவும்."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "ஃபோனிலிருந்து \"%s\"-ஐ நிரந்தரமாக நீக்கவா? இதைச் செயல்தவிர்க்க முடியாது."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "ஃபோனிலிருந்து %d உருப்படியை நிரந்தரமாக நீக்கவா? இதைச் செயல்தவிர்க்க முடியாது."
+msgstr[1] "ஃபோனிலிருந்து %d உருப்படிகளை நிரந்தரமாக நீக்கவா? இதைச் செயல்தவிர்க்க முடியாது."
+
+msgid "Delete from phone"
+msgstr "ஃபோனிலிருந்து நீக்கு"
+
+msgid "Delete"
+msgstr "நீக்கு"
+
+msgid "it is in use or you lack permission"
+msgstr "இது பயன்பாட்டில் உள்ளது அல்லது உங்களுக்கு அனுமதி இல்லை"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "%d உருப்படி நீக்கப்படுகிறது..."
+msgstr[1] "%d உருப்படிகள் நீக்கப்படுகின்றன..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "%d உருப்படி மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்படுகிறது..."
+msgstr[1] "%d உருப்படிகள் மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்படுகின்றன..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "%d உருப்படி குப்பைக்கு நகர்த்தப்படுகிறது..."
+msgstr[1] "%d உருப்படிகள் குப்பைக்கு நகர்த்தப்படுகின்றன..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " மற்றும் இன்னும் %d"
+msgstr[1] " மற்றும் இன்னும் %d"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d உருப்படி மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்பட்டது"
+msgstr[1] "%d உருப்படிகள் மறுசுழற்சித் தொட்டிக்கு நகர்த்தப்பட்டன"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d உருப்படி குப்பைக்கு நகர்த்தப்பட்டது"
+msgstr[1] "%d உருப்படிகள் குப்பைக்கு நகர்த்தப்பட்டன"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "\"%s\"%s-ஐ நீக்க முடியவில்லை: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "\"%s\"%s-ஐ மறுசுழற்சித் தொட்டிக்கு நகர்த்த முடியவில்லை: %s. Shift+Delete நிரந்தரமாக நீக்கும்."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "\"%s\"%s-ஐக் குப்பைக்கு நகர்த்த முடியவில்லை: %s. Shift+Delete நிரந்தரமாக நீக்கும்."
+
+msgid "Still deleting the previous items..."
+msgstr "முந்தைய உருப்படிகள் இன்னும் நீக்கப்படுகின்றன..."
+
+msgid "Drives cannot be deleted."
+msgstr "டிரைவ்களை நீக்க முடியாது."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "இந்த PC-இலிருந்து \"%s\"-ஐ நிரந்தரமாக நீக்கவா? இது மறுசுழற்சித் தொட்டிக்குச் செல்லாது, செயல்தவிர்க்கவும் முடியாது."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "இந்த PC-இலிருந்து \"%s\"-ஐ நிரந்தரமாக நீக்கவா? இது குப்பைக்குச் செல்லாது, செயல்தவிர்க்கவும் முடியாது."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "இந்த PC-இலிருந்து %d உருப்படியை நிரந்தரமாக நீக்கவா? இது மறுசுழற்சித் தொட்டிக்குச் செல்லாது, செயல்தவிர்க்கவும் முடியாது."
+msgstr[1] "இந்த PC-இலிருந்து %d உருப்படிகளை நிரந்தரமாக நீக்கவா? இவை மறுசுழற்சித் தொட்டிக்குச் செல்லாது, செயல்தவிர்க்கவும் முடியாது."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "இந்த PC-இலிருந்து %d உருப்படியை நிரந்தரமாக நீக்கவா? இது குப்பைக்குச் செல்லாது, செயல்தவிர்க்கவும் முடியாது."
+msgstr[1] "இந்த PC-இலிருந்து %d உருப்படிகளை நிரந்தரமாக நீக்கவா? இவை குப்பைக்குச் செல்லாது, செயல்தவிர்க்கவும் முடியாது."
+
+msgid "Delete permanently"
+msgstr "நிரந்தரமாக நீக்கு"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "\"%s\"-ஐ மறுசுழற்சித் தொட்டிக்கு நகர்த்தவா? அங்கிருந்து மீட்டெடுக்கலாம்."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "\"%s\"-ஐக் குப்பைக்கு நகர்த்தவா? அங்கிருந்து மீட்டெடுக்கலாம்."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "%d உருப்படியை மறுசுழற்சித் தொட்டிக்கு நகர்த்தவா? அங்கிருந்து மீட்டெடுக்கலாம்."
+msgstr[1] "%d உருப்படிகளை மறுசுழற்சித் தொட்டிக்கு நகர்த்தவா? அங்கிருந்து மீட்டெடுக்கலாம்."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "%d உருப்படியைக் குப்பைக்கு நகர்த்தவா? அங்கிருந்து மீட்டெடுக்கலாம்."
+msgstr[1] "%d உருப்படிகளைக் குப்பைக்கு நகர்த்தவா? அங்கிருந்து மீட்டெடுக்கலாம்."
+
+msgid "Move to Recycle Bin"
+msgstr "மறுசுழற்சித் தொட்டிக்கு நகர்த்து"
+
+msgid "Move to Trash"
+msgstr "குப்பைக்கு நகர்த்து"
+
+msgid "Still copying other files to open..."
+msgstr "திறக்க வேண்டிய மற்ற கோப்புகள் இன்னும் நகலெடுக்கப்படுகின்றன..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "ஃபோனிலிருந்து %s-ஐ நகலெடுக்க முடியவில்லை."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "%s திறக்கப்படுகிறது..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s இயல்புநிலை ஆப்ஸில் திறக்கப்பட்டது"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "ஃபோனிலிருந்து %s-ஐ நகலெடுக்க முடியவில்லை: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "%s கோப்புறையை உருவாக்க முடியவில்லை"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "%s-இலிருந்து adb பயன்படுத்தப்படுகிறது"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "%s உடன் இணைக்கப்பட்டது"
+
+msgid "Device disconnected"
+msgstr "சாதனம் துண்டிக்கப்பட்டது"
+
+msgid "The phone screen is already open in its own window"
+msgstr "ஃபோன் திரை ஏற்கனவே தனி சாளரத்தில் திறந்துள்ளது"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "தனி சாளரத்தைத் திறக்க முடியவில்லை - ஃபோன் திரை இங்கே காட்டப்படுகிறது"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "%s-இன் திரை தனி சாளரத்தில் திறக்கப்பட்டது"
+
+msgid "Stopped showing the phone screen"
+msgstr "ஃபோன் திரையைக் காட்டுவது நிறுத்தப்பட்டது"
+
+msgid "Closed the phone screen window"
+msgstr "ஃபோன் திரைச் சாளரம் மூடப்பட்டது"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "%s கோப்புறையை உருவாக்க முடியவில்லை"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "%s-இன் ஸ்கிரீன்ஷாட் எடுக்கப்படுகிறது..."
+
+msgid "Could not take a screenshot"
+msgstr "ஸ்கிரீன்ஷாட் எடுக்க முடியவில்லை"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "ஸ்கிரீன்ஷாட் தோல்வியடைந்தது: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "ஸ்கிரீன்ஷாட் (மிரரிங் தெளிவுத்திறனில்) %s-இல் சேமிக்கப்பட்டது"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "ஸ்கிரீன்ஷாட் %s-இல் சேமிக்கப்பட்டது"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "%s-இன் திரை காட்டப்படுகிறது"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "முந்தைய ஃபோனின் திரையைக் காட்டுவது நிறுத்தப்பட்டது"
+
+msgid "The phone screen is back in the main window"
+msgstr "ஃபோன் திரை முதன்மைச் சாளரத்திற்குத் திரும்பியது"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "%s-இன் திரை காட்டப்படுகிறது - ஃபோனைக் கட்டுப்படுத்த அதைக் கிளிக் செய்யவும்"
+
+msgid "Copied from the phone"
+msgstr "ஃபோனிலிருந்து நகலெடுக்கப்பட்டது"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d fps  ·  %s"
+
+msgid "Connecting..."
+msgstr "இணைக்கிறது..."
+
+msgid "Not connected"
+msgstr "இணைக்கப்படவில்லை"
+
+msgid "Saving the screenshot..."
+msgstr "ஸ்கிரீன்ஷாட் சேமிக்கப்படுகிறது..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "ஸ்கிரீன்ஷாட்டை Pictures/ADBuddy-இல் சேமி"
+
+msgid "Rotate the phone"
+msgstr "ஃபோனைச் சுழற்று"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "ஃபோன் டிஸ்ப்ளேவை அணை (மிரரிங் தொடரும்)"
+
+msgid "Turn the phone's display back on"
+msgstr "ஃபோன் டிஸ்ப்ளேவை மீண்டும் இயக்கு"
+
+msgid "Attach to the main window"
+msgstr "முதன்மைச் சாளரத்துடன் இணை"
+
+msgid "Open in a separate window"
+msgstr "தனி சாளரத்தில் திற"
+
+msgid "Stop showing the phone screen"
+msgstr "ஃபோன் திரையைக் காட்டுவதை நிறுத்து"
+
+msgid "Starting screen mirroring..."
+msgstr "திரை மிரரிங் தொடங்குகிறது..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "ஃபோன் அனுமதி கேட்டால் அதைத் திறக்கவும்."
+
+msgid "The phone screen is not available"
+msgstr "ஃபோன் திரை கிடைக்கவில்லை"
+
+msgid "Try again"
+msgstr "மீண்டும் முயல்"
+
+msgid "Back (right click, Esc)"
+msgstr "பின்செல் (வலது கிளிக், Esc)"
+
+msgid "Home"
+msgstr "முகப்பு"
+
+msgid "Recent apps"
+msgstr "சமீபத்திய ஆப்ஸ்"
+
+msgid "Volume down"
+msgstr "ஒலியைக் குறை"
+
+msgid "Volume up"
+msgstr "ஒலியைக் கூட்டு"
+
+msgid "Power (lock / wake)"
+msgstr "பவர் (பூட்டு / எழுப்பு)"
+
+msgid "Notifications"
+msgstr "அறிவிப்புகள்"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "தட்டச்சு ஃபோனுக்குச் செல்லும்  ·  Ctrl+V ஒட்டும்  ·  Esc = பின்செல்"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "ஃபோனைப் பயன்படுத்தத் திரையைக் கிளிக் செய்யவும்  ·  நகலெடுக்கக் கோப்புகளை விடவும்"
+
+msgid "Show and control the phone screen"
+msgstr "ஃபோன் திரையைக் காட்டிக் கட்டுப்படுத்து"
+
+msgid "Connect a phone to show its screen"
+msgstr "ஃபோனின் திரையைக் காட்ட அதை இணைக்கவும்"
+
+msgid "Screen"
+msgstr "திரை"
+
+msgid "No devices found"
+msgstr "சாதனங்கள் எதுவும் கிடைக்கவில்லை"
+
+msgid "Switch to light theme"
+msgstr "ஒளி தீமுக்கு மாறு"
+
+msgid "Switch to dark theme"
+msgstr "இருள் தீமுக்கு மாறு"
+
+msgid "Files"
+msgstr "கோப்புகள்"
+
+msgid "Install APK"
+msgstr "APK நிறுவு"
+
+msgid "Settings"
+msgstr "அமைப்புகள்"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "சாதனம் இல்லை"
+
+msgid "Connect a phone via USB"
+msgstr "USB மூலம் ஃபோனை இணைக்கவும்"
+
+msgid "adb server not running"
+msgstr "adb சேவையகம் இயங்கவில்லை"
+
+msgid "Loading..."
+msgstr "ஏற்றுகிறது..."
+
+msgid "Drives on this computer"
+msgstr "இந்த PC-இல் உள்ள டிரைவ்கள்"
+
+msgid "No drives found"
+msgstr "டிரைவ்கள் எதுவும் கிடைக்கவில்லை"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s காலி, மொத்தம் %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "ஒரு டிரைவைத் தேர்வுசெய்யவும்: வட்டுகள், USB ஸ்டிக்குகள், நெட்வொர்க் பகிர்வுகள்"
+
+msgid "Drives"
+msgstr "டிரைவ்கள்"
+
+msgid "Storage on the phone"
+msgstr "ஃபோன் சேமிப்பகம்"
+
+msgid "No SD card or USB drive found"
+msgstr "SD கார்டு அல்லது USB டிரைவ் எதுவும் கிடைக்கவில்லை"
+
+msgid "Internal storage"
+msgstr "உள் சேமிப்பகம்"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "ஃபோன் சேமிப்பகத்தைத் தேர்வுசெய்யவும்: உள் சேமிப்பகம் அல்லது SD கார்டு"
+
+msgid "Phone storage"
+msgstr "ஃபோன் சேமிப்பகம்"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "பதிவிறக்கங்கள்"
+
+msgid "Pictures"
+msgstr "படங்கள்"
+
+msgid "Documents"
+msgstr "ஆவணங்கள்"
+
+msgid "Music"
+msgstr "இசை"
+
+msgid "Desktop"
+msgstr "டெஸ்க்டாப்"
+
+msgid "Downloads"
+msgstr "பதிவிறக்கங்கள்"
+
+msgid "Set adb path..."
+msgstr "adb பாதையை அமை..."
+
+msgid "Path to adb executable"
+msgstr "adb நிரலின் பாதை"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Android platform-tools-இலிருந்து adb-இன் (Windows-இல் adb.exe) முழுப் பாதை."
+
+msgid "Use this adb"
+msgstr "இந்த adb-ஐப் பயன்படுத்து"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "%s-இன் கோப்புகள் காட்டப்படுகின்றன"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: அடுத்த ஃபோன்)"
+
+msgid "Phone"
+msgstr "ஃபோன்"
+
+msgid "This computer"
+msgstr "இந்த PC"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "உள்ளூர் கோப்புகள்"
+
+msgid "Back (Alt+Left)"
+msgstr "பின்செல் (Alt+இடது)"
+
+msgid "Forward (Alt+Right)"
+msgstr "முன்செல் (Alt+வலது)"
+
+msgid "Up one level (Backspace)"
+msgstr "ஒரு நிலை மேலே (Backspace)"
+
+msgid "Home folder"
+msgstr "முகப்புக் கோப்புறை"
+
+msgid "Refresh (F5)"
+msgstr "புதுப்பி (F5)"
+
+msgid "Rename (F2)"
+msgstr "பெயர் மாற்று (F2)"
+
+msgid "Delete (Del)"
+msgstr "நீக்கு (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "மறுசுழற்சித் தொட்டிக்கு நகர்த்து (Del)  -  Shift+Del நிரந்தரமாக நீக்கும்"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "குப்பைக்கு நகர்த்து (Del)  -  Shift+Del நிரந்தரமாக நீக்கும்"
+
+msgid "Download"
+msgstr "பதிவிறக்கு"
+
+msgid "Upload"
+msgstr "பதிவேற்று"
+
+msgid "adb is not available"
+msgstr "adb கிடைக்கவில்லை"
+
+msgid "Could not reach the adb server."
+msgstr "adb சேவையகத்தை அடைய முடியவில்லை."
+
+msgid "Waiting for authorization"
+msgstr "அங்கீகாரத்திற்காகக் காத்திருக்கிறது"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "உங்கள் ஃபோனைத் திறந்து USB பிழைத்திருத்தக் கோரிக்கையில் \"அனுமதி\" என்பதைத் தட்டவும். அடுத்த முறை இதைத் தவிர்க்க \"இந்தக் கணினியிலிருந்து எப்போதும் அனுமதி\" என்பதைத் தேர்வுசெய்யவும்."
+
+msgid "Device not ready"
+msgstr "சாதனம் தயாராக இல்லை"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "சாதனம் \"%s\" நிலையைத் தெரிவிக்கிறது. கேபிளை மீண்டும் இணைக்கவும் அல்லது adb-ஐ மறுதொடக்கம் செய்யவும்."
+
+msgid "No phone connected"
+msgstr "ஃபோன் எதுவும் இணைக்கப்படவில்லை"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "USB கேபிள் மூலம் உங்கள் Android ஃபோனை இணைத்து USB பிழைத்திருத்தத்தை இயக்கவும் (அமைப்புகள் > ஃபோன் அறிமுகம் > பில்ட் எண்ணை 7 முறை தட்டவும், பின்னர் டெவெலப்பர் விருப்பங்கள் > USB பிழைத்திருத்தம்)."
+
+msgid "Name"
+msgstr "பெயர்"
+
+msgid "Size"
+msgstr "அளவு"
+
+msgid "Modified"
+msgstr "மாற்றியது"
+
+msgid "This folder is empty"
+msgstr "இந்தக் கோப்புறை காலியாக உள்ளது"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d / %d தேர்ந்தெடுக்கப்பட்டன  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d / %d தேர்ந்தெடுக்கப்பட்டன"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d உருப்படி"
+msgstr[1] "%d உருப்படிகள்"
+
+msgid "Drop files here to upload"
+msgstr "பதிவேற்றக் கோப்புகளை இங்கே விடவும்"
+
+msgid "Drag to the phone panel to upload"
+msgstr "பதிவேற்ற ஃபோன் பலகத்திற்கு இழுக்கவும்"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "%s-க்குப் பதிவேற்று"
+
+#, c-format
+msgid "Download to %s"
+msgstr "%s-க்குப் பதிவிறக்கு"
+
+msgid "Queued"
+msgstr "வரிசையில்"
+
+msgid "Running"
+msgstr "நடைபெறுகிறது"
+
+msgid "Done"
+msgstr "முடிந்தது"
+
+msgid "Failed"
+msgstr "தோல்வி"
+
+msgid "Waiting..."
+msgstr "காத்திருக்கிறது..."
+
+msgid "Cancel"
+msgstr "ரத்துசெய்"
+
+msgid "Transfers"
+msgstr "பரிமாற்றங்கள்"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d செயலில்"
+msgstr[1] "%d செயலில்"
+
+msgid "Clear finished"
+msgstr "முடிந்தவற்றை அழி"
+
+msgid "Drop APK / XAPK files here"
+msgstr "APK / XAPK கோப்புகளை இங்கே விடவும்"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "இவை %s-இல் நிறுவப்படும்"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "நிறுவ USB பிழைத்திருத்தம் இயக்கப்பட்ட ஃபோனை இணைக்கவும்"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr ".apk, .xapk (OBB தரவுடன்), .apks மற்றும் மறையாக்கப்படாத .apkm தொகுப்புகளை ஆதரிக்கிறது"
+
+msgid "Install from path..."
+msgstr "பாதையிலிருந்து நிறுவு..."
+
+msgid "Install from path"
+msgstr "பாதையிலிருந்து நிறுவு"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "இந்த PC-இல் உள்ள .apk / .xapk / .apks கோப்பின் முழுப் பாதையை ஒட்டவும்."
+
+msgid "Install"
+msgstr "நிறுவு"
+
+msgid "Browse in Files tab"
+msgstr "கோப்புகள் தாவலில் உலாவு"
+
+msgid "Install options"
+msgstr "நிறுவல் விருப்பங்கள்"
+
+msgid "Replace existing app (-r)"
+msgstr "ஏற்கனவே உள்ள ஆப்ஸை மாற்று (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "தரவை வைத்துக்கொண்டு நிறுவப்பட்ட ஆப்ஸைப் புதுப்பி"
+
+msgid "Allow downgrade (-d)"
+msgstr "பழைய பதிப்பை அனுமதி (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "புதிய பதிப்பின் மேல் பழைய பதிப்பை நிறுவு"
+
+msgid "Grant all permissions (-g)"
+msgstr "எல்லா அனுமதிகளையும் வழங்கு (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "நிறுவும்போது ஒவ்வொரு இயக்க நேர அனுமதியையும் வழங்கு"
+
+msgid "Allow test packages (-t)"
+msgstr "சோதனைத் தொகுப்புகளை அனுமதி (-t)"
+
+msgid "Target device"
+msgstr "இலக்குச் சாதனம்"
+
+msgid "None"
+msgstr "எதுவுமில்லை"
+
+msgid "Installations"
+msgstr "நிறுவல்கள்"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "இன்னும் எதுவும் நிறுவப்படவில்லை. நீங்கள் விடும் தொகுப்புகள் இங்கே தோன்றும்."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "%s மொழிபெயர்ப்பை ஏற்ற முடியவில்லை"
+
+msgid "System language"
+msgstr "சிஸ்டம் மொழி"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "%s-இல் தானாகச் சேமிக்கப்படும்"
+
+msgid "Appearance"
+msgstr "தோற்றம்"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "சிஸ்டம் தீம் கண்டறியப்படவில்லை, எனவே சிஸ்டம் ஒளி தீமைப் பயன்படுத்துகிறது"
+
+msgid "System is currently using a dark theme"
+msgstr "சிஸ்டம் தற்போது இருள் தீமைப் பயன்படுத்துகிறது"
+
+msgid "System is currently using a light theme"
+msgstr "சிஸ்டம் தற்போது ஒளி தீமைப் பயன்படுத்துகிறது"
+
+msgid "Theme"
+msgstr "தீம்"
+
+msgid "Theme transition"
+msgstr "தீம் மாற்றம்"
+
+msgid "Animation played when the theme changes"
+msgstr "தீம் மாறும்போது இயங்கும் அனிமேஷன்"
+
+msgid "Reveal"
+msgstr "வெளிப்படுத்து"
+
+msgid "Fade"
+msgstr "மங்கல்"
+
+msgid "Off"
+msgstr "முடக்கம்"
+
+msgid "Interface size"
+msgstr "இடைமுக அளவு"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + மற்றும் Ctrl - எங்கும் வேலை செய்யும், Ctrl 0 மீட்டமைக்கும்"
+
+msgid "Smaller"
+msgstr "சிறியது"
+
+msgid "Larger"
+msgstr "பெரியது"
+
+msgid "Reset"
+msgstr "மீட்டமை"
+
+msgid "Language"
+msgstr "மொழி"
+
+msgid "Interface language"
+msgstr "இடைமுக மொழி"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "மொழிபெயர்ப்புகள் முழுமையற்றதாக இருக்கலாம்; விடுபட்ட உரை ஆங்கிலத்தில் காட்டப்படும்."
+
+msgid "Files & media"
+msgstr "கோப்புகள் & மீடியா"
+
+msgid "Show hidden files"
+msgstr "மறைக்கப்பட்ட கோப்புகளைக் காட்டு"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "பெயர் புள்ளியுடன் தொடங்கும் கோப்புகள் மற்றும் கோப்புறைகள் (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "இருமுறை கிளிக் செய்தால் கோப்புகள் சிஸ்டத்தின் இயல்புநிலை ஆப்ஸில் திறக்கும் (படங்கள், வீடியோக்கள், PDF, உரை, ...). ஃபோன் கோப்புகள் முதலில் ஒரு தற்காலிகக் கோப்புறைக்கு நகலெடுக்கப்படும்."
+
+msgid "Phone screen"
+msgstr "ஃபோன் திரை"
+
+msgid "Show the phone screen"
+msgstr "ஃபோன் திரையைக் காட்டு"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "திரை பொத்தான் அதை எங்கே திறக்கும். தனி சாளரத்தை எப்போது வேண்டுமானாலும் மீண்டும் இணைக்கலாம்."
+
+msgid "In this window"
+msgstr "இந்தச் சாளரத்தில்"
+
+msgid "Separate window"
+msgstr "தனி சாளரம்"
+
+msgid "Quality"
+msgstr "தரம்"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "தெளிவுத்திறன் மற்றும் பிட்ரேட். மெதுவான USB கேபிள்களில் குறைவு சீராக இருக்கும். அடுத்த முறை திரை திறக்கும்போது பொருந்தும்."
+
+msgid "Low"
+msgstr "குறைவு"
+
+msgid "Balanced"
+msgstr "சமநிலை"
+
+msgid "High"
+msgstr "உயர்வு"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "மிரரிங்கின்போது ஃபோன் டிஸ்ப்ளேவை அணை"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "ஃபோன் பேட்டரியைச் சேமிக்கும்; திரை இங்கே தொடர்ந்து காட்டப்படும். மிரரிங் நின்றதும் மீண்டும் இயங்கும்."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "வீடியோ %s மூலம் டிகோட் செய்யப்படுகிறது. ஃபோனில் scrcpy %s பயன்படுத்தப்படுகிறது (Android 5.0 அல்லது புதியது)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "H.264 டிகோடர் இல்லை (%s): திரை வினாடிக்குச் சில முறை ஸ்கிரீன்ஷாட்கள் மூலம் புதுப்பிக்கப்படுகிறது. சீரான வீடியோவுக்கு ADBuddy-ஐ மீண்டும் நிறுவவும் (டிகோடர் உள்ளடங்கியது)."
+
+msgid "Install defaults"
+msgstr "நிறுவல் இயல்புநிலைகள்"
+
+msgid "Custom adb executable"
+msgstr "தனிப்பயன் adb நிரல்"
+
+msgid "adb executable (auto-detected)"
+msgstr "adb நிரல் (தானாகக் கண்டறியப்பட்டது)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "கிடைக்கவில்லை - Android platform-tools-ஐ நிறுவவும் அல்லது கோப்பைத் தேர்வுசெய்யவும்"
+
+msgid "Change..."
+msgstr "மாற்று..."
+
+msgid "Auto-detect"
+msgstr "தானாகக் கண்டறி"
+
+msgid "adb will be detected automatically"
+msgstr "adb தானாகக் கண்டறியப்படும்"
+
+msgid "About"
+msgstr "அறிமுகம்"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Android கோப்பு மேலாளர் மற்றும் APK நிறுவி - Linux மற்றும் Windows"
+
+msgid "Open settings folder"
+msgstr "அமைப்புகள் கோப்புறையைத் திற"
+
+msgid "Open"
+msgstr "திற"
+
+msgid "Install on phone"
+msgstr "ஃபோனில் நிறுவு"
+
+msgid "Open with default app"
+msgstr "இயல்புநிலை ஆப்ஸில் திற"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "PC-க்குப் பதிவிறக்கு (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "ஃபோனுக்குப் பதிவேற்று (%d)"
+
+msgid "Copy path"
+msgstr "பாதையை நகலெடு"
+
+#, c-format
+msgid "Copied %s"
+msgstr "நகலெடுக்கப்பட்டது: %s"
+
+msgid "Refresh"
+msgstr "புதுப்பி"
+
+msgid "Open in file manager"
+msgstr "கோப்பு மேலாளரில் திற"
+
+msgid "Hide hidden files"
+msgstr "மறைக்கப்பட்ட கோப்புகளை மறை"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "தேர்ந்தெடுத்தவற்றை நீக்கு"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "கோப்புறை  -  மாற்றியது %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  மாற்றியது %s"
+
+msgid "newer"
+msgstr "புதியது"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "\"%s\" ஏற்கனவே உள்ளது"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "ஃபோன் கோப்புறை %s-இல் இந்தப் பெயரில் ஒரு கோப்புறை ஏற்கனவே உள்ளது."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "ஃபோன் கோப்புறை %s-இல் இந்தப் பெயரில் ஒரு கோப்பு ஏற்கனவே உள்ளது."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "PC கோப்புறை %s-இல் இந்தப் பெயரில் ஒரு கோப்புறை ஏற்கனவே உள்ளது."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "PC கோப்புறை %s-இல் இந்தப் பெயரில் ஒரு கோப்பு ஏற்கனவே உள்ளது."
+
+msgid "From computer"
+msgstr "PC-இலிருந்து"
+
+msgid "From phone"
+msgstr "ஃபோனிலிருந்து"
+
+msgid "Already there"
+msgstr "ஏற்கனவே உள்ளது"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "மீதமுள்ள %d உருப்படிக்கும் இதையே செய்"
+msgstr[1] "மீதமுள்ள %d உருப்படிகளுக்கும் இதையே செய்"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "இந்தப் பரிமாற்றத்தில் உள்ள மற்ற ஒவ்வொரு பயன்பாட்டிலுள்ள பெயரையும் மாற்று, தானாகப் பெயர் மாற்று அல்லது தவிர்"
+
+msgid "Cancel transfer"
+msgstr "பரிமாற்றத்தை ரத்துசெய்"
+
+msgid "Skip"
+msgstr "தவிர்"
+
+msgid "Auto-rename"
+msgstr "தானாகப் பெயர் மாற்று"
+
+msgid "Merge"
+msgstr "ஒன்றிணை"
+
+msgid "Replace"
+msgstr "மாற்று"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "ஒரு கோப்பும் கோப்புறையும் ஒன்றையொன்று மாற்ற முடியாது. தானியங்கு பெயர் மாற்றம் இதை \"%s\" எனச் சேமிக்கும்."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "ஒன்றிணைத்தல் ஏற்கனவே உள்ள கோப்புறையில் நகலெடுத்து, அதே பெயருள்ள கோப்புகளை மாற்றும். தானியங்கு பெயர்: \"%s\"."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "தானியங்கு பெயர் மாற்றம் இதை \"%s\" எனச் சேமிக்கும்."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "விடத் தயாராகிறது... %d%%"
+
+msgid "Release to copy here"
+msgstr "இங்கே நகலெடுக்க விடுவிக்கவும்"
+
+msgid "Drag to another app"
+msgstr "வேறொரு ஆப்ஸுக்கு இழுக்கவும்"
+
+msgid "Release to upload to the phone"
+msgstr "ஃபோனுக்குப் பதிவேற்ற விடுவிக்கவும்"
+
+msgid "Release to download to this computer"
+msgstr "இந்த PC-க்குப் பதிவிறக்க விடுவிக்கவும்"
+
+msgid "Drop on the phone to upload"
+msgstr "பதிவேற்ற ஃபோனில் விடவும்"
+
+msgid "Drop on the computer or outside the window"
+msgstr "PC-இல் அல்லது சாளரத்திற்கு வெளியே விடவும்"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb இணைக்கப்பட்டது  -  %d சாதனம்"
+msgstr[1] "adb இணைக்கப்பட்டது  -  %d சாதனங்கள்"
+
+msgid "adb offline"
+msgstr "adb ஆஃப்லைன்"
+
+msgid "Phone paths must start with /"
+msgstr "ஃபோன் பாதைகள் / உடன் தொடங்க வேண்டும்"
+
+msgid "Showing hidden files"
+msgstr "மறைக்கப்பட்ட கோப்புகள் காட்டப்படுகின்றன"
+
+msgid "Hiding hidden files"
+msgstr "மறைக்கப்பட்ட கோப்புகள் மறைக்கப்பட்டுள்ளன"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "%s காட்டப்படுகிறது - பதிவேற்ற ஃபோன் பலகத்தில் விடவும்"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "%s-க்குப் பதிவேற்றப்படுகிறது  (உதவிக்குறிப்பு: தொகுப்புகளை நிறுவ APK நிறுவு தாவலைப் பயன்படுத்தவும்)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "இழுப்பதற்காகக் கோப்புகளைத் தயாரிக்க முடியவில்லை: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "ADBuddy-க்கு வரவேற்கிறோம் - சாதனங்கள் தேடப்படுகின்றன..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "பெரிதாக்கம் %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "அமைப்புகளை %s-இல் சேமிக்க முடியவில்லை"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d உருப்படி இலக்குக்கு நகலெடுக்கப்பட்டது"
+msgstr[1] "%d உருப்படிகள் இலக்குக்கு நகலெடுக்கப்பட்டன"
+
+msgid "Drag cancelled"
+msgstr "இழுத்தல் ரத்துசெய்யப்பட்டது"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "இந்த டிஸ்ப்ளே சேவையகத்தில் சாளரத்திற்கு வெளியே இழுப்பது ஆதரிக்கப்படவில்லை - PC பலகத்தைப் பயன்படுத்தவும்"
+
+msgid "Drag and drop failed"
+msgstr "இழுத்து விடுதல் தோல்வியடைந்தது"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "USB டிரைவ்"
+
+msgid "SD card"
+msgstr "SD கார்டு"

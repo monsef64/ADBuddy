@@ -1,0 +1,1448 @@
+# ADBuddy - Thai translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ adb"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "เซิร์ฟเวอร์ adb ไม่ได้ทำงานและไม่พบโปรแกรม adb ติดตั้ง Android platform-tools หรือวาง adb ไว้ข้าง ADBuddy"
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "ไม่สามารถเริ่มเซิร์ฟเวอร์ adb (%s) รหัสออก %d"
+
+msgid "adb server did not come up"
+msgstr "เซิร์ฟเวอร์ adb ไม่เริ่มทำงาน"
+
+msgid "Failed to read device list"
+msgstr "ไม่สามารถอ่านรายการอุปกรณ์"
+
+msgid "connection lost"
+msgstr "การเชื่อมต่อขาดหาย"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "ไม่สามารถเปิด %s"
+
+msgid "Cancelled"
+msgstr "ยกเลิกแล้ว"
+
+#, c-format
+msgid "read error on %s"
+msgstr "เกิดข้อผิดพลาดในการอ่าน %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "ไม่สามารถสร้าง %s"
+
+msgid "write error (disk full?)"
+msgstr "เกิดข้อผิดพลาดในการเขียน (ดิสก์เต็ม?)"
+
+msgid "adb server is not running"
+msgstr "เซิร์ฟเวอร์ adb ไม่ได้ทำงาน"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "ไม่ใช่โฟลเดอร์: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "ไม่มีโฟลเดอร์นี้ (หรือไม่มีสิทธิ์): %s"
+
+msgid "Failed to list directory"
+msgstr "ไม่สามารถแสดงรายการในโฟลเดอร์"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "ไม่สามารถสร้างโฟลเดอร์: %s"
+
+msgid "unknown error"
+msgstr "ข้อผิดพลาดที่ไม่รู้จัก"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "สร้างโฟลเดอร์ %s แล้ว"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "ไม่สามารถเปลี่ยนชื่อ: %s"
+
+msgid "Renamed"
+msgstr "เปลี่ยนชื่อแล้ว"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "ไม่สามารถลบ: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "ลบแล้ว %d รายการ"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "กำลังรอการเลือกของคุณ: ชื่อนี้ถูกใช้แล้ว"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", ข้าม %d รายการที่มีอยู่แล้ว"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "ไม่ได้คัดลอกสิ่งใด: ข้าม %d รายการที่มีอยู่แล้ว"
+
+msgid "Scanning files..."
+msgstr "กำลังสแกนไฟล์..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "ล้มเหลว %d จาก %d ไฟล์ - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "คัดลอก %d ไฟล์ (%s) ไปยัง %s แล้ว"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "พร้อมวาง: %d ไฟล์ (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "อัปโหลด %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "อัปโหลด %d รายการ"
+
+#, c-format
+msgid "Download %s"
+msgstr "ดาวน์โหลด %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "ดาวน์โหลด %d รายการ"
+
+#, c-format
+msgid "Install %s"
+msgstr "ติดตั้ง %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "เปิด %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "กำลังเตรียม %s สำหรับการลาก"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "กำลังเตรียม %d รายการสำหรับการลาก"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "ปิดตัวถอดรหัสวิดีโออยู่ (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "libavcodec ที่ติดตั้งไว้"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "ไม่พบ %s; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "ไม่พบ %s ข้างโปรแกรม และไม่ได้ติดตั้ง FFmpeg libavcodec"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "ไม่พบ %s ข้าง ADBuddy.exe"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "ไม่มี Windows Media Foundation (Windows รุ่น N ต้องใช้ Media Feature Pack)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "Windows Media Foundation รุ่นนี้เก่าเกินไป"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation เริ่มทำงานไม่ได้"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "การเชื่อมต่อล้มเหลว: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "การอัปโหลดล้มเหลว: %s"
+
+msgid "Uploading APK to device..."
+msgstr "กำลังอัปโหลด APK ไปยังอุปกรณ์..."
+
+msgid "Installing (pm install)..."
+msgstr "กำลังติดตั้ง (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "การติดตั้งล้มเหลว: %s"
+
+msgid "Installed successfully"
+msgstr "ติดตั้งสำเร็จ"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "ไม่สามารถสร้างไฟล์ชั่วคราว %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "ไม่สามารถแตกไฟล์ %s (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "ไม่สามารถเปิด %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "ไม่ใช่ไฟล์เก็บถาวร XAPK/APKS ที่ถูกต้อง: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "ไฟล์เก็บถาวรนี้ถูกเข้ารหัส (เช่น ไฟล์ .apkm รุ่นใหม่) และไม่สามารถติดตั้งได้"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "ไม่พบไฟล์ APK ใน %s"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "กำลังแตกไฟล์ %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "APK แยกส่วนมากเกินไป (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "กำลังอัปโหลด %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "กำลังติดตั้ง APK แยกส่วน (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "กำลังเขียนส่วนที่ %d/%d..."
+
+msgid "Committing install session..."
+msgstr "กำลังจบเซสชันการติดตั้ง..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "ติดตั้งสำเร็จ (APK แยกส่วน %d ไฟล์)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "กำลังคัดลอก OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + ไฟล์ OBB %d/%d"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "ไม่พบไฟล์: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "หน้าจอโทรศัพท์ - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "โทรศัพท์ปิดสตรีมวิดีโอ"
+
+msgid "The phone refused to capture its screen"
+msgstr "โทรศัพท์ปฏิเสธการบันทึกหน้าจอ"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "ตัวเข้ารหัสวิดีโอของโทรศัพท์เริ่มทำงานไม่ได้%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "ตัวถอดรหัสวิดีโอ: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "ตัวถอดรหัสวิดีโอล้มเหลวซ้ำๆ"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "การสะท้อนหน้าจอหยุดลง: %s"
+
+msgid "The phone disconnected"
+msgstr "โทรศัพท์ถูกตัดการเชื่อมต่อ"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "ไม่สามารถจับภาพหน้าจอโทรศัพท์%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "ไม่สามารถคัดลอกบริการสะท้อนหน้าจอไปยังโทรศัพท์: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "ไม่สามารถเริ่มบริการสะท้อนหน้าจอ: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "โทรศัพท์ไม่ได้เริ่มบริการสะท้อนหน้าจอ%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (ต้องใช้ Android 5.0 ขึ้นไป)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "ไม่สามารถเปิดช่องควบคุม: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "บริการสะท้อนหน้าจอไม่ตอบสนอง"
+
+msgid "Starting..."
+msgstr "กำลังเริ่ม..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "การสะท้อนหน้าจอไม่พร้อมใช้งาน: %s"
+
+msgid "Could not start a thread"
+msgstr "ไม่สามารถเริ่มเธรด"
+
+msgid "the phone did not return a screenshot"
+msgstr "โทรศัพท์ไม่ได้ส่งภาพหน้าจอกลับมา"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "ไม่สามารถสร้าง %s: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "ไม่สามารถเขียนไปยัง %s: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "มีรายการชื่อนี้ในถังขยะมากเกินไป"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "ไม่สามารถเขียนไปยัง %s"
+
+msgid "it is on another drive"
+msgstr "อยู่บนไดรฟ์อื่น"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "ไม่สามารถย้ายโฟลเดอร์รากไปยังถังขยะ"
+
+msgid "it contains the Trash"
+msgstr "มีถังขยะอยู่ภายใน"
+
+msgid "it is already in the Trash"
+msgstr "อยู่ในถังขยะแล้ว"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "ไดรฟ์นี้ไม่มีถังขยะ (%s)"
+
+msgid "File system"
+msgstr "ระบบไฟล์"
+
+msgid "invalid path"
+msgstr "พาธไม่ถูกต้อง"
+
+msgid "the file does not exist"
+msgstr "ไม่มีไฟล์นี้"
+
+msgid "cannot find the drive of this file"
+msgstr "ไม่พบไดรฟ์ของไฟล์นี้"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "ไม่สามารถย้ายทั้งไดรฟ์ไปยังถังรีไซเคิล"
+
+msgid "this drive has no Recycle Bin"
+msgstr "ไดรฟ์นี้ไม่มีถังรีไซเคิล"
+
+msgid "access denied"
+msgstr "การเข้าถึงถูกปฏิเสธ"
+
+msgid "it is open in another program"
+msgstr "เปิดอยู่ในโปรแกรมอื่น"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "ถังรีไซเคิลปฏิเสธ (ข้อผิดพลาด 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "ยังอยู่ที่เดิม (กำลังใช้งาน?)"
+
+msgid "Local Disk"
+msgstr "ดิสก์ภายใน"
+
+msgid "USB Drive"
+msgstr "ไดรฟ์ USB"
+
+msgid "Network Drive"
+msgstr "ไดรฟ์เครือข่าย"
+
+msgid "DVD Drive"
+msgstr "ไดรฟ์ DVD"
+
+msgid "System"
+msgstr "ระบบ"
+
+msgid "Light"
+msgstr "สว่าง"
+
+msgid "Dark"
+msgstr "มืด"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "ไม่สามารถเปิดโฟลเดอร์: %s"
+
+msgid "This PC"
+msgstr "พีซีเครื่องนี้"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "ไม่ได้เลือกอุปกรณ์ เชื่อมต่อโทรศัพท์ที่เปิดการแก้ไขข้อบกพร่อง USB"
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "อุปกรณ์ที่เลือกยังไม่พร้อม (ตรวจสอบข้อความขอการแก้ไขข้อบกพร่อง USB บนโทรศัพท์)"
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "กำลังอัปโหลด %d รายการไปยัง %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "เลือกโฟลเดอร์บนพีซีก่อน (ไม่ใช่รายการไดรฟ์)"
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "กำลังดาวน์โหลด %d รายการไปยัง %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "เพิ่ม %d แพ็กเกจในคิวการติดตั้งแล้ว (ข้ามไฟล์ที่ไม่ใช่ APK)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "เพิ่ม %d แพ็กเกจในคิวการติดตั้งแล้ว"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "ติดตั้งได้เฉพาะไฟล์ .apk, .xapk, .apks และ .apkm"
+
+msgid "Select files first."
+msgstr "เลือกไฟล์ก่อน"
+
+msgid "Invalid name."
+msgstr "ชื่อไม่ถูกต้อง"
+
+msgid "That name is taken - type a different one."
+msgstr "ชื่อนี้ถูกใช้แล้ว - พิมพ์ชื่ออื่น"
+
+msgid "New folder on phone"
+msgstr "โฟลเดอร์ใหม่บนโทรศัพท์"
+
+msgid "New folder"
+msgstr "โฟลเดอร์ใหม่"
+
+msgid "Create"
+msgstr "สร้าง"
+
+msgid "Open a drive first."
+msgstr "เปิดไดรฟ์ก่อน"
+
+msgid "New folder on computer"
+msgstr "โฟลเดอร์ใหม่บนพีซี"
+
+msgid "Select exactly one item to rename."
+msgstr "เลือกรายการเดียวเพื่อเปลี่ยนชื่อ"
+
+msgid "Rename"
+msgstr "เปลี่ยนชื่อ"
+
+msgid "Select files to delete."
+msgstr "เลือกไฟล์ที่จะลบ"
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "ลบ \"%s\" ออกจากโทรศัพท์อย่างถาวรหรือไม่? การดำเนินการนี้ไม่สามารถย้อนกลับได้"
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "ลบ %d รายการออกจากโทรศัพท์อย่างถาวรหรือไม่? การดำเนินการนี้ไม่สามารถย้อนกลับได้"
+
+msgid "Delete from phone"
+msgstr "ลบออกจากโทรศัพท์"
+
+msgid "Delete"
+msgstr "ลบ"
+
+msgid "it is in use or you lack permission"
+msgstr "กำลังใช้งานอยู่หรือคุณไม่มีสิทธิ์"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "กำลังลบ %d รายการ..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "กำลังย้าย %d รายการไปยังถังรีไซเคิล..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "กำลังย้าย %d รายการไปยังถังขยะ..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " และอีก %d รายการ"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "ย้าย %d รายการไปยังถังรีไซเคิลแล้ว"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "ย้าย %d รายการไปยังถังขยะแล้ว"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "ไม่สามารถลบ \"%s\"%s: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "ไม่สามารถย้าย \"%s\"%s ไปยังถังรีไซเคิล: %s กด Shift+Delete เพื่อลบอย่างถาวร"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "ไม่สามารถย้าย \"%s\"%s ไปยังถังขยะ: %s กด Shift+Delete เพื่อลบอย่างถาวร"
+
+msgid "Still deleting the previous items..."
+msgstr "ยังคงลบรายการก่อนหน้าอยู่..."
+
+msgid "Drives cannot be deleted."
+msgstr "ไม่สามารถลบไดรฟ์ได้"
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "ลบ \"%s\" ออกจากพีซีเครื่องนี้อย่างถาวรหรือไม่? จะไม่ไปที่ถังรีไซเคิลและไม่สามารถย้อนกลับได้"
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "ลบ \"%s\" ออกจากพีซีเครื่องนี้อย่างถาวรหรือไม่? จะไม่ไปที่ถังขยะและไม่สามารถย้อนกลับได้"
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "ลบ %d รายการออกจากพีซีเครื่องนี้อย่างถาวรหรือไม่? จะไม่ไปที่ถังรีไซเคิลและไม่สามารถย้อนกลับได้"
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "ลบ %d รายการออกจากพีซีเครื่องนี้อย่างถาวรหรือไม่? จะไม่ไปที่ถังขยะและไม่สามารถย้อนกลับได้"
+
+msgid "Delete permanently"
+msgstr "ลบอย่างถาวร"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "ย้าย \"%s\" ไปยังถังรีไซเคิลหรือไม่? คุณสามารถกู้คืนได้จากที่นั่น"
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "ย้าย \"%s\" ไปยังถังขยะหรือไม่? คุณสามารถกู้คืนได้จากที่นั่น"
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "ย้าย %d รายการไปยังถังรีไซเคิลหรือไม่? คุณสามารถกู้คืนได้จากที่นั่น"
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "ย้าย %d รายการไปยังถังขยะหรือไม่? คุณสามารถกู้คืนได้จากที่นั่น"
+
+msgid "Move to Recycle Bin"
+msgstr "ย้ายไปยังถังรีไซเคิล"
+
+msgid "Move to Trash"
+msgstr "ย้ายไปยังถังขยะ"
+
+msgid "Still copying other files to open..."
+msgstr "ยังคงคัดลอกไฟล์อื่นที่จะเปิดอยู่..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "ไม่สามารถคัดลอก %s จากโทรศัพท์"
+
+#, c-format
+msgid "Opening %s..."
+msgstr "กำลังเปิด %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "เปิด %s ในแอปเริ่มต้นแล้ว"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "ไม่สามารถคัดลอก %s จากโทรศัพท์: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "ไม่สามารถสร้างโฟลเดอร์ %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "กำลังใช้ adb จาก %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "เชื่อมต่อกับ %s แล้ว"
+
+msgid "Device disconnected"
+msgstr "อุปกรณ์ถูกตัดการเชื่อมต่อ"
+
+msgid "The phone screen is already open in its own window"
+msgstr "หน้าจอโทรศัพท์เปิดอยู่ในหน้าต่างแยกแล้ว"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "ไม่สามารถเปิดหน้าต่างแยก - หน้าจอโทรศัพท์แสดงอยู่ที่นี่"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "เปิดหน้าจอของ %s ในหน้าต่างแยกแล้ว"
+
+msgid "Stopped showing the phone screen"
+msgstr "หยุดแสดงหน้าจอโทรศัพท์แล้ว"
+
+msgid "Closed the phone screen window"
+msgstr "ปิดหน้าต่างหน้าจอโทรศัพท์แล้ว"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "ไม่สามารถสร้างโฟลเดอร์ %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "กำลังจับภาพหน้าจอของ %s..."
+
+msgid "Could not take a screenshot"
+msgstr "ไม่สามารถจับภาพหน้าจอ"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "การจับภาพหน้าจอล้มเหลว: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "บันทึกภาพหน้าจอ (ที่ความละเอียดการสะท้อน) ไว้ที่ %s แล้ว"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "บันทึกภาพหน้าจอไว้ที่ %s แล้ว"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "กำลังแสดงหน้าจอของ %s"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "หยุดแสดงหน้าจอของโทรศัพท์เครื่องก่อนหน้าแล้ว"
+
+msgid "The phone screen is back in the main window"
+msgstr "หน้าจอโทรศัพท์กลับมาอยู่ในหน้าต่างหลักแล้ว"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "กำลังแสดงหน้าจอของ %s - คลิกเพื่อควบคุมโทรศัพท์"
+
+msgid "Copied from the phone"
+msgstr "คัดลอกจากโทรศัพท์แล้ว"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d fps  ·  %s"
+
+msgid "Connecting..."
+msgstr "กำลังเชื่อมต่อ..."
+
+msgid "Not connected"
+msgstr "ไม่ได้เชื่อมต่อ"
+
+msgid "Saving the screenshot..."
+msgstr "กำลังบันทึกภาพหน้าจอ..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "บันทึกภาพหน้าจอไปที่ Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "หมุนโทรศัพท์"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "ปิดจอโทรศัพท์ (การสะท้อนยังทำงานต่อ)"
+
+msgid "Turn the phone's display back on"
+msgstr "เปิดจอโทรศัพท์อีกครั้ง"
+
+msgid "Attach to the main window"
+msgstr "ติดกลับไปที่หน้าต่างหลัก"
+
+msgid "Open in a separate window"
+msgstr "เปิดในหน้าต่างแยก"
+
+msgid "Stop showing the phone screen"
+msgstr "หยุดแสดงหน้าจอโทรศัพท์"
+
+msgid "Starting screen mirroring..."
+msgstr "กำลังเริ่มการสะท้อนหน้าจอ..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "ปลดล็อกโทรศัพท์หากมีการขออนุญาต"
+
+msgid "The phone screen is not available"
+msgstr "หน้าจอโทรศัพท์ไม่พร้อมใช้งาน"
+
+msgid "Try again"
+msgstr "ลองอีกครั้ง"
+
+msgid "Back (right click, Esc)"
+msgstr "ย้อนกลับ (คลิกขวา, Esc)"
+
+msgid "Home"
+msgstr "หน้าแรก"
+
+msgid "Recent apps"
+msgstr "แอปล่าสุด"
+
+msgid "Volume down"
+msgstr "ลดเสียง"
+
+msgid "Volume up"
+msgstr "เพิ่มเสียง"
+
+msgid "Power (lock / wake)"
+msgstr "ปุ่มเปิด/ปิด (ล็อก / ปลุก)"
+
+msgid "Notifications"
+msgstr "การแจ้งเตือน"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "การพิมพ์จะส่งไปยังโทรศัพท์  ·  Ctrl+V วาง  ·  Esc = ย้อนกลับ"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "คลิกหน้าจอเพื่อใช้โทรศัพท์  ·  วางไฟล์เพื่อคัดลอก"
+
+msgid "Show and control the phone screen"
+msgstr "แสดงและควบคุมหน้าจอโทรศัพท์"
+
+msgid "Connect a phone to show its screen"
+msgstr "เชื่อมต่อโทรศัพท์เพื่อแสดงหน้าจอ"
+
+msgid "Screen"
+msgstr "หน้าจอ"
+
+msgid "No devices found"
+msgstr "ไม่พบอุปกรณ์"
+
+msgid "Switch to light theme"
+msgstr "เปลี่ยนเป็นธีมสว่าง"
+
+msgid "Switch to dark theme"
+msgstr "เปลี่ยนเป็นธีมมืด"
+
+msgid "Files"
+msgstr "ไฟล์"
+
+msgid "Install APK"
+msgstr "ติดตั้ง APK"
+
+msgid "Settings"
+msgstr "การตั้งค่า"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "ไม่มีอุปกรณ์"
+
+msgid "Connect a phone via USB"
+msgstr "เชื่อมต่อโทรศัพท์ผ่าน USB"
+
+msgid "adb server not running"
+msgstr "เซิร์ฟเวอร์ adb ไม่ได้ทำงาน"
+
+msgid "Loading..."
+msgstr "กำลังโหลด..."
+
+msgid "Drives on this computer"
+msgstr "ไดรฟ์บนพีซีเครื่องนี้"
+
+msgid "No drives found"
+msgstr "ไม่พบไดรฟ์"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  ว่าง %s จาก %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "เลือกไดรฟ์: ดิสก์ แฟลชไดรฟ์ USB และโฟลเดอร์แชร์บนเครือข่าย"
+
+msgid "Drives"
+msgstr "ไดรฟ์"
+
+msgid "Storage on the phone"
+msgstr "ที่เก็บข้อมูลโทรศัพท์"
+
+msgid "No SD card or USB drive found"
+msgstr "ไม่พบการ์ด SD หรือไดรฟ์ USB"
+
+msgid "Internal storage"
+msgstr "ที่เก็บข้อมูลภายใน"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "เลือกที่เก็บข้อมูลโทรศัพท์: ที่เก็บข้อมูลภายในหรือการ์ด SD"
+
+msgid "Phone storage"
+msgstr "ที่เก็บข้อมูลโทรศัพท์"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+msgid "Pictures"
+msgstr "รูปภาพ"
+
+msgid "Documents"
+msgstr "เอกสาร"
+
+msgid "Music"
+msgstr "เพลง"
+
+msgid "Desktop"
+msgstr "เดสก์ท็อป"
+
+msgid "Downloads"
+msgstr "ดาวน์โหลด"
+
+msgid "Set adb path..."
+msgstr "ตั้งค่าพาธ adb..."
+
+msgid "Path to adb executable"
+msgstr "พาธไปยังโปรแกรม adb"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "พาธเต็มไปยัง adb (adb.exe บน Windows) จาก Android platform-tools"
+
+msgid "Use this adb"
+msgstr "ใช้ adb นี้"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "กำลังแสดงไฟล์ของ %s"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: โทรศัพท์เครื่องถัดไป)"
+
+msgid "Phone"
+msgstr "โทรศัพท์"
+
+msgid "This computer"
+msgstr "พีซีเครื่องนี้"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "ไฟล์ในเครื่อง"
+
+msgid "Back (Alt+Left)"
+msgstr "ย้อนกลับ (Alt+ซ้าย)"
+
+msgid "Forward (Alt+Right)"
+msgstr "ไปข้างหน้า (Alt+ขวา)"
+
+msgid "Up one level (Backspace)"
+msgstr "ขึ้นไปหนึ่งระดับ (Backspace)"
+
+msgid "Home folder"
+msgstr "โฟลเดอร์หลัก"
+
+msgid "Refresh (F5)"
+msgstr "รีเฟรช (F5)"
+
+msgid "Rename (F2)"
+msgstr "เปลี่ยนชื่อ (F2)"
+
+msgid "Delete (Del)"
+msgstr "ลบ (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "ย้ายไปยังถังรีไซเคิล (Del)  -  Shift+Del ลบอย่างถาวร"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "ย้ายไปยังถังขยะ (Del)  -  Shift+Del ลบอย่างถาวร"
+
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+msgid "Upload"
+msgstr "อัปโหลด"
+
+msgid "adb is not available"
+msgstr "ไม่มี adb"
+
+msgid "Could not reach the adb server."
+msgstr "ไม่สามารถติดต่อเซิร์ฟเวอร์ adb"
+
+msgid "Waiting for authorization"
+msgstr "กำลังรอการอนุญาต"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "ปลดล็อกโทรศัพท์แล้วแตะ \"อนุญาต\" ในข้อความขอการแก้ไขข้อบกพร่อง USB เลือก \"อนุญาตจากคอมพิวเตอร์เครื่องนี้เสมอ\" เพื่อข้ามขั้นตอนนี้ในครั้งถัดไป"
+
+msgid "Device not ready"
+msgstr "อุปกรณ์ยังไม่พร้อม"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "อุปกรณ์รายงานสถานะ \"%s\" ลองเสียบสายใหม่หรือรีสตาร์ท adb"
+
+msgid "No phone connected"
+msgstr "ไม่มีโทรศัพท์ที่เชื่อมต่อ"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "เชื่อมต่อโทรศัพท์ Android ด้วยสาย USB และเปิดการแก้ไขข้อบกพร่อง USB (การตั้งค่า > เกี่ยวกับโทรศัพท์ > แตะหมายเลขบิลด์ 7 ครั้ง จากนั้นตัวเลือกสำหรับนักพัฒนาซอฟต์แวร์ > การแก้ไขข้อบกพร่อง USB)"
+
+msgid "Name"
+msgstr "ชื่อ"
+
+msgid "Size"
+msgstr "ขนาด"
+
+msgid "Modified"
+msgstr "แก้ไขเมื่อ"
+
+msgid "This folder is empty"
+msgstr "โฟลเดอร์นี้ว่างเปล่า"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "เลือก %d จาก %d  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "เลือก %d จาก %d"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d รายการ"
+
+msgid "Drop files here to upload"
+msgstr "วางไฟล์ที่นี่เพื่ออัปโหลด"
+
+msgid "Drag to the phone panel to upload"
+msgstr "ลากไปที่แผงโทรศัพท์เพื่ออัปโหลด"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "อัปโหลดไปยัง %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "ดาวน์โหลดไปยัง %s"
+
+msgid "Queued"
+msgstr "อยู่ในคิว"
+
+msgid "Running"
+msgstr "กำลังดำเนินการ"
+
+msgid "Done"
+msgstr "เสร็จสิ้น"
+
+msgid "Failed"
+msgstr "ล้มเหลว"
+
+msgid "Waiting..."
+msgstr "กำลังรอ..."
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Transfers"
+msgstr "การถ่ายโอน"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "กำลังทำงาน %d รายการ"
+
+msgid "Clear finished"
+msgstr "ล้างรายการที่เสร็จแล้ว"
+
+msgid "Drop APK / XAPK files here"
+msgstr "วางไฟล์ APK / XAPK ที่นี่"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "จะติดตั้งบน %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "เชื่อมต่อโทรศัพท์ที่เปิดการแก้ไขข้อบกพร่อง USB เพื่อติดตั้ง"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "รองรับ .apk, .xapk (พร้อมข้อมูล OBB), .apks และชุด .apkm ที่ไม่ได้เข้ารหัส"
+
+msgid "Install from path..."
+msgstr "ติดตั้งจากพาธ..."
+
+msgid "Install from path"
+msgstr "ติดตั้งจากพาธ"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "วางพาธเต็มของไฟล์ .apk / .xapk / .apks บนพีซีเครื่องนี้"
+
+msgid "Install"
+msgstr "ติดตั้ง"
+
+msgid "Browse in Files tab"
+msgstr "เรียกดูในแท็บไฟล์"
+
+msgid "Install options"
+msgstr "ตัวเลือกการติดตั้ง"
+
+msgid "Replace existing app (-r)"
+msgstr "แทนที่แอปที่มีอยู่ (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "อัปเดตแอปที่ติดตั้งไว้โดยเก็บข้อมูลไว้"
+
+msgid "Allow downgrade (-d)"
+msgstr "อนุญาตเวอร์ชันเก่ากว่า (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "ติดตั้งเวอร์ชันเก่ากว่าทับเวอร์ชันใหม่กว่า"
+
+msgid "Grant all permissions (-g)"
+msgstr "ให้สิทธิ์ทั้งหมด (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "ให้สิทธิ์รันไทม์ทุกรายการเมื่อติดตั้ง"
+
+msgid "Allow test packages (-t)"
+msgstr "อนุญาตแพ็กเกจทดสอบ (-t)"
+
+msgid "Target device"
+msgstr "อุปกรณ์เป้าหมาย"
+
+msgid "None"
+msgstr "ไม่มี"
+
+msgid "Installations"
+msgstr "การติดตั้ง"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "ยังไม่ได้ติดตั้งสิ่งใด แพ็กเกจที่คุณวางจะแสดงที่นี่"
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "ไม่สามารถโหลดคำแปล %s"
+
+msgid "System language"
+msgstr "ภาษาของระบบ"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "บันทึกอัตโนมัติไปที่ %s"
+
+msgid "Appearance"
+msgstr "ลักษณะที่ปรากฏ"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "ตรวจไม่พบธีมของระบบ ระบบจึงใช้ธีมสว่าง"
+
+msgid "System is currently using a dark theme"
+msgstr "ขณะนี้ระบบใช้ธีมมืด"
+
+msgid "System is currently using a light theme"
+msgstr "ขณะนี้ระบบใช้ธีมสว่าง"
+
+msgid "Theme"
+msgstr "ธีม"
+
+msgid "Theme transition"
+msgstr "การเปลี่ยนธีม"
+
+msgid "Animation played when the theme changes"
+msgstr "ภาพเคลื่อนไหวที่เล่นเมื่อเปลี่ยนธีม"
+
+msgid "Reveal"
+msgstr "เผยออก"
+
+msgid "Fade"
+msgstr "จางหาย"
+
+msgid "Off"
+msgstr "ปิด"
+
+msgid "Interface size"
+msgstr "ขนาดอินเทอร์เฟซ"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + และ Ctrl - ใช้ได้ทุกที่ Ctrl 0 รีเซ็ต"
+
+msgid "Smaller"
+msgstr "เล็กลง"
+
+msgid "Larger"
+msgstr "ใหญ่ขึ้น"
+
+msgid "Reset"
+msgstr "รีเซ็ต"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid "Interface language"
+msgstr "ภาษาของอินเทอร์เฟซ"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "คำแปลอาจไม่สมบูรณ์ ข้อความที่ขาดหายจะแสดงเป็นภาษาอังกฤษ"
+
+msgid "Files & media"
+msgstr "ไฟล์และสื่อ"
+
+msgid "Show hidden files"
+msgstr "แสดงไฟล์ที่ซ่อนอยู่"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "ไฟล์และโฟลเดอร์ที่ชื่อขึ้นต้นด้วยจุด (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "ดับเบิลคลิกเพื่อเปิดไฟล์ในแอปเริ่มต้นของระบบ (รูปภาพ วิดีโอ PDF ข้อความ ...) ไฟล์ในโทรศัพท์จะถูกคัดลอกไปยังโฟลเดอร์ชั่วคราวก่อน"
+
+msgid "Phone screen"
+msgstr "หน้าจอโทรศัพท์"
+
+msgid "Show the phone screen"
+msgstr "แสดงหน้าจอโทรศัพท์"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "ตำแหน่งที่ปุ่มหน้าจอเปิด หน้าต่างแยกสามารถติดกลับได้ทุกเมื่อ"
+
+msgid "In this window"
+msgstr "ในหน้าต่างนี้"
+
+msgid "Separate window"
+msgstr "หน้าต่างแยก"
+
+msgid "Quality"
+msgstr "คุณภาพ"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "ความละเอียดและบิตเรต ต่ำจะลื่นกว่าบนสาย USB ที่ช้า มีผลเมื่อเปิดหน้าจอครั้งถัดไป"
+
+msgid "Low"
+msgstr "ต่ำ"
+
+msgid "Balanced"
+msgstr "สมดุล"
+
+msgid "High"
+msgstr "สูง"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "ปิดจอโทรศัพท์ขณะสะท้อนหน้าจอ"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "ประหยัดแบตเตอรี่โทรศัพท์ หน้าจอยังแสดงที่นี่ จอจะเปิดอีกครั้งเมื่อหยุดสะท้อน"
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "ถอดรหัสวิดีโอด้วย %s ใช้ scrcpy %s บนโทรศัพท์ (Android 5.0 ขึ้นไป)"
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "ไม่มีตัวถอดรหัส H.264 (%s): หน้าจอจะอัปเดตจากภาพหน้าจอไม่กี่ครั้งต่อวินาที ติดตั้ง ADBuddy ใหม่ (มีตัวถอดรหัสรวมอยู่) เพื่อวิดีโอที่ลื่นไหล"
+
+msgid "Install defaults"
+msgstr "ค่าเริ่มต้นการติดตั้ง"
+
+msgid "Custom adb executable"
+msgstr "โปรแกรม adb ที่กำหนดเอง"
+
+msgid "adb executable (auto-detected)"
+msgstr "โปรแกรม adb (ตรวจพบอัตโนมัติ)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "ไม่พบ - ติดตั้ง Android platform-tools หรือเลือกไฟล์"
+
+msgid "Change..."
+msgstr "เปลี่ยน..."
+
+msgid "Auto-detect"
+msgstr "ตรวจหาอัตโนมัติ"
+
+msgid "adb will be detected automatically"
+msgstr "จะตรวจหา adb โดยอัตโนมัติ"
+
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "ตัวจัดการไฟล์ Android และตัวติดตั้ง APK - Linux และ Windows"
+
+msgid "Open settings folder"
+msgstr "เปิดโฟลเดอร์การตั้งค่า"
+
+msgid "Open"
+msgstr "เปิด"
+
+msgid "Install on phone"
+msgstr "ติดตั้งลงโทรศัพท์"
+
+msgid "Open with default app"
+msgstr "เปิดในแอปเริ่มต้น"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "ดาวน์โหลดลงพีซี (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "อัปโหลดไปยังโทรศัพท์ (%d)"
+
+msgid "Copy path"
+msgstr "คัดลอกพาธ"
+
+#, c-format
+msgid "Copied %s"
+msgstr "คัดลอกแล้ว: %s"
+
+msgid "Refresh"
+msgstr "รีเฟรช"
+
+msgid "Open in file manager"
+msgstr "เปิดในตัวจัดการไฟล์"
+
+msgid "Hide hidden files"
+msgstr "ซ่อนไฟล์ที่ซ่อนอยู่"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "ลบรายการที่เลือก"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "โฟลเดอร์  -  แก้ไขเมื่อ %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  แก้ไขเมื่อ %s"
+
+msgid "newer"
+msgstr "ใหม่กว่า"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "มี \"%s\" อยู่แล้ว"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "โฟลเดอร์โทรศัพท์ %s มีโฟลเดอร์ชื่อนี้อยู่แล้ว"
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "โฟลเดอร์โทรศัพท์ %s มีไฟล์ชื่อนี้อยู่แล้ว"
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "โฟลเดอร์พีซี %s มีโฟลเดอร์ชื่อนี้อยู่แล้ว"
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "โฟลเดอร์พีซี %s มีไฟล์ชื่อนี้อยู่แล้ว"
+
+msgid "From computer"
+msgstr "จากพีซี"
+
+msgid "From phone"
+msgstr "จากโทรศัพท์"
+
+msgid "Already there"
+msgstr "มีอยู่แล้ว"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "ทำแบบเดียวกันกับอีก %d รายการ"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "แทนที่ เปลี่ยนชื่ออัตโนมัติ หรือข้ามชื่อที่ถูกใช้อื่นๆ ทั้งหมดในการถ่ายโอนนี้"
+
+msgid "Cancel transfer"
+msgstr "ยกเลิกการถ่ายโอน"
+
+msgid "Skip"
+msgstr "ข้าม"
+
+msgid "Auto-rename"
+msgstr "เปลี่ยนชื่ออัตโนมัติ"
+
+msgid "Merge"
+msgstr "รวม"
+
+msgid "Replace"
+msgstr "แทนที่"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "ไฟล์และโฟลเดอร์ไม่สามารถแทนที่กันได้ การเปลี่ยนชื่ออัตโนมัติจะบันทึกเป็น \"%s\""
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "การรวมจะคัดลอกลงในโฟลเดอร์ที่มีอยู่และแทนที่ไฟล์ที่มีชื่อเดียวกัน ชื่ออัตโนมัติ: \"%s\""
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "การเปลี่ยนชื่ออัตโนมัติจะบันทึกเป็น \"%s\""
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "กำลังเตรียมวาง... %d%%"
+
+msgid "Release to copy here"
+msgstr "ปล่อยเพื่อคัดลอกที่นี่"
+
+msgid "Drag to another app"
+msgstr "ลากไปยังแอปอื่น"
+
+msgid "Release to upload to the phone"
+msgstr "ปล่อยเพื่ออัปโหลดไปยังโทรศัพท์"
+
+msgid "Release to download to this computer"
+msgstr "ปล่อยเพื่อดาวน์โหลดลงพีซีเครื่องนี้"
+
+msgid "Drop on the phone to upload"
+msgstr "วางบนโทรศัพท์เพื่ออัปโหลด"
+
+msgid "Drop on the computer or outside the window"
+msgstr "วางบนพีซีหรือนอกหน้าต่าง"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb เชื่อมต่อแล้ว  -  %d อุปกรณ์"
+
+msgid "adb offline"
+msgstr "adb ออฟไลน์"
+
+msgid "Phone paths must start with /"
+msgstr "พาธในโทรศัพท์ต้องขึ้นต้นด้วย /"
+
+msgid "Showing hidden files"
+msgstr "กำลังแสดงไฟล์ที่ซ่อนอยู่"
+
+msgid "Hiding hidden files"
+msgstr "ซ่อนไฟล์ที่ซ่อนอยู่แล้ว"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "กำลังแสดง %s - วางบนแผงโทรศัพท์เพื่ออัปโหลด"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "กำลังอัปโหลดไปยัง %s  (เคล็ดลับ: ใช้แท็บติดตั้ง APK เพื่อติดตั้งแพ็กเกจ)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "ไม่สามารถเตรียมไฟล์สำหรับการลาก: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "ยินดีต้อนรับสู่ ADBuddy - กำลังค้นหาอุปกรณ์..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "ซูม %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "ไม่สามารถบันทึกการตั้งค่าไปที่ %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "คัดลอก %d รายการไปยังปลายทางแล้ว"
+
+msgid "Drag cancelled"
+msgstr "ยกเลิกการลากแล้ว"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "เซิร์ฟเวอร์การแสดงผลนี้ไม่รองรับการลากออกนอกหน้าต่าง - ใช้แผงพีซี"
+
+msgid "Drag and drop failed"
+msgstr "การลากและวางล้มเหลว"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "ไดรฟ์ USB"
+
+msgid "SD card"
+msgstr "การ์ด SD"

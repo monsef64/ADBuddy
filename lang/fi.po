@@ -1,0 +1,1478 @@
+# ADBuddy - Finnish translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "adb-palvelimeen ei saada yhteyttä"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "adb-palvelin ei ole käynnissä, eikä adb-ohjelmaa löytynyt. Asenna Android platform-tools tai sijoita adb ADBuddyn viereen."
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "adb-palvelimen käynnistys epäonnistui (%s), paluukoodi %d"
+
+msgid "adb server did not come up"
+msgstr "adb-palvelin ei käynnistynyt"
+
+msgid "Failed to read device list"
+msgstr "Laiteluettelon lukeminen epäonnistui"
+
+msgid "connection lost"
+msgstr "yhteys katkesi"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "kohdetta %s ei voi avata"
+
+msgid "Cancelled"
+msgstr "Peruttu"
+
+#, c-format
+msgid "read error on %s"
+msgstr "lukuvirhe: %s"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "kohdetta %s ei voi luoda"
+
+msgid "write error (disk full?)"
+msgstr "kirjoitusvirhe (levy täynnä?)"
+
+msgid "adb server is not running"
+msgstr "adb-palvelin ei ole käynnissä"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "Ei kansio: %s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "Kansiota ei ole (tai käyttöoikeus puuttuu): %s"
+
+msgid "Failed to list directory"
+msgstr "Kansion sisällön näyttäminen epäonnistui"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "Kansion luominen epäonnistui: %s"
+
+msgid "unknown error"
+msgstr "tuntematon virhe"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "Kansio %s luotiin"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "Uudelleennimeäminen epäonnistui: %s"
+
+msgid "Renamed"
+msgstr "Nimetty uudelleen"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "Poistaminen epäonnistui: %s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "%d kohde poistettiin"
+msgstr[1] "%d kohdetta poistettiin"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "Odotetaan valintaasi: nimi on jo käytössä"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] ", %d olemassa oleva kohde ohitettiin"
+msgstr[1] ", %d olemassa olevaa kohdetta ohitettiin"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "Mitään ei kopioitu: %d olemassa oleva kohde ohitettiin"
+msgstr[1] "Mitään ei kopioitu: %d olemassa olevaa kohdetta ohitettiin"
+
+msgid "Scanning files..."
+msgstr "Tutkitaan tiedostoja..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d/%d tiedosto epäonnistui - %s"
+msgstr[1] "%d/%d tiedostoa epäonnistui - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "%d tiedosto (%s) kopioitiin kohteeseen %s"
+msgstr[1] "%d tiedostoa (%s) kopioitiin kohteeseen %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "Valmis pudotettavaksi: %d tiedosto (%s)"
+msgstr[1] "Valmis pudotettavaksi: %d tiedostoa (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "Lähetä %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "Lähetä %d kohde"
+msgstr[1] "Lähetä %d kohdetta"
+
+#, c-format
+msgid "Download %s"
+msgstr "Lataa %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "Lataa %d kohde"
+msgstr[1] "Lataa %d kohdetta"
+
+#, c-format
+msgid "Install %s"
+msgstr "Asenna %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "Avaa %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "Valmistele %s vedettäväksi"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "Valmistele %d kohde vedettäväksi"
+msgstr[1] "Valmistele %d kohdetta vedettäväksi"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "videodekooderi on poistettu käytöstä (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "asennettu libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "%s puuttuu; %s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "%s puuttuu ohjelman vierestä, eikä FFmpegin libavcodec-kirjastoa ole asennettu"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "%s puuttuu ADBuddy.exe-tiedoston vierestä"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation ei ole käytettävissä (Windowsin N-versiot tarvitsevat Media Feature Packin)"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "tämä Windows Media Foundation -versio on liian vanha"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundationin käynnistys epäonnistui"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "Yhteys epäonnistui: %s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "Lähetys epäonnistui: %s"
+
+msgid "Uploading APK to device..."
+msgstr "Lähetetään APK laitteeseen..."
+
+msgid "Installing (pm install)..."
+msgstr "Asennetaan (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "Asennus epäonnistui: %s"
+
+msgid "Installed successfully"
+msgstr "Asennus onnistui"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "Väliaikaistiedostoa %s ei voi luoda"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Kohteen %s purkaminen epäonnistui (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Kohdetta %s ei voi avata"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "Ei kelvollinen XAPK/APKS-arkisto: %s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "Tämä arkisto on salattu (esim. uudemmat .apkm-tiedostot), eikä sitä voi asentaa"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "Kohteesta %s ei löytynyt APK-tiedostoja"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "Puretaan %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "Liian monta jaettua APK:ta (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "Lähetetään %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "Asennetaan jaettuja APK-tiedostoja (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "Kirjoitetaan osaa %d/%d..."
+
+msgid "Committing install session..."
+msgstr "Viimeistellään asennusistuntoa..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "Asennus onnistui (%d jaettua APK:ta)"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "Kopioidaan OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d OBB-tiedosto"
+msgstr[1] " + %d/%d OBB-tiedostoa"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "Tiedostoa ei löytynyt: %s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "Puhelimen näyttö - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "Puhelin sulki videovirran"
+
+msgid "The phone refused to capture its screen"
+msgstr "Puhelin kieltäytyi tallentamasta näyttöään"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "Puhelimen videokooderia ei voitu käynnistää%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "Videodekooderi: %s"
+
+msgid "The video decoder keeps failing"
+msgstr "Videodekooderi epäonnistuu jatkuvasti"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "Peilaus pysähtyi: %s"
+
+msgid "The phone disconnected"
+msgstr "Puhelimen yhteys katkesi"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "Puhelimesta ei voitu ottaa kuvakaappauksia%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "Peilauspalvelua ei voitu kopioida puhelimeen: %s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "Peilauspalvelua ei voitu käynnistää: %s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "Puhelin ei käynnistänyt peilauspalvelua%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr " (vaatii Android 5.0:n tai uudemman)"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "Ohjauskanavaa ei voitu avata: %s"
+
+msgid "The mirroring service did not answer"
+msgstr "Peilauspalvelu ei vastannut"
+
+msgid "Starting..."
+msgstr "Käynnistetään..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "Näytön peilaus ei ole käytettävissä: %s"
+
+msgid "Could not start a thread"
+msgstr "Säiettä ei voitu käynnistää"
+
+msgid "the phone did not return a screenshot"
+msgstr "puhelin ei palauttanut kuvakaappausta"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "kohdetta %s ei voi luoda: %s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "kohteeseen %s ei voi kirjoittaa: %s"
+
+msgid "too many items with this name in the Trash"
+msgstr "roskakorissa on liian monta tämännimistä kohdetta"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "kohteeseen %s ei voi kirjoittaa"
+
+msgid "it is on another drive"
+msgstr "se on toisella asemalla"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "juurikansiota ei voi siirtää roskakoriin"
+
+msgid "it contains the Trash"
+msgstr "se sisältää roskakorin"
+
+msgid "it is already in the Trash"
+msgstr "se on jo roskakorissa"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "tällä asemalla ei ole roskakoria (%s)"
+
+msgid "File system"
+msgstr "Tiedostojärjestelmä"
+
+msgid "invalid path"
+msgstr "virheellinen polku"
+
+msgid "the file does not exist"
+msgstr "tiedostoa ei ole olemassa"
+
+msgid "cannot find the drive of this file"
+msgstr "tämän tiedoston asemaa ei löydy"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "koko asemaa ei voi siirtää Roskakoriin"
+
+msgid "this drive has no Recycle Bin"
+msgstr "tällä asemalla ei ole Roskakoria"
+
+msgid "access denied"
+msgstr "käyttö estetty"
+
+msgid "it is open in another program"
+msgstr "se on auki toisessa ohjelmassa"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "Roskakori hylkäsi sen (virhe 0x%x)"
+
+msgid "it is still there (in use?)"
+msgstr "se on yhä paikallaan (käytössä?)"
+
+msgid "Local Disk"
+msgstr "Paikallinen levy"
+
+msgid "USB Drive"
+msgstr "USB-asema"
+
+msgid "Network Drive"
+msgstr "Verkkoasema"
+
+msgid "DVD Drive"
+msgstr "DVD-asema"
+
+msgid "System"
+msgstr "Järjestelmä"
+
+msgid "Light"
+msgstr "Vaalea"
+
+msgid "Dark"
+msgstr "Tumma"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "Kansiota ei voi avata: %s"
+
+msgid "This PC"
+msgstr "Tämä tietokone"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "Laitetta ei ole valittu. Liitä puhelin, jossa USB-virheenkorjaus on käytössä."
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "Valittu laite ei ole valmis (tarkista USB-virheenkorjauksen kehote puhelimesta)."
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "Lähetetään %d kohde kohteeseen %s"
+msgstr[1] "Lähetetään %d kohdetta kohteeseen %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "Valitse ensin kansio tietokoneelta (ei asemaluetteloa)."
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "Ladataan %d kohde kohteeseen %s"
+msgstr[1] "Ladataan %d kohdetta kohteeseen %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "%d paketti lisättiin asennusjonoon (muut kuin APK-tiedostot ohitettiin)"
+msgstr[1] "%d pakettia lisättiin asennusjonoon (muut kuin APK-tiedostot ohitettiin)"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "%d paketti lisättiin asennusjonoon"
+msgstr[1] "%d pakettia lisättiin asennusjonoon"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "Vain .apk-, .xapk-, .apks- ja .apkm-tiedostoja voi asentaa."
+
+msgid "Select files first."
+msgstr "Valitse ensin tiedostot."
+
+msgid "Invalid name."
+msgstr "Virheellinen nimi."
+
+msgid "That name is taken - type a different one."
+msgstr "Nimi on jo käytössä - kirjoita toinen nimi."
+
+msgid "New folder on phone"
+msgstr "Uusi kansio puhelimeen"
+
+msgid "New folder"
+msgstr "Uusi kansio"
+
+msgid "Create"
+msgstr "Luo"
+
+msgid "Open a drive first."
+msgstr "Avaa ensin asema."
+
+msgid "New folder on computer"
+msgstr "Uusi kansio tietokoneelle"
+
+msgid "Select exactly one item to rename."
+msgstr "Valitse uudelleennimettäväksi täsmälleen yksi kohde."
+
+msgid "Rename"
+msgstr "Nimeä uudelleen"
+
+msgid "Select files to delete."
+msgstr "Valitse poistettavat tiedostot."
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "Poistetaanko ”%s” pysyvästi puhelimesta? Toimintoa ei voi kumota."
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "Poistetaanko %d kohde pysyvästi puhelimesta? Toimintoa ei voi kumota."
+msgstr[1] "Poistetaanko %d kohdetta pysyvästi puhelimesta? Toimintoa ei voi kumota."
+
+msgid "Delete from phone"
+msgstr "Poista puhelimesta"
+
+msgid "Delete"
+msgstr "Poista"
+
+msgid "it is in use or you lack permission"
+msgstr "se on käytössä tai sinulla ei ole käyttöoikeutta"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "Poistetaan %d kohde..."
+msgstr[1] "Poistetaan %d kohdetta..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "Siirretään %d kohde Roskakoriin..."
+msgstr[1] "Siirretään %d kohdetta Roskakoriin..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "Siirretään %d kohde roskakoriin..."
+msgstr[1] "Siirretään %d kohdetta roskakoriin..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " ja %d muu"
+msgstr[1] " ja %d muuta"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "%d kohde siirrettiin Roskakoriin"
+msgstr[1] "%d kohdetta siirrettiin Roskakoriin"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "%d kohde siirrettiin roskakoriin"
+msgstr[1] "%d kohdetta siirrettiin roskakoriin"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "Kohdetta ”%s”%s ei voitu poistaa: %s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "Kohdetta ”%s”%s ei voitu siirtää Roskakoriin: %s. Vaihto+Delete poistaa pysyvästi."
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "Kohdetta ”%s”%s ei voitu siirtää roskakoriin: %s. Vaihto+Delete poistaa pysyvästi."
+
+msgid "Still deleting the previous items..."
+msgstr "Edellisiä kohteita poistetaan vielä..."
+
+msgid "Drives cannot be deleted."
+msgstr "Asemia ei voi poistaa."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "Poistetaanko ”%s” pysyvästi tästä tietokoneesta? Se ei siirry Roskakoriin, eikä toimintoa voi kumota."
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "Poistetaanko ”%s” pysyvästi tästä tietokoneesta? Se ei siirry roskakoriin, eikä toimintoa voi kumota."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "Poistetaanko %d kohde pysyvästi tästä tietokoneesta? Se ei siirry Roskakoriin, eikä toimintoa voi kumota."
+msgstr[1] "Poistetaanko %d kohdetta pysyvästi tästä tietokoneesta? Ne eivät siirry Roskakoriin, eikä toimintoa voi kumota."
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "Poistetaanko %d kohde pysyvästi tästä tietokoneesta? Se ei siirry roskakoriin, eikä toimintoa voi kumota."
+msgstr[1] "Poistetaanko %d kohdetta pysyvästi tästä tietokoneesta? Ne eivät siirry roskakoriin, eikä toimintoa voi kumota."
+
+msgid "Delete permanently"
+msgstr "Poista pysyvästi"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "Siirretäänkö ”%s” Roskakoriin? Voit palauttaa sen sieltä."
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "Siirretäänkö ”%s” roskakoriin? Voit palauttaa sen sieltä."
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "Siirretäänkö %d kohde Roskakoriin? Voit palauttaa sen sieltä."
+msgstr[1] "Siirretäänkö %d kohdetta Roskakoriin? Voit palauttaa ne sieltä."
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "Siirretäänkö %d kohde roskakoriin? Voit palauttaa sen sieltä."
+msgstr[1] "Siirretäänkö %d kohdetta roskakoriin? Voit palauttaa ne sieltä."
+
+msgid "Move to Recycle Bin"
+msgstr "Siirrä Roskakoriin"
+
+msgid "Move to Trash"
+msgstr "Siirrä roskakoriin"
+
+msgid "Still copying other files to open..."
+msgstr "Muita avattavia tiedostoja kopioidaan vielä..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "Kohdetta %s ei voitu kopioida puhelimesta."
+
+#, c-format
+msgid "Opening %s..."
+msgstr "Avataan %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "%s avattiin oletussovelluksella"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "Kohdetta %s ei voitu kopioida puhelimesta: %s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "Kansiota %s ei voitu luoda"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "Käytetään adb:tä: %s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "Yhdistetty laitteeseen %s"
+
+msgid "Device disconnected"
+msgstr "Laitteen yhteys katkesi"
+
+msgid "The phone screen is already open in its own window"
+msgstr "Puhelimen näyttö on jo auki omassa ikkunassaan"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "Erillistä ikkunaa ei voitu avata - puhelimen näyttö näytetään tässä"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "Laitteen %s näyttö avattiin omaan ikkunaansa"
+
+msgid "Stopped showing the phone screen"
+msgstr "Puhelimen näytön näyttäminen lopetettiin"
+
+msgid "Closed the phone screen window"
+msgstr "Puhelimen näytön ikkuna suljettiin"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "Kansiota %s ei voitu luoda"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "Otetaan kuvakaappausta laitteesta %s..."
+
+msgid "Could not take a screenshot"
+msgstr "Kuvakaappausta ei voitu ottaa"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "Kuvakaappaus epäonnistui: %s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "Kuvakaappaus (peilauksen tarkkuudella) tallennettiin kohteeseen %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "Kuvakaappaus tallennettiin kohteeseen %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "Näytetään laitteen %s näyttö"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "Edellisen puhelimen näytön näyttäminen lopetettiin"
+
+msgid "The phone screen is back in the main window"
+msgstr "Puhelimen näyttö on taas pääikkunassa"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "Näytetään laitteen %s näyttö - ohjaa puhelinta napsauttamalla"
+
+msgid "Copied from the phone"
+msgstr "Kopioitu puhelimesta"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d kuvaa/s  ·  %s"
+
+msgid "Connecting..."
+msgstr "Yhdistetään..."
+
+msgid "Not connected"
+msgstr "Ei yhteyttä"
+
+msgid "Saving the screenshot..."
+msgstr "Tallennetaan kuvakaappausta..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "Tallenna kuvakaappaus kansioon Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "Kierrä puhelinta"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "Sammuta puhelimen näyttö (peilaus jatkuu)"
+
+msgid "Turn the phone's display back on"
+msgstr "Käynnistä puhelimen näyttö uudelleen"
+
+msgid "Attach to the main window"
+msgstr "Kiinnitä pääikkunaan"
+
+msgid "Open in a separate window"
+msgstr "Avaa erillisessä ikkunassa"
+
+msgid "Stop showing the phone screen"
+msgstr "Lopeta puhelimen näytön näyttäminen"
+
+msgid "Starting screen mirroring..."
+msgstr "Käynnistetään näytön peilausta..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "Avaa puhelimen lukitus, jos se pyytää lupaa."
+
+msgid "The phone screen is not available"
+msgstr "Puhelimen näyttö ei ole käytettävissä"
+
+msgid "Try again"
+msgstr "Yritä uudelleen"
+
+msgid "Back (right click, Esc)"
+msgstr "Takaisin (hiiren oikea painike, Esc)"
+
+msgid "Home"
+msgstr "Aloitusnäyttö"
+
+msgid "Recent apps"
+msgstr "Viimeisimmät sovellukset"
+
+msgid "Volume down"
+msgstr "Äänenvoimakkuus alas"
+
+msgid "Volume up"
+msgstr "Äänenvoimakkuus ylös"
+
+msgid "Power (lock / wake)"
+msgstr "Virta (lukitse / herätä)"
+
+msgid "Notifications"
+msgstr "Ilmoitukset"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "Kirjoitus menee puhelimeen  ·  Ctrl+V liittää  ·  Esc = Takaisin"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "Käytä puhelinta napsauttamalla näyttöä  ·  kopioi tiedostoja pudottamalla ne"
+
+msgid "Show and control the phone screen"
+msgstr "Näytä ja ohjaa puhelimen näyttöä"
+
+msgid "Connect a phone to show its screen"
+msgstr "Liitä puhelin nähdäksesi sen näytön"
+
+msgid "Screen"
+msgstr "Näyttö"
+
+msgid "No devices found"
+msgstr "Laitteita ei löytynyt"
+
+msgid "Switch to light theme"
+msgstr "Vaihda vaaleaan teemaan"
+
+msgid "Switch to dark theme"
+msgstr "Vaihda tummaan teemaan"
+
+msgid "Files"
+msgstr "Tiedostot"
+
+msgid "Install APK"
+msgstr "Asenna APK"
+
+msgid "Settings"
+msgstr "Asetukset"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "Ei laitetta"
+
+msgid "Connect a phone via USB"
+msgstr "Liitä puhelin USB:llä"
+
+msgid "adb server not running"
+msgstr "adb-palvelin ei ole käynnissä"
+
+msgid "Loading..."
+msgstr "Ladataan..."
+
+msgid "Drives on this computer"
+msgstr "Tämän tietokoneen asemat"
+
+msgid "No drives found"
+msgstr "Asemia ei löytynyt"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  %s vapaana / %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "Valitse asema: levyt, USB-muistitikut ja verkkojaot"
+
+msgid "Drives"
+msgstr "Asemat"
+
+msgid "Storage on the phone"
+msgstr "Puhelimen tallennustila"
+
+msgid "No SD card or USB drive found"
+msgstr "SD-korttia tai USB-asemaa ei löytynyt"
+
+msgid "Internal storage"
+msgstr "Sisäinen tallennustila"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "Valitse puhelimen tallennustila: sisäinen tallennustila tai SD-kortti"
+
+msgid "Phone storage"
+msgstr "Puhelimen tallennustila"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "Lataukset"
+
+msgid "Pictures"
+msgstr "Kuvat"
+
+msgid "Documents"
+msgstr "Asiakirjat"
+
+msgid "Music"
+msgstr "Musiikki"
+
+msgid "Desktop"
+msgstr "Työpöytä"
+
+msgid "Downloads"
+msgstr "Ladatut tiedostot"
+
+msgid "Set adb path..."
+msgstr "Määritä adb:n polku..."
+
+msgid "Path to adb executable"
+msgstr "adb-ohjelman polku"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Android platform-toolsin adb:n (Windowsissa adb.exe) koko polku."
+
+msgid "Use this adb"
+msgstr "Käytä tätä adb:tä"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "Näytetään laitteen %s tiedostot"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  (Ctrl+Tab: seuraava puhelin)"
+
+msgid "Phone"
+msgstr "Puhelin"
+
+msgid "This computer"
+msgstr "Tämä tietokone"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "Paikalliset tiedostot"
+
+msgid "Back (Alt+Left)"
+msgstr "Takaisin (Alt+Vasen)"
+
+msgid "Forward (Alt+Right)"
+msgstr "Eteenpäin (Alt+Oikea)"
+
+msgid "Up one level (Backspace)"
+msgstr "Taso ylöspäin (Askelpalautin)"
+
+msgid "Home folder"
+msgstr "Kotikansio"
+
+msgid "Refresh (F5)"
+msgstr "Päivitä (F5)"
+
+msgid "Rename (F2)"
+msgstr "Nimeä uudelleen (F2)"
+
+msgid "Delete (Del)"
+msgstr "Poista (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "Siirrä Roskakoriin (Del)  -  Vaihto+Del poistaa pysyvästi"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "Siirrä roskakoriin (Del)  -  Vaihto+Del poistaa pysyvästi"
+
+msgid "Download"
+msgstr "Lataa"
+
+msgid "Upload"
+msgstr "Lähetä"
+
+msgid "adb is not available"
+msgstr "adb ei ole käytettävissä"
+
+msgid "Could not reach the adb server."
+msgstr "adb-palvelimeen ei saatu yhteyttä."
+
+msgid "Waiting for authorization"
+msgstr "Odotetaan valtuutusta"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "Avaa puhelimen lukitus ja napauta USB-virheenkorjauksen kehotteessa ”Salli”. Valitse ”Salli aina tältä tietokoneelta”, niin kehotetta ei näytetä ensi kerralla."
+
+msgid "Device not ready"
+msgstr "Laite ei ole valmis"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "Laite ilmoittaa tilan ”%s”. Kokeile liittää kaapeli uudelleen tai käynnistää adb uudelleen."
+
+msgid "No phone connected"
+msgstr "Puhelinta ei ole liitetty"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "Liitä Android-puhelin USB-kaapelilla ja ota USB-virheenkorjaus käyttöön (Asetukset > Tietoja puhelimesta > napauta koontiversion numeroa 7 kertaa, sitten Kehittäjäasetukset > USB-virheenkorjaus)."
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Size"
+msgstr "Koko"
+
+msgid "Modified"
+msgstr "Muokattu"
+
+msgid "This folder is empty"
+msgstr "Tämä kansio on tyhjä"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "%d/%d valittu  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "%d/%d valittu"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d kohde"
+msgstr[1] "%d kohdetta"
+
+msgid "Drop files here to upload"
+msgstr "Lähetä pudottamalla tiedostot tähän"
+
+msgid "Drag to the phone panel to upload"
+msgstr "Lähetä vetämällä puhelinpaneeliin"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "Lähetä kohteeseen %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "Lataa kohteeseen %s"
+
+msgid "Queued"
+msgstr "Jonossa"
+
+msgid "Running"
+msgstr "Käynnissä"
+
+msgid "Done"
+msgstr "Valmis"
+
+msgid "Failed"
+msgstr "Epäonnistui"
+
+msgid "Waiting..."
+msgstr "Odotetaan..."
+
+msgid "Cancel"
+msgstr "Peruuta"
+
+msgid "Transfers"
+msgstr "Siirrot"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d aktiivinen"
+msgstr[1] "%d aktiivista"
+
+msgid "Clear finished"
+msgstr "Tyhjennä valmiit"
+
+msgid "Drop APK / XAPK files here"
+msgstr "Pudota APK- / XAPK-tiedostot tähän"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "Ne asennetaan laitteeseen %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "Liitä asentamista varten puhelin, jossa USB-virheenkorjaus on käytössä"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "Tukee .apk-, .xapk- (OBB-tietoineen), .apks- ja salaamattomia .apkm-paketteja"
+
+msgid "Install from path..."
+msgstr "Asenna polusta..."
+
+msgid "Install from path"
+msgstr "Asenna polusta"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "Liitä tämän tietokoneen .apk- / .xapk- / .apks-tiedoston koko polku."
+
+msgid "Install"
+msgstr "Asenna"
+
+msgid "Browse in Files tab"
+msgstr "Selaa Tiedostot-välilehdellä"
+
+msgid "Install options"
+msgstr "Asennusasetukset"
+
+msgid "Replace existing app (-r)"
+msgstr "Korvaa olemassa oleva sovellus (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "Päivitä asennettu sovellus sen tiedot säilyttäen"
+
+msgid "Allow downgrade (-d)"
+msgstr "Salli vanhempi versio (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "Asenna vanhempi versio uudemman päälle"
+
+msgid "Grant all permissions (-g)"
+msgstr "Myönnä kaikki käyttöoikeudet (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "Myönnä asennuksessa kaikki ajonaikaiset käyttöoikeudet"
+
+msgid "Allow test packages (-t)"
+msgstr "Salli testipaketit (-t)"
+
+msgid "Target device"
+msgstr "Kohdelaite"
+
+msgid "None"
+msgstr "Ei mitään"
+
+msgid "Installations"
+msgstr "Asennukset"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "Mitään ei ole vielä asennettu. Pudotetut paketit näkyvät tässä."
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "Käännöstä %s ei voitu ladata"
+
+msgid "System language"
+msgstr "Järjestelmän kieli"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "Tallennetaan automaattisesti kohteeseen %s"
+
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "Järjestelmän teemaa ei tunnistettu, joten Järjestelmä käyttää vaaleaa teemaa"
+
+msgid "System is currently using a dark theme"
+msgstr "Järjestelmä käyttää nyt tummaa teemaa"
+
+msgid "System is currently using a light theme"
+msgstr "Järjestelmä käyttää nyt vaaleaa teemaa"
+
+msgid "Theme"
+msgstr "Teema"
+
+msgid "Theme transition"
+msgstr "Teeman vaihtotehoste"
+
+msgid "Animation played when the theme changes"
+msgstr "Animaatio, joka toistetaan teeman vaihtuessa"
+
+msgid "Reveal"
+msgstr "Paljastus"
+
+msgid "Fade"
+msgstr "Häivytys"
+
+msgid "Off"
+msgstr "Pois"
+
+msgid "Interface size"
+msgstr "Käyttöliittymän koko"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + ja Ctrl - toimivat kaikkialla, Ctrl 0 palauttaa"
+
+msgid "Smaller"
+msgstr "Pienempi"
+
+msgid "Larger"
+msgstr "Suurempi"
+
+msgid "Reset"
+msgstr "Palauta"
+
+msgid "Language"
+msgstr "Kieli"
+
+msgid "Interface language"
+msgstr "Käyttöliittymän kieli"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "Käännökset voivat olla puutteellisia; puuttuva teksti näytetään englanniksi."
+
+msgid "Files & media"
+msgstr "Tiedostot ja media"
+
+msgid "Show hidden files"
+msgstr "Näytä piilotiedostot"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "Tiedostot ja kansiot, joiden nimi alkaa pisteellä (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "Kaksoisnapsautus avaa tiedostot järjestelmän oletussovelluksilla (kuvat, videot, PDF, teksti, ...). Puhelimen tiedostot kopioidaan ensin väliaikaiseen kansioon."
+
+msgid "Phone screen"
+msgstr "Puhelimen näyttö"
+
+msgid "Show the phone screen"
+msgstr "Näytä puhelimen näyttö"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "Mihin Näyttö-painike sen avaa. Erillisen ikkunan voi kiinnittää takaisin milloin tahansa."
+
+msgid "In this window"
+msgstr "Tässä ikkunassa"
+
+msgid "Separate window"
+msgstr "Erillinen ikkuna"
+
+msgid "Quality"
+msgstr "Laatu"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "Tarkkuus ja bittinopeus. Matala on sujuvampi hitailla USB-kaapeleilla. Otetaan käyttöön, kun näyttö avataan seuraavan kerran."
+
+msgid "Low"
+msgstr "Matala"
+
+msgid "Balanced"
+msgstr "Tasapainoinen"
+
+msgid "High"
+msgstr "Korkea"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "Sammuta puhelimen näyttö peilauksen ajaksi"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "Säästää puhelimen akkua; näyttö näkyy edelleen tässä. Näyttö syttyy taas, kun peilaus loppuu."
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "Video dekoodataan käyttäen: %s. Puhelimessa käytetään scrcpy %s -versiota (Android 5.0 tai uudempi)."
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "Ei H.264-dekooderia (%s): näyttö päivittyy kuvakaappauksista muutaman kerran sekunnissa. Asenna ADBuddy uudelleen (dekooderi sisältyy) saadaksesi sujuvan videon."
+
+msgid "Install defaults"
+msgstr "Asennuksen oletukset"
+
+msgid "Custom adb executable"
+msgstr "Mukautettu adb-ohjelma"
+
+msgid "adb executable (auto-detected)"
+msgstr "adb-ohjelma (tunnistettu automaattisesti)"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "Ei löytynyt - asenna Android platform-tools tai valitse tiedosto"
+
+msgid "Change..."
+msgstr "Muuta..."
+
+msgid "Auto-detect"
+msgstr "Tunnista automaattisesti"
+
+msgid "adb will be detected automatically"
+msgstr "adb tunnistetaan automaattisesti"
+
+msgid "About"
+msgstr "Tietoja"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Android-tiedostonhallinta ja APK-asennusohjelma - Linux ja Windows"
+
+msgid "Open settings folder"
+msgstr "Avaa asetuskansio"
+
+msgid "Open"
+msgstr "Avaa"
+
+msgid "Install on phone"
+msgstr "Asenna puhelimeen"
+
+msgid "Open with default app"
+msgstr "Avaa oletussovelluksella"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "Lataa tietokoneelle (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "Lähetä puhelimeen (%d)"
+
+msgid "Copy path"
+msgstr "Kopioi polku"
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s kopioitiin"
+
+msgid "Refresh"
+msgstr "Päivitä"
+
+msgid "Open in file manager"
+msgstr "Avaa tiedostonhallinnassa"
+
+msgid "Hide hidden files"
+msgstr "Piilota piilotiedostot"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "Poista valitut"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Vaihto+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "Kansio  -  muokattu %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  muokattu %s"
+
+msgid "newer"
+msgstr "uudempi"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "”%s” on jo olemassa"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "Puhelimen kansiossa %s on jo tämänniminen kansio."
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "Puhelimen kansiossa %s on jo tämänniminen tiedosto."
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "Tietokoneen kansiossa %s on jo tämänniminen kansio."
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "Tietokoneen kansiossa %s on jo tämänniminen tiedosto."
+
+msgid "From computer"
+msgstr "Tietokoneelta"
+
+msgid "From phone"
+msgstr "Puhelimesta"
+
+msgid "Already there"
+msgstr "Jo olemassa"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "Tee sama myös muulle %d kohteelle"
+msgstr[1] "Tee sama myös muille %d kohteelle"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "Korvaa, nimeä automaattisesti uudelleen tai ohita kaikki muut varatut nimet tässä siirrossa"
+
+msgid "Cancel transfer"
+msgstr "Peruuta siirto"
+
+msgid "Skip"
+msgstr "Ohita"
+
+msgid "Auto-rename"
+msgstr "Nimeä automaattisesti"
+
+msgid "Merge"
+msgstr "Yhdistä"
+
+msgid "Replace"
+msgstr "Korvaa"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "Tiedosto ja kansio eivät voi korvata toisiaan. Automaattinen nimeäminen tallentaa sen nimellä ”%s”."
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "Yhdistäminen kopioi olemassa olevaan kansioon ja korvaa samannimiset tiedostot. Automaattinen nimeäminen: ”%s”."
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "Automaattinen nimeäminen tallentaa sen nimellä ”%s”."
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "Valmistellaan pudotusta... %d %%"
+
+msgid "Release to copy here"
+msgstr "Kopioi tähän vapauttamalla"
+
+msgid "Drag to another app"
+msgstr "Vedä toiseen sovellukseen"
+
+msgid "Release to upload to the phone"
+msgstr "Lähetä puhelimeen vapauttamalla"
+
+msgid "Release to download to this computer"
+msgstr "Lataa tälle tietokoneelle vapauttamalla"
+
+msgid "Drop on the phone to upload"
+msgstr "Lähetä pudottamalla puhelimeen"
+
+msgid "Drop on the computer or outside the window"
+msgstr "Pudota tietokoneelle tai ikkunan ulkopuolelle"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb yhdistetty  -  %d laite"
+msgstr[1] "adb yhdistetty  -  %d laitetta"
+
+msgid "adb offline"
+msgstr "adb ei yhteydessä"
+
+msgid "Phone paths must start with /"
+msgstr "Puhelimen polkujen on alettava merkillä /"
+
+msgid "Showing hidden files"
+msgstr "Piilotiedostot näytetään"
+
+msgid "Hiding hidden files"
+msgstr "Piilotiedostot piilotetaan"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "Näytetään %s - lähetä pudottamalla puhelinpaneeliin"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "Lähetetään kohteeseen %s  (vinkki: asenna paketit Asenna APK -välilehdellä)"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "Tiedostoja ei voitu valmistella vedettäviksi: %s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "Tervetuloa ADBuddyyn - etsitään laitteita..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "Zoomaus %d %%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "Asetuksia ei voitu tallentaa kohteeseen %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "%d kohde kopioitiin kohteeseen"
+msgstr[1] "%d kohdetta kopioitiin kohteeseen"
+
+msgid "Drag cancelled"
+msgstr "Vetäminen peruttiin"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "Vetämistä ikkunan ulkopuolelle ei tueta tällä näyttöpalvelimella - käytä tietokonepaneelia"
+
+msgid "Drag and drop failed"
+msgstr "Vedä ja pudota epäonnistui"
+
+msgid "KB"
+msgstr "kt"
+
+msgid "MB"
+msgstr "Mt"
+
+msgid "GB"
+msgstr "Gt"
+
+msgid "TB"
+msgstr "Tt"
+
+msgid "USB drive"
+msgstr "USB-asema"
+
+msgid "SD card"
+msgstr "SD-kortti"

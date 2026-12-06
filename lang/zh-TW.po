@@ -1,0 +1,1448 @@
+# ADBuddy - Chinese (Traditional) translation.
+# Edit the msgstr lines; keep %s / %d / %.1f ... in the same order as in msgid.
+msgid ""
+msgstr ""
+"Project-Id-Version: ADBuddy\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Cannot connect to the adb server"
+msgstr "無法連線到 adb 伺服器"
+
+msgid "adb server is not running and the adb executable was not found. Install Android platform-tools or put adb next to ADBuddy."
+msgstr "adb 伺服器未執行，且找不到 adb 程式。請安裝 Android platform-tools，或將 adb 放在 ADBuddy 旁邊。"
+
+#, c-format
+msgid "Failed to start adb server (%s), exit code %d"
+msgstr "啟動 adb 伺服器失敗 (%s)，結束代碼 %d"
+
+msgid "adb server did not come up"
+msgstr "adb 伺服器未能啟動"
+
+msgid "Failed to read device list"
+msgstr "讀取裝置列表失敗"
+
+msgid "connection lost"
+msgstr "連線已斷開"
+
+#, c-format
+msgid "cannot open %s"
+msgstr "無法開啟 %s"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+#, c-format
+msgid "read error on %s"
+msgstr "讀取 %s 時出錯"
+
+#, c-format
+msgid "cannot create %s"
+msgstr "無法建立 %s"
+
+msgid "write error (disk full?)"
+msgstr "寫入錯誤（磁碟已滿？）"
+
+msgid "adb server is not running"
+msgstr "adb 伺服器未執行"
+
+#, c-format
+msgid "Not a directory: %s"
+msgstr "不是資料夾：%s"
+
+#, c-format
+msgid "No such directory (or permission denied): %s"
+msgstr "資料夾不存在（或沒有權限）：%s"
+
+msgid "Failed to list directory"
+msgstr "列出資料夾內容失敗"
+
+#, c-format
+msgid "Create folder failed: %s"
+msgstr "建立資料夾失敗：%s"
+
+msgid "unknown error"
+msgstr "未知錯誤"
+
+#, c-format
+msgid "Created folder %s"
+msgstr "已建立資料夾 %s"
+
+#, c-format
+msgid "Rename failed: %s"
+msgstr "重新命名失敗：%s"
+
+msgid "Renamed"
+msgstr "已重新命名"
+
+#, c-format
+msgid "Delete failed: %s"
+msgstr "刪除失敗：%s"
+
+#, c-format
+msgid "Deleted %d item"
+msgid_plural "Deleted %d items"
+msgstr[0] "已刪除 %d 項"
+
+msgid "Waiting for your choice: the name is already taken"
+msgstr "等待您的選擇：名稱已被佔用"
+
+#, c-format
+msgid ", skipped %d existing item"
+msgid_plural ", skipped %d existing items"
+msgstr[0] "，跳過了 %d 個已存在的項目"
+
+#, c-format
+msgid "Nothing copied: skipped %d existing item"
+msgid_plural "Nothing copied: skipped %d existing items"
+msgstr[0] "未複製任何內容：跳過了 %d 個已存在的項目"
+
+msgid "Scanning files..."
+msgstr "正在掃描檔案..."
+
+#, c-format
+msgid "%d of %d file failed - %s"
+msgid_plural "%d of %d files failed - %s"
+msgstr[0] "%d 個檔案中有 %d 個失敗 - %s"
+
+#, c-format
+msgid "Copied %d file (%s) to %s"
+msgid_plural "Copied %d files (%s) to %s"
+msgstr[0] "已將 %d 個檔案 (%s) 複製到 %s"
+
+#, c-format
+msgid "Ready to drop: %d file (%s)"
+msgid_plural "Ready to drop: %d files (%s)"
+msgstr[0] "準備放下：%d 個檔案 (%s)"
+
+#, c-format
+msgid "Upload %s"
+msgstr "上傳 %s"
+
+#, c-format
+msgid "Upload %d item"
+msgid_plural "Upload %d items"
+msgstr[0] "上傳 %d 項"
+
+#, c-format
+msgid "Download %s"
+msgstr "下載 %s"
+
+#, c-format
+msgid "Download %d item"
+msgid_plural "Download %d items"
+msgstr[0] "下載 %d 項"
+
+#, c-format
+msgid "Install %s"
+msgstr "安裝 %s"
+
+#, c-format
+msgid "Open %s"
+msgstr "開啟 %s"
+
+#, c-format
+msgid "Prepare %s for drag"
+msgstr "準備拖曳 %s"
+
+#, c-format
+msgid "Prepare %d item for drag"
+msgid_plural "Prepare %d items for drag"
+msgstr[0] "準備拖曳 %d 項"
+
+msgid "the video decoder is disabled (ADBUDDY_MIRROR_DECODER=none)"
+msgstr "影片解碼器已停用 (ADBUDDY_MIRROR_DECODER=none)"
+
+msgid "the installed libavcodec"
+msgstr "已安裝的 libavcodec"
+
+#, c-format
+msgid "%s is missing; %s"
+msgstr "缺少 %s；%s"
+
+#, c-format
+msgid "%s is missing next to the program and FFmpeg's libavcodec is not installed"
+msgstr "程式旁缺少 %s，且未安裝 FFmpeg 的 libavcodec"
+
+#, c-format
+msgid "%s is missing next to ADBuddy.exe"
+msgstr "ADBuddy.exe 旁缺少 %s"
+
+msgid "Windows Media Foundation is not available (Windows N editions need the Media Feature Pack)"
+msgstr "Windows Media Foundation 不可用（Windows N 版本需要安裝媒體功能包）"
+
+msgid "this version of Windows Media Foundation is too old"
+msgstr "此版本的 Windows Media Foundation 過舊"
+
+msgid "Windows Media Foundation failed to start"
+msgstr "Windows Media Foundation 啟動失敗"
+
+#, c-format
+msgid "Connection failed: %s"
+msgstr "連線失敗：%s"
+
+#, c-format
+msgid "Upload failed: %s"
+msgstr "上傳失敗：%s"
+
+msgid "Uploading APK to device..."
+msgstr "正在將 APK 上傳到裝置..."
+
+msgid "Installing (pm install)..."
+msgstr "正在安裝 (pm install)..."
+
+#, c-format
+msgid "Install failed: %s"
+msgstr "安裝失敗：%s"
+
+msgid "Installed successfully"
+msgstr "安裝成功"
+
+#, c-format
+msgid "Cannot create temp file %s"
+msgstr "無法建立暫存檔案 %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "解壓縮 %s 失敗 (%s)"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "無法開啟 %s"
+
+#, c-format
+msgid "Not a valid XAPK/APKS archive: %s"
+msgstr "不是有效的 XAPK/APKS 壓縮檔：%s"
+
+msgid "This archive is encrypted (e.g. newer .apkm files) and cannot be installed"
+msgstr "此壓縮檔已加密（例如較新的 .apkm 檔案），無法安裝"
+
+#, c-format
+msgid "No APK files found inside %s"
+msgstr "%s 中未找到 APK 檔案"
+
+#, c-format
+msgid "Extracting %s (%d/%d)"
+msgstr "正在解壓縮 %s (%d/%d)"
+
+#, c-format
+msgid "Too many split APKs (%d)"
+msgstr "分割 APK 過多 (%d)"
+
+#, c-format
+msgid "Uploading %s (%d/%d)"
+msgstr "正在上傳 %s (%d/%d)"
+
+msgid "Installing split APKs (pm install-create)..."
+msgstr "正在安裝分割 APK (pm install-create)..."
+
+#, c-format
+msgid "Writing split %d/%d..."
+msgstr "正在寫入分割套件 %d/%d..."
+
+msgid "Committing install session..."
+msgstr "正在提交安裝工作階段..."
+
+#, c-format
+msgid "Installed successfully (%d split APKs)"
+msgstr "安裝成功（%d 個分割 APK）"
+
+#, c-format
+msgid "Copying OBB %s (%d/%d)"
+msgstr "正在複製 OBB %s (%d/%d)"
+
+#, c-format
+msgid " + %d/%d OBB file"
+msgid_plural " + %d/%d OBB files"
+msgstr[0] " + %d/%d 個 OBB 檔案"
+
+#, c-format
+msgid "File not found: %s"
+msgstr "找不到檔案：%s"
+
+msgid "Phone screen - ADBuddy"
+msgstr "手機螢幕 - ADBuddy"
+
+msgid "The phone closed the video stream"
+msgstr "手機關閉了影片串流"
+
+msgid "The phone refused to capture its screen"
+msgstr "手機拒絕錄製螢幕"
+
+#, c-format
+msgid "The phone's video encoder could not be started%s%s"
+msgstr "無法啟動手機的影片編碼器%s%s"
+
+#, c-format
+msgid "Video decoder: %s"
+msgstr "影片解碼器：%s"
+
+msgid "The video decoder keeps failing"
+msgstr "影片解碼器反覆出錯"
+
+#, c-format
+msgid "Mirroring stopped: %s"
+msgstr "鏡像已停止：%s"
+
+msgid "The phone disconnected"
+msgstr "手機已斷開連線"
+
+#, c-format
+msgid "Could not take screenshots of the phone%s%s"
+msgstr "無法擷取手機螢幕%s%s"
+
+#, c-format
+msgid "Could not copy the mirroring service to the phone: %s"
+msgstr "無法將鏡像服務複製到手機：%s"
+
+#, c-format
+msgid "Could not start the mirroring service: %s"
+msgstr "無法啟動鏡像服務：%s"
+
+#, c-format
+msgid "The phone did not start the mirroring service%s%s"
+msgstr "手機未啟動鏡像服務%s%s"
+
+msgid " (Android 5.0 or newer is needed)"
+msgstr "（需要 Android 5.0 或更高版本）"
+
+#, c-format
+msgid "Could not open the control channel: %s"
+msgstr "無法開啟控制通道：%s"
+
+msgid "The mirroring service did not answer"
+msgstr "鏡像服務沒有回應"
+
+msgid "Starting..."
+msgstr "正在啟動..."
+
+#, c-format
+msgid "Screen mirroring is unavailable: %s"
+msgstr "螢幕鏡像不可用：%s"
+
+msgid "Could not start a thread"
+msgstr "無法啟動執行緒"
+
+msgid "the phone did not return a screenshot"
+msgstr "手機沒有返回截圖"
+
+#, c-format
+msgid "cannot create %s: %s"
+msgstr "無法建立 %s：%s"
+
+#, c-format
+msgid "cannot write to %s: %s"
+msgstr "無法寫入 %s：%s"
+
+msgid "too many items with this name in the Trash"
+msgstr "垃圾桶中同名項目過多"
+
+#, c-format
+msgid "cannot write to %s"
+msgstr "無法寫入 %s"
+
+msgid "it is on another drive"
+msgstr "它位於另一個磁碟機上"
+
+msgid "cannot move the root folder to the Trash"
+msgstr "無法將根資料夾移到垃圾桶"
+
+msgid "it contains the Trash"
+msgstr "它包含垃圾桶"
+
+msgid "it is already in the Trash"
+msgstr "它已在垃圾桶中"
+
+#, c-format
+msgid "this drive has no Trash (%s)"
+msgstr "此磁碟機沒有垃圾桶 (%s)"
+
+msgid "File system"
+msgstr "檔案系統"
+
+msgid "invalid path"
+msgstr "路徑無效"
+
+msgid "the file does not exist"
+msgstr "檔案不存在"
+
+msgid "cannot find the drive of this file"
+msgstr "找不到此檔案所在的磁碟機"
+
+msgid "cannot move a whole drive to the Recycle Bin"
+msgstr "無法將整個磁碟機移到資源回收筒"
+
+msgid "this drive has no Recycle Bin"
+msgstr "此磁碟機沒有資源回收筒"
+
+msgid "access denied"
+msgstr "拒絕存取"
+
+msgid "it is open in another program"
+msgstr "它已在另一個程式中開啟"
+
+#, c-format
+msgid "the Recycle Bin refused it (error 0x%x)"
+msgstr "資源回收筒拒絕了它（錯誤 0x%x）"
+
+msgid "it is still there (in use?)"
+msgstr "它仍然存在（正在使用？）"
+
+msgid "Local Disk"
+msgstr "本機磁碟"
+
+msgid "USB Drive"
+msgstr "USB 磁碟機"
+
+msgid "Network Drive"
+msgstr "網路磁碟機"
+
+msgid "DVD Drive"
+msgstr "DVD 磁碟機"
+
+msgid "System"
+msgstr "跟隨系統"
+
+msgid "Light"
+msgstr "淺色"
+
+msgid "Dark"
+msgstr "深色"
+
+#, c-format
+msgid "Cannot open folder: %s"
+msgstr "無法開啟資料夾：%s"
+
+msgid "This PC"
+msgstr "此電腦"
+
+msgid "No device selected. Connect a phone with USB debugging enabled."
+msgstr "未選擇裝置。請連線已啟用 USB 除錯的手機。"
+
+msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
+msgstr "所選裝置尚未就緒（請在手機上檢視 USB 除錯提示）。"
+
+#, c-format
+msgid "Uploading %d item to %s"
+msgid_plural "Uploading %d items to %s"
+msgstr[0] "正在上傳 %d 項到 %s"
+
+msgid "Choose a folder on the computer first (not the drive list)."
+msgstr "請先在電腦上選擇一個資料夾（而不是磁碟機列表）。"
+
+#, c-format
+msgid "Downloading %d item to %s"
+msgid_plural "Downloading %d items to %s"
+msgstr[0] "正在下載 %d 項到 %s"
+
+#, c-format
+msgid "Queued %d package for installation (non-APK files were ignored)"
+msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
+msgstr[0] "已將 %d 個安裝套件加入安裝佇列（已忽略非 APK 檔案）"
+
+#, c-format
+msgid "Queued %d package for installation"
+msgid_plural "Queued %d packages for installation"
+msgstr[0] "已將 %d 個安裝套件加入安裝佇列"
+
+msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
+msgstr "只能安裝 .apk、.xapk、.apks 和 .apkm 檔案。"
+
+msgid "Select files first."
+msgstr "請先選擇檔案。"
+
+msgid "Invalid name."
+msgstr "名稱無效。"
+
+msgid "That name is taken - type a different one."
+msgstr "該名稱已被佔用 - 請輸入其他名稱。"
+
+msgid "New folder on phone"
+msgstr "在手機上新增資料夾"
+
+msgid "New folder"
+msgstr "新增資料夾"
+
+msgid "Create"
+msgstr "建立"
+
+msgid "Open a drive first."
+msgstr "請先開啟一個磁碟機。"
+
+msgid "New folder on computer"
+msgstr "在電腦上新增資料夾"
+
+msgid "Select exactly one item to rename."
+msgstr "請只選擇一項進行重新命名。"
+
+msgid "Rename"
+msgstr "重新命名"
+
+msgid "Select files to delete."
+msgstr "請選擇要刪除的檔案。"
+
+#, c-format
+msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
+msgstr "要從手機永久刪除「%s」嗎？此操作無法復原。"
+
+#, c-format
+msgid "Permanently delete %d item from the phone? This cannot be undone."
+msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
+msgstr[0] "要從手機永久刪除 %d 項嗎？此操作無法復原。"
+
+msgid "Delete from phone"
+msgstr "從手機刪除"
+
+msgid "Delete"
+msgstr "刪除"
+
+msgid "it is in use or you lack permission"
+msgstr "它正在使用中，或您沒有權限"
+
+#, c-format
+msgid "Deleting %d item..."
+msgid_plural "Deleting %d items..."
+msgstr[0] "正在刪除 %d 項..."
+
+#, c-format
+msgid "Moving %d item to the Recycle Bin..."
+msgid_plural "Moving %d items to the Recycle Bin..."
+msgstr[0] "正在將 %d 項移到資源回收筒..."
+
+#, c-format
+msgid "Moving %d item to the Trash..."
+msgid_plural "Moving %d items to the Trash..."
+msgstr[0] "正在將 %d 項移到垃圾桶..."
+
+#, c-format
+msgid " and %d more"
+msgid_plural " and %d more"
+msgstr[0] " 等另外 %d 項"
+
+#, c-format
+msgid "Moved %d item to the Recycle Bin"
+msgid_plural "Moved %d items to the Recycle Bin"
+msgstr[0] "已將 %d 項移到資源回收筒"
+
+#, c-format
+msgid "Moved %d item to the Trash"
+msgid_plural "Moved %d items to the Trash"
+msgstr[0] "已將 %d 項移到垃圾桶"
+
+#, c-format
+msgid "Could not delete \"%s\"%s: %s"
+msgstr "無法刪除「%s」%s：%s"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
+msgstr "無法將「%s」%s 移到資源回收筒：%s。Shift+Delete 可永久刪除。"
+
+#, c-format
+msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
+msgstr "無法將「%s」%s 移到垃圾桶：%s。Shift+Delete 可永久刪除。"
+
+msgid "Still deleting the previous items..."
+msgstr "仍在刪除之前的項目..."
+
+msgid "Drives cannot be deleted."
+msgstr "無法刪除磁碟機。"
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgstr "要從此電腦永久刪除「%s」嗎？它不會進入資源回收筒，且無法復原。"
+
+#, c-format
+msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
+msgstr "要從此電腦永久刪除「%s」嗎？它不會進入垃圾桶，且無法復原。"
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
+msgstr[0] "要從此電腦永久刪除 %d 項嗎？它們不會進入資源回收筒，且無法復原。"
+
+#, c-format
+msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
+msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
+msgstr[0] "要從此電腦永久刪除 %d 項嗎？它們不會進入垃圾桶，且無法復原。"
+
+msgid "Delete permanently"
+msgstr "永久刪除"
+
+#, c-format
+msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
+msgstr "要將「%s」移到資源回收筒嗎？您可以從那裡還原。"
+
+#, c-format
+msgid "Move \"%s\" to the Trash? You can restore it from there."
+msgstr "要將「%s」移到垃圾桶嗎？您可以從那裡還原。"
+
+#, c-format
+msgid "Move %d item to the Recycle Bin? You can restore it from there."
+msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
+msgstr[0] "要將 %d 項移到資源回收筒嗎？您可以從那裡還原。"
+
+#, c-format
+msgid "Move %d item to the Trash? You can restore it from there."
+msgid_plural "Move %d items to the Trash? You can restore them from there."
+msgstr[0] "要將 %d 項移到垃圾桶嗎？您可以從那裡還原。"
+
+msgid "Move to Recycle Bin"
+msgstr "移到資源回收筒"
+
+msgid "Move to Trash"
+msgstr "移到垃圾桶"
+
+msgid "Still copying other files to open..."
+msgstr "仍在複製其他要開啟的檔案..."
+
+#, c-format
+msgid "Could not copy %s from the phone."
+msgstr "無法從手機複製 %s。"
+
+#, c-format
+msgid "Opening %s..."
+msgstr "正在開啟 %s..."
+
+#, c-format
+msgid "Opened %s with the default app"
+msgstr "已用預設應用程式開啟 %s"
+
+#, c-format
+msgid "Could not copy %s from the phone: %s"
+msgstr "無法從手機複製 %s：%s"
+
+#, c-format
+msgid "Could not create folder %s"
+msgstr "無法建立資料夾 %s"
+
+#, c-format
+msgid "Using adb at %s"
+msgstr "正在使用 adb：%s"
+
+#, c-format
+msgid "Connected to %s"
+msgstr "已連線到 %s"
+
+msgid "Device disconnected"
+msgstr "裝置已斷開連線"
+
+msgid "The phone screen is already open in its own window"
+msgstr "手機螢幕已在單獨視窗中開啟"
+
+msgid "Could not open a separate window - showing the phone screen here instead"
+msgstr "無法開啟單獨視窗 - 改為在此處顯示手機螢幕"
+
+#, c-format
+msgid "Opened the screen of %s in its own window"
+msgstr "已在單獨視窗中開啟 %s 的螢幕"
+
+msgid "Stopped showing the phone screen"
+msgstr "已停止顯示手機螢幕"
+
+msgid "Closed the phone screen window"
+msgstr "已關閉手機螢幕視窗"
+
+#, c-format
+msgid "Could not create the folder %s"
+msgstr "無法建立資料夾 %s"
+
+#, c-format
+msgid "Taking a screenshot of %s..."
+msgstr "正在擷取 %s 的螢幕..."
+
+msgid "Could not take a screenshot"
+msgstr "無法截圖"
+
+#, c-format
+msgid "Screenshot failed: %s"
+msgstr "截圖失敗：%s"
+
+#, c-format
+msgid "Screenshot saved (mirror resolution) to %s"
+msgstr "截圖已儲存（鏡像解析度）到 %s"
+
+#, c-format
+msgid "Screenshot saved to %s"
+msgstr "截圖已儲存到 %s"
+
+#, c-format
+msgid "Showing the screen of %s"
+msgstr "正在顯示 %s 的螢幕"
+
+msgid "Stopped showing the screen of the previous phone"
+msgstr "已停止顯示上一部手機的螢幕"
+
+msgid "The phone screen is back in the main window"
+msgstr "手機螢幕已回到主視窗"
+
+#, c-format
+msgid "Showing the screen of %s - click it to control the phone"
+msgstr "正在顯示 %s 的螢幕 - 點選即可控制手機"
+
+msgid "Copied from the phone"
+msgstr "已從手機複製"
+
+#, c-format
+msgid "%d fps  ·  %s"
+msgstr "%d 幀/秒  ·  %s"
+
+msgid "Connecting..."
+msgstr "正在連線..."
+
+msgid "Not connected"
+msgstr "未連線"
+
+msgid "Saving the screenshot..."
+msgstr "正在儲存截圖..."
+
+msgid "Save a screenshot to Pictures/ADBuddy"
+msgstr "將截圖儲存到 Pictures/ADBuddy"
+
+msgid "Rotate the phone"
+msgstr "旋轉手機"
+
+msgid "Turn the phone's display off (mirroring continues)"
+msgstr "關閉手機螢幕（鏡像繼續）"
+
+msgid "Turn the phone's display back on"
+msgstr "重新開啟手機螢幕"
+
+msgid "Attach to the main window"
+msgstr "附加到主視窗"
+
+msgid "Open in a separate window"
+msgstr "在單獨視窗中開啟"
+
+msgid "Stop showing the phone screen"
+msgstr "停止顯示手機螢幕"
+
+msgid "Starting screen mirroring..."
+msgstr "正在啟動螢幕鏡像..."
+
+msgid "Unlock the phone if it asks for permission."
+msgstr "如果手機請求權限，請解鎖手機。"
+
+msgid "The phone screen is not available"
+msgstr "手機螢幕不可用"
+
+msgid "Try again"
+msgstr "重試"
+
+msgid "Back (right click, Esc)"
+msgstr "返回（右鍵、Esc）"
+
+msgid "Home"
+msgstr "主螢幕"
+
+msgid "Recent apps"
+msgstr "最近使用的應用程式"
+
+msgid "Volume down"
+msgstr "音量減"
+
+msgid "Volume up"
+msgstr "音量加"
+
+msgid "Power (lock / wake)"
+msgstr "電源（鎖定 / 喚醒）"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
+msgstr "鍵盤輸入傳送到手機  ·  Ctrl+V 貼上  ·  Esc = 返回"
+
+msgid "Click the screen to use the phone  ·  drop files to copy them"
+msgstr "點選螢幕即可操作手機  ·  放下檔案即可複製"
+
+msgid "Show and control the phone screen"
+msgstr "顯示並控制手機螢幕"
+
+msgid "Connect a phone to show its screen"
+msgstr "連線手機以顯示其螢幕"
+
+msgid "Screen"
+msgstr "螢幕"
+
+msgid "No devices found"
+msgstr "未找到裝置"
+
+msgid "Switch to light theme"
+msgstr "切換到淺色主題"
+
+msgid "Switch to dark theme"
+msgstr "切換到深色主題"
+
+msgid "Files"
+msgstr "檔案"
+
+msgid "Install APK"
+msgstr "安裝 APK"
+
+msgid "Settings"
+msgstr "設定"
+
+#, c-format
+msgid "Android %s  -  %s"
+msgstr "Android %s  -  %s"
+
+msgid "No device"
+msgstr "無裝置"
+
+msgid "Connect a phone via USB"
+msgstr "透過 USB 連線手機"
+
+msgid "adb server not running"
+msgstr "adb 伺服器未執行"
+
+msgid "Loading..."
+msgstr "正在載入..."
+
+msgid "Drives on this computer"
+msgstr "此電腦上的磁碟機"
+
+msgid "No drives found"
+msgstr "未找到磁碟機"
+
+#, c-format
+msgid "  ·  %s free of %s"
+msgstr "  ·  可用 %s，共 %s"
+
+msgid "Choose a drive: disks, USB sticks and network shares"
+msgstr "選擇磁碟機：磁碟、USB 隨身碟和網路共享"
+
+msgid "Drives"
+msgstr "磁碟機"
+
+msgid "Storage on the phone"
+msgstr "手機上的儲存"
+
+msgid "No SD card or USB drive found"
+msgstr "未找到 SD 卡或 USB 磁碟機"
+
+msgid "Internal storage"
+msgstr "內部儲存"
+
+msgid "Choose the phone storage: internal storage or SD card"
+msgstr "選擇手機儲存：內部儲存或 SD 卡"
+
+msgid "Phone storage"
+msgstr "手機儲存"
+
+msgctxt "folder"
+msgid "Download"
+msgstr "下載"
+
+msgid "Pictures"
+msgstr "圖片"
+
+msgid "Documents"
+msgstr "文件"
+
+msgid "Music"
+msgstr "音樂"
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "Downloads"
+msgstr "下載"
+
+msgid "Set adb path..."
+msgstr "設定 adb 路徑..."
+
+msgid "Path to adb executable"
+msgstr "adb 程式路徑"
+
+msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
+msgstr "Android platform-tools 中 adb 的完整路徑（Windows 上為 adb.exe）。"
+
+msgid "Use this adb"
+msgstr "使用此 adb"
+
+#, c-format
+msgid "Showing the files of %s"
+msgstr "正在顯示 %s 的檔案"
+
+#, c-format
+msgid "%s  -  %s  (Ctrl+Tab: next phone)"
+msgstr "%s  -  %s  （Ctrl+Tab：下一部手機）"
+
+msgid "Phone"
+msgstr "手機"
+
+msgid "This computer"
+msgstr "此電腦"
+
+#, c-format
+msgid "%s  -  Android %s (API %s)"
+msgstr "%s  -  Android %s (API %s)"
+
+msgid "Local files"
+msgstr "本機檔案"
+
+msgid "Back (Alt+Left)"
+msgstr "後退 (Alt+左方向鍵)"
+
+msgid "Forward (Alt+Right)"
+msgstr "前進 (Alt+右方向鍵)"
+
+msgid "Up one level (Backspace)"
+msgstr "向上一級 (Backspace)"
+
+msgid "Home folder"
+msgstr "主資料夾"
+
+msgid "Refresh (F5)"
+msgstr "重新整理 (F5)"
+
+msgid "Rename (F2)"
+msgstr "重新命名 (F2)"
+
+msgid "Delete (Del)"
+msgstr "刪除 (Del)"
+
+msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
+msgstr "移到資源回收筒 (Del)  -  Shift+Del 永久刪除"
+
+msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
+msgstr "移到垃圾桶 (Del)  -  Shift+Del 永久刪除"
+
+msgid "Download"
+msgstr "下載"
+
+msgid "Upload"
+msgstr "上傳"
+
+msgid "adb is not available"
+msgstr "adb 不可用"
+
+msgid "Could not reach the adb server."
+msgstr "無法連線到 adb 伺服器。"
+
+msgid "Waiting for authorization"
+msgstr "正在等待授權"
+
+msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
+msgstr "請解鎖手機，並在 USB 除錯提示中點按「允許」。勾選「一律允許使用這臺電腦進行除錯」，下次即可跳過此步驟。"
+
+msgid "Device not ready"
+msgstr "裝置未就緒"
+
+#, c-format
+msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
+msgstr "裝置報告狀態「%s」。請嘗試重新插拔傳輸線或重新啟動 adb。"
+
+msgid "No phone connected"
+msgstr "未連線手機"
+
+msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
+msgstr "用 USB 傳輸線連線 Android 手機並啟用 USB 除錯（設定 > 關於手機 > 點按版本號 7 次，然後進入開發者選項 > USB 除錯）。"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Modified"
+msgstr "修改時間"
+
+msgid "This folder is empty"
+msgstr "此資料夾為空"
+
+#, c-format
+msgid "%d of %d selected  -  %s"
+msgstr "已選擇 %d / %d 項  -  %s"
+
+#, c-format
+msgid "%d of %d selected"
+msgstr "已選擇 %d / %d 項"
+
+#, c-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d 項"
+
+msgid "Drop files here to upload"
+msgstr "將檔案放到此處即可上傳"
+
+msgid "Drag to the phone panel to upload"
+msgstr "拖到手機面板即可上傳"
+
+#, c-format
+msgid "Upload to %s"
+msgstr "上傳到 %s"
+
+#, c-format
+msgid "Download to %s"
+msgstr "下載到 %s"
+
+msgid "Queued"
+msgstr "排隊中"
+
+msgid "Running"
+msgstr "進行中"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Waiting..."
+msgstr "等待中..."
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Transfers"
+msgstr "傳輸"
+
+#, c-format
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] "%d 個進行中"
+
+msgid "Clear finished"
+msgstr "清除已完成"
+
+msgid "Drop APK / XAPK files here"
+msgstr "將 APK / XAPK 檔案放到此處"
+
+#, c-format
+msgid "They will be installed on %s"
+msgstr "將安裝到 %s"
+
+msgid "Connect a phone with USB debugging enabled to install"
+msgstr "連線已啟用 USB 除錯的手機即可安裝"
+
+msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
+msgstr "支援 .apk、.xapk（含 OBB 資料）、.apks 和未加密的 .apkm 安裝套件"
+
+msgid "Install from path..."
+msgstr "從路徑安裝..."
+
+msgid "Install from path"
+msgstr "從路徑安裝"
+
+msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
+msgstr "貼上此電腦上 .apk / .xapk / .apks 檔案的完整路徑。"
+
+msgid "Install"
+msgstr "安裝"
+
+msgid "Browse in Files tab"
+msgstr "在「檔案」標籤頁中瀏覽"
+
+msgid "Install options"
+msgstr "安裝選項"
+
+msgid "Replace existing app (-r)"
+msgstr "替換現有應用程式 (-r)"
+
+msgid "Update an installed app, keeping its data"
+msgstr "更新已安裝的應用程式並保留其資料"
+
+msgid "Allow downgrade (-d)"
+msgstr "允許降級 (-d)"
+
+msgid "Install an older version over a newer one"
+msgstr "在新版本上安裝舊版本"
+
+msgid "Grant all permissions (-g)"
+msgstr "授予所有權限 (-g)"
+
+msgid "Grant every runtime permission on install"
+msgstr "安裝時授予所有執行時權限"
+
+msgid "Allow test packages (-t)"
+msgstr "允許測試套件 (-t)"
+
+msgid "Target device"
+msgstr "目標裝置"
+
+msgid "None"
+msgstr "無"
+
+msgid "Installations"
+msgstr "安裝記錄"
+
+msgid "Nothing installed yet. Dropped packages will show up here."
+msgstr "尚未安裝任何內容。放下的安裝套件將顯示在這裡。"
+
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr "無法載入%s翻譯"
+
+msgid "System language"
+msgstr "系統語言"
+
+#, c-format
+msgid "Saved automatically to %s"
+msgstr "已自動儲存到 %s"
+
+msgid "Appearance"
+msgstr "外觀"
+
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr "無法偵測到系統主題，因此「跟隨系統」使用淺色主題"
+
+msgid "System is currently using a dark theme"
+msgstr "系統當前使用深色主題"
+
+msgid "System is currently using a light theme"
+msgstr "系統當前使用淺色主題"
+
+msgid "Theme"
+msgstr "主題"
+
+msgid "Theme transition"
+msgstr "主題切換效果"
+
+msgid "Animation played when the theme changes"
+msgstr "切換主題時播放的動畫"
+
+msgid "Reveal"
+msgstr "展開"
+
+msgid "Fade"
+msgstr "淡入淡出"
+
+msgid "Off"
+msgstr "關閉"
+
+msgid "Interface size"
+msgstr "介面大小"
+
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr "Ctrl + 和 Ctrl - 在任何地方都可用，Ctrl 0 還原預設"
+
+msgid "Smaller"
+msgstr "縮小"
+
+msgid "Larger"
+msgstr "放大"
+
+msgid "Reset"
+msgstr "重設"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Interface language"
+msgstr "介面語言"
+
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr "翻譯可能不完整；缺少的文字將以英文顯示。"
+
+msgid "Files & media"
+msgstr "檔案和媒體"
+
+msgid "Show hidden files"
+msgstr "顯示隱藏檔案"
+
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr "名稱以點開頭的檔案和資料夾 (Ctrl+H)"
+
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr "雙擊會用系統預設應用程式開啟檔案（照片、影片、PDF、文字等）。手機上的檔案會先複製到暫存資料夾。"
+
+msgid "Phone screen"
+msgstr "手機螢幕"
+
+msgid "Show the phone screen"
+msgstr "顯示手機螢幕"
+
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr "「螢幕」按鈕在何處開啟它。單獨視窗隨時可以重新附加。"
+
+msgid "In this window"
+msgstr "在此視窗中"
+
+msgid "Separate window"
+msgstr "單獨視窗"
+
+msgid "Quality"
+msgstr "畫質"
+
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr "解析度和位元速率。在較慢的 USB 線上「低」更流暢。下次開啟螢幕時生效。"
+
+msgid "Low"
+msgstr "低"
+
+msgid "Balanced"
+msgstr "均衡"
+
+msgid "High"
+msgstr "高"
+
+msgid "Turn the phone's display off while mirroring"
+msgstr "鏡像時關閉手機螢幕"
+
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr "節省手機電量；螢幕仍會在此顯示。停止鏡像後會重新點亮螢幕。"
+
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr "影片由 %s 解碼。手機端使用 scrcpy %s（Android 5.0 或更高版本）。"
+
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr "沒有 H.264 解碼器 (%s)：螢幕透過每秒幾次截圖來更新。重新安裝 ADBuddy（自帶解碼器）即可獲得流暢影片。"
+
+msgid "Install defaults"
+msgstr "預設安裝選項"
+
+msgid "Custom adb executable"
+msgstr "自訂 adb 程式"
+
+msgid "adb executable (auto-detected)"
+msgstr "adb 程式（自動偵測）"
+
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr "未找到 - 請安裝 Android platform-tools 或選擇該檔案"
+
+msgid "Change..."
+msgstr "更改..."
+
+msgid "Auto-detect"
+msgstr "自動偵測"
+
+msgid "adb will be detected automatically"
+msgstr "將自動偵測 adb"
+
+msgid "About"
+msgstr "關於"
+
+#, c-format
+msgid "ADBuddy %s"
+msgstr "ADBuddy %s"
+
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr "Android 檔案管理器和 APK 安裝器 - Linux 和 Windows"
+
+msgid "Open settings folder"
+msgstr "開啟設定資料夾"
+
+msgid "Open"
+msgstr "開啟"
+
+msgid "Install on phone"
+msgstr "安裝到手機"
+
+msgid "Open with default app"
+msgstr "用預設應用程式開啟"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#, c-format
+msgid "Download to computer (%d)"
+msgstr "下載到電腦 (%d)"
+
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr "上傳到手機 (%d)"
+
+msgid "Copy path"
+msgstr "複製路徑"
+
+#, c-format
+msgid "Copied %s"
+msgstr "已複製 %s"
+
+msgid "Refresh"
+msgstr "重新整理"
+
+msgid "Open in file manager"
+msgstr "在檔案管理器中開啟"
+
+msgid "Hide hidden files"
+msgstr "隱藏隱藏檔案"
+
+msgid "Ctrl+H"
+msgstr "Ctrl+H"
+
+msgid "Delete selected"
+msgstr "刪除所選項"
+
+msgid "Del"
+msgstr "Del"
+
+msgid "Shift+Del"
+msgstr "Shift+Del"
+
+#, c-format
+msgid "Folder  -  modified %s"
+msgstr "資料夾  -  修改於 %s"
+
+#, c-format
+msgid "%s  -  modified %s"
+msgstr "%s  -  修改於 %s"
+
+msgid "newer"
+msgstr "較新"
+
+#, c-format
+msgid "\"%s\" already exists"
+msgstr "「%s」已存在"
+
+#, c-format
+msgid "The phone folder %s already has a folder with this name."
+msgstr "手機資料夾 %s 中已有同名資料夾。"
+
+#, c-format
+msgid "The phone folder %s already has a file with this name."
+msgstr "手機資料夾 %s 中已有同名檔案。"
+
+#, c-format
+msgid "The computer folder %s already has a folder with this name."
+msgstr "電腦資料夾 %s 中已有同名資料夾。"
+
+#, c-format
+msgid "The computer folder %s already has a file with this name."
+msgstr "電腦資料夾 %s 中已有同名檔案。"
+
+msgid "From computer"
+msgstr "來自電腦"
+
+msgid "From phone"
+msgstr "來自手機"
+
+msgid "Already there"
+msgstr "已存在"
+
+#, c-format
+msgid "Do the same for the other %d item"
+msgid_plural "Do the same for the other %d items"
+msgstr[0] "對其餘 %d 項執行相同操作"
+
+msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
+msgstr "對本次傳輸中其他所有重名項目執行替換、自動重新命名或跳過"
+
+msgid "Cancel transfer"
+msgstr "取消傳輸"
+
+msgid "Skip"
+msgstr "跳過"
+
+msgid "Auto-rename"
+msgstr "自動重新命名"
+
+msgid "Merge"
+msgstr "合併"
+
+msgid "Replace"
+msgstr "替換"
+
+#, c-format
+msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
+msgstr "檔案和資料夾不能相互替換。自動重新命名會將其儲存為「%s」。"
+
+#, c-format
+msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
+msgstr "合併會複製到現有資料夾中並替換同名檔案。自動重新命名：「%s」。"
+
+#, c-format
+msgid "Auto-rename saves it as \"%s\"."
+msgstr "自動重新命名會將其儲存為「%s」。"
+
+#, c-format
+msgid "Preparing for drop... %d%%"
+msgstr "正在準備放下... %d%%"
+
+msgid "Release to copy here"
+msgstr "鬆開即可複製到此處"
+
+msgid "Drag to another app"
+msgstr "拖到其他應用程式"
+
+msgid "Release to upload to the phone"
+msgstr "鬆開即可上傳到手機"
+
+msgid "Release to download to this computer"
+msgstr "鬆開即可下載到此電腦"
+
+msgid "Drop on the phone to upload"
+msgstr "放到手機上即可上傳"
+
+msgid "Drop on the computer or outside the window"
+msgstr "放到電腦上或視窗外"
+
+#, c-format
+msgid "adb connected  -  %d device"
+msgid_plural "adb connected  -  %d devices"
+msgstr[0] "adb 已連線  -  %d 臺裝置"
+
+msgid "adb offline"
+msgstr "adb 離線"
+
+msgid "Phone paths must start with /"
+msgstr "手機路徑必須以 / 開頭"
+
+msgid "Showing hidden files"
+msgstr "正在顯示隱藏檔案"
+
+msgid "Hiding hidden files"
+msgstr "正在隱藏隱藏檔案"
+
+#, c-format
+msgid "Showing %s - drop on the phone panel to upload"
+msgstr "正在顯示 %s - 放到手機面板即可上傳"
+
+#, c-format
+msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
+msgstr "正在上傳到 %s （提示：使用「安裝 APK」標籤頁安裝套件）"
+
+#, c-format
+msgid "Could not prepare files for dragging: %s"
+msgstr "無法準備要拖曳的檔案：%s"
+
+msgid "Welcome to ADBuddy - looking for devices..."
+msgstr "歡迎使用 ADBuddy - 正在尋找裝置..."
+
+#, c-format
+msgid "Zoom %d%%"
+msgstr "縮放 %d%%"
+
+#, c-format
+msgid "Could not save settings to %s"
+msgstr "無法將設定儲存到 %s"
+
+#, c-format
+msgid "Copied %d item to the drop target"
+msgid_plural "Copied %d items to the drop target"
+msgstr[0] "已將 %d 項複製到放置目標"
+
+msgid "Drag cancelled"
+msgstr "已取消拖曳"
+
+msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
+msgstr "此顯示伺服器不支援拖出視窗 - 請改用電腦面板"
+
+msgid "Drag and drop failed"
+msgstr "拖放失敗"
+
+msgid "KB"
+msgstr "KB"
+
+msgid "MB"
+msgstr "MB"
+
+msgid "GB"
+msgstr "GB"
+
+msgid "TB"
+msgstr "TB"
+
+msgid "USB drive"
+msgstr "USB 磁碟機"
+
+msgid "SD card"
+msgstr "SD 卡"
