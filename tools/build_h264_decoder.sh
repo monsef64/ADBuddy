@@ -31,12 +31,14 @@ common=(
     --disable-network --disable-debug --disable-shared --enable-static
     --enable-decoder=h264
 )
-# 32-bit x86 Linux: FFmpeg's nasm code is not position independent there, and a
-# library with text relocations is refused by SELinux systems - so no nasm code
+# 32-bit x86 Linux: FFmpeg's assembly is not position independent there, and a
+# library with text relocations is refused by SELinux systems - so no assembly
 # by default (the C decoder is fast enough for a phone screen).
 asm=${ASM:-}
 [ -z "$asm" ] && { [ "$TARGET" = linux-i386 ] && asm=0 || asm=1; }
 [ "$asm" = 0 ] && common+=(--disable-x86asm)
+# (its inline assembly, e.g. in the CABAC decoder, has text relocations too)
+[ "$TARGET" = linux-i386 ] && [ -z "${ASM:-}" ] && common+=(--disable-inline-asm)
 
 case "$TARGET" in
   linux-x86_64|linux-i386)
