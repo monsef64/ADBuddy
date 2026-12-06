@@ -388,6 +388,33 @@ def main():
         check(sum(pixel(os.path.join(out, "6-toggle-light.png"), 4, 300)) > 600, "header button switches back (fade transition)")
         saved = open(cfg2).read() if os.path.exists(cfg2) else ""
         check("theme=light" in saved and "theme_transition=fade" in saved, "toggle and transition choice saved")
+        # named themes: Mocha, then Solarized Light; the header button then goes back to Mocha
+        cfg3 = os.path.join(work, "named.ini")
+        run_app(binary, home, """
+10 key 3 ctrl
++3 moveto Seg 13
++1 click
++80 shot $OUT/6-mocha.png
++1 moveto Seg 15
++1 click
++80 shot $OUT/6-solarized.png
++1 moveto Seg 14
++1 click
++80 shot $OUT/6-dracula.png
++1 moveto Seg 15
++1 click
++80 moveto ThemeToggle 0
++1 click
++80 shot $OUT/6-toggle-back.png
++40 quit
+""", out, "6-named", env_extra={"ADBUDDY_CONFIG": cfg3})
+        for name, ref in (("mocha", (17, 17, 27)), ("solarized", (238, 232, 213)), ("dracula", (25, 26, 33))):
+            px = pixel(os.path.join(out, f"6-{name}.png"), 4, 300)
+            check(near(px[:3], ref, 3), f"{name} theme applied (bg {px})")
+        px = pixel(os.path.join(out, "6-toggle-back.png"), 4, 300)
+        check(near(px[:3], (25, 26, 33), 3), f"header button returns to the last dark theme, Dracula (bg {px})")
+        saved = open(cfg3).read() if os.path.exists(cfg3) else ""
+        check("theme=dracula" in saved, "named theme saved to settings.ini")
 
         # 7 -------------------------------------------------------------------
         print("[7] double-click opens files with the default app (computer and phone)")

@@ -44,7 +44,7 @@ int  ui_cursor(void);
 bool ui_is_busy(void);
 // The UI wants a different theme (user choice or OS change). Returns the target
 // and the screen point the transition should start from; the caller applies it.
-bool ui_take_theme_request(bool *dark, float *originX, float *originY);
+bool ui_take_theme_request(int *themeMode, float *originX, float *originY);
 // Makes this process the separate phone-screen window for `serial` (--mirror).
 void ui_set_mirror_window(const char *serial);
 // True when the UI wants the program to end (separate phone window: "attach"),

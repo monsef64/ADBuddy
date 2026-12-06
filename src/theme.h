@@ -1,4 +1,4 @@
-// ADBuddy - colour themes (light / dark) and system theme detection
+// ADBuddy - colour themes and system theme detection
 #ifndef ADBUDDY_THEME_H
 #define ADBUDDY_THEME_H
 
@@ -24,11 +24,24 @@ typedef struct Theme {
 
 extern Theme g_theme;
 
-typedef enum ThemeMode { THEME_SYSTEM = 0, THEME_LIGHT, THEME_DARK } ThemeMode;
+// Stored in settings.ini by name (theme_mode_key); append new themes at the end.
+typedef enum ThemeMode {
+    THEME_SYSTEM = 0, THEME_LIGHT, THEME_DARK, THEME_MOCHA, THEME_DRACULA, THEME_SOLARIZED,
+    THEME_MODE_COUNT
+} ThemeMode;
 
-// Switches the active palette.
-void theme_apply(bool dark);
-const Theme *theme_palette(bool dark);
+// Switches the active palette (THEME_SYSTEM is resolved first).
+void theme_apply(ThemeMode mode);
+const Theme *theme_palette(ThemeMode mode);
+// The palette last applied (never THEME_SYSTEM).
+ThemeMode theme_current(void);
+// Keys for help text.
+#define THEME_KEYS "system, light, dark, mocha, dracula or solarized"
+// Display name ("Catppuccin Mocha") and settings / command line key ("mocha").
+const char *theme_mode_name(ThemeMode mode);
+const char *theme_mode_key(ThemeMode mode);
+// Key -> mode, -1 if unknown.
+int  theme_mode_from_key(const char *key);
 
 // System theme: 1 = dark, 0 = light, -1 = unknown (treated as light).
 // theme_watch_start() detects synchronously once, then re-checks every few
@@ -36,7 +49,9 @@ const Theme *theme_palette(bool dark);
 void theme_watch_start(void);
 int  theme_system(void);
 
-// Resolves a mode to dark/light (unknown system theme -> light).
+// Resolves THEME_SYSTEM to THEME_LIGHT / THEME_DARK (unknown system theme -> light);
+// other modes are returned unchanged.
+ThemeMode theme_resolve(ThemeMode mode);
 bool theme_mode_is_dark(ThemeMode mode);
 
 #endif

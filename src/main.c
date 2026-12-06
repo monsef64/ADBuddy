@@ -321,7 +321,7 @@ static void draw_rt_circle(RenderTexture2D rt, float cx, float cy, float r) {
     rlSetTexture(0);
 }
 
-static void fx_start(bool dark, float ox, float oy, Clay_RenderCommandArray lastFrame) {
+static void fx_start(ThemeMode mode, float ox, float oy, Clay_RenderCommandArray lastFrame) {
     fx_end();
     int style = g_settings.themeFx;
     int w = GetScreenWidth(), h = GetScreenHeight();
@@ -349,8 +349,8 @@ static void fx_start(bool dark, float ox, float oy, Clay_RenderCommandArray last
             g_fx.oldRT.id = 0;
         }
     }
-    theme_apply(dark);
-    plat_window_set_dark(GetWindowHandle(), dark);
+    theme_apply(mode);
+    plat_window_set_dark(GetWindowHandle(), g_theme.dark);
 }
 
 static void draw_frame(Clay_RenderCommandArray cmds) {
@@ -406,7 +406,7 @@ int main(int argc, char **argv) {
     int winW = 1280, winH = 800;
     bool adbGiven = false;
     const char *mirrorSerial = NULL;     // --mirror SERIAL: the separate phone-screen window
-    const char *themeArg = getenv("ADBUDDY_THEME");   // system | light | dark (session override)
+    const char *themeArg = getenv("ADBUDDY_THEME");   // same values as --theme (session override)
     settings_load();
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--screenshot") && i + 1 < argc) screenshotPath = argv[++i];
@@ -424,10 +424,11 @@ int main(int argc, char **argv) {
             return 1;
         }
         else if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) {
-            printf("Usage: adbuddy [--adb PATH_TO_ADB] [--theme system|light|dark] [--mirror SERIAL]\n\n"
+            printf("Usage: adbuddy [--adb PATH_TO_ADB] [--theme THEME] [--mirror SERIAL]\n\n"
+                   "  --theme THEME            " THEME_KEYS " (this session only)\n"
                    "  --mirror SERIAL          only show (and control) the screen of that phone\n"
                    "  --decoder                print the H.264 decoder screen mirroring uses, and exit\n\n"
-                   "Environment:\n  ADBUDDY_SCALE            UI scale factor (e.g. 1.25)\n  ADBUDDY_THEME            system, light or dark\n"
+                   "Environment:\n  ADBUDDY_SCALE            UI scale factor (e.g. 1.25)\n  ADBUDDY_THEME            same as --theme\n"
                    "  ADBUDDY_CONFIG           settings file (default: %s)\n"
                    "  ADB                      path to the adb executable\n  ANDROID_ADB_SERVER_PORT  adb server port (default 5037)\n"
                    "  ADBUDDY_LIBAVCODEC       libavcodec library to decode the phone screen with\n",
@@ -443,13 +444,12 @@ int main(int argc, char **argv) {
     if (envAdb && envAdb[0]) { core_set_adb_path(envAdb); adbGiven = true; }
     if (!adbGiven && g_settings.adbPath[0]) core_set_adb_path(g_settings.adbPath);
     if (themeArg && themeArg[0]) {
-        if (!strcmp(themeArg, "light")) settings_override_theme(THEME_LIGHT);
-        else if (!strcmp(themeArg, "dark")) settings_override_theme(THEME_DARK);
-        else if (!strcmp(themeArg, "system")) settings_override_theme(THEME_SYSTEM);
-        else fprintf(stderr, "Unknown theme '%s' (use system, light or dark)\n", themeArg);
+        int t = theme_mode_from_key(themeArg);
+        if (t >= 0) settings_override_theme(t);
+        else fprintf(stderr, "Unknown theme '%s' (use " THEME_KEYS ")\n", themeArg);
     }
     theme_watch_start();   // detects the system theme now, then follows changes
-    theme_apply(theme_mode_is_dark((ThemeMode)g_settings.theme));
+    theme_apply((ThemeMode)g_settings.theme);
     const char *envPort = getenv("ANDROID_ADB_SERVER_PORT");   // same variable the adb tool uses
     if (envPort && atoi(envPort) > 0 && atoi(envPort) < 65536) adb_set_server("127.0.0.1", atoi(envPort));
 
@@ -560,9 +560,9 @@ int main(int argc, char **argv) {
         if (g_simState.on) plat_sleep_ms(4);   // let worker threads make progress in deterministic runs
 
         // theme change requested by the UI (button, settings, or the OS theme changed)
-        bool wantDark;
+        int want;
         float ox, oy;
-        if (ui_take_theme_request(&wantDark, &ox, &oy)) fx_start(wantDark, ox, oy, cmds);
+        if (ui_take_theme_request(&want, &ox, &oy)) fx_start((ThemeMode)want, ox, oy, cmds);
 
         frame++;
         if (screenshotPath && frame == screenshotFrames) {

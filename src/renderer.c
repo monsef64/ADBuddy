@@ -2,6 +2,8 @@
 #include "raylib.h"
 #include "renderer.h"
 #include "assets_embedded.h"
+#include "iconraster.h"
+#include "rlgl.h"   // rlDrawRenderBatchActive: flush before reusing the icon atlas
 
 #include <math.h>
 #include <stdint.h>
@@ -214,8 +216,13 @@ static int *build_codepoints(int *count) {
     return cps;
 }
 
+static void icon_atlas_release(void);
+static float g_iconScale = 1.0f;
+
 void renderer_load_fonts(float scale) {
     renderer_unload_fonts();
+    icon_atlas_release();   // sized for the scale; refilled on demand
+    g_iconScale = scale;
     int cpCount = 0;
     int *cps = build_codepoints(&cpCount);
     for (int i = 0; i < FONT_COUNT; i++) {
@@ -329,25 +336,46 @@ static Color to_color(Clay_Color c) {
 // ---------------------------------------------------------------------------
 typedef struct IconBox { float x, y, s, t; } IconBox;
 
+// Icons are painted into g_cv (see iconraster.h) in pixel units with the box at 0,0.
+// Straight strokes and rectangle edges are snapped to the pixel grid ("hinting") so
+// they come out as solid pixel rows/columns instead of two half-covered ones.
+static IconCanvas g_cv;
+
+static IcColor icc(Color c) { IcColor r = { c.r / 255.0f, c.g / 255.0f, c.b / 255.0f, c.a / 255.0f }; return r; }
+// Centre of a stroke of width t whose edges land on pixel boundaries.
+static float snap_stroke(float v, float t) { return roundf(v - t * 0.5f) + t * 0.5f; }
+
 static Vector2 P(IconBox b, float fx, float fy) { Vector2 v = { b.x + fx * b.s, b.y + fy * b.s }; return v; }
-static void L(IconBox b, float x1, float y1, float x2, float y2, Color c) { DrawLineEx(P(b, x1, y1), P(b, x2, y2), b.t, c); }
-static void Dot(IconBox b, float x, float y, float r, Color c) { DrawCircleV(P(b, x, y), r * b.s, c); }
+static void L(IconBox b, float x1, float y1, float x2, float y2, Color c) {
+    Vector2 p = P(b, x1, y1), q = P(b, x2, y2);
+    if (fabsf(p.y - q.y) < 0.01f) p.y = q.y = snap_stroke(p.y, b.t);
+    else if (fabsf(p.x - q.x) < 0.01f) p.x = q.x = snap_stroke(p.x, b.t);
+    ic_capsule(&g_cv, p.x, p.y, q.x, q.y, b.t, icc(c));
+}
+static void Dot(IconBox b, float x, float y, float r, Color c) { Vector2 p = P(b, x, y); ic_circle(&g_cv, p.x, p.y, r * b.s, icc(c)); }
 static void Tri(IconBox b, float x1, float y1, float x2, float y2, float x3, float y3, Color c) {
     Vector2 p1 = P(b, x1, y1), p2 = P(b, x2, y2), p3 = P(b, x3, y3);
-    float cross = (p2.x - p1.x) * (p3.y - p1.y) - (p2.y - p1.y) * (p3.x - p1.x);
-    if (cross > 0) DrawTriangle(p1, p3, p2, c);   // raylib wants counter-clockwise (screen space)
-    else DrawTriangle(p1, p2, p3, c);
+    ic_triangle(&g_cv, p1.x, p1.y, p2.x, p2.y, p3.x, p3.y, icc(c));
 }
 static void RRect(IconBox b, float x1, float y1, float x2, float y2, float r, Color c) {
-    Rectangle rc = { b.x + x1 * b.s, b.y + y1 * b.s, (x2 - x1) * b.s, (y2 - y1) * b.s };
-    float m = rc.width < rc.height ? rc.width : rc.height;
-    if (r <= 0 || m <= 0) DrawRectangleRec(rc, c);
-    else DrawRectangleRounded(rc, (r * b.s * 2) / m, 6, c);
+    ic_rrect(&g_cv, roundf(b.x + x1 * b.s), roundf(b.y + y1 * b.s), roundf(b.x + x2 * b.s), roundf(b.y + y2 * b.s), r * b.s, icc(c));
 }
 static void RRectLines(IconBox b, float x1, float y1, float x2, float y2, float r, Color c) {
-    Rectangle rc = { b.x + x1 * b.s, b.y + y1 * b.s, (x2 - x1) * b.s, (y2 - y1) * b.s };
-    float m = rc.width < rc.height ? rc.width : rc.height;
-    DrawRectangleRoundedLinesEx(rc, m > 0 ? (r * b.s * 2) / m : 0, 6, b.t, c);
+    // the outline lies inside the rectangle (raylib 6 semantics the icons were designed with)
+    ic_rrect_stroke(&g_cv, roundf(b.x + x1 * b.s), roundf(b.y + y1 * b.s), roundf(b.x + x2 * b.s), roundf(b.y + y2 * b.s), r * b.s, b.t, icc(c));
+}
+// raylib-shaped wrappers for the few shapes drawn directly in paint_icon
+static void cv_ring(Vector2 c, float inner, float outer, float a0, float a1, int segments, Color col) {
+    (void)segments;
+    ic_ring(&g_cv, c.x, c.y, inner, outer, a0, a1, icc(col));
+}
+static void cv_sector(Vector2 c, float r, float a0, float a1, int segments, Color col) {
+    (void)segments;
+    ic_ring(&g_cv, c.x, c.y, 0, r, a0, a1, icc(col));
+}
+static void cv_triangle(Vector2 a, Vector2 b, Vector2 c, Color col) { ic_triangle(&g_cv, a.x, a.y, b.x, b.y, c.x, c.y, icc(col)); }
+static void cv_bezier(Vector2 a, Vector2 ctl, Vector2 b, float thick, Color col) {
+    ic_bezier2(&g_cv, a.x, a.y, ctl.x, ctl.y, b.x, b.y, thick, icc(col));
 }
 static Color shade(Color c, float f) {
     Color r = { (unsigned char)fminf(255.f, c.r * f), (unsigned char)fminf(255.f, c.g * f), (unsigned char)fminf(255.f, c.b * f), c.a };
@@ -363,9 +391,8 @@ static void draw_page(IconBox b, Color c) {
     Tri(b, 0.62f, 0.06f, 0.62f, 0.30f, 0.80f, 0.30f, shade(c, 0.70f));
 }
 
-static void draw_icon(IconId icon, Rectangle r, Color c) {
-    float s = r.width < r.height ? r.width : r.height;
-    IconBox b = { r.x + (r.width - s) * 0.5f, r.y + (r.height - s) * 0.5f, s, fmaxf(1.4f, s * 0.085f) };
+static void paint_icon(IconId icon, IconBox b, Color c) {
+    float s = b.s;
     Color glyph = { 255, 255, 255, 225 };
     switch (icon) {
     case ICON_NONE: case ICON_COUNT: break;
@@ -412,7 +439,7 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         break;
     case ICON_FILE_APK:
         draw_page(b, c);
-        DrawCircleSector(P(b, 0.50f, 0.78f), 0.18f * s, 180, 360, 16, glyph);
+        cv_sector(P(b, 0.50f, 0.78f), 0.18f * s, 180, 360, 16, glyph);
         Dot(b, 0.44f, 0.71f, 0.025f, shade(c, 0.8f));
         Dot(b, 0.56f, 0.71f, 0.025f, shade(c, 0.8f));
         b.t = fmaxf(1.0f, s * 0.04f);
@@ -420,7 +447,7 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         L(b, 0.60f, 0.56f, 0.56f, 0.62f, glyph);
         break;
     case ICON_ANDROID: {
-        DrawCircleSector(P(b, 0.50f, 0.66f), 0.36f * s, 180, 360, 24, c);
+        cv_sector(P(b, 0.50f, 0.66f), 0.36f * s, 180, 360, 24, c);
         Color eye = { 0, 0, 0, 110 };
         Dot(b, 0.37f, 0.52f, 0.045f, eye);
         Dot(b, 0.63f, 0.52f, 0.045f, eye);
@@ -445,7 +472,7 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         break;
     case ICON_REFRESH: {
         Vector2 ctr = P(b, 0.5f, 0.5f);
-        DrawRing(ctr, 0.30f * s - b.t * 0.5f, 0.30f * s + b.t * 0.5f, -60, 230, 32, c);
+        cv_ring(ctr, 0.30f * s - b.t * 0.5f, 0.30f * s + b.t * 0.5f, -60, 230, 32, c);
         // arrow head at angle -60deg
         float a = -60.0f * DEG2RAD;
         Vector2 tip = { ctr.x + cosf(a) * 0.30f * s, ctr.y + sinf(a) * 0.30f * s };
@@ -454,7 +481,7 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         Vector2 p2 = { tip.x + hs * 0.35f, tip.y - hs * 1.0f };
         Vector2 p3 = { tip.x + hs * 0.25f, tip.y + hs * 0.6f };
         float cross = (p2.x - p1.x) * (p3.y - p1.y) - (p2.y - p1.y) * (p3.x - p1.x);
-        if (cross > 0) DrawTriangle(p1, p3, p2, c); else DrawTriangle(p1, p2, p3, c);
+        if (cross > 0) cv_triangle(p1, p3, p2, c); else cv_triangle(p1, p2, p3, c);
     } break;
     case ICON_HOME:
         L(b, 0.12f, 0.50f, 0.50f, 0.16f, c);
@@ -530,8 +557,8 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         break;
     case ICON_EYE: {
         Vector2 l = P(b, 0.08f, 0.50f), rr = P(b, 0.92f, 0.50f);
-        DrawSplineSegmentBezierQuadratic(l, P(b, 0.50f, 0.08f), rr, b.t, c);
-        DrawSplineSegmentBezierQuadratic(l, P(b, 0.50f, 0.92f), rr, b.t, c);
+        cv_bezier(l, P(b, 0.50f, 0.08f), rr, b.t, c);
+        cv_bezier(l, P(b, 0.50f, 0.92f), rr, b.t, c);
         Dot(b, 0.50f, 0.50f, 0.12f, c);
     } break;
     case ICON_PACKAGE:
@@ -548,7 +575,7 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         break;
     case ICON_INFO: {
         Vector2 ctr = P(b, 0.5f, 0.5f);
-        DrawRing(ctr, 0.40f * s - b.t * 0.5f, 0.40f * s + b.t * 0.5f, 0, 360, 36, c);
+        cv_ring(ctr, 0.40f * s - b.t * 0.5f, 0.40f * s + b.t * 0.5f, 0, 360, 36, c);
         L(b, 0.50f, 0.44f, 0.50f, 0.72f, c);
         Dot(b, 0.50f, 0.32f, 0.045f, c);
     } break;
@@ -572,38 +599,16 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         break;
     case ICON_SUN: {
         Vector2 ctr = P(b, 0.5f, 0.5f);
-        DrawRing(ctr, 0.19f * s - b.t * 0.5f, 0.19f * s + b.t * 0.5f, 0, 360, 32, c);
+        cv_ring(ctr, 0.19f * s - b.t * 0.5f, 0.19f * s + b.t * 0.5f, 0, 360, 32, c);
         for (int i = 0; i < 8; i++) {
             float a = (float)i * 45.0f * DEG2RAD, ca = cosf(a), sa = sinf(a);
             L(b, 0.5f + ca * 0.31f, 0.5f + sa * 0.31f, 0.5f + ca * 0.43f, 0.5f + sa * 0.43f, c);
         }
     } break;
     case ICON_MOON: {
-        // crescent: outer arc of circle 1 and inner arc of circle 2 between their intersections
-        float x1 = 0.47f, y1 = 0.53f, r1 = 0.36f, x2 = 0.68f, y2 = 0.34f, r2 = 0.30f;
-        float dx = x2 - x1, dy = y2 - y1, d = sqrtf(dx * dx + dy * dy);
-        float a = (r1 * r1 - r2 * r2 + d * d) / (2 * d), h = sqrtf(fmaxf(0.0f, r1 * r1 - a * a));
-        float mx = x1 + a * dx / d, my = y1 + a * dy / d;
-        float ix1 = mx + h * dy / d, iy1 = my - h * dx / d, ix2 = mx - h * dy / d, iy2 = my + h * dx / d;
-        float o1 = atan2f(iy1 - y1, ix1 - x1), o2 = atan2f(iy2 - y1, ix2 - x1);
-        float i1 = atan2f(iy1 - y2, ix1 - x2), i2 = atan2f(iy2 - y2, ix2 - x2);
-        while (o2 > o1) o2 -= 2 * PI;   // outer arc runs the long way round, away from circle 2
-        while (i2 > i1) i2 -= 2 * PI;
-        if (i1 - i2 > PI) i2 += 2 * PI; // inner arc: the short way
-        const int N = 28;
-        for (int k = 0; k < N; k++) {
-            float t0 = (float)k / N, t1 = (float)(k + 1) / N;
-            Vector2 a0 = P(b, x1 + cosf(o1 + (o2 - o1) * t0) * r1, y1 + sinf(o1 + (o2 - o1) * t0) * r1);
-            Vector2 a1 = P(b, x1 + cosf(o1 + (o2 - o1) * t1) * r1, y1 + sinf(o1 + (o2 - o1) * t1) * r1);
-            Vector2 b0 = P(b, x2 + cosf(i1 + (i2 - i1) * t0) * r2, y2 + sinf(i1 + (i2 - i1) * t0) * r2);
-            Vector2 b1 = P(b, x2 + cosf(i1 + (i2 - i1) * t1) * r2, y2 + sinf(i1 + (i2 - i1) * t1) * r2);
-            Vector2 tri1[3] = { a0, a1, b1 }, tri2[3] = { a0, b1, b0 };
-            for (int q = 0; q < 2; q++) {
-                Vector2 *t = q ? tri2 : tri1;
-                float cr = (t[1].x - t[0].x) * (t[2].y - t[0].y) - (t[1].y - t[0].y) * (t[2].x - t[0].x);
-                if (cr > 0) DrawTriangle(t[0], t[2], t[1], c); else DrawTriangle(t[0], t[1], t[2], c);
-            }
-        }
+        // crescent: disc 1 with disc 2 cut out (exact, so no seams between pieces)
+        Vector2 c1 = P(b, 0.47f, 0.53f), c2 = P(b, 0.68f, 0.34f);
+        ic_crescent(&g_cv, c1.x, c1.y, 0.36f * s, c2.x, c2.y, 0.30f * s, icc(c));
     } break;
     case ICON_GEAR: {
         Vector2 ctr = P(b, 0.5f, 0.5f);
@@ -613,7 +618,7 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
             float a = ((float)i * 45.0f + 22.5f) * DEG2RAD, ca = cosf(a), sa = sinf(a);
             L(tb, 0.5f + ca * 0.26f, 0.5f + sa * 0.26f, 0.5f + ca * 0.42f, 0.5f + sa * 0.42f, c);
         }
-        DrawRing(ctr, 0.13f * s, 0.32f * s, 0, 360, 36, c);
+        cv_ring(ctr, 0.13f * s, 0.32f * s, 0, 360, 36, c);
     } break;
     case ICON_PLAY:
         Tri(b, 0.30f, 0.16f, 0.30f, 0.84f, 0.84f, 0.50f, c);
@@ -628,8 +633,8 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         Tri(b, 0.20f, 0.50f, 0.52f, 0.16f, 0.52f, 0.84f, c);
         if (icon == ICON_VOLUME) {
             Vector2 ctr = P(b, 0.50f, 0.50f);
-            DrawRing(ctr, 0.18f * s - b.t * 0.5f, 0.18f * s + b.t * 0.5f, -50, 50, 16, c);
-            DrawRing(ctr, 0.34f * s - b.t * 0.5f, 0.34f * s + b.t * 0.5f, -50, 50, 20, c);
+            cv_ring(ctr, 0.18f * s - b.t * 0.5f, 0.18f * s + b.t * 0.5f, -50, 50, 16, c);
+            cv_ring(ctr, 0.34f * s - b.t * 0.5f, 0.34f * s + b.t * 0.5f, -50, 50, 20, c);
         } else {
             L(b, 0.64f, 0.36f, 0.90f, 0.64f, c);
             L(b, 0.90f, 0.36f, 0.64f, 0.64f, c);
@@ -638,7 +643,7 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
     case ICON_ZOOM_IN:
     case ICON_ZOOM_OUT: {
         Vector2 ctr = P(b, 0.43f, 0.43f);
-        DrawRing(ctr, 0.28f * s - b.t * 0.5f, 0.28f * s + b.t * 0.5f, 0, 360, 32, c);
+        cv_ring(ctr, 0.28f * s - b.t * 0.5f, 0.28f * s + b.t * 0.5f, 0, 360, 32, c);
         L(b, 0.64f, 0.64f, 0.88f, 0.88f, c);
         L(b, 0.30f, 0.43f, 0.56f, 0.43f, c);
         if (icon == ICON_ZOOM_IN) L(b, 0.43f, 0.30f, 0.43f, 0.56f, c);
@@ -651,7 +656,7 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         break;
     case ICON_ROTATE: {
         Vector2 ctr = P(b, 0.5f, 0.54f);
-        DrawRing(ctr, 0.30f * s - b.t * 0.5f, 0.30f * s + b.t * 0.5f, -80, 180, 32, c);
+        cv_ring(ctr, 0.30f * s - b.t * 0.5f, 0.30f * s + b.t * 0.5f, -80, 180, 32, c);
         Tri(b, 0.50f, 0.06f, 0.50f, 0.42f, 0.70f, 0.24f, c);
     } break;
     case ICON_CHEVRON_LEFT:
@@ -692,8 +697,8 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         break;
     case ICON_DISC: {
         Vector2 ctr = P(b, 0.5f, 0.5f);
-        DrawRing(ctr, 0.40f * s - b.t * 0.5f, 0.40f * s + b.t * 0.5f, 0, 360, 36, c);
-        DrawRing(ctr, 0.10f * s - b.t * 0.5f, 0.10f * s + b.t * 0.5f, 0, 360, 16, c);
+        cv_ring(ctr, 0.40f * s - b.t * 0.5f, 0.40f * s + b.t * 0.5f, 0, 360, 36, c);
+        cv_ring(ctr, 0.10f * s - b.t * 0.5f, 0.10f * s + b.t * 0.5f, 0, 360, 16, c);
     } break;
     case ICON_MIRROR:
         RRectLines(b, 0.06f, 0.14f, 0.70f, 0.70f, 0.05f, c);      // computer screen
@@ -709,14 +714,14 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         break;
     case ICON_NAV_HOME: {
         Vector2 ctr = P(b, 0.5f, 0.5f);
-        DrawRing(ctr, 0.32f * s - b.t * 0.5f, 0.32f * s + b.t * 0.5f, 0, 360, 32, c);
+        cv_ring(ctr, 0.32f * s - b.t * 0.5f, 0.32f * s + b.t * 0.5f, 0, 360, 32, c);
     } break;
     case ICON_NAV_RECENTS:
         RRectLines(b, 0.22f, 0.22f, 0.78f, 0.78f, 0.06f, c);
         break;
     case ICON_POWER: {
         Vector2 ctr = P(b, 0.5f, 0.54f);
-        DrawRing(ctr, 0.32f * s - b.t * 0.5f, 0.32f * s + b.t * 0.5f, -50, 230, 32, c);
+        cv_ring(ctr, 0.32f * s - b.t * 0.5f, 0.32f * s + b.t * 0.5f, -50, 230, 32, c);
         L(b, 0.50f, 0.10f, 0.50f, 0.50f, c);
     } break;
     case ICON_VOLUME_UP:
@@ -727,7 +732,7 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         if (icon == ICON_VOLUME_UP) L(b, 0.76f, 0.34f, 0.76f, 0.66f, c);
         break;
     case ICON_BELL:
-        DrawCircleSector(P(b, 0.50f, 0.46f), 0.28f * s, 180, 360, 20, c);
+        cv_sector(P(b, 0.50f, 0.46f), 0.28f * s, 180, 360, 20, c);
         RRect(b, 0.22f, 0.44f, 0.78f, 0.72f, 0.02f, c);
         RRect(b, 0.12f, 0.70f, 0.88f, 0.76f, 0.03f, c);
         Dot(b, 0.50f, 0.85f, 0.08f, c);
@@ -756,7 +761,7 @@ static void draw_icon(IconId icon, Rectangle r, Color c) {
         L(b, 0.38f, 0.17f, 0.62f, 0.17f, c);
         L(b, 0.61f, 0.17f, 0.68f, 0.30f, c);
         Vector2 ctr = P(b, 0.50f, 0.575f);
-        DrawRing(ctr, 0.16f * s - b.t * 0.5f, 0.16f * s + b.t * 0.5f, 0, 360, 32, c);
+        cv_ring(ctr, 0.16f * s - b.t * 0.5f, 0.16f * s + b.t * 0.5f, 0, 360, 32, c);
         Dot(b, 0.78f, 0.43f, 0.045f, c);
     } break;
     }
@@ -783,6 +788,110 @@ static Rectangle rect_intersect(Rectangle a, Rectangle b) {
 }
 
 // Checkerboard texture (2x2, repeated) shown behind transparent images.
+// ---------------------------------------------------------------------------
+// Icon atlas: every (icon, pixel size, colour) is rasterized once and drawn 1:1
+// with point sampling at a whole-pixel position, so it is exactly as sharp as it was
+// rasterized. The atlas is sized for the UI scale (~1 MB at 100%); when it fills up
+// it is simply cleared and refilled with what is on screen.
+// ---------------------------------------------------------------------------
+#define ICON_CACHE_MAX 384
+
+typedef struct IconSlot { uint32_t key, rgba; Rectangle src; } IconSlot;
+
+static IconSlot  g_iconSlots[ICON_CACHE_MAX];
+static int       g_iconSlotCount;
+static Texture2D g_iconAtlas;
+static int       g_iconAtlasSide;
+static int       g_shelfX, g_shelfY, g_shelfH;
+static uint8_t  *g_iconPx;
+static int       g_iconPxCap;
+
+// Stroke width: whole pixels so straight lines are crisp (1 px up to ~17 px icons at
+// 100%, 2 px from ~18 px, 3 px at 200%...).
+static float icon_stroke(int s) {
+    float t = roundf((float)s * 0.088f);
+    return t < 1.0f ? 1.0f : t;
+}
+
+static void icon_cache_clear(void) {
+    g_iconSlotCount = 0;
+    g_shelfX = g_shelfY = g_shelfH = 0;
+}
+
+static void icon_atlas_release(void) {
+    if (g_iconAtlas.id) UnloadTexture(g_iconAtlas);
+    memset(&g_iconAtlas, 0, sizeof(g_iconAtlas));
+    icon_cache_clear();
+}
+
+static bool icon_atlas_ensure(void) {
+    if (g_iconAtlas.id) return true;
+    // room for ~22 x 22 toolbar-sized icons at the current scale
+    int side = ((int)ceilf(22.0f * (17.0f * g_iconScale + 1.0f)) + 63) / 64 * 64;
+    if (side < 384) side = 384;
+    if (side > 2048) side = 2048;
+    Image blank = GenImageColor(side, side, BLANK);
+    g_iconAtlas = LoadTextureFromImage(blank);
+    UnloadImage(blank);
+    if (!g_iconAtlas.id) return false;
+    SetTextureFilter(g_iconAtlas, TEXTURE_FILTER_POINT);
+    g_iconAtlasSide = side;
+    icon_cache_clear();
+    return true;
+}
+
+static bool icon_atlas_alloc(int s, int *ox, int *oy) {
+    int w = s + 1;   // 1 px gap between icons
+    if (g_shelfX + w > g_iconAtlasSide) { g_shelfX = 0; g_shelfY += g_shelfH; g_shelfH = 0; }
+    if (g_shelfY + w > g_iconAtlasSide) return false;
+    *ox = g_shelfX;
+    *oy = g_shelfY;
+    g_shelfX += w;
+    if (w > g_shelfH) g_shelfH = w;
+    return true;
+}
+
+static bool icon_cached(IconId icon, int s, Color c, Rectangle *src) {
+    uint32_t key = ((uint32_t)icon << 16) | (uint32_t)s;
+    uint32_t rgba = (uint32_t)c.r | ((uint32_t)c.g << 8) | ((uint32_t)c.b << 16) | ((uint32_t)c.a << 24);
+    for (int i = g_iconSlotCount - 1; i >= 0; i--)
+        if (g_iconSlots[i].key == key && g_iconSlots[i].rgba == rgba) { *src = g_iconSlots[i].src; return true; }
+    if (!icon_atlas_ensure() || s + 1 > g_iconAtlasSide) return false;
+    int ox, oy;
+    if (g_iconSlotCount >= ICON_CACHE_MAX || !icon_atlas_alloc(s, &ox, &oy)) {
+        rlDrawRenderBatchActive();   // icons queued this frame must sample the old contents
+        icon_cache_clear();
+        if (!icon_atlas_alloc(s, &ox, &oy)) return false;
+    }
+    if (!ic_begin(&g_cv, s, s)) return false;
+    IconBox b = { 0, 0, (float)s, icon_stroke(s) };
+    paint_icon(icon, b, c);
+    if (g_iconPxCap < s * s * 4) {
+        uint8_t *p = (uint8_t *)realloc(g_iconPx, (size_t)s * (size_t)s * 4);
+        if (!p) return false;
+        g_iconPx = p;
+        g_iconPxCap = s * s * 4;
+    }
+    ic_to_rgba8(&g_cv, g_iconPx);
+    Rectangle rec = { (float)ox, (float)oy, (float)s, (float)s };
+    UpdateTextureRec(g_iconAtlas, rec, g_iconPx);
+    IconSlot *slot = &g_iconSlots[g_iconSlotCount++];
+    slot->key = key;
+    slot->rgba = rgba;
+    slot->src = rec;
+    *src = rec;
+    return true;
+}
+
+static void draw_icon(IconId icon, Rectangle r, Color c) {
+    int s = (int)lroundf(fminf(r.width, r.height));
+    if (s < 4 || c.a == 0) return;
+    Rectangle src;
+    if (!icon_cached(icon, s, c, &src)) return;
+    Rectangle dst = { roundf(r.x + (r.width - (float)s) * 0.5f), roundf(r.y + (r.height - (float)s) * 0.5f), (float)s, (float)s };
+    DrawTexturePro(g_iconAtlas, src, dst, (Vector2){ 0, 0 }, 0, WHITE);
+}
+
 static void draw_image(const ImageData *im, Rectangle box) {
     if (!im->texId || im->texW <= 0 || im->texH <= 0) return;
     Rectangle clip = box;

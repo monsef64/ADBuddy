@@ -9,6 +9,7 @@
 #include "core.h"
 #include "platform.h"
 #include "yuv.h"
+#include "iconraster.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -176,6 +177,14 @@ static void test_settings(void) {
     settings_defaults(&g_settings);
     CHECK(settings_load());
     CHECK(g_settings.theme == THEME_SYSTEM);
+    // every theme round-trips through the file by name
+    for (int m = 0; m < THEME_MODE_COUNT; m++) {
+        g_settings.theme = m;
+        CHECK(settings_save());
+        settings_defaults(&g_settings);
+        CHECK(settings_load());
+        CHECK(g_settings.theme == m);
+    }
     // garbage values fall back to defaults
     FILE *f = fopen(path, "wb");
     if (f) { fputs("theme=purple\nzoom=9\nvolume=-3\n[junk\n", f); fclose(f); }
@@ -234,6 +243,68 @@ static void test_yuv(void) {
     }
 }
 
+static void test_themes(void) {
+    CHECK(theme_mode_from_key("mocha") == THEME_MOCHA);
+    CHECK(theme_mode_from_key("dracula") == THEME_DRACULA);
+    CHECK(theme_mode_from_key("solarized") == THEME_SOLARIZED);
+    CHECK(theme_mode_from_key("dark") == THEME_DARK);
+    CHECK(theme_mode_from_key("purple") == -1);
+    CHECK_STR(theme_mode_key(THEME_MOCHA), "mocha");
+    CHECK_STR(theme_mode_name(THEME_DRACULA), "Dracula");
+    CHECK_STR(theme_mode_key((ThemeMode)99), "system");
+    // System resolves to light while the OS theme is unknown
+    CHECK(theme_resolve(THEME_SYSTEM) == THEME_LIGHT);
+    CHECK(theme_resolve(THEME_DRACULA) == THEME_DRACULA);
+    CHECK(theme_mode_is_dark(THEME_MOCHA) && theme_mode_is_dark(THEME_DRACULA) && !theme_mode_is_dark(THEME_SOLARIZED));
+    for (int m = THEME_LIGHT; m < THEME_MODE_COUNT; m++) {
+        theme_apply((ThemeMode)m);
+        CHECK(theme_current() == m);
+        CHECK(memcmp(&g_theme, theme_palette((ThemeMode)m), sizeof(Theme)) == 0);
+        // body text clearly differs from the panel it sits on
+        int d = abs(g_theme.text.r - g_theme.panel.r) + abs(g_theme.text.g - g_theme.panel.g) + abs(g_theme.text.b - g_theme.panel.b);
+        CHECK(d > 400);
+    }
+    // official palette anchors
+    CHECK(theme_palette(THEME_MOCHA)->panel.r == 30 && theme_palette(THEME_MOCHA)->panel.b == 46);      // base #1e1e2e
+    CHECK(theme_palette(THEME_DRACULA)->panel.r == 40 && theme_palette(THEME_DRACULA)->panel.b == 54);  // background #282a36
+    theme_apply(THEME_SYSTEM);
+    CHECK(theme_current() == THEME_LIGHT);
+}
+
+static float px_alpha(const uint8_t *px, int w, int x, int y) { return px[(y * w + x) * 4 + 3] / 255.0f; }
+
+static void test_iconraster(void) {
+    IconCanvas c = { 0 };
+    uint8_t px[16 * 16 * 4];
+    IcColor white = { 1, 1, 1, 1 };
+    // a horizontal 2 px line on pixel boundaries covers exactly two rows, fully
+    ic_begin(&c, 16, 16);
+    ic_capsule(&c, 2, 8, 14, 8, 2.0f, white);   // y 7..9 -> rows 7 and 8
+    ic_to_rgba8(&c, px);
+    CHECK(px_alpha(px, 16, 8, 7) > 0.99f && px_alpha(px, 16, 8, 8) > 0.99f);
+    CHECK(px_alpha(px, 16, 8, 6) < 0.01f && px_alpha(px, 16, 8, 9) < 0.01f);
+    // a 1 px line centred on a pixel row fills just that row
+    ic_begin(&c, 16, 16);
+    ic_capsule(&c, 2, 8.5f, 14, 8.5f, 1.0f, white);
+    ic_to_rgba8(&c, px);
+    CHECK(px_alpha(px, 16, 8, 8) > 0.99f && px_alpha(px, 16, 8, 7) < 0.01f);
+    // filled circle: solid centre, empty corner, partial edge
+    ic_begin(&c, 16, 16);
+    ic_circle(&c, 8, 8, 5, white);
+    ic_to_rgba8(&c, px);
+    CHECK(px_alpha(px, 16, 8, 8) > 0.99f);
+    CHECK(px_alpha(px, 16, 0, 0) < 0.01f);
+    float edge = px_alpha(px, 16, 11, 11);   // centre (11.5, 11.5) lies on the rim: about half covered
+    CHECK(edge > 0.1f && edge < 0.9f);
+    // crescent: the cut-out disc stays empty
+    ic_begin(&c, 16, 16);
+    ic_crescent(&c, 8, 8, 6, 11, 5, 5, white);
+    ic_to_rgba8(&c, px);
+    CHECK(px_alpha(px, 16, 11, 5) < 0.01f);
+    CHECK(px_alpha(px, 16, 4, 11) > 0.99f);
+    ic_free(&c);
+}
+
 int main(void) {
     test_strings();
     test_remote_paths();
@@ -243,6 +314,8 @@ int main(void) {
     test_uri_and_names();
     test_settings();
     test_yuv();
+    test_themes();
+    test_iconraster();
     printf("%d checks, %d failed\n", g_run, g_failed);
     return g_failed ? 1 : 0;
 }

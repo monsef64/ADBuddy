@@ -217,7 +217,7 @@ static struct {
 
     // theme / settings
     bool   themeReq;          // waiting for the main loop to apply a theme change
-    bool   themeReqDark;
+    int    themeReqMode;      // resolved ThemeMode to switch to
     float  themeReqX, themeReqY;
     bool   themeOriginSet;    // a click asked for the change: start the transition there
     float  themeOriginX, themeOriginY;
@@ -1443,7 +1443,6 @@ static void mirror_ui_close_child(void) {
 
 static void mirror_ui_spawn(const char *serial) {
     if (M.child) { set_status(false, "The phone screen is already open in its own window"); return; }
-    static const char *themes[] = { "system", "light", "dark" };
     char adb[PLAT_PATH_MAX];
     core_get_adb_path(adb, sizeof(adb));
     const char *args[8];
@@ -1451,7 +1450,7 @@ static void mirror_ui_spawn(const char *serial) {
     args[n++] = "--mirror";
     args[n++] = serial;
     args[n++] = "--theme";
-    args[n++] = themes[g_settings.theme >= 0 && g_settings.theme < 3 ? g_settings.theme : 0];
+    args[n++] = theme_mode_key((ThemeMode)g_settings.theme);
     if (adb[0]) { args[n++] = "--adb"; args[n++] = adb; }
     args[n] = NULL;
     M.child = plat_spawn(plat_self_exe(), args);
@@ -1966,9 +1965,12 @@ static void set_theme_mode(ThemeMode mode, float x, float y) {
     settings_touch();
 }
 
-// Sun / moon button in the header: flips between light and dark.
+// Sun / moon button in the header: flips between light and dark, going back to
+// the light (or dark) theme used last, e.g. Dracula <-> Solarized Light.
 static void ThemeToggle(void) {
+    static ThemeMode lastLight = THEME_LIGHT, lastDark = THEME_DARK;
     bool dark = g_theme.dark;
+    if (dark) lastDark = theme_current(); else lastLight = theme_current();
     CLAY(CLAY_ID("ThemeToggle"), {
         .layout = { .sizing = { CLAY_SIZING_FIXED(SF(40)), CLAY_SIZING_FIXED(SF(40)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
         .backgroundColor = Clay_Hovered() ? C_PANEL3 : C_PANEL2,
@@ -1983,7 +1985,7 @@ static void ThemeToggle(void) {
                 Clay_ElementData d = Clay_GetElementData(CLAY_ID("ThemeToggle"));
                 float x = d.found ? d.boundingBox.x + d.boundingBox.width * 0.5f : U.in->mouseX;
                 float y = d.found ? d.boundingBox.y + d.boundingBox.height * 0.5f : U.in->mouseY;
-                set_theme_mode(dark ? THEME_LIGHT : THEME_DARK, x, y);
+                set_theme_mode(dark ? lastLight : lastDark, x, y);
             }
         }
         Icon(dark ? ICON_SUN : ICON_MOON, hot ? (dark ? g_theme.warn : g_theme.blue) : C_TEXT_DIM, SF(19));
@@ -2932,6 +2934,86 @@ static void SettingLabel(const char *title, const char *desc) {
     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(8), S(8), S(9), S(9) }, .childGap = S(16), \
                                .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } })
 
+// Miniature window drawn in palette p: header strip, a panel with text lines and
+// file-type dots, an accent button.
+static void ThemePreview(const Theme *p, Clay_CornerRadius radius) {
+    CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } },
+                   .backgroundColor = p->bg, .cornerRadius = radius }) {
+        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(13)) }, .padding = { S(7), S(7), 0, 0 }, .childGap = S(4),
+                                   .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                       .backgroundColor = p->header, .cornerRadius = { radius.topLeft, radius.topRight, 0, 0 } }) {
+            for (int i = 0; i < 3; i++)
+                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(4)), CLAY_SIZING_FIXED(SF(4)) } }, .backgroundColor = p->textMute,
+                               .cornerRadius = CLAY_CORNER_RADIUS(SF(2)) }) {}
+        }
+        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(6)) } }) {
+            CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) },
+                                       .padding = { S(7), S(7), S(6), S(6) }, .childGap = S(5) },
+                           .backgroundColor = p->panel, .cornerRadius = CLAY_CORNER_RADIUS(SF(4)),
+                           .border = { .color = p->border, .width = CLAY_BORDER_OUTSIDE(1) } }) {
+                const Clay_Color dots[] = { p->folder, p->fileImage, p->fileVideo, p->fileApk, p->fileDoc };
+                CLAY_AUTO_ID({ .layout = { .childGap = S(4), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+                    for (int i = 0; i < 5; i++)
+                        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(i ? 7 : 10)), CLAY_SIZING_FIXED(SF(7)) } }, .backgroundColor = dots[i],
+                                       .cornerRadius = CLAY_CORNER_RADIUS(SF(2)) }) {}
+                }
+                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_PERCENT(0.78f), CLAY_SIZING_FIXED(SF(4)) } }, .backgroundColor = p->text,
+                               .cornerRadius = CLAY_CORNER_RADIUS(SF(2)) }) {}
+                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_PERCENT(0.52f), CLAY_SIZING_FIXED(SF(4)) } }, .backgroundColor = p->textMute,
+                               .cornerRadius = CLAY_CORNER_RADIUS(SF(2)) }) {}
+                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childAlignment = { .x = CLAY_ALIGN_X_RIGHT } } }) {
+                    CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(24)), CLAY_SIZING_FIXED(SF(8)) } }, .backgroundColor = p->accent,
+                                   .cornerRadius = CLAY_CORNER_RADIUS(SF(3)) }) {}
+                }
+            }
+        }
+    }
+}
+
+// Theme picker: cards with a preview of every palette, in rows of three. Card ids
+// are "Seg" 10 + mode, like the segmented control they replace.
+static void ThemeGallery(void) {
+    const int perRow = 3;
+    CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(10) } }) {
+        for (int row = 0; row * perRow < THEME_MODE_COUNT; row++) {
+            CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(10) } }) {
+                for (int m = row * perRow; m < row * perRow + perRow && m < THEME_MODE_COUNT; m++) {
+                    bool active = g_settings.theme == m;
+                    CLAY(CLAY_IDI("Seg", 10 + (uint32_t)m), {
+                        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(5)),
+                                    .childGap = S(6) },
+                        .backgroundColor = active ? g_theme.accentSoft : (Clay_Hovered() ? C_HOVER : C_PANEL2),
+                        .cornerRadius = CLAY_CORNER_RADIUS(SF(11)),
+                        .border = { .color = active ? C_ACCENT : (Clay_Hovered() ? g_theme.borderActive : C_BORDER),
+                                    .width = CLAY_BORDER_OUTSIDE((uint16_t)(active ? 2 : 1)) },
+                    }) {
+                        if (Clay_Hovered()) {
+                            U.cursor = MOUSE_CURSOR_POINTING_HAND;
+                            if (U.in->mousePressed && !active) set_theme_mode((ThemeMode)m, U.in->mouseX, U.in->mouseY);
+                        }
+                        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(74)) } } }) {
+                            Clay_CornerRadius r = CLAY_CORNER_RADIUS(SF(7));
+                            if (m == THEME_SYSTEM) {   // half light, half dark
+                                Clay_CornerRadius left = { r.topLeft, 0, r.bottomLeft, 0 }, right = { 0, r.topRight, 0, r.bottomRight };
+                                ThemePreview(theme_palette(THEME_LIGHT), left);
+                                ThemePreview(theme_palette(THEME_DARK), right);
+                            } else {
+                                ThemePreview(theme_palette((ThemeMode)m), r);
+                            }
+                        }
+                        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(4), S(4), 0, S(2) }, .childGap = S(6),
+                                                   .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+                            CLAY_TEXT(STR(theme_mode_name((ThemeMode)m)), T(FONT_MEDIUM, active ? C_TEXT : C_TEXT_DIM));
+                            CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {}
+                            if (active) Icon(ICON_CHECK, C_ACCENT, SF(15));
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 static void SettingsPage(void) {
     Clay_ElementData content = Clay_GetElementData(CLAY_ID("Content"));
     float colW = fminf(SF(780), (content.found ? content.boundingBox.width : U.in->windowW) - SF(32));
@@ -2949,15 +3031,13 @@ static void SettingsPage(void) {
             // ---- Appearance
             SETTINGS_CARD("SetAppearance") {
                 SettingsCardTitle(ICON_SUN, "Appearance");
-                SETTING_ROW {
+                CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) },
+                                           .padding = { S(8), S(8), S(9), S(9) }, .childGap = S(12) } }) {
                     int sys = theme_system();
                     const char *desc = sys < 0 ? "Your system theme could not be detected, so System uses the light theme"
                                                : (sys ? "System is currently using a dark theme" : "System is currently using a light theme");
                     SettingLabel("Theme", desc);
-                    static const char *labels[] = { "System", "Light", "Dark" };
-                    static const IconId icons[] = { ICON_COMPUTER, ICON_SUN, ICON_MOON };
-                    int c = Segmented(1, labels, icons, 3, g_settings.theme);
-                    if (c >= 0) set_theme_mode((ThemeMode)c, U.in->mouseX, U.in->mouseY);
+                    ThemeGallery();
                 }
                 SETTING_ROW {
                     SettingLabel("Theme transition", "Animation played when the theme changes");
@@ -3755,10 +3835,10 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     if (U.modal == MODAL_NONE) update_drag();
 
     // theme: follow the chosen mode (and the OS theme in System mode)
-    bool wantDark = theme_mode_is_dark((ThemeMode)g_settings.theme);
-    if (wantDark != g_theme.dark && !U.themeReq) {
+    ThemeMode want = theme_resolve((ThemeMode)g_settings.theme);
+    if (want != theme_current() && !U.themeReq) {
         U.themeReq = true;
-        U.themeReqDark = wantDark;
+        U.themeReqMode = want;
         Clay_ElementData tb = Clay_GetElementData(CLAY_ID("ThemeToggle"));
         if (U.themeOriginSet) { U.themeReqX = U.themeOriginX; U.themeReqY = U.themeOriginY; }
         else if (tb.found) { U.themeReqX = tb.boundingBox.x + tb.boundingBox.width * 0.5f; U.themeReqY = tb.boundingBox.y + tb.boundingBox.height * 0.5f; }
@@ -3805,10 +3885,10 @@ void ui_after_frame(void) {
 
 int ui_cursor(void) { return U.cursor; }
 
-bool ui_take_theme_request(bool *dark, float *x, float *y) {
+bool ui_take_theme_request(int *mode, float *x, float *y) {
     if (!U.themeReq) return false;
     U.themeReq = false;
-    *dark = U.themeReqDark;
+    *mode = U.themeReqMode;
     *x = U.themeReqX;
     *y = U.themeReqY;
     return true;

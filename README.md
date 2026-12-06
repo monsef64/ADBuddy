@@ -83,12 +83,17 @@ Runs on **Linux** (X11) and **Windows**.
   on the computer are installed on the phone instead.
 
 **Appearance and settings**
-- Light and dark themes. By default ADBuddy **follows the system theme** and
+- Five themes: **Light**, **Dark**, **Catppuccin Mocha**, **Dracula** and
+  **Solarized Light**, picked from preview cards in Settings. The header's
+  sun / moon button flips between the light and dark theme you used last.
+- By default (**System**) ADBuddy **follows the system theme** and
   switches live when it changes. Detection uses the Windows *apps use light theme*
   setting, or on Linux the XDG desktop portal, KDE, GNOME/gsettings, GTK settings
   and `GTK_THEME`. If the theme can't be detected, ADBuddy uses **light**.
 - Theme changes animate: a circular **reveal** from the button you clicked, a
   **fade**, or off. The Windows title bar follows the theme.
+- Icons are rasterized for the exact pixel size on screen, with strokes snapped
+  to the pixel grid, so they stay sharp at every interface size.
 - The **Settings** page (header tab or Ctrl+3) has theme, transition,
   interface size, hidden files, phone screen, default install options and the
   adb path, plus version and settings-file information.
@@ -285,8 +290,11 @@ later (Ubuntu 22.04, Debian 12, Fedora 36 or newer).
 ## Running
 
 ```
-adbuddy [--adb PATH] [--theme system|light|dark] [--size WxH] [--mirror SERIAL] [--version] [--help]
+adbuddy [--adb PATH] [--theme THEME] [--size WxH] [--mirror SERIAL] [--version] [--help]
 ```
+
+`--theme` takes `system`, `light`, `dark`, `mocha`, `dracula` or `solarized` and
+applies to that session only.
 
 `--mirror SERIAL` opens only the phone screen of that device; this is what the
 *Separate window* option runs. When you attach it back, it exits with code 3 and
@@ -295,7 +303,7 @@ the main window takes over.
 | Environment variable | |
 | --- | --- |
 | `ADB` | path to the adb executable |
-| `ADBUDDY_THEME` | `system`, `light` or `dark` for this session (like `--theme`; not saved) |
+| `ADBUDDY_THEME` | `system`, `light`, `dark`, `mocha`, `dracula` or `solarized` for this session (like `--theme`; not saved) |
 | `ADBUDDY_CONFIG` | use this settings file instead of the default location |
 | `ADBUDDY_SCALE` | UI scale factor, e.g. `1.25` (the default comes from the monitor DPI) |
 | `ANDROID_ADB_SERVER_PORT` | adb server port (default 5037) |
@@ -397,14 +405,15 @@ absolute, or `+N` frames after the previous line.
 src/
   main.c             window, frame loop, CLI, --sim engine
   ui.c               all screens (Clay layout + interaction)
-  renderer.c         Clay → raylib renderer, fonts, vector icons
+  renderer.c         Clay → raylib renderer, fonts, vector icons (cached atlas)
+  iconraster.c       anti-aliased icon rasterizer (signed distance shapes)
   core.c             background workers: device polling, listings, transfers, installs
   adb.c              adb server protocol client (host services, sync v1/v2, shell)
   install.c          APK / XAPK installation
   dragout_*.c        dragging files out of the window (OLE on Windows, XDND on X11)
   platform_*.c       UTF-8 file system, threads, sockets, processes
   util.c             strings, paths, formatting
-  theme.c            light/dark palettes, system theme watcher
+  theme.c            palettes (light, dark, Mocha, Dracula, Solarized), system theme watcher
   settings.c         settings.ini load/save
   mirror.c           phone screen mirroring (scrcpy protocol client)
   h264dec*.c         H.264 decoding: bundled/system libavcodec (runtime-loaded), Media Foundation (Windows)
