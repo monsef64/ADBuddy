@@ -339,6 +339,8 @@ int tl_bidi_levels(const char *text, int len, uint8_t *levels, int cap) {
 // ---------------------------------------------------------------------------
 typedef struct TlFaceInfo { hb_font_t *font[2]; bool lastResort; } TlFaceInfo;
 static TlFaceInfo    g_faces[TL_MAX_FACES + 1];   // [0] unused (Latin)
+static double        g_faceUsed[TL_MAX_FACES + 1]; // tl_now() when a face last shaped text
+static double        g_now;
 static int           g_faceCount;
 static hb_buffer_t  *g_hbBuf;
 static hb_language_t g_lang;
@@ -377,8 +379,23 @@ int tl_add_face(const unsigned char *regular, int regularLen, int regularIndex,
     g_faces[i].font[0] = r;
     g_faces[i].font[1] = m;
     g_faces[i].lastResort = lastResort;
+    g_faceUsed[i] = g_now;
     cache_clear();
     return i;
+}
+
+void tl_set_time(double now) { g_now = now; }
+
+double tl_face_last_used(int face) { return face >= 1 && face <= g_faceCount ? g_faceUsed[face] : 0; }
+
+void tl_remove_face(int face) {
+    if (face < 1 || face > g_faceCount) return;
+    for (int k = 0; k < 2; k++) if (g_faces[face].font[k]) hb_font_destroy(g_faces[face].font[k]);
+    memmove(&g_faces[face], &g_faces[face + 1], sizeof(g_faces[0]) * (size_t)(g_faceCount - face));
+    memmove(&g_faceUsed[face], &g_faceUsed[face + 1], sizeof(g_faceUsed[0]) * (size_t)(g_faceCount - face));
+    memset(&g_faces[g_faceCount], 0, sizeof(g_faces[0]));
+    g_faceCount--;
+    cache_clear();
 }
 
 int tl_face_count(void) { return g_faceCount; }
@@ -442,6 +459,7 @@ static uint8_t face_for(uint32_t c) {
 
 static float shape_run(const char *text, int len, const TlRun *r, bool medium, float emPx, float pen) {
     hb_font_t *font = g_faces[r->face].font[medium ? 1 : 0];
+    g_faceUsed[r->face] = g_now;
     int scale = (int)lroundf(emPx * 64.0f);
     hb_font_set_scale(font, scale, scale);
     hb_buffer_clear_contents(g_hbBuf);

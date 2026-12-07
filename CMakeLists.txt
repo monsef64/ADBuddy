@@ -117,6 +117,7 @@ add_custom_command(
             "-DOUTPUT=${ADBUDDY_GEN_DIR}/lang_embedded.h"
             "-DINPUTS=${ADBUDDY_PO_INPUTS}"
             "-DNAMES=${ADBUDDY_PO_NAMES}"
+            -DCOMPRESS=ON
             -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFiles.cmake
     DEPENDS ${ADBUDDY_PO_FILES} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFiles.cmake
     COMMENT "Embedding translations"
@@ -195,6 +196,31 @@ target_include_directories(adbuddy_miniz PUBLIC vendor/miniz)
 target_compile_definitions(adbuddy_miniz PRIVATE _LARGEFILE64_SOURCE=1 _FILE_OFFSET_BITS=64)
 set_target_properties(adbuddy_miniz PROPERTIES C_EXTENSIONS ON)
 
+# Our own compile flags (vendored code is built without them)
+function(adbuddy_warnings target)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W3 /utf-8)
+        target_compile_definitions(${target} PRIVATE _CRT_SECURE_NO_WARNINGS)
+        if(ADBUDDY_WARNINGS_AS_ERRORS)
+            target_compile_options(${target} PRIVATE /WX)
+        endif()
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wno-missing-field-initializers
+            $<$<C_COMPILER_ID:GNU>:-Wno-format-truncation>)
+        if(ADBUDDY_WARNINGS_AS_ERRORS)
+            target_compile_options(${target} PRIVATE -Werror)
+        endif()
+    endif()
+endfunction()
+
+# Interface languages: the embedded (gzip-compressed) catalogs and the .po reader.
+# A library of its own because the tests that use tr() need it too.
+add_library(adbuddy_i18n STATIC src/i18n.c)
+target_include_directories(adbuddy_i18n PUBLIC src PRIVATE ${ADBUDDY_GEN_DIR})
+target_link_libraries(adbuddy_i18n PUBLIC adbuddy_miniz)
+add_dependencies(adbuddy_i18n adbuddy_assets)
+adbuddy_warnings(adbuddy_i18n)
+
 # ---------------------------------------------------------------------------
 # HarfBuzz (text shaping for Arabic, "Old MIT" licence). Only its single-file
 # build src/harfbuzz.cc is compiled, trimmed with HB_TINY and without C++
@@ -236,7 +262,6 @@ endif()
 # ---------------------------------------------------------------------------
 set(ADBUDDY_SOURCES
     src/main.c
-    src/i18n.c
     src/ui.c
     src/renderer.c
     src/textlayout.c
@@ -303,7 +328,7 @@ if(ADBUDDY_H264_DECODER_LIB)
     message(STATUS "H.264 decoder: ${ADBUDDY_H264_DECODER_LIB}")
 endif()
 target_include_directories(adbuddy PRIVATE src vendor/clay ${ADBUDDY_GEN_DIR} ${raylib_SOURCE_DIR}/src)
-target_link_libraries(adbuddy PRIVATE raylib adbuddy_miniz adbuddy_harfbuzz adbuddy_stbtt)
+target_link_libraries(adbuddy PRIVATE raylib adbuddy_i18n adbuddy_miniz adbuddy_harfbuzz adbuddy_stbtt)
 target_compile_definitions(adbuddy PRIVATE ADBUDDY_VERSION="${ADBUDDY_VERSION_STRING}")
 target_compile_definitions(adbuddy PRIVATE ADBUDDY_SCRCPY_VERSION="${ADBUDDY_SCRCPY_VERSION}")
 if(ADBUDDY_BUNDLE_CJK)
@@ -314,19 +339,7 @@ if(ADBUDDY_SCRCPY_FILE)
     target_compile_definitions(adbuddy PRIVATE ADBUDDY_HAVE_SCRCPY_SERVER=1)
 endif()
 
-if(MSVC)
-    target_compile_options(adbuddy PRIVATE /W3 /utf-8)
-    target_compile_definitions(adbuddy PRIVATE _CRT_SECURE_NO_WARNINGS)
-    if(ADBUDDY_WARNINGS_AS_ERRORS)
-        target_compile_options(adbuddy PRIVATE /WX)
-    endif()
-else()
-    target_compile_options(adbuddy PRIVATE -Wall -Wextra -Wno-missing-field-initializers
-        $<$<C_COMPILER_ID:GNU>:-Wno-format-truncation>)
-    if(ADBUDDY_WARNINGS_AS_ERRORS)
-        target_compile_options(adbuddy PRIVATE -Werror)
-    endif()
-endif()
+adbuddy_warnings(adbuddy)
 
 if(WIN32)
     set_target_properties(adbuddy PROPERTIES WIN32_EXECUTABLE TRUE OUTPUT_NAME "ADBuddy")
@@ -372,7 +385,8 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
     else()
         set(ADBUDDY_TEST_PLATFORM src/platform_posix.c)
     endif()
-    add_executable(test_util tests/test_util.c src/util.c src/settings.c src/theme.c src/iconraster.c src/yuv.c src/i18n.c ${ADBUDDY_TEST_PLATFORM})
+    add_executable(test_util tests/test_util.c src/util.c src/settings.c src/theme.c src/iconraster.c src/yuv.c ${ADBUDDY_TEST_PLATFORM})
+    target_link_libraries(test_util PRIVATE adbuddy_i18n)
     target_include_directories(test_util PRIVATE src vendor/clay ${ADBUDDY_GEN_DIR})
     add_dependencies(test_util adbuddy_assets)
     if(WIN32)
@@ -382,14 +396,15 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
     endif()
     add_test(NAME unit_util COMMAND test_util)
 
-    # Bidi ordering and Arabic shaping (HarfBuzz) with the bundled font
-    add_executable(test_i18n tests/test_i18n.c src/i18n.c)
-    target_include_directories(test_i18n PRIVATE src ${ADBUDDY_GEN_DIR})
-    add_dependencies(test_i18n adbuddy_assets)
-    if(WIN32)
-        target_link_libraries(test_i18n PRIVATE kernel32)
+    # .po reader, plural rules, locale matching and every embedded catalog
+    add_executable(test_i18n tests/test_i18n.c)
+    target_link_libraries(test_i18n PRIVATE adbuddy_i18n)
+    if(NOT CMAKE_VERSION VERSION_LESS 3.19)   # EmbedFiles.cmake can compress
+        target_compile_definitions(test_i18n PRIVATE I18N_EXPECT_COMPRESSED=1)
     endif()
     add_test(NAME i18n COMMAND test_i18n)
+
+    # Bidi ordering and shaping (HarfBuzz) with the bundled fonts
 
     add_executable(test_textlayout tests/test_textlayout.c src/textlayout.c)
     target_include_directories(test_textlayout PRIVATE src)
@@ -402,28 +417,28 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
 
     # H.264 decoding through the OS decoder (skipped when none is installed)
     if(WIN32)
-        add_executable(test_h264dec tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/yuv.c src/i18n.c)
+        add_executable(test_h264dec tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/yuv.c)
         target_link_libraries(test_h264dec PRIVATE ole32 uuid)
     else()
-        add_executable(test_h264dec tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/yuv.c src/i18n.c)
+        add_executable(test_h264dec tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/yuv.c)
         target_link_libraries(test_h264dec PRIVATE ${CMAKE_DL_LIBS})
     endif()
-    target_include_directories(test_h264dec PRIVATE src ${ADBUDDY_GEN_DIR})
-    add_dependencies(test_h264dec adbuddy_assets)
+    target_include_directories(test_h264dec PRIVATE src)
+    target_link_libraries(test_h264dec PRIVATE adbuddy_i18n)
     add_test(NAME h264dec COMMAND test_h264dec ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/mirror-360x640.h264pk)
     add_test(NAME h264dec_landscape COMMAND test_h264dec ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/mirror-640x360.h264pk)
     set_tests_properties(h264dec h264dec_landscape PROPERTIES SKIP_RETURN_CODE 77)
 
     # Screen mirroring sessions against the fake adb server (tools/fake_adb_server.py)
     if(WIN32)
-        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/i18n.c ${ADBUDDY_TEST_PLATFORM})
+        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c ${ADBUDDY_TEST_PLATFORM})
         target_link_libraries(test_mirror PRIVATE raylib ws2_32 shell32 ole32 uuid advapi32)
     else()
-        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c src/i18n.c ${ADBUDDY_TEST_PLATFORM})
+        add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c ${ADBUDDY_TEST_PLATFORM})
         target_link_libraries(test_mirror PRIVATE raylib Threads::Threads m ${CMAKE_DL_LIBS})
     endif()
-    target_include_directories(test_mirror PRIVATE src ${ADBUDDY_GEN_DIR})
-    add_dependencies(test_mirror adbuddy_assets)
+    target_include_directories(test_mirror PRIVATE src)
+    target_link_libraries(test_mirror PRIVATE adbuddy_i18n)
 
     # The end-to-end suite drives the real UI through scripted input against a
     # fake adb server; it needs the headless build and python3.

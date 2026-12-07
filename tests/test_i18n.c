@@ -44,14 +44,23 @@ static void test_catalogs(void) {
     int langs = i18n_count();
     CHECK(langs >= 41, "only %d languages", langs);
     int referenceEntries = -1;
+    size_t embedded = 0, text = 0;
     for (int li = 1; li < langs; li++) {
         const I18nLang *L = i18n_lang(li);
         int len = 0;
-        const char *po = i18n_embedded(li, &len);
-        CHECK(po && len > 0, "%s: no embedded catalog", L->code);
+        char *po = i18n_po_text(li, &len);
+        CHECK(po && len > 0, "%s: no embedded catalog (or it does not inflate)", L->code);
         if (!po) continue;
+        CHECK(!strncmp(po, "#", 1) || !strncmp(po, "msgid", 5), "%s: not .po text after inflating", L->code);
+        size_t stored = i18n_po_embedded_size(li);
+#ifdef I18N_EXPECT_COMPRESSED
+        CHECK(stored > 0 && stored * 2 < (size_t)len, "%s: stored uncompressed (%zu bytes for %d)", L->code, stored, len);
+#endif
+        embedded += stored;
+        text += (size_t)len;
         char err[256] = "";
         I18nCatalog *c = i18n_parse(po, len, err, sizeof(err));
+        free(po);
         CHECK(c != NULL, "%s: does not parse: %s", L->code, err);
         if (!c) continue;
         int np = i18n_nplurals(c);
@@ -91,15 +100,18 @@ static void test_catalogs(void) {
         i18n_free(c);
     }
     CHECK(referenceEntries > 400, "only %d strings", referenceEntries);
+    printf("catalogs: %zu KB of text, %zu KB in the executable\n", text / 1024, embedded / 1024);
+    CHECK(i18n_po_text(0, NULL) == NULL, "English has no catalog");
 }
 
 static int form(const char *code, long n) {
     for (int i = 1; i < i18n_count(); i++) {
         if (strcmp(i18n_lang(i)->code, code)) continue;
         int len = 0;
-        const char *po = i18n_embedded(i, &len);
+        char *po = i18n_po_text(i, &len);
         char err[128];
         I18nCatalog *c = po ? i18n_parse(po, len, err, sizeof(err)) : NULL;
+        free(po);
         if (!c) return -2;
         int f = i18n_plural_index(c, n);
         i18n_free(c);
@@ -175,6 +187,50 @@ static void test_lookup(void) {
     i18n_set(0);
 }
 
+// Only the current language stays parsed: one switched away from is freed by
+// i18n_collect after its grace period, unless it is chosen again first.
+static void test_unload(void) {
+    int fr = i18n_match("fr"), de = i18n_match("de"), es = i18n_match("es");
+    i18n_set(0);
+    i18n_collect(1000.0); i18n_collect(1010.0); i18n_collect(1020.0);
+    CHECK(i18n_loaded() == 0, "English keeps %d catalogs", i18n_loaded());
+    CHECK(i18n_set(fr) && i18n_loaded() == 1, "fr: %d loaded", i18n_loaded());
+    i18n_collect(1100.0);
+    CHECK(i18n_loaded() == 1, "the current language was freed");
+    const char *fromFr = tr("Rename");
+    CHECK(i18n_set(de) && i18n_loaded() == 2, "fr + de: %d loaded", i18n_loaded());
+    i18n_collect(1100.1);   // fr seen unused: grace period starts
+    CHECK(i18n_loaded() == 2 && strlen(fromFr) > 0, "fr freed without a grace period");
+    i18n_collect(1101.0);
+    CHECK(i18n_loaded() == 2, "fr freed during the grace period");
+    i18n_collect(1102.2);
+    CHECK(i18n_loaded() == 1, "fr not freed after the grace period: %d loaded", i18n_loaded());
+    CHECK(strcmp(tr("Rename"), "Rename") != 0, "de lost its translations");
+    // switching back during the grace period keeps the catalog
+    CHECK(i18n_set(es), "set es");
+    i18n_collect(1200.0);
+    CHECK(i18n_set(de) && i18n_loaded() == 2, "de reloaded instead of kept");
+    i18n_collect(1201.0);   // es retired now
+    i18n_collect(1201.5);
+    CHECK(i18n_loaded() == 2, "es freed early");
+    i18n_collect(1203.5);
+    CHECK(i18n_loaded() == 1 && i18n_current() == de, "es not freed: %d loaded", i18n_loaded());
+    // chosen again and left again before i18n_collect ran: a fresh grace period
+    CHECK(i18n_set(es), "set es");
+    i18n_collect(1250.0);        // de retired at 1250
+    i18n_set(de); i18n_set(es);  // both within one frame
+    i18n_collect(1252.5);        // de was used this frame: it must not go yet
+    CHECK(i18n_loaded() == 2, "de freed right after being used again");
+    i18n_collect(1255.0);
+    CHECK(i18n_loaded() == 1 && i18n_current() == es, "de not freed later: %d loaded", i18n_loaded());
+    CHECK(i18n_set(de), "set de");
+    // a freed language loads again when chosen
+    CHECK(i18n_set(fr) && strcmp(tr("Rename"), "Rename") != 0, "fr does not load again");
+    i18n_set(0);
+    i18n_collect(1300.0); i18n_collect(1310.0);
+    CHECK(i18n_loaded() == 0, "back to English keeps %d catalogs", i18n_loaded());
+}
+
 static void test_parser(void) {
     const char *po =
         "msgid \"\"\n"
@@ -232,6 +288,7 @@ int main(void) {
     test_match();
     test_catalogs();
     test_lookup();
+    test_unload();
     printf("%d checks, %d failed\n", g_checks, g_failed);
     return g_failed ? 1 : 0;
 }

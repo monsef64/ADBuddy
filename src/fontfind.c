@@ -17,7 +17,10 @@
 #include <windows.h>
 #else
 #include <dirent.h>
+#include <fcntl.h>
+#include <sys/mman.h>
 #include <sys/stat.h>
+#include <unistd.h>
 #endif
 
 bool fontfind_has_glyph(const unsigned char *data, int len, int index, uint32_t cp) {
@@ -45,16 +48,75 @@ static unsigned char *read_whole(const char *path, int *len) {
     return d;
 }
 
-// Loads `path` and checks it has `cp`; fills *out on success.
+// Maps the font file read-only. System CJK fonts are 10-20 MB, but only the pages of
+// the glyphs actually drawn (plus the tables) are ever read, and those are file-backed
+// memory the OS can drop, instead of a private heap copy of the whole file.
+static unsigned char *map_whole(const char *path, int *len) {
+#ifdef _WIN32
+    WCHAR wpath[1024];
+    if (!MultiByteToWideChar(CP_UTF8, 0, path, -1, wpath, 1024)) return NULL;
+    HANDLE f = CreateFileW(wpath, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (f == INVALID_HANDLE_VALUE) return NULL;
+    LARGE_INTEGER size;
+    unsigned char *d = NULL;
+    if (GetFileSizeEx(f, &size) && size.QuadPart > 12 && size.QuadPart < (96LL << 20)) {
+        HANDLE m = CreateFileMappingW(f, NULL, PAGE_READONLY, 0, 0, NULL);
+        if (m) {
+            d = (unsigned char *)MapViewOfFile(m, FILE_MAP_READ, 0, 0, 0);
+            CloseHandle(m);   // the view keeps the mapping alive
+        }
+        if (d) *len = (int)size.QuadPart;
+    }
+    CloseHandle(f);
+    return d;
+#else
+    int fd = open(path, O_RDONLY | O_CLOEXEC);
+    if (fd < 0) return NULL;
+    struct stat st;
+    unsigned char *d = NULL;
+    if (fstat(fd, &st) == 0 && S_ISREG(st.st_mode) && st.st_size > 12 && st.st_size < (96L << 20)) {
+        void *p = mmap(NULL, (size_t)st.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
+        if (p != MAP_FAILED) { d = (unsigned char *)p; *len = (int)st.st_size; }
+    }
+    close(fd);
+    return d;
+#endif
+}
+
+static void unmap_whole(unsigned char *d, int len) {
+#ifdef _WIN32
+    (void)len;
+    UnmapViewOfFile(d);
+#else
+    munmap(d, (size_t)len);
+#endif
+}
+
+void fontfind_release(FontFile *f) {
+    if (!f || !f->data) return;
+    if (f->mapped) unmap_whole(f->data, f->len);
+    else free(f->data);
+    f->data = NULL;
+    f->len = 0;
+}
+
+// Opens `path` and checks it has `cp`; fills *out on success.
 static bool try_file(const char *path, int index, uint32_t cp, bool (*skip)(void *, const char *, int), void *user, FontFile *out) {
     if (skip && skip(user, path, index)) return false;
     int len = 0;
-    unsigned char *d = read_whole(path, &len);
+    bool mapped = true;
+    unsigned char *d = map_whole(path, &len);
+    if (!d) { mapped = false; d = read_whole(path, &len); }   // e.g. a file system without mmap
     if (!d) return false;
-    if (!fontfind_has_glyph(d, len, index, cp)) { free(d); return false; }
+    if (!fontfind_has_glyph(d, len, index, cp)) {
+        FontFile tmp = { d, len, index, mapped, "" };
+        fontfind_release(&tmp);
+        return false;
+    }
     out->data = d;
     out->len = len;
     out->index = index;
+    out->mapped = mapped;
     snprintf(out->path, sizeof(out->path), "%s", path);
     return true;
 }

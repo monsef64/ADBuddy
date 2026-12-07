@@ -11,9 +11,10 @@
 #include <stdint.h>
 
 typedef struct FontFile {
-    unsigned char *data;   // whole file (malloc'd, owned by the caller)
+    unsigned char *data;   // whole file: mapped read-only (or malloc'd); fontfind_release()
     int            len;
     int            index;  // face in a collection (.ttc)
+    bool           mapped;
     char           path[512];
 } FontFile;
 
@@ -22,6 +23,9 @@ typedef struct FontFile {
 // `skip(user, path, index)` rejects fonts the caller already uses.
 bool fontfind_for_char(uint32_t cp, const char *lang, bool (*skip)(void *user, const char *path, int index),
                        void *user, FontFile *out);
+
+// Unmaps / frees f->data.
+void fontfind_release(FontFile *f);
 
 // True when the font data has a glyph for `cp` (cmap lookup with stb_truetype).
 bool fontfind_has_glyph(const unsigned char *data, int len, int index, uint32_t cp);

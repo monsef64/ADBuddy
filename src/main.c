@@ -552,6 +552,7 @@ int main(int argc, char **argv) {
 
         renderer_set_mirror(i18n_rtl() ? (float)GetScreenWidth() : 0);
         draw_frame(cmds);
+        i18n_collect(GetTime());   // free a language switched away from (after it was drawn)
         if (g_fx.active) {
             g_fx.t += in.dt;
             if (g_fx.t >= g_fx.dur) fx_end();

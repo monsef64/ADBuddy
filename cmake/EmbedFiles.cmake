@@ -1,8 +1,12 @@
 # Generates a C header embedding binary files as byte arrays.
 #
 # Script mode usage:
-#   cmake -DOUTPUT=out.h -DINPUTS="a.ttf|b.ttf" -DNAMES="font_a|font_b" -P EmbedFiles.cmake
+#   cmake -DOUTPUT=out.h -DINPUTS="a.ttf|b.ttf" -DNAMES="font_a|font_b" [-DCOMPRESS=ON] -P EmbedFiles.cmake
 # (";" works too when invoked from a shell; "|" survives add_custom_command quoting)
+#
+# COMPRESS=ON stores each file gzip-compressed (CMake >= 3.19; older versions embed
+# the plain bytes, so readers must accept both - the data starts with 1f 8b when it
+# is compressed).
 cmake_minimum_required(VERSION 3.16)
 
 if(NOT OUTPUT OR NOT INPUTS OR NOT NAMES)
@@ -18,7 +22,16 @@ math(EXPR last "${count} - 1")
 foreach(i RANGE ${last})
   list(GET INPUTS ${i} input)
   list(GET NAMES ${i} name)
-  file(READ "${input}" hex HEX)
+  set(source "${input}")
+  if(COMPRESS AND NOT CMAKE_VERSION VERSION_LESS 3.19)
+    get_filename_component(base "${input}" NAME)
+    set(source "${OUTPUT}.${i}.gz")
+    file(ARCHIVE_CREATE OUTPUT "${source}" PATHS "${input}" FORMAT raw COMPRESSION GZip COMPRESSION_LEVEL 9)
+  endif()
+  file(READ "${source}" hex HEX)
+  if(NOT source STREQUAL input)
+    file(REMOVE "${source}")
+  endif()
   string(LENGTH "${hex}" hexlen)
   math(EXPR bytes "${hexlen} / 2")
   string(REGEX REPLACE "([0-9a-f][0-9a-f])" "0x\\1," hex "${hex}")

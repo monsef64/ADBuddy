@@ -136,6 +136,12 @@ Runs on **Linux** (X11) and **Windows**.
   on Linux. The Linux build also carries the CJK characters of its own interface,
   so Chinese, Japanese and Korean menus work even on a desktop without CJK fonts.
   Typing works in every language, in names and paths.
+- **Only what's in use stays in memory.** The translations are stored compressed
+  in the program (≈ 420 KB for all 40); only the chosen language is unpacked, and
+  one you switch away from is freed two seconds later. System fonts are
+  memory-mapped rather than copied (a 16-20 MB CJK font costs only the pages of the
+  glyphs on screen) and are closed again after 20 seconds unused, e.g. once you
+  leave the language list in Settings, as is the cache of non-Latin glyphs.
 - Settings are saved automatically to `%APPDATA%\ADBuddy\settings.ini` on Windows
   and `~/.config/adbuddy/settings.ini` on Linux (or `$XDG_CONFIG_HOME`).
 
@@ -418,12 +424,15 @@ ctest --test-dir build-headless --output-on-failure
 - **`i18n`** (`tests/test_i18n.c`) tests the `.po` parser (escapes, contexts,
   plurals, fuzzy entries), the plural formulas, locale matching (`pt_BR.UTF-8`,
   `zh_Hant`, `nb`/`no`, ...) and every embedded catalog: each string translated,
-  printf conversions kept in order, the right number of plural forms.
+  printf conversions kept in order, the right number of plural forms, the catalogs
+  stored compressed, and that a language switched away from is freed after its
+  grace period (and kept when chosen again in time).
 - **`textlayout`** (`tests/test_textlayout.c`) checks the bidirectional ordering
   (paragraph direction, numbers, neutrals, bracket pairs) and the HarfBuzz shaping
   of Arabic with the bundled font: joined letter forms, the lam-alef ligature,
   mirrored brackets and caret positions; plus Hebrew, Devanagari, Thai and CJK
-  through the face list and the system-font fallback.
+  through the face list and the system-font fallback, the per-face usage clock and
+  removing an idle face.
 - **`h264dec`, `h264dec_landscape`** (`tests/test_h264dec.c`) decode the H.264
   fixtures in `tests/fixtures/` (made by `tools/make_mirror_fixture.py`) and check
   the colours and the bar position. They are skipped (code 77) when no decoder is
