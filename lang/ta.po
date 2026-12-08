@@ -46,6 +46,60 @@ msgstr "%s-ஐ உருவாக்க முடியவில்லை"
 msgid "write error (disk full?)"
 msgstr "எழுதுவதில் பிழை (வட்டு நிரம்பியதா?)"
 
+msgid "it could not be started"
+msgstr "அதைத் தொடங்க முடியவில்லை"
+
+msgid "it did not answer"
+msgstr "அது பதிலளிக்கவில்லை"
+
+#, c-format
+msgid "exit code %d"
+msgstr "வெளியேறும் குறியீடு %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s வேலை செய்யவில்லை: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "%s-ஐத் திறக்க முடியவில்லை"
+
+msgid "The download is not a valid zip file"
+msgstr "பதிவிறக்கம் சரியான zip கோப்பு அல்ல"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "பதிவிறக்கத்தில் எதிர்பாராத கோப்பு உள்ளது: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "%s எழுத முடியவில்லை"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "%s-ஐப் பிரித்தெடுக்க முடியவில்லை (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "%s கோப்புறையை உருவாக்க முடியவில்லை"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "பதிவிறக்கம் சேதமடைந்துள்ளது (அதன் செக்சம் Google உடையதுடன் பொருந்தவில்லை). மீண்டும் முயலவும்."
+
+msgid "The download does not contain adb"
+msgstr "பதிவிறக்கத்தில் adb இல்லை"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "பதிவிறக்கிய adb இந்தக் கணினியில் இயங்கவில்லை: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "%s ஐ மாற்ற முடியவில்லை - அந்த adb ஐப் பயன்படுத்தும் நிரல்களை மூடிவிட்டு மீண்டும் முயலவும்"
+
+msgid "The download failed"
+msgstr "பதிவிறக்கம் தோல்வியடைந்தது"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "ஃபோன் தன் ஆப்ஸைப் பட்டியலிடவில்லை: %s"
@@ -295,14 +349,6 @@ msgid "Cannot create temp file %s"
 msgstr "தற்காலிகக் கோப்பு %s-ஐ உருவாக்க முடியவில்லை"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "%s-ஐப் பிரித்தெடுக்க முடியவில்லை (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "%s-ஐத் திறக்க முடியவில்லை"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "சரியான XAPK/APKS காப்பகம் அல்ல: %s"
 
@@ -453,6 +499,13 @@ msgstr "இந்த டிரைவில் குப்பை இல்லை
 msgid "File system"
 msgstr "கோப்பு முறைமை"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "கோப்புகளைப் பதிவிறக்க curl அல்லது wget தேவை - தொகுப்பு மேலாளர் மூலம் ஒன்றை நிறுவவும்"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s வெளியேறும் குறியீடு %d உடன் தோல்வியடைந்தது"
+
 msgid "invalid path"
 msgstr "தவறான பாதை"
 
@@ -492,6 +545,33 @@ msgstr "நெட்வொர்க் டிரைவ்"
 
 msgid "DVD Drive"
 msgstr "DVD டிரைவ்"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "%s கிடைக்கவில்லை - இணைய இணைப்பைச் சரிபார்க்கவும்"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "%s உடன் இணைக்க முடியவில்லை"
+
+msgid "The connection timed out"
+msgstr "இணைப்பு நேரம் முடிந்தது"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "%s உடனான பாதுகாப்பான இணைப்பு தோல்வியடைந்தது (பிழை %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "பிணையப் பிழை %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "தவறான முகவரி %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "சேவையகம் HTTP நிலை %lu உடன் பதிலளித்தது"
 
 msgid "System"
 msgstr "சிஸ்டம்"
@@ -966,6 +1046,9 @@ msgstr "டெஸ்க்டாப்"
 
 msgid "Downloads"
 msgstr "பதிவிறக்கங்கள்"
+
+msgid "Get adb..."
+msgstr "adb பெறு..."
 
 msgid "Set adb path..."
 msgstr "adb பாதையை அமை..."
@@ -1473,6 +1556,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Android கோப்பு மேலாளர் மற்றும் APK நிறுவி - Linux மற்றும் Windows"
 
+msgid "Setup helper"
+msgstr "அமைவு உதவியாளர்"
+
 msgid "Open settings folder"
 msgstr "அமைப்புகள் கோப்புறையைத் திற"
 
@@ -1588,6 +1674,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "தானியங்கு பெயர் மாற்றம் இதை \"%s\" எனச் சேமிக்கும்."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "அமைப்புகளை %s-இல் சேமிக்க முடியவில்லை"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "அனைத்தும் தயார் - USB கேபிள் மூலம் தொலைபேசியை இணைக்கவும்"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s நிறுவப்பட்டு தயாராக உள்ளது"
+
+msgid "Click to copy"
+msgstr "நகலெடுக்கக் கிளிக் செய்யவும்"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "\"%s\" நகலெடுக்கப்பட்டது - அதை முனையத்தில் ஒட்டவும்"
+
+msgid "Copied"
+msgstr "நகலெடுக்கப்பட்டது"
+
+msgid "Looking for adb..."
+msgstr "adb தேடப்படுகிறது..."
+
+msgid "adb is ready"
+msgstr "adb தயார்"
+
+msgid "adb was downloaded and is ready"
+msgstr "adb பதிவிறக்கப்பட்டு தயாராக உள்ளது"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "பதிப்பு %s - %s"
+
+msgid "adb was not found"
+msgstr "adb கிடைக்கவில்லை"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "adb இல்லாமல் ADBuddy உங்கள் தொலைபேசியை அடைய முடியாது. கீழே அதைப் பெறவும் - ஒரு நிமிடம் மட்டுமே ஆகும்."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "Google இலிருந்து platform-tools பதிவிறக்கப்படுகிறது..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s / %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "%s பதிவிறக்கப்பட்டது"
+
+msgid "Installing..."
+msgstr "நிறுவப்படுகிறது..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "பதிவிறக்கம் சரிபார்க்கப்பட்டு, பிரித்தெடுக்கப்பட்டு, சோதிக்கப்படுகிறது"
+
+msgid "Check again"
+msgstr "மீண்டும் சரிபார்"
+
+msgid "Download adb from Google"
+msgstr "Google இலிருந்து adb பதிவிறக்கு"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "அதிகாரப்பூர்வ Android SDK Platform-Tools ஐ dl.google.com இலிருந்து பெற்று %s இல் வைக்கிறது. கணினி முழுவதும் எதுவும் நிறுவப்படாது."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "பதிவிறக்குவதன் மூலம் Android SDK Platform-Tools உரிம விதிமுறைகளை ஏற்கிறீர்கள்."
+
+msgid "License terms"
+msgstr "உரிம விதிமுறைகள்"
+
+msgid "Or install adb with your package manager"
+msgstr "அல்லது தொகுப்பு மேலாளர் மூலம் adb ஐ நிறுவவும்"
+
+msgid "Install adb with your package manager"
+msgstr "தொகுப்பு மேலாளர் மூலம் adb ஐ நிறுவு"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "உங்கள் கணினிக்கான கட்டளையை முனையத்தில் இயக்கவும் (நகலெடுக்க அதைக் கிளிக் செய்யவும்), பிறகு மீண்டும் சரிபார் என்பதை அழுத்தவும்."
+
+msgid "Welcome to ADBuddy"
+msgstr "ADBuddy க்கு வரவேற்கிறோம்"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "மூன்று விரைவான படிகள், நீங்கள் தயார். அனைத்தையும் பின்னர் அமைப்புகளில் மாற்றலாம்."
+
+msgid "Choose your language"
+msgstr "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "நீங்கள் வேறு மொழியைத் தேர்ந்தெடுக்காவிட்டால் ADBuddy உங்கள் கணினியின் மொழியைப் பின்பற்றும்."
+
+msgid "Pick a theme"
+msgstr "ஒரு தீமைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Get adb"
+msgstr "adb பெறு"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "ADBuddy உங்கள் தொலைபேசியுடன் adb மூலம் பேசுகிறது, இது Google இன் Android SDK Platform-Tools இல் உள்ள Android Debug Bridge."
+
+msgid "Back"
+msgstr "பின்செல்"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "படி %d / %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "பதிவிறக்கம் முடியும் வரை காத்திருக்கவும் அல்லது அதை ரத்துசெய்யவும்"
+
+msgctxt "button"
+msgid "Done"
+msgstr "முடிந்தது"
+
+msgid "Next"
+msgstr "அடுத்து"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "விடத் தயாராகிறது... %d%%"
 
@@ -1645,10 +1851,6 @@ msgstr "ADBuddy-க்கு வரவேற்கிறோம் - சாதன
 #, c-format
 msgid "Zoom %d%%"
 msgstr "பெரிதாக்கம் %d%%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "அமைப்புகளை %s-இல் சேமிக்க முடியவில்லை"
 
 #, c-format
 msgid "Copied %d item to the drop target"

@@ -57,6 +57,7 @@ static struct {
     PlatMutex *mu;
     PlatCond  *cv;
     volatile bool quit;
+    volatile bool retryServer;   // core_set_adb_path: try the (new) adb right away
 
     AdbDevice devices[CORE_MAX_DEVICES];
     int       deviceCount;
@@ -186,8 +187,9 @@ static void device_thread(void *arg) {
         if (!adb_server_running(400)) {
             serverOk = false;
             uint64_t now = plat_time_ms();
-            if (now - lastServerAttempt > 8000 || lastServerAttempt == 0) {
+            if (now - lastServerAttempt > 8000 || lastServerAttempt == 0 || G.retryServer) {
                 lastServerAttempt = now;
+                G.retryServer = false;
                 serverOk = adb_ensure_server(err, sizeof(err));
             } else {
                 str_copy(err, sizeof(err), _("adb server is not running"));
@@ -936,6 +938,7 @@ void core_set_adb_path(const char *path) {
     if (!G.mu) { adb_set_executable(path); return; }   // before core_init()
     plat_mutex_lock(G.mu);
     adb_set_executable(path);
+    G.retryServer = true;
     plat_mutex_unlock(G.mu);
 }
 

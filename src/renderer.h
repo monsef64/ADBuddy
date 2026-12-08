@@ -83,6 +83,8 @@ typedef enum IconId {
     ICON_SD_CARD,        // phone memory card
     ICON_GLOBE,          // language
     ICON_SEARCH,         // magnifier (search box)
+    ICON_COPY,           // two overlapping sheets (copy to the clipboard)
+    ICON_TERMINAL,       // console window with a prompt
     ICON_COUNT
 } IconId;
 

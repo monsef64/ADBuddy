@@ -23,6 +23,7 @@ typedef struct Settings {
     char  language[16];    // interface language code ("" = the system language)
     bool  animations;      // tab / selection / hover animations, smooth scrolling, theme transition
     bool  appsShowSystem;  // Apps tab: list the phone's system apps too
+    bool  setupDone;       // the first-launch setup helper was finished with Done
 } Settings;
 
 extern Settings g_settings;

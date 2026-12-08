@@ -46,6 +46,60 @@ msgstr "не вдається створити %s"
 msgid "write error (disk full?)"
 msgstr "помилка запису (диск заповнено?)"
 
+msgid "it could not be started"
+msgstr "його не вдалося запустити"
+
+msgid "it did not answer"
+msgstr "він не відповів"
+
+#, c-format
+msgid "exit code %d"
+msgstr "код виходу %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s не працює: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Не вдається відкрити %s"
+
+msgid "The download is not a valid zip file"
+msgstr "Завантажений файл не є коректним zip-архівом"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "Завантажений архів містить неочікуваний файл: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "Не вдається записати %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Не вдалося розпакувати %s (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "Не вдається створити теку %s"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "Завантажений файл пошкоджено (його контрольна сума не збігається з указаною Google). Спробуйте ще раз."
+
+msgid "The download does not contain adb"
+msgstr "Завантажений архів не містить adb"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "Завантажений adb не працює на цьому комп'ютері: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "Не вдається замінити %s - закрийте програми, що використовують цей adb, і спробуйте ще раз"
+
+msgid "The download failed"
+msgstr "Не вдалося завантажити"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "Телефон не видав список застосунків: %s"
@@ -305,14 +359,6 @@ msgid "Cannot create temp file %s"
 msgstr "Не вдається створити тимчасовий файл %s"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "Не вдалося розпакувати %s (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "Не вдається відкрити %s"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "Недійсний архів XAPK/APKS: %s"
 
@@ -464,6 +510,13 @@ msgstr "на цьому диску немає кошика (%s)"
 msgid "File system"
 msgstr "Файлова система"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "Для завантаження файлів потрібен curl або wget - установіть один із них через менеджер пакетів"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s завершився з кодом виходу %d"
+
 msgid "invalid path"
 msgstr "недійсний шлях"
 
@@ -503,6 +556,33 @@ msgstr "Мережевий диск"
 
 msgid "DVD Drive"
 msgstr "DVD-дисковод"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "Не вдалося знайти %s - перевірте підключення до інтернету"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "Не вдається підключитися до %s"
+
+msgid "The connection timed out"
+msgstr "Час очікування підключення минув"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "Не вдалося встановити захищене з'єднання з %s (помилка %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "Помилка мережі %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "Недійсна адреса %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "Сервер відповів кодом HTTP %lu"
 
 msgid "System"
 msgstr "Системна"
@@ -992,6 +1072,9 @@ msgstr "Робочий стіл"
 
 msgid "Downloads"
 msgstr "Завантаження"
+
+msgid "Get adb..."
+msgstr "Отримати adb..."
 
 msgid "Set adb path..."
 msgstr "Вказати шлях до adb..."
@@ -1503,6 +1586,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Файловий менеджер Android і встановлювач APK - Linux і Windows"
 
+msgid "Setup helper"
+msgstr "Майстер налаштування"
+
 msgid "Open settings folder"
 msgstr "Відкрити теку налаштувань"
 
@@ -1619,6 +1705,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "Автоперейменування збереже його як «%s»."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "Не вдалося зберегти налаштування в %s"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "Усе готово - підключіть телефон USB-кабелем"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s установлено і готовий"
+
+msgid "Click to copy"
+msgstr "Натисніть, щоб скопіювати"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "Скопійовано «%s» - вставте в термінал"
+
+msgid "Copied"
+msgstr "Скопійовано"
+
+msgid "Looking for adb..."
+msgstr "Пошук adb..."
+
+msgid "adb is ready"
+msgstr "adb готовий"
+
+msgid "adb was downloaded and is ready"
+msgstr "adb завантажено і готовий"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "Версія %s - %s"
+
+msgid "adb was not found"
+msgstr "adb не знайдено"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "Без adb ADBuddy не може зв'язатися з телефоном. Отримайте його нижче - це займе лише хвилину."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "Завантаження platform-tools від Google..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s з %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "Завантажено %s"
+
+msgid "Installing..."
+msgstr "Установлення..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "Перевірка, розпакування і тестування завантаження"
+
+msgid "Check again"
+msgstr "Перевірити знову"
+
+msgid "Download adb from Google"
+msgstr "Завантажити adb від Google"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "Завантажує офіційні Android SDK Platform-Tools з dl.google.com і зберігає їх у %s. У систему нічого не встановлюється."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "Завантажуючи, ви приймаєте умови ліцензії Android SDK Platform-Tools."
+
+msgid "License terms"
+msgstr "Умови ліцензії"
+
+msgid "Or install adb with your package manager"
+msgstr "Або встановіть adb через менеджер пакетів"
+
+msgid "Install adb with your package manager"
+msgstr "Установити adb через менеджер пакетів"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "Виконайте команду для вашої системи в терміналі (натисніть на неї, щоб скопіювати), потім натисніть «Перевірити знову»."
+
+msgid "Welcome to ADBuddy"
+msgstr "Ласкаво просимо до ADBuddy"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "Три швидкі кроки - і все готово. Усе можна змінити пізніше в налаштуваннях."
+
+msgid "Choose your language"
+msgstr "Виберіть мову"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "ADBuddy використовує мову системи, якщо ви не виберете іншу."
+
+msgid "Pick a theme"
+msgstr "Виберіть тему"
+
+msgid "Get adb"
+msgstr "Отримати adb"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "ADBuddy спілкується з телефоном через adb - Android Debug Bridge з Android SDK Platform-Tools від Google."
+
+msgid "Back"
+msgstr "Назад"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "Крок %d з %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "Дочекайтеся завершення завантаження або скасуйте його"
+
+msgctxt "button"
+msgid "Done"
+msgstr "Готово"
+
+msgid "Next"
+msgstr "Далі"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "Підготовка до перенесення... %d%%"
 
@@ -1677,10 +1883,6 @@ msgstr "Вітаємо в ADBuddy - пошук пристроїв..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "Масштаб %d%%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "Не вдалося зберегти налаштування в %s"
 
 #, c-format
 msgid "Copied %d item to the drop target"

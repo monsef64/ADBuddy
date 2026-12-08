@@ -10,6 +10,9 @@ scenario are written to the output directory.
   python3 tests/run_e2e.py build-headless/adbuddy [--out screenshots]
 """
 import argparse
+import hashlib
+import http.server
+import threading
 import re
 import os
 import shutil
@@ -164,22 +167,25 @@ def phone_picture(path, x0=0):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def run_app(binary, home, script, out, name, size="1280x800", env_extra=None, args=(), expect_rc=0):
+def run_app(binary, home, script, out, name, size="1280x800", env_extra=None, args=(), expect_rc=0, allow=()):
     path = os.path.join(out, name + ".sim")
     with open(path, "w", encoding="utf-8") as f:
         f.write(script.replace("$OUT", out).replace("$HOME", home))
     # every run gets its own settings file unless the scenario shares one on purpose
+    # the first-start setup helper only where a scenario asks for it (ADBUDDY_SETUP="")
     env = dict(os.environ, HOME=home, ANDROID_ADB_SERVER_PORT=str(PORT), ADBUDDY_SCALE="1",
-               ADBUDDY_CONFIG=os.path.join(out, name + ".ini"))
+               ADBUDDY_CONFIG=os.path.join(out, name + ".ini"), ADBUDDY_SETUP="0")
     env.pop("ADBUDDY_THEME", None)
     env.update(env_extra or {})
     r = subprocess.run([binary, "--sim", path, "--size", size, *args], env=env, cwd=out,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
-    errors = [l for l in r.stdout.decode(errors="replace").splitlines() if l.startswith("sim:") or "[clay]" in l]
+    text = r.stdout.decode(errors="replace")
+    errors = [l for l in text.splitlines() if (l.startswith("sim:") or "[clay]" in l) and not any(a in l for a in allow)]
     for e in errors:
         print("    !!  ", e)
     check(r.returncode == expect_rc, f"{name}: app exited with {expect_rc} (rc={r.returncode})")
     check(not errors, f"{name}: no sim/clay errors")
+    return text
 
 
 def main():
@@ -1083,6 +1089,107 @@ def main():
         still = tab_switch_shots("19-anim-off", {"ADBUDDY_CONFIG": off_ini})
         check(still == 0, f"with animations turned off in Settings the new tab is shown at once ({still} pixels differ)")
         check("animations=0\n" in open(off_ini, encoding="utf-8").read(), "animations=0 stays saved")
+
+        print("[20] setup helper: language, theme, adb download from a fake Google repository, shown once")
+        repo = os.path.join(work, "sdkrepo")
+        os.makedirs(repo)
+        zname = "platform-tools_r99.1.2-linux.zip"
+        with zipfile.ZipFile(os.path.join(repo, zname), "w", zipfile.ZIP_DEFLATED) as z:
+            for ename, data, mode in [("platform-tools/", b"", 0o40755),
+                                      ("platform-tools/adb", b'#!/bin/sh\n[ "$1" = version ] && echo "Android Debug Bridge version 1.0.41" && echo "Version 99.1.2-e2e"\nexit 0\n', 0o100755),
+                                      ("platform-tools/NOTICE.txt", b"Fake platform-tools for the e2e test\n" * 200, 0o100644),
+                                      ("platform-tools/lib64/libfake.so", os.urandom(200000), 0o100644)]:
+                zi = zipfile.ZipInfo(ename)
+                zi.external_attr = mode << 16
+                zi.create_system = 3
+                z.writestr(zi, data)
+        zdata = open(os.path.join(repo, zname), "rb").read()
+
+        def write_index(sha):
+            with open(os.path.join(repo, "repository2-3.xml"), "w", encoding="utf-8") as f:
+                f.write(f"""<?xml version='1.0' encoding='utf-8'?>
+<sdk:sdk-repository xmlns:sdk="http://schemas.android.com/sdk/android/repo/repository2/03">
+  <channel id="channel-0">stable</channel>
+  <remotePackage path="platform-tools">
+    <revision><major>99</major><minor>1</minor><micro>2</micro></revision>
+    <channelRef ref="channel-0"/>
+    <archives>
+      <archive><complete><size>{len(zdata)}</size><checksum type="sha1">{sha}</checksum><url>{zname}</url></complete><host-os>linux</host-os></archive>
+    </archives>
+  </remotePackage>
+</sdk:sdk-repository>
+""")
+
+        class QuietHandler(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **kw):
+                super().__init__(*a, directory=repo, **kw)
+
+            def log_message(self, *a):
+                pass
+
+        httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        data_home = os.path.join(work, "xdg-data")
+        tools = os.path.join(data_home, "adbuddy", "platform-tools")
+        setup_env = {"ADBUDDY_SETUP": "", "XDG_DATA_HOME": data_home,
+                     "ADBUDDY_SDK_REPO": f"http://127.0.0.1:{httpd.server_address[1]}/"}
+        try:
+            # a download whose checksum doesn't match Google's index is refused, nothing is kept
+            write_index("0" * 40)
+            run_app(binary, home, """
+40 shot $OUT/20-language.png
++5 key enter
++40 shot $OUT/20-theme.png
++5 key enter
++40 moveto SetupDownload 0
++2 click
++150 shot $OUT/20-bad.png
++1 quit
+""", out, "20-bad", env_extra=setup_env)
+            check(not os.path.exists(tools), "a download with the wrong SHA-1 is not installed")
+            check(not os.path.exists(os.path.join(data_home, "adbuddy", "platform-tools.download")), "the half-done download is cleaned up")
+            bad_ini = os.path.join(out, "20-bad.ini")
+            check(not os.path.exists(bad_ini) or "setup_done=1" not in open(bad_ini, encoding="utf-8").read(),
+                  "closing without Done shows the helper again next time")
+
+            # the whole way: French, Dracula, download, Done
+            write_index(hashlib.sha1(zdata).hexdigest())
+            ini = os.path.join(out, "20-setup.ini")
+            run_app(binary, home, """
+40 moveto SetupLang 14
++2 click
++20 moveto SetupNext 0
++2 click
++40 moveto SetupTheme 4
++2 click
++60 shot $OUT/20-dracula.png
++5 moveto SetupNext 0
++2 click
++40 moveto SetupDownload 0
++2 click
++150 shot $OUT/20-installed.png
++5 moveto SetupDone 0
++2 click
++30 shot $OUT/20-done.png
++1 quit
+""", out, "20-setup", env_extra=dict(setup_env, ADBUDDY_CONFIG=ini))
+            adb = os.path.join(tools, "adb")
+            check(os.path.isfile(adb) and os.access(adb, os.X_OK), "adb is unpacked into ~/.local/share/adbuddy/platform-tools and is executable")
+            check(os.path.isfile(os.path.join(tools, "lib64", "libfake.so")), "the rest of platform-tools comes along")
+            text = open(ini, encoding="utf-8").read() if os.path.exists(ini) else ""
+            check("setup_done=1\n" in text, "Done saves setup_done=1")
+            check("language=fr\n" in text, "the language picked in the helper is saved")
+            check("theme=dracula\n" in text, "the theme picked in the helper is saved")
+
+            # next start: straight to the files
+            log = run_app(binary, home, """
+40 moveto SetupDone 0
++2 shot $OUT/20-again.png
++1 quit
+""", out, "20-again", env_extra=dict(setup_env, ADBUDDY_CONFIG=ini), allow=("element SetupDone 0 not found",))
+            check("element SetupDone 0 not found" in log, "the helper does not open again after Done")
+        finally:
+            httpd.shutdown()
     finally:
         srv.terminate()
         srv_log.close()

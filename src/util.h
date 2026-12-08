@@ -62,4 +62,12 @@ typedef struct PhoneVolume {
 int         parse_phone_volumes(const char *text, PhoneVolume *out, int max);
 void        name_numbered(const char *name, bool isDir, int n, char *out, size_t cap);
 
+// SHA-1 (used to check downloads against the checksums Google publishes).
+typedef struct Sha1 { uint32_t h[5]; uint64_t len; unsigned char buf[64]; size_t used; } Sha1;
+void        sha1_init(Sha1 *c);
+void        sha1_update(Sha1 *c, const void *data, size_t len);
+void        sha1_final(Sha1 *c, unsigned char out[20]);
+// Lower-case hex digest of a file; false if it can't be read.
+bool        sha1_file_hex(const char *path, char out[41]);
+
 #endif

@@ -90,6 +90,7 @@ bool settings_load(void) {
         else if (!strcmp(k, "show_hidden")) s->showHidden = parse_bool(v);
         else if (!strcmp(k, "animations")) s->animations = parse_bool(v);
         else if (!strcmp(k, "apps_show_system")) s->appsShowSystem = parse_bool(v);
+        else if (!strcmp(k, "setup_done")) s->setupDone = parse_bool(v);
         else if (!strcmp(k, "install_flags")) s->installFlags = atoi(v) & 0xF;
         else if (!strcmp(k, "adb_path")) str_copy(s->adbPath, sizeof(s->adbPath), v);
         else if (!strcmp(k, "mirror_window")) s->mirrorAttach = name_index(v, kAttachNames, 2, MIRROR_ATTACH_SAME_WINDOW);
@@ -113,6 +114,7 @@ bool settings_save(void) {
         else s_themeOverridden = false;   // the user chose a theme: store it from now on
     }
     fprintf(f, "# ADBuddy settings\n");
+    fprintf(f, "setup_done=%d\n", s->setupDone ? 1 : 0);
     fprintf(f, "theme=%s\n", theme_mode_key((ThemeMode)theme));
     fprintf(f, "language=%s\n", s->language[0] ? s->language : "system");
     fprintf(f, "animations=%d\n", s->animations ? 1 : 0);

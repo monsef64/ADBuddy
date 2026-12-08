@@ -271,6 +271,7 @@ set(ADBUDDY_SOURCES
     src/install.c
     src/apps.c
     src/applist.c
+    src/adbsetup.c
     src/adb.c
     src/util.c
     src/theme.c
@@ -345,7 +346,7 @@ adbuddy_warnings(adbuddy)
 
 if(WIN32)
     set_target_properties(adbuddy PROPERTIES WIN32_EXECUTABLE TRUE OUTPUT_NAME "ADBuddy")
-    target_link_libraries(adbuddy PRIVATE ws2_32 shell32 ole32 uuid advapi32 winmm)
+    target_link_libraries(adbuddy PRIVATE ws2_32 shell32 ole32 uuid advapi32 winmm winhttp)
     if(MSVC)
         # keep a plain main() entry point for the GUI subsystem
         target_link_options(adbuddy PRIVATE /ENTRY:mainCRTStartup)
@@ -387,12 +388,12 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
     else()
         set(ADBUDDY_TEST_PLATFORM src/platform_posix.c)
     endif()
-    add_executable(test_util tests/test_util.c src/util.c src/applist.c src/settings.c src/theme.c src/iconraster.c src/yuv.c ${ADBUDDY_TEST_PLATFORM})
+    add_executable(test_util tests/test_util.c src/util.c src/applist.c src/adbsetup.c src/settings.c src/theme.c src/iconraster.c src/yuv.c ${ADBUDDY_TEST_PLATFORM})
     target_link_libraries(test_util PRIVATE adbuddy_i18n)
     target_include_directories(test_util PRIVATE src vendor/clay ${ADBUDDY_GEN_DIR})
     add_dependencies(test_util adbuddy_assets)
     if(WIN32)
-        target_link_libraries(test_util PRIVATE shell32 ole32 uuid advapi32)
+        target_link_libraries(test_util PRIVATE shell32 ole32 uuid advapi32 winhttp)
     else()
         target_link_libraries(test_util PRIVATE Threads::Threads m)
     endif()
@@ -434,7 +435,7 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
     # Screen mirroring sessions against the fake adb server (tools/fake_adb_server.py)
     if(WIN32)
         add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c ${ADBUDDY_TEST_PLATFORM})
-        target_link_libraries(test_mirror PRIVATE raylib ws2_32 shell32 ole32 uuid advapi32)
+        target_link_libraries(test_mirror PRIVATE raylib ws2_32 shell32 ole32 uuid advapi32 winhttp)
     else()
         add_executable(test_mirror tests/test_mirror.c src/mirror.c src/adb.c src/util.c src/yuv.c src/h264dec.c src/h264dec_av.c ${ADBUDDY_TEST_PLATFORM})
         target_link_libraries(test_mirror PRIVATE raylib Threads::Threads m ${CMAKE_DL_LIBS})

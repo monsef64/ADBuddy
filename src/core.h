@@ -96,6 +96,7 @@ void core_shutdown(void);
 // Copies the current device list. Returns count. serverOk=false if adb server is unreachable.
 int  core_get_devices(AdbDevice *out, int max, bool *serverOk, char *err, size_t errCap);
 bool core_get_device_info(const char *serial, DeviceInfo *out);
+// Also makes the device thread try to start the adb server with it right away.
 void core_set_adb_path(const char *path);
 void core_get_adb_path(char *out, size_t cap);
 

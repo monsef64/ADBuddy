@@ -46,6 +46,60 @@ msgstr "kan ikke opprette %s"
 msgid "write error (disk full?)"
 msgstr "skrivefeil (disken full?)"
 
+msgid "it could not be started"
+msgstr "den kunne ikke startes"
+
+msgid "it did not answer"
+msgstr "den svarte ikke"
+
+#, c-format
+msgid "exit code %d"
+msgstr "avslutningskode %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s virker ikke: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Kan ikke åpne %s"
+
+msgid "The download is not a valid zip file"
+msgstr "Nedlastingen er ikke en gyldig zip-fil"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "Nedlastingen inneholder en uventet fil: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "Kan ikke skrive %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Kunne ikke pakke ut %s (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "Kan ikke opprette mappen %s"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "Nedlastingen er skadet (sjekksummen stemmer ikke med Googles). Prøv igjen."
+
+msgid "The download does not contain adb"
+msgstr "Nedlastingen inneholder ikke adb"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "Den nedlastede adb fungerer ikke på denne datamaskinen: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "Kan ikke erstatte %s - lukk programmer som bruker den adb, og prøv igjen"
+
+msgid "The download failed"
+msgstr "Nedlastingen mislyktes"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "Telefonen viste ikke appene sine: %s"
@@ -295,14 +349,6 @@ msgid "Cannot create temp file %s"
 msgstr "Kan ikke opprette den midlertidige filen %s"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "Kunne ikke pakke ut %s (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "Kan ikke åpne %s"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "Ikke et gyldig XAPK/APKS-arkiv: %s"
 
@@ -453,6 +499,13 @@ msgstr "denne stasjonen har ingen papirkurv (%s)"
 msgid "File system"
 msgstr "Filsystem"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "curl eller wget trengs for å laste ned filer - installer en av dem med pakkebehandleren"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s mislyktes med avslutningskode %d"
+
 msgid "invalid path"
 msgstr "ugyldig bane"
 
@@ -492,6 +545,33 @@ msgstr "Nettverksstasjon"
 
 msgid "DVD Drive"
 msgstr "DVD-stasjon"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "Fant ikke %s - sjekk internettforbindelsen"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "Kunne ikke koble til %s"
+
+msgid "The connection timed out"
+msgstr "Tidsavbrudd for tilkoblingen"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "Sikker tilkobling til %s mislyktes (feil %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "Nettverksfeil %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "Ugyldig adresse %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "Serveren svarte med HTTP-status %lu"
 
 msgid "System"
 msgstr "System"
@@ -966,6 +1046,9 @@ msgstr "Skrivebord"
 
 msgid "Downloads"
 msgstr "Nedlastinger"
+
+msgid "Get adb..."
+msgstr "Hent adb..."
 
 msgid "Set adb path..."
 msgstr "Angi bane til adb..."
@@ -1473,6 +1556,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Filbehandler og APK-installasjonsprogram for Android - Linux og Windows"
 
+msgid "Setup helper"
+msgstr "Oppsettshjelp"
+
 msgid "Open settings folder"
 msgstr "Åpne innstillingsmappen"
 
@@ -1588,6 +1674,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "Automatisk nytt navn lagrer den som «%s»."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "Kunne ikke lagre innstillingene i %s"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "Alt er klart - koble til telefonen med en USB-kabel"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s er installert og klar"
+
+msgid "Click to copy"
+msgstr "Klikk for å kopiere"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "«%s» kopiert - lim den inn i en terminal"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Looking for adb..."
+msgstr "Ser etter adb..."
+
+msgid "adb is ready"
+msgstr "adb er klar"
+
+msgid "adb was downloaded and is ready"
+msgstr "adb ble lastet ned og er klar"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "Versjon %s - %s"
+
+msgid "adb was not found"
+msgstr "Fant ikke adb"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "Uten adb kan ikke ADBuddy nå telefonen din. Hent det nedenfor - det tar bare et minutt."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "Laster ned platform-tools fra Google..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s av %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "%s lastet ned"
+
+msgid "Installing..."
+msgstr "Installerer..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "Kontrollerer, pakker ut og tester nedlastingen"
+
+msgid "Check again"
+msgstr "Sjekk igjen"
+
+msgid "Download adb from Google"
+msgstr "Last ned adb fra Google"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "Henter de offisielle Android SDK Platform-Tools fra dl.google.com og lagrer dem i %s. Ingenting installeres i hele systemet."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "Ved å laste ned godtar du lisensvilkårene for Android SDK Platform-Tools."
+
+msgid "License terms"
+msgstr "Lisensvilkår"
+
+msgid "Or install adb with your package manager"
+msgstr "Eller installer adb med pakkebehandleren"
+
+msgid "Install adb with your package manager"
+msgstr "Installer adb med pakkebehandleren"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "Kjør kommandoen for systemet ditt i en terminal (klikk for å kopiere), og trykk deretter på Sjekk igjen."
+
+msgid "Welcome to ADBuddy"
+msgstr "Velkommen til ADBuddy"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "Tre raske trinn, så er du klar. Alt kan endres senere i Innstillinger."
+
+msgid "Choose your language"
+msgstr "Velg språk"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "ADBuddy følger systemets språk med mindre du velger et annet."
+
+msgid "Pick a theme"
+msgstr "Velg et tema"
+
+msgid "Get adb"
+msgstr "Hent adb"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "ADBuddy snakker med telefonen gjennom adb, Android Debug Bridge fra Googles Android SDK Platform-Tools."
+
+msgid "Back"
+msgstr "Tilbake"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "Trinn %d av %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "Vent til nedlastingen er ferdig, eller avbryt den"
+
+msgctxt "button"
+msgid "Done"
+msgstr "Ferdig"
+
+msgid "Next"
+msgstr "Neste"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "Forbereder slipp... %d %%"
 
@@ -1645,10 +1851,6 @@ msgstr "Velkommen til ADBuddy - ser etter enheter..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "Zoom %d %%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "Kunne ikke lagre innstillingene i %s"
 
 #, c-format
 msgid "Copied %d item to the drop target"

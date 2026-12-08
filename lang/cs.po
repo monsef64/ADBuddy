@@ -46,6 +46,60 @@ msgstr "nelze vytvořit %s"
 msgid "write error (disk full?)"
 msgstr "chyba zápisu (plný disk?)"
 
+msgid "it could not be started"
+msgstr "nepodařilo se ho spustit"
+
+msgid "it did not answer"
+msgstr "neodpověděl"
+
+#, c-format
+msgid "exit code %d"
+msgstr "návratový kód %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s nefunguje: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Nelze otevřít %s"
+
+msgid "The download is not a valid zip file"
+msgstr "Stažený soubor není platný soubor zip"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "Stažený soubor obsahuje neočekávaný soubor: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "Nelze zapsat %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Rozbalení %s se nezdařilo (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "Nelze vytvořit složku %s"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "Stažený soubor je poškozený (jeho kontrolní součet neodpovídá údaji od Googlu). Zkuste to znovu."
+
+msgid "The download does not contain adb"
+msgstr "Stažený soubor neobsahuje adb"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "Stažený adb na tomto počítači nefunguje: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "Nelze nahradit %s - zavřete programy, které tento adb používají, a zkuste to znovu"
+
+msgid "The download failed"
+msgstr "Stahování selhalo"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "Telefon nevypsal své aplikace: %s"
@@ -305,14 +359,6 @@ msgid "Cannot create temp file %s"
 msgstr "Nelze vytvořit dočasný soubor %s"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "Rozbalení %s se nezdařilo (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "Nelze otevřít %s"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "Není platný archiv XAPK/APKS: %s"
 
@@ -464,6 +510,13 @@ msgstr "tato jednotka nemá koš (%s)"
 msgid "File system"
 msgstr "Systém souborů"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "Ke stahování souborů je potřeba curl nebo wget - nainstalujte jeden z nich správcem balíčků"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s selhal s návratovým kódem %d"
+
 msgid "invalid path"
 msgstr "neplatná cesta"
 
@@ -503,6 +556,33 @@ msgstr "Síťová jednotka"
 
 msgid "DVD Drive"
 msgstr "Jednotka DVD"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "%s nebyl nalezen - zkontrolujte připojení k internetu"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "Nelze se připojit k %s"
+
+msgid "The connection timed out"
+msgstr "Vypršel časový limit připojení"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "Zabezpečené připojení k %s selhalo (chyba %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "Chyba sítě %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "Neplatná adresa %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "Server odpověděl stavem HTTP %lu"
 
 msgid "System"
 msgstr "Systém"
@@ -992,6 +1072,9 @@ msgstr "Plocha"
 
 msgid "Downloads"
 msgstr "Stažené soubory"
+
+msgid "Get adb..."
+msgstr "Získat adb..."
 
 msgid "Set adb path..."
 msgstr "Nastavit cestu k adb..."
@@ -1503,6 +1586,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Správce souborů pro Android a instalátor APK - Linux a Windows"
 
+msgid "Setup helper"
+msgstr "Průvodce nastavením"
+
 msgid "Open settings folder"
 msgstr "Otevřít složku nastavení"
 
@@ -1619,6 +1705,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "Automatické přejmenování jej uloží jako „%s“."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "Nastavení se nepodařilo uložit do %s"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "Vše je připraveno - připojte telefon kabelem USB"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s je nainstalován a připraven"
+
+msgid "Click to copy"
+msgstr "Kliknutím zkopírujete"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "Zkopírováno „%s“ - vložte to do terminálu"
+
+msgid "Copied"
+msgstr "Zkopírováno"
+
+msgid "Looking for adb..."
+msgstr "Hledání adb..."
+
+msgid "adb is ready"
+msgstr "adb je připraven"
+
+msgid "adb was downloaded and is ready"
+msgstr "adb byl stažen a je připraven"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "Verze %s - %s"
+
+msgid "adb was not found"
+msgstr "adb nebyl nalezen"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "Bez adb se ADBuddy k telefonu nedostane. Získejte ho níže - zabere to jen minutu."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "Stahování platform-tools od Googlu..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s z %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "Staženo %s"
+
+msgid "Installing..."
+msgstr "Instalace..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "Kontrola, rozbalení a otestování staženého souboru"
+
+msgid "Check again"
+msgstr "Zkontrolovat znovu"
+
+msgid "Download adb from Google"
+msgstr "Stáhnout adb od Googlu"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "Stáhne oficiální Android SDK Platform-Tools z dl.google.com a uloží je do %s. Do systému se nic neinstaluje."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "Stažením přijímáte licenční podmínky Android SDK Platform-Tools."
+
+msgid "License terms"
+msgstr "Licenční podmínky"
+
+msgid "Or install adb with your package manager"
+msgstr "Nebo nainstalujte adb správcem balíčků"
+
+msgid "Install adb with your package manager"
+msgstr "Nainstalovat adb správcem balíčků"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "Spusťte příkaz pro svůj systém v terminálu (kliknutím ho zkopírujete) a pak stiskněte Zkontrolovat znovu."
+
+msgid "Welcome to ADBuddy"
+msgstr "Vítejte v ADBuddy"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "Tři rychlé kroky a je hotovo. Vše lze později změnit v Nastavení."
+
+msgid "Choose your language"
+msgstr "Vyberte jazyk"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "ADBuddy používá jazyk systému, pokud nevyberete jiný."
+
+msgid "Pick a theme"
+msgstr "Vyberte motiv"
+
+msgid "Get adb"
+msgstr "Získat adb"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "ADBuddy komunikuje s telefonem přes adb, Android Debug Bridge z balíčku Android SDK Platform-Tools od Googlu."
+
+msgid "Back"
+msgstr "Zpět"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "Krok %d z %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "Počkejte na dokončení stahování nebo ho zrušte"
+
+msgctxt "button"
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "Next"
+msgstr "Další"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "Příprava k puštění... %d %%"
 
@@ -1677,10 +1883,6 @@ msgstr "Vítejte v ADBuddy - hledání zařízení..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "Lupa %d %%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "Nastavení se nepodařilo uložit do %s"
 
 #, c-format
 msgid "Copied %d item to the drop target"

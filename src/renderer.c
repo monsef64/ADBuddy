@@ -1133,6 +1133,19 @@ static void paint_icon(IconId icon, IconBox b, Color c) {
         cv_ring(ctr, 0.16f * s - b.t * 0.5f, 0.16f * s + b.t * 0.5f, 0, 360, 32, c);
         Dot(b, 0.78f, 0.43f, 0.045f, c);
     } break;
+    case ICON_COPY:
+        RRectLines(b, 0.34f, 0.08f, 0.90f, 0.66f, 0.08f, c);      // the sheet in front
+        L(b, 0.10f, 0.40f, 0.10f, 0.84f, c);                       // the one behind: an open corner
+        L(b, 0.10f, 0.90f, 0.58f, 0.90f, c);
+        L(b, 0.10f, 0.34f, 0.22f, 0.34f, c);
+        L(b, 0.64f, 0.78f, 0.64f, 0.90f, c);
+        break;
+    case ICON_TERMINAL:
+        RRectLines(b, 0.06f, 0.14f, 0.94f, 0.86f, 0.08f, c);
+        L(b, 0.24f, 0.38f, 0.40f, 0.52f, c);
+        L(b, 0.40f, 0.52f, 0.24f, 0.66f, c);
+        L(b, 0.48f, 0.68f, 0.74f, 0.68f, c);
+        break;
     }
 }
 

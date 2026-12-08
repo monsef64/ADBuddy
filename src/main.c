@@ -443,6 +443,7 @@ int main(int argc, char **argv) {
                    "Environment:\n  ADBUDDY_SCALE            UI scale factor (e.g. 1.25)\n  ADBUDDY_THEME            same as --theme\n"
                    "  ADBUDDY_LANG             same as --lang\n"
                    "  ADBUDDY_CONFIG           settings file (default: %s)\n"
+                   "  ADBUDDY_SETUP            1 shows the first-start setup helper, 0 never shows it\n"
                    "  ADB                      path to the adb executable\n  ANDROID_ADB_SERVER_PORT  adb server port (default 5037)\n"
                    "  ADBUDDY_LIBAVCODEC       libavcodec library to decode the phone screen with\n",
                    settings_path());
@@ -513,6 +514,11 @@ int main(int argc, char **argv) {
     core_init();
     ui_init(scale);
     if (mirrorSerial) ui_set_mirror_window(mirrorSerial);
+    else {   // the setup helper, until it was finished with Done once
+        const char *setup = getenv("ADBUDDY_SETUP");   // 1: show it anyway, 0: never (tests, screenshots)
+        bool show = setup && setup[0] ? strcmp(setup, "0") != 0 : !g_settings.setupDone;
+        if (show) ui_open_setup(UI_SETUP_LANGUAGE);
+    }
     int exitCode = 0;
 
     double startTime = GetTime();

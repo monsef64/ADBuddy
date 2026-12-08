@@ -46,6 +46,60 @@ msgstr "impossible de créer %s"
 msgid "write error (disk full?)"
 msgstr "erreur d'écriture (disque plein ?)"
 
+msgid "it could not be started"
+msgstr "il n'a pas pu être lancé"
+
+msgid "it did not answer"
+msgstr "il n'a pas répondu"
+
+#, c-format
+msgid "exit code %d"
+msgstr "code de sortie %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s ne fonctionne pas : %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Impossible d'ouvrir %s"
+
+msgid "The download is not a valid zip file"
+msgstr "Le téléchargement n'est pas un fichier zip valide"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "Le téléchargement contient un fichier inattendu : %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "Impossible d'écrire %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Impossible d'extraire %s (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "Impossible de créer le dossier %s"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "Le téléchargement est endommagé (sa somme de contrôle ne correspond pas à celle de Google). Veuillez réessayer."
+
+msgid "The download does not contain adb"
+msgstr "Le téléchargement ne contient pas adb"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "L'adb téléchargé ne fonctionne pas sur cet ordinateur : %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "Impossible de remplacer %s - fermez les programmes qui utilisent cet adb et réessayez"
+
+msgid "The download failed"
+msgstr "Le téléchargement a échoué"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "Le téléphone n'a pas listé ses applications : %s"
@@ -295,14 +349,6 @@ msgid "Cannot create temp file %s"
 msgstr "Impossible de créer le fichier temporaire %s"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "Impossible d'extraire %s (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "Impossible d'ouvrir %s"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "Archive XAPK/APKS non valide : %s"
 
@@ -453,6 +499,13 @@ msgstr "ce lecteur n'a pas de corbeille (%s)"
 msgid "File system"
 msgstr "Système de fichiers"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "curl ou wget est nécessaire pour télécharger des fichiers - installez l'un d'eux avec votre gestionnaire de paquets"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s a échoué avec le code de sortie %d"
+
 msgid "invalid path"
 msgstr "chemin non valide"
 
@@ -492,6 +545,33 @@ msgstr "Lecteur réseau"
 
 msgid "DVD Drive"
 msgstr "Lecteur DVD"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "%s introuvable - vérifiez la connexion Internet"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "Impossible de se connecter à %s"
+
+msgid "The connection timed out"
+msgstr "Le délai de connexion a expiré"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "La connexion sécurisée à %s a échoué (erreur %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "Erreur réseau %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "Adresse non valide %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "Le serveur a répondu avec le code HTTP %lu"
 
 msgid "System"
 msgstr "Système"
@@ -966,6 +1046,9 @@ msgstr "Bureau"
 
 msgid "Downloads"
 msgstr "Téléchargements"
+
+msgid "Get adb..."
+msgstr "Obtenir adb..."
 
 msgid "Set adb path..."
 msgstr "Définir le chemin d'adb..."
@@ -1473,6 +1556,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Gestionnaire de fichiers Android et installateur d'APK - Linux et Windows"
 
+msgid "Setup helper"
+msgstr "Assistant de configuration"
+
 msgid "Open settings folder"
 msgstr "Ouvrir le dossier des paramètres"
 
@@ -1588,6 +1674,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "Renommer auto l'enregistre sous « %s »."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "Impossible d'enregistrer les paramètres dans %s"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "Tout est prêt - branchez votre téléphone avec un câble USB"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s est installé et prêt"
+
+msgid "Click to copy"
+msgstr "Cliquer pour copier"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "« %s » copié - collez-le dans un terminal"
+
+msgid "Copied"
+msgstr "Copié"
+
+msgid "Looking for adb..."
+msgstr "Recherche d'adb..."
+
+msgid "adb is ready"
+msgstr "adb est prêt"
+
+msgid "adb was downloaded and is ready"
+msgstr "adb a été téléchargé et est prêt"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "Version %s - %s"
+
+msgid "adb was not found"
+msgstr "adb est introuvable"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "Sans adb, ADBuddy ne peut pas joindre votre téléphone. Obtenez-le ci-dessous - cela ne prend qu'une minute."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "Téléchargement de platform-tools depuis Google..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s sur %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "%s téléchargés"
+
+msgid "Installing..."
+msgstr "Installation..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "Vérification, décompression et test du téléchargement"
+
+msgid "Check again"
+msgstr "Vérifier à nouveau"
+
+msgid "Download adb from Google"
+msgstr "Télécharger adb depuis Google"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "Récupère les Android SDK Platform-Tools officiels depuis dl.google.com et les garde dans %s. Rien n'est installé dans le système."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "En téléchargeant, vous acceptez les conditions de licence des Android SDK Platform-Tools."
+
+msgid "License terms"
+msgstr "Conditions de licence"
+
+msgid "Or install adb with your package manager"
+msgstr "Ou installez adb avec votre gestionnaire de paquets"
+
+msgid "Install adb with your package manager"
+msgstr "Installer adb avec votre gestionnaire de paquets"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "Exécutez la commande de votre système dans un terminal (cliquez dessus pour la copier), puis appuyez sur Vérifier à nouveau."
+
+msgid "Welcome to ADBuddy"
+msgstr "Bienvenue dans ADBuddy"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "Trois étapes rapides et c'est prêt. Tout peut être modifié plus tard dans les Paramètres."
+
+msgid "Choose your language"
+msgstr "Choisissez votre langue"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "ADBuddy suit la langue de votre système, sauf si vous en choisissez une autre."
+
+msgid "Pick a theme"
+msgstr "Choisissez un thème"
+
+msgid "Get adb"
+msgstr "Obtenir adb"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "ADBuddy communique avec votre téléphone via adb, l'Android Debug Bridge des Android SDK Platform-Tools de Google."
+
+msgid "Back"
+msgstr "Retour"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "Étape %d sur %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "Attendez la fin du téléchargement ou annulez-le"
+
+msgctxt "button"
+msgid "Done"
+msgstr "Terminé"
+
+msgid "Next"
+msgstr "Suivant"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "Préparation du dépôt... %d%%"
 
@@ -1645,10 +1851,6 @@ msgstr "Bienvenue dans ADBuddy - recherche d'appareils..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "Zoom %d%%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "Impossible d'enregistrer les paramètres dans %s"
 
 #, c-format
 msgid "Copied %d item to the drop target"
