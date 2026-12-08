@@ -177,6 +177,8 @@ def run_app(binary, home, script, out, name, size="1280x800", env_extra=None, ar
                ADBUDDY_CONFIG=os.path.join(out, name + ".ini"), ADBUDDY_SETUP="0")
     env.pop("ADBUDDY_THEME", None)
     env.update(env_extra or {})
+    for k in [k for k, v in env.items() if v is None]:   # None in env_extra: unset it
+        del env[k]
     r = subprocess.run([binary, "--sim", path, "--size", size, *args], env=env, cwd=out,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
     text = r.stdout.decode(errors="replace")
@@ -1131,11 +1133,20 @@ def main():
         threading.Thread(target=httpd.serve_forever, daemon=True).start()
         data_home = os.path.join(work, "xdg-data")
         tools = os.path.join(data_home, "adbuddy", "platform-tools")
-        setup_env = {"ADBUDDY_SETUP": "", "XDG_DATA_HOME": data_home,
+        # a computer without adb (CI runners have the Android SDK): PATH holds only the downloaders
+        nobin = os.path.join(work, "no-adb-bin")
+        os.makedirs(nobin)
+        for tool in ("curl", "wget"):
+            found = shutil.which(tool)
+            if found:
+                os.symlink(found, os.path.join(nobin, tool))
+        setup_env = {"ADBUDDY_SETUP": "", "XDG_DATA_HOME": data_home, "PATH": nobin,
+                     "ADB": None, "ANDROID_HOME": None, "ANDROID_SDK_ROOT": None,
                      "ADBUDDY_SDK_REPO": f"http://127.0.0.1:{httpd.server_address[1]}/"}
         try:
             # a download whose checksum doesn't match Google's index is refused, nothing is kept
             write_index("0" * 40)
+            check(os.listdir(nobin), "curl or wget is available for the download")
             run_app(binary, home, """
 40 shot $OUT/20-language.png
 +5 key enter
