@@ -46,6 +46,60 @@ msgstr "%s を作成できません"
 msgid "write error (disk full?)"
 msgstr "書き込みエラー（ディスクがいっぱい？）"
 
+msgid "it could not be started"
+msgstr "起動できませんでした"
+
+msgid "it did not answer"
+msgstr "応答がありませんでした"
+
+#, c-format
+msgid "exit code %d"
+msgstr "終了コード %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s が動作しません: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "%s を開けません"
+
+msgid "The download is not a valid zip file"
+msgstr "ダウンロードしたファイルは有効な zip ファイルではありません"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "ダウンロードしたファイルに予期しないファイルが含まれています: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "%s に書き込めません"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "%s を展開できませんでした (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "フォルダー %s を作成できません"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "ダウンロードしたファイルが破損しています (チェックサムが Google のものと一致しません)。もう一度お試しください。"
+
+msgid "The download does not contain adb"
+msgstr "ダウンロードしたファイルに adb が含まれていません"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "ダウンロードした adb はこのコンピューターで動作しません: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "%s を置き換えられません - その adb を使用しているプログラムを閉じてからもう一度お試しください"
+
+msgid "The download failed"
+msgstr "ダウンロードに失敗しました"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "スマートフォンがアプリの一覧を返しませんでした: %s"
@@ -285,14 +339,6 @@ msgid "Cannot create temp file %s"
 msgstr "一時ファイル %s を作成できません"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "%s を展開できませんでした (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "%s を開けません"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "有効な XAPK/APKS アーカイブではありません: %s"
 
@@ -442,6 +488,13 @@ msgstr "このドライブにはゴミ箱がありません (%s)"
 msgid "File system"
 msgstr "ファイルシステム"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "ファイルのダウンロードには curl または wget が必要です - パッケージマネージャーでどちらかをインストールしてください"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s が終了コード %d で失敗しました"
+
 msgid "invalid path"
 msgstr "無効なパス"
 
@@ -481,6 +534,33 @@ msgstr "ネットワーク ドライブ"
 
 msgid "DVD Drive"
 msgstr "DVD ドライブ"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "%s が見つかりません - インターネット接続を確認してください"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "%s に接続できませんでした"
+
+msgid "The connection timed out"
+msgstr "接続がタイムアウトしました"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "%s へのセキュア接続に失敗しました (エラー %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "ネットワークエラー %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "無効なアドレス %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "サーバーが HTTP ステータス %lu を返しました"
 
 msgid "System"
 msgstr "システム"
@@ -940,6 +1020,9 @@ msgstr "デスクトップ"
 
 msgid "Downloads"
 msgstr "ダウンロード"
+
+msgid "Get adb..."
+msgstr "adb を入手..."
 
 msgid "Set adb path..."
 msgstr "adb のパスを設定..."
@@ -1443,6 +1526,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Android 用ファイルマネージャー兼 APK インストーラー - Linux および Windows"
 
+msgid "Setup helper"
+msgstr "セットアップ ヘルパー"
+
 msgid "Open settings folder"
 msgstr "設定フォルダーを開く"
 
@@ -1557,6 +1643,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "自動で名前変更すると「%s」として保存されます。"
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "設定を %s に保存できませんでした"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "準備完了 - USB ケーブルでスマートフォンを接続してください"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s がインストールされ、使用できます"
+
+msgid "Click to copy"
+msgstr "クリックしてコピー"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "「%s」をコピーしました - ターミナルに貼り付けてください"
+
+msgid "Copied"
+msgstr "コピーしました"
+
+msgid "Looking for adb..."
+msgstr "adb を探しています..."
+
+msgid "adb is ready"
+msgstr "adb の準備ができました"
+
+msgid "adb was downloaded and is ready"
+msgstr "adb をダウンロードしました。使用できます"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "バージョン %s - %s"
+
+msgid "adb was not found"
+msgstr "adb が見つかりません"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "adb がないと ADBuddy はスマートフォンにアクセスできません。下から入手してください - 1 分で終わります。"
+
+msgid "Downloading platform-tools from Google..."
+msgstr "Google から platform-tools をダウンロードしています..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s / %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "%s ダウンロード済み"
+
+msgid "Installing..."
+msgstr "インストールしています..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "ダウンロードしたファイルを確認、展開、テストしています"
+
+msgid "Check again"
+msgstr "再確認"
+
+msgid "Download adb from Google"
+msgstr "Google から adb をダウンロード"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "公式の Android SDK Platform-Tools を dl.google.com から取得し、%s に保存します。システム全体には何もインストールされません。"
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "ダウンロードすると、Android SDK Platform-Tools のライセンス条項に同意したことになります。"
+
+msgid "License terms"
+msgstr "ライセンス条項"
+
+msgid "Or install adb with your package manager"
+msgstr "またはパッケージマネージャーで adb をインストール"
+
+msgid "Install adb with your package manager"
+msgstr "パッケージマネージャーで adb をインストール"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "お使いのシステムのコマンドをターミナルで実行し (クリックでコピー)、[再確認] を押してください。"
+
+msgid "Welcome to ADBuddy"
+msgstr "ADBuddy へようこそ"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "3 つの簡単なステップで準備完了です。すべて後から設定で変更できます。"
+
+msgid "Choose your language"
+msgstr "言語を選択"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "別の言語を選ばない限り、ADBuddy はシステムの言語を使用します。"
+
+msgid "Pick a theme"
+msgstr "テーマを選択"
+
+msgid "Get adb"
+msgstr "adb を入手"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "ADBuddy は adb を使ってスマートフォンと通信します。adb は Google の Android SDK Platform-Tools に含まれる Android Debug Bridge です。"
+
+msgid "Back"
+msgstr "戻る"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "ステップ %d / %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "ダウンロードが終わるまで待つか、キャンセルしてください"
+
+msgctxt "button"
+msgid "Done"
+msgstr "完了"
+
+msgid "Next"
+msgstr "次へ"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "ドロップの準備中... %d%%"
 
@@ -1613,10 +1819,6 @@ msgstr "ADBuddy へようこそ - デバイスを探しています..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "ズーム %d%%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "設定を %s に保存できませんでした"
 
 #, c-format
 msgid "Copied %d item to the drop target"

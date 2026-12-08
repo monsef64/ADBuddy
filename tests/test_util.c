@@ -11,6 +11,7 @@
 #include "yuv.h"
 #include "iconraster.h"
 #include "applist.h"
+#include "adbsetup.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -165,6 +166,12 @@ static void test_settings(void) {
     CHECK(g_settings.zoom > 1.29f && g_settings.zoom < 1.31f);
     CHECK(g_settings.showHidden);
     CHECK_STR(g_settings.adbPath, "/opt/platform tools/adb");
+    CHECK(!g_settings.setupDone);            // the setup helper shows until Done
+    g_settings.setupDone = true;
+    CHECK(settings_save());
+    settings_defaults(&g_settings);
+    CHECK(settings_load());
+    CHECK(g_settings.setupDone);
     // a session override is not persisted...
     settings_override_theme(THEME_LIGHT);
     CHECK(settings_save());
@@ -444,6 +451,141 @@ static void test_applist(void) {
     CHECK(applist_cmp(&a, &a) == 0);
 }
 
+
+static void sha1_hex(const void *data, size_t len, char out[41]) {
+    Sha1 c;
+    unsigned char d[20];
+    sha1_init(&c);
+    sha1_update(&c, data, len);
+    sha1_final(&c, d);
+    for (int i = 0; i < 20; i++) snprintf(out + i * 2, 3, "%02x", d[i]);
+}
+
+static void test_adbsetup(void) {
+    // SHA-1 (FIPS 180 examples)
+    char hex[41];
+    sha1_hex("", 0, hex);
+    CHECK_STR(hex, "da39a3ee5e6b4b0d3255bfef95601890afd80709");
+    sha1_hex("abc", 3, hex);
+    CHECK_STR(hex, "a9993e364706816aba3e25717850c26c9cd0d89d");
+    const char *two = "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq";
+    sha1_hex(two, strlen(two), hex);
+    CHECK_STR(hex, "84983e441c3bd26ebaae4aa1f95129e5e54670f1");
+    {   // a million 'a', fed in uneven pieces
+        Sha1 c;
+        unsigned char d[20];
+        char block[777];
+        memset(block, 'a', sizeof(block));
+        sha1_init(&c);
+        size_t left = 1000000;
+        while (left) { size_t n = left < sizeof(block) ? left : sizeof(block); sha1_update(&c, block, n); left -= n; }
+        sha1_final(&c, d);
+        for (int i = 0; i < 20; i++) snprintf(hex + i * 2, 3, "%02x", d[i]);
+        CHECK_STR(hex, "34aa973cd4c4daa4f61eeb2bdbad27316534016f");
+    }
+    {   // sha1_file_hex
+        char path[PLAT_PATH_MAX];
+        snprintf(path, sizeof(path), "%s%ssha1-test.txt", plat_app_temp_dir(), PLAT_SEP_STR);
+        FILE *f = plat_fopen(path, "wb");
+        CHECK(f != NULL);
+        if (f) { fputs("abc", f); fclose(f); }
+        CHECK(sha1_file_hex(path, hex));
+        CHECK_STR(hex, "a9993e364706816aba3e25717850c26c9cd0d89d");
+        plat_remove_file(path);
+        CHECK(!sha1_file_hex(path, hex));
+    }
+
+    // Google's repository index: newest stable archive for the host
+    const char *xml =
+        "<sdk:sdk-repository xmlns:sdk=\"x\">\n"
+        "<remotePackage path=\"build-tools;30.0.0\"><revision><major>30</major></revision><channelRef ref=\"channel-0\"/>"
+        "<archives><archive><complete><size>5</size><checksum type=\"sha1\">aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</checksum>"
+        "<url>build-tools.zip</url></complete><host-os>linux</host-os></archive></archives></remotePackage>\n"
+        "<remotePackage path=\"platform-tools\">\n<revision>\n <major>37</major>\n <minor>0</minor>\n <micro>1</micro>\n</revision>\n"
+        "<channelRef ref=\"channel-0\"/><archives>\n"
+        "<archive><complete><size>9054187</size><checksum type=\"sha1\">477254AA5F903C15CF51001717BDF347FB6B53E0</checksum>"
+        "<url>platform-tools_r37.0.1-linux.zip</url></complete><host-os>linux</host-os></archive>\n"
+        "<archive><complete><size>8044989</size><checksum type=\"sha1\">e03e78b1d80b396f1c3358e31251cb31740e1110</checksum>"
+        "<url>platform-tools_r37.0.1-win.zip</url></complete><host-os>windows</host-os></archive>\n"
+        "</archives></remotePackage>\n"
+        // newer, but a preview / another channel / another CPU: ignored
+        "<remotePackage path=\"platform-tools\"><revision><major>38</major><minor>0</minor><micro>0</micro><preview>1</preview></revision>"
+        "<channelRef ref=\"channel-0\"/><archives><archive><complete><size>1</size><checksum type=\"sha1\">1111111111111111111111111111111111111111</checksum>"
+        "<url>p.zip</url></complete><host-os>linux</host-os></archive></archives></remotePackage>\n"
+        "<remotePackage path=\"platform-tools\"><revision><major>38</major><minor>1</minor><micro>0</micro></revision>"
+        "<channelRef ref=\"channel-2\"/><archives><archive><complete><size>1</size><checksum type=\"sha1\">2222222222222222222222222222222222222222</checksum>"
+        "<url>beta.zip</url></complete><host-os>linux</host-os></archive></archives></remotePackage>\n"
+        "<remotePackage path=\"platform-tools\"><revision><major>39</major><minor>0</minor><micro>0</micro></revision>"
+        "<channelRef ref=\"channel-0\"/><archives><archive><complete><size>1</size><checksum type=\"sha1\">3333333333333333333333333333333333333333</checksum>"
+        "<url>arm.zip</url></complete><host-os>linux</host-os><host-arch>aarch64</host-arch></archive></archives></remotePackage>\n"
+        // older stable: loses to 37.0.1
+        "<remotePackage path=\"platform-tools\"><revision><major>36</major><minor>9</minor><micro>9</micro></revision>"
+        "<channelRef ref=\"channel-0\"/><archives><archive><complete><size>1</size><checksum type=\"sha1\">4444444444444444444444444444444444444444</checksum>"
+        "<url>old.zip</url></complete><host-os>linux</host-os></archive></archives></remotePackage>\n"
+        "</sdk:sdk-repository>\n";
+    PlatformToolsArchive a;
+    CHECK(adbsetup_parse_repository(xml, "linux", &a));
+    CHECK_STR(a.url, "platform-tools_r37.0.1-linux.zip");
+    CHECK_STR(a.sha1, "477254aa5f903c15cf51001717bdf347fb6b53e0");
+    CHECK(a.size == 9054187);
+    CHECK_STR(a.revision, "37.0.1");
+    CHECK(adbsetup_parse_repository(xml, "windows", &a));
+    CHECK_STR(a.url, "platform-tools_r37.0.1-win.zip");
+    CHECK(a.size == 8044989);
+    CHECK(!adbsetup_parse_repository(xml, "macosx", &a));
+    CHECK(!adbsetup_parse_repository("<html>not found</html>", "linux", &a));
+    CHECK(!adbsetup_parse_repository("<remotePackage path=\"platform-tools\"><revision><major>1", "linux", &a));   // cut off
+
+    // `adb version`
+    char v[64];
+    CHECK(adbsetup_parse_version("Android Debug Bridge version 1.0.41\nVersion 36.0.0-13206524\nInstalled as /usr/bin/adb\nRunning on Linux 6.8 (x86_64)\n", v, sizeof(v)));
+    CHECK_STR(v, "36.0.0-13206524");
+    CHECK(adbsetup_parse_version("Android Debug Bridge version 1.0.39\r\nRevision debian\r\n", v, sizeof(v)));
+    CHECK_STR(v, "1.0.39");
+    CHECK(!adbsetup_parse_version("bash: adb: command not found\n", v, sizeof(v)));
+
+    // zip entries that may be unpacked
+    CHECK(adbsetup_safe_entry("platform-tools/adb"));
+    CHECK(adbsetup_safe_entry("platform-tools/lib64/libc++.so"));
+    CHECK(!adbsetup_safe_entry("platform-tools/"));
+    CHECK(!adbsetup_safe_entry("other/adb"));
+    CHECK(!adbsetup_safe_entry("/platform-tools/adb"));
+    CHECK(!adbsetup_safe_entry("platform-tools/../../.bashrc"));
+    CHECK(!adbsetup_safe_entry("platform-tools/x/../../evil"));
+    CHECK(!adbsetup_safe_entry("platform-tools/./adb"));
+    CHECK(!adbsetup_safe_entry("platform-tools//adb"));
+    CHECK(!adbsetup_safe_entry("platform-tools/..\\evil.dll"));
+    CHECK(!adbsetup_safe_entry("platform-tools/C:evil"));
+    CHECK(!adbsetup_safe_entry("platform-tools/a\nb"));
+
+    // Linux distributions from /etc/os-release
+    CHECK(adbsetup_detect_distro("NAME=\"Ubuntu\"\nID=ubuntu\nID_LIKE=debian\n") == DISTRO_DEBIAN);
+    CHECK(adbsetup_detect_distro("PRETTY_NAME=\"Linux Mint 22\"\nID=linuxmint\nID_LIKE=\"ubuntu debian\"\n") == DISTRO_DEBIAN);
+    CHECK(adbsetup_detect_distro("ID=fedora\nVERSION_ID=41\n") == DISTRO_FEDORA);
+    CHECK(adbsetup_detect_distro("ID=\"rocky\"\nID_LIKE=\"rhel centos fedora\"\n") == DISTRO_FEDORA);
+    CHECK(adbsetup_detect_distro("ID=arch\n") == DISTRO_ARCH);
+    CHECK(adbsetup_detect_distro("ID=manjaro\nID_LIKE=arch\n") == DISTRO_ARCH);
+    CHECK(adbsetup_detect_distro("ID=\"opensuse-tumbleweed\"\nID_LIKE=\"opensuse suse\"\n") == DISTRO_SUSE);
+    CHECK(adbsetup_detect_distro("ID=gentoo\n") == DISTRO_GENTOO);
+    CHECK(adbsetup_detect_distro("ID=alpine\n") == DISTRO_ALPINE);
+    CHECK(adbsetup_detect_distro("ID=somethingelse\nID_LIKE=debian\r\n") == DISTRO_DEBIAN);
+    CHECK(adbsetup_detect_distro("ID=nixos\n") == DISTRO_UNKNOWN);
+    CHECK(adbsetup_detect_distro("") == DISTRO_UNKNOWN);
+    CHECK(adbsetup_detect_distro("IDX=arch\nVARIANT_ID=fedora\n") == DISTRO_UNKNOWN);   // other keys don't count
+    for (int d = 0; d < DISTRO_COUNT; d++) {
+        const DistroInfo *di = adbsetup_distro(d);
+        CHECK(di && di->name[0] && di->command[0]);
+    }
+    CHECK(adbsetup_distro(-1) == NULL && adbsetup_distro(DISTRO_COUNT) == NULL);
+    CHECK_STR(adbsetup_distro(DISTRO_DEBIAN)->command, "sudo apt install adb");
+    CHECK_STR(adbsetup_distro(DISTRO_FEDORA)->command, "sudo dnf install android-tools");
+    CHECK_STR(adbsetup_distro(DISTRO_ARCH)->command, "sudo pacman -S android-tools");
+
+    // download source and destination
+    CHECK(!strncmp(adbsetup_repo_base(), "https://dl.google.com/android/repository/", 41) || getenv("ADBUDDY_SDK_REPO"));
+    CHECK(adbsetup_install_dir()[0] != 0);
+}
+
 int main(void) {
     test_strings();
     test_remote_paths();
@@ -458,6 +600,7 @@ int main(void) {
     test_phone_volumes();
     test_iconraster();
     test_applist();
+    test_adbsetup();
     printf("%d checks, %d failed\n", g_run, g_failed);
     return g_failed ? 1 : 0;
 }

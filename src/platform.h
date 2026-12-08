@@ -116,6 +116,25 @@ void  plat_open_path(const char *path);
 // Windows %APPDATA%\ADBuddy, elsewhere $XDG_CONFIG_HOME/adbuddy or ~/.config/adbuddy.
 const char *plat_config_dir(void);
 
+// Per-user folder for files ADBuddy downloads (adb from Google's platform-tools):
+// Windows %LOCALAPPDATA%\ADBuddy, elsewhere $XDG_DATA_HOME/adbuddy or
+// ~/.local/share/adbuddy. Not created here.
+const char *plat_data_dir(void);
+
+// Renames a file or folder (same drive). Fails if `to` exists.
+bool  plat_rename(const char *from, const char *to);
+// Marks a file executable for everyone who can read it (no-op on Windows).
+void  plat_make_executable(const char *path);
+// True if new files can be created in the folder.
+bool  plat_dir_writable(const char *dir);
+
+// Downloads url (http or https) into destPath, replacing it. progress(user, done,
+// total) is called as data arrives (total 0 = unknown size); returning false cancels.
+// Windows uses WinHTTP; Linux runs curl, or wget when curl is missing.
+typedef bool (*PlatHttpProgress)(void *user, uint64_t done, uint64_t total);
+bool  plat_http_download(const char *url, const char *destPath, uint64_t expectedSize,
+                         PlatHttpProgress progress, void *user, char *err, size_t errCap);
+
 // Mounted drives / volumes, for the drive picker of the computer panel.
 typedef enum PlatDriveKind {
     PLAT_DRIVE_SYSTEM,      // "/" or the Windows system drive
@@ -171,7 +190,9 @@ void  plat_process_free(PlatProcess *p);       // does not kill a running proces
 const char *plat_self_exe(void);               // full path of the running executable
 
 // Locates the adb executable. Order: $ADB, next to our executable,
-// platform-tools next to our executable, PATH, Android SDK default locations.
+// platform-tools next to our executable, platform-tools in plat_data_dir() (both
+// where the setup helper puts the copy it downloads), PATH, Android SDK default
+// locations.
 bool  plat_find_adb(char *out, size_t cap);
 
 #endif

@@ -46,6 +46,60 @@ msgstr "no es pot crear %s"
 msgid "write error (disk full?)"
 msgstr "error d'escriptura (disc ple?)"
 
+msgid "it could not be started"
+msgstr "no s'ha pogut iniciar"
+
+msgid "it did not answer"
+msgstr "no ha respost"
+
+#, c-format
+msgid "exit code %d"
+msgstr "codi de sortida %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s no funciona: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "No es pot obrir %s"
+
+msgid "The download is not a valid zip file"
+msgstr "La baixada no és un fitxer zip vàlid"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "La baixada conté un fitxer inesperat: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "No es pot escriure %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "No s'ha pogut extreure %s (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "No es pot crear la carpeta %s"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "La baixada està malmesa (la suma de verificació no coincideix amb la de Google). Torneu-ho a provar."
+
+msgid "The download does not contain adb"
+msgstr "La baixada no conté adb"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "L'adb baixat no funciona en aquest ordinador: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "No es pot substituir %s - tanqueu els programes que fan servir aquest adb i torneu-ho a provar"
+
+msgid "The download failed"
+msgstr "La baixada ha fallat"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "El telèfon no ha llistat les seves aplicacions: %s"
@@ -295,14 +349,6 @@ msgid "Cannot create temp file %s"
 msgstr "No es pot crear el fitxer temporal %s"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "No s'ha pogut extreure %s (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "No es pot obrir %s"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "No és un arxiu XAPK/APKS vàlid: %s"
 
@@ -453,6 +499,13 @@ msgstr "aquesta unitat no té paperera (%s)"
 msgid "File system"
 msgstr "Sistema de fitxers"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "Cal curl o wget per baixar fitxers - instal·leu-ne un amb el gestor de paquets"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s ha fallat amb el codi de sortida %d"
+
 msgid "invalid path"
 msgstr "camí no vàlid"
 
@@ -492,6 +545,33 @@ msgstr "Unitat de xarxa"
 
 msgid "DVD Drive"
 msgstr "Unitat de DVD"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "No s'ha trobat %s - comproveu la connexió a Internet"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "No s'ha pogut connectar a %s"
+
+msgid "The connection timed out"
+msgstr "S'ha esgotat el temps de connexió"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "Ha fallat la connexió segura amb %s (error %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "Error de xarxa %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "Adreça no vàlida %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "El servidor ha respost amb l'estat HTTP %lu"
 
 msgid "System"
 msgstr "Sistema"
@@ -966,6 +1046,9 @@ msgstr "Escriptori"
 
 msgid "Downloads"
 msgstr "Baixades"
+
+msgid "Get adb..."
+msgstr "Obtén adb..."
 
 msgid "Set adb path..."
 msgstr "Defineix el camí d'adb..."
@@ -1473,6 +1556,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Gestor de fitxers d'Android i instal·lador d'APK - Linux i Windows"
 
+msgid "Setup helper"
+msgstr "Assistent de configuració"
+
 msgid "Open settings folder"
 msgstr "Obre la carpeta de configuració"
 
@@ -1588,6 +1674,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "El canvi de nom automàtic el desa com a «%s»."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "No s'ha pogut desar la configuració a %s"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "Tot a punt - connecteu el telèfon amb un cable USB"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s està instal·lat i a punt"
+
+msgid "Click to copy"
+msgstr "Feu clic per copiar"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "S'ha copiat «%s» - enganxeu-lo en un terminal"
+
+msgid "Copied"
+msgstr "Copiat"
+
+msgid "Looking for adb..."
+msgstr "S'està cercant adb..."
+
+msgid "adb is ready"
+msgstr "adb està a punt"
+
+msgid "adb was downloaded and is ready"
+msgstr "adb s'ha baixat i està a punt"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "Versió %s - %s"
+
+msgid "adb was not found"
+msgstr "No s'ha trobat adb"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "Sense adb, ADBuddy no pot accedir al telèfon. Obteniu-lo a continuació - només triga un minut."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "S'estan baixant les platform-tools de Google..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s de %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "%s baixats"
+
+msgid "Installing..."
+msgstr "S'està instal·lant..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "S'està comprovant, descomprimint i provant la baixada"
+
+msgid "Check again"
+msgstr "Torna a comprovar"
+
+msgid "Download adb from Google"
+msgstr "Baixa adb de Google"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "Obté les Android SDK Platform-Tools oficials de dl.google.com i les desa a %s. No s'instal·la res al sistema."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "En baixar, accepteu els termes de llicència de les Android SDK Platform-Tools."
+
+msgid "License terms"
+msgstr "Termes de llicència"
+
+msgid "Or install adb with your package manager"
+msgstr "O instal·leu adb amb el gestor de paquets"
+
+msgid "Install adb with your package manager"
+msgstr "Instal·la adb amb el gestor de paquets"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "Executeu l'ordre del vostre sistema en un terminal (feu-hi clic per copiar-la) i després premeu Torna a comprovar."
+
+msgid "Welcome to ADBuddy"
+msgstr "Us donem la benvinguda a ADBuddy"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "Tres passos ràpids i a punt. Ho podeu canviar tot més tard a la Configuració."
+
+msgid "Choose your language"
+msgstr "Trieu la llengua"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "ADBuddy segueix la llengua del sistema llevat que en trieu una altra."
+
+msgid "Pick a theme"
+msgstr "Trieu un tema"
+
+msgid "Get adb"
+msgstr "Obtén adb"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "ADBuddy es comunica amb el telèfon mitjançant adb, l'Android Debug Bridge de les Android SDK Platform-Tools de Google."
+
+msgid "Back"
+msgstr "Enrere"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "Pas %d de %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "Espereu que acabi la baixada o cancel·leu-la"
+
+msgctxt "button"
+msgid "Done"
+msgstr "Fet"
+
+msgid "Next"
+msgstr "Següent"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "S'està preparant per deixar anar... %d %%"
 
@@ -1645,10 +1851,6 @@ msgstr "Benvinguts a ADBuddy - s'estan cercant dispositius..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "Zoom %d %%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "No s'ha pogut desar la configuració a %s"
 
 #, c-format
 msgid "Copied %d item to the drop target"

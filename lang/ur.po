@@ -46,6 +46,60 @@ msgstr "%s نہیں بنایا جا سکا"
 msgid "write error (disk full?)"
 msgstr "لکھنے میں خرابی (ڈسک بھر گئی؟)"
 
+msgid "it could not be started"
+msgstr "اسے شروع نہیں کیا جا سکا"
+
+msgid "it did not answer"
+msgstr "اس نے جواب نہیں دیا"
+
+#, c-format
+msgid "exit code %d"
+msgstr "ایگزٹ کوڈ %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s کام نہیں کر رہا: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "%s نہیں کھل سکا"
+
+msgid "The download is not a valid zip file"
+msgstr "ڈاؤن لوڈ درست zip فائل نہیں ہے"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "ڈاؤن لوڈ میں ایک غیر متوقع فائل ہے: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "%s نہیں لکھا جا سکا"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "%s نکالا نہیں جا سکا (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "فولڈر %s نہیں بنایا جا سکا"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "ڈاؤن لوڈ خراب ہے (اس کا چیک سم Google والے سے نہیں ملتا)۔ براہ کرم دوبارہ کوشش کریں۔"
+
+msgid "The download does not contain adb"
+msgstr "ڈاؤن لوڈ میں adb نہیں ہے"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "ڈاؤن لوڈ کیا گیا adb اس کمپیوٹر پر نہیں چلتا: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "%s کو تبدیل نہیں کیا جا سکا - وہ پروگرام بند کریں جو یہ adb استعمال کر رہے ہیں اور دوبارہ کوشش کریں"
+
+msgid "The download failed"
+msgstr "ڈاؤن لوڈ ناکام ہو گیا"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "فون نے اپنی ایپس کی فہرست نہیں دکھائی: %s"
@@ -295,14 +349,6 @@ msgid "Cannot create temp file %s"
 msgstr "عارضی فائل %s نہیں بن سکی"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "%s نکالا نہیں جا سکا (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "%s نہیں کھل سکا"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "درست XAPK/APKS آرکائیو نہیں: %s"
 
@@ -453,6 +499,13 @@ msgstr "اس ڈرائیو میں ردی کی ٹوکری نہیں ہے (%s)"
 msgid "File system"
 msgstr "فائل سسٹم"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "فائلیں ڈاؤن لوڈ کرنے کے لیے curl یا wget درکار ہے - پیکیج مینیجر سے ان میں سے ایک انسٹال کریں"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s ایگزٹ کوڈ %d کے ساتھ ناکام ہوا"
+
 msgid "invalid path"
 msgstr "غلط راستہ"
 
@@ -492,6 +545,33 @@ msgstr "نیٹ ورک ڈرائیو"
 
 msgid "DVD Drive"
 msgstr "DVD ڈرائیو"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "%s نہیں ملا - انٹرنیٹ کنکشن چیک کریں"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "%s سے کنکٹ نہیں ہو سکا"
+
+msgid "The connection timed out"
+msgstr "کنکشن کا وقت ختم ہو گیا"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "%s سے محفوظ کنکشن ناکام ہوا (خرابی %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "نیٹ ورک کی خرابی %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "غلط پتہ %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "سرور نے HTTP اسٹیٹس %lu کے ساتھ جواب دیا"
 
 msgid "System"
 msgstr "سسٹم"
@@ -966,6 +1046,9 @@ msgstr "ڈیسک ٹاپ"
 
 msgid "Downloads"
 msgstr "ڈاؤن لوڈز"
+
+msgid "Get adb..."
+msgstr "adb حاصل کریں..."
 
 msgid "Set adb path..."
 msgstr "adb کا راستہ مقرر کریں..."
@@ -1473,6 +1556,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Android فائل مینیجر اور APK انسٹالر - Linux اور Windows"
 
+msgid "Setup helper"
+msgstr "سیٹ اپ مددگار"
+
 msgid "Open settings folder"
 msgstr "ترتیبات کا فولڈر کھولیں"
 
@@ -1588,6 +1674,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "خودکار نام اسے \"%s\" کے طور پر محفوظ کرتا ہے۔"
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "ترتیبات %s میں محفوظ نہیں ہو سکیں"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "سب تیار ہے - اپنا فون USB کیبل سے جوڑیں"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s انسٹال اور تیار ہے"
+
+msgid "Click to copy"
+msgstr "کاپی کرنے کے لیے کلک کریں"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "\"%s\" کاپی ہو گیا - اسے ٹرمینل میں پیسٹ کریں"
+
+msgid "Copied"
+msgstr "کاپی ہو گیا"
+
+msgid "Looking for adb..."
+msgstr "adb تلاش کیا جا رہا ہے..."
+
+msgid "adb is ready"
+msgstr "adb تیار ہے"
+
+msgid "adb was downloaded and is ready"
+msgstr "adb ڈاؤن لوڈ ہو گیا اور تیار ہے"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "ورژن %s - %s"
+
+msgid "adb was not found"
+msgstr "adb نہیں ملا"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "adb کے بغیر ADBuddy آپ کے فون تک نہیں پہنچ سکتا۔ اسے نیچے سے حاصل کریں - صرف ایک منٹ لگتا ہے۔"
+
+msgid "Downloading platform-tools from Google..."
+msgstr "Google سے platform-tools ڈاؤن لوڈ ہو رہے ہیں..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s / %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "%s ڈاؤن لوڈ ہوا"
+
+msgid "Installing..."
+msgstr "انسٹال ہو رہا ہے..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "ڈاؤن لوڈ کی جانچ، ان زپ اور ٹیسٹ ہو رہا ہے"
+
+msgid "Check again"
+msgstr "دوبارہ چیک کریں"
+
+msgid "Download adb from Google"
+msgstr "Google سے adb ڈاؤن لوڈ کریں"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "آفیشل Android SDK Platform-Tools کو dl.google.com سے حاصل کر کے %s میں رکھتا ہے۔ پورے سسٹم میں کچھ انسٹال نہیں ہوتا۔"
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "ڈاؤن لوڈ کر کے آپ Android SDK Platform-Tools کی لائسنس شرائط قبول کرتے ہیں۔"
+
+msgid "License terms"
+msgstr "لائسنس کی شرائط"
+
+msgid "Or install adb with your package manager"
+msgstr "یا پیکیج مینیجر سے adb انسٹال کریں"
+
+msgid "Install adb with your package manager"
+msgstr "پیکیج مینیجر سے adb انسٹال کریں"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "اپنے سسٹم کی کمانڈ ٹرمینل میں چلائیں (کاپی کرنے کے لیے اس پر کلک کریں)، پھر دوبارہ چیک کریں دبائیں۔"
+
+msgid "Welcome to ADBuddy"
+msgstr "ADBuddy میں خوش آمدید"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "تین تیز قدم اور آپ تیار ہیں۔ سب کچھ بعد میں سیٹنگز میں بدلا جا سکتا ہے۔"
+
+msgid "Choose your language"
+msgstr "اپنی زبان منتخب کریں"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "ADBuddy آپ کے سسٹم کی زبان استعمال کرتا ہے جب تک آپ کوئی اور زبان نہ چنیں۔"
+
+msgid "Pick a theme"
+msgstr "تھیم منتخب کریں"
+
+msgid "Get adb"
+msgstr "adb حاصل کریں"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "ADBuddy آپ کے فون سے adb کے ذریعے بات کرتا ہے، جو Google کے Android SDK Platform-Tools کا Android Debug Bridge ہے۔"
+
+msgid "Back"
+msgstr "واپس"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "مرحلہ %d از %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "ڈاؤن لوڈ مکمل ہونے کا انتظار کریں یا اسے منسوخ کریں"
+
+msgctxt "button"
+msgid "Done"
+msgstr "ہو گیا"
+
+msgid "Next"
+msgstr "اگلا"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "چھوڑنے کی تیاری... %d%%"
 
@@ -1645,10 +1851,6 @@ msgstr "ADBuddy میں خوش آمدید - آلات تلاش کیے جا رہے 
 #, c-format
 msgid "Zoom %d%%"
 msgstr "زوم %d%%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "ترتیبات %s میں محفوظ نہیں ہو سکیں"
 
 #, c-format
 msgid "Copied %d item to the drop target"

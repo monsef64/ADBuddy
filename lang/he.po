@@ -46,6 +46,60 @@ msgstr "לא ניתן ליצור את %s"
 msgid "write error (disk full?)"
 msgstr "שגיאת כתיבה (הדיסק מלא?)"
 
+msgid "it could not be started"
+msgstr "לא ניתן היה להפעיל אותו"
+
+msgid "it did not answer"
+msgstr "הוא לא הגיב"
+
+#, c-format
+msgid "exit code %d"
+msgstr "קוד יציאה %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s לא עובד: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "לא ניתן לפתוח את %s"
+
+msgid "The download is not a valid zip file"
+msgstr "ההורדה אינה קובץ zip תקין"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "ההורדה מכילה קובץ לא צפוי: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "לא ניתן לכתוב את %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "חילוץ %s נכשל (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "לא ניתן ליצור את התיקייה %s"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "ההורדה פגומה (סכום הביקורת שלה לא תואם לזה של Google). נא לנסות שוב."
+
+msgid "The download does not contain adb"
+msgstr "ההורדה אינה מכילה adb"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "ה-adb שהורד לא פועל במחשב זה: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "לא ניתן להחליף את %s - יש לסגור תוכניות שמשתמשות ב-adb הזה ולנסות שוב"
+
+msgid "The download failed"
+msgstr "ההורדה נכשלה"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "הטלפון לא הציג את רשימת האפליקציות שלו: %s"
@@ -305,14 +359,6 @@ msgid "Cannot create temp file %s"
 msgstr "לא ניתן ליצור קובץ זמני %s"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "חילוץ %s נכשל (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "לא ניתן לפתוח את %s"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "אינו ארכיון XAPK/APKS תקין: %s"
 
@@ -464,6 +510,13 @@ msgstr "לכונן זה אין אשפה (%s)"
 msgid "File system"
 msgstr "מערכת הקבצים"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "נדרש curl או wget כדי להוריד קבצים - יש להתקין אחד מהם בעזרת מנהל החבילות"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s נכשל עם קוד יציאה %d"
+
 msgid "invalid path"
 msgstr "נתיב לא חוקי"
 
@@ -503,6 +556,33 @@ msgstr "כונן רשת"
 
 msgid "DVD Drive"
 msgstr "כונן DVD"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "לא נמצא %s - יש לבדוק את החיבור לאינטרנט"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "לא ניתן להתחבר אל %s"
+
+msgid "The connection timed out"
+msgstr "תם הזמן הקצוב לחיבור"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "החיבור המאובטח אל %s נכשל (שגיאה %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "שגיאת רשת %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "כתובת לא תקינה %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "השרת ענה בסטטוס HTTP %lu"
 
 msgid "System"
 msgstr "מערכת"
@@ -992,6 +1072,9 @@ msgstr "שולחן העבודה"
 
 msgid "Downloads"
 msgstr "הורדות"
+
+msgid "Get adb..."
+msgstr "השגת adb..."
 
 msgid "Set adb path..."
 msgstr "הגדרת נתיב adb..."
@@ -1503,6 +1586,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "מנהל קבצים ומתקין APK ל-Android - Linux ו-Windows"
 
+msgid "Setup helper"
+msgstr "אשף ההגדרה"
+
 msgid "Open settings folder"
 msgstr "פתיחת תיקיית ההגדרות"
 
@@ -1619,6 +1705,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "שינוי שם אוטומטי ישמור אותו בשם \"%s\"."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "לא ניתן היה לשמור את ההגדרות אל %s"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "הכול מוכן - יש לחבר את הטלפון בכבל USB"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s מותקן ומוכן"
+
+msgid "Click to copy"
+msgstr "יש ללחוץ כדי להעתיק"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "\"%s\" הועתק - יש להדביק אותו בטרמינל"
+
+msgid "Copied"
+msgstr "הועתק"
+
+msgid "Looking for adb..."
+msgstr "מחפש את adb..."
+
+msgid "adb is ready"
+msgstr "adb מוכן"
+
+msgid "adb was downloaded and is ready"
+msgstr "adb הורד ומוכן"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "גרסה %s - %s"
+
+msgid "adb was not found"
+msgstr "adb לא נמצא"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "בלי adb, ADBuddy לא יכול להגיע לטלפון. אפשר להשיג אותו למטה - זה לוקח רק דקה."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "מוריד את platform-tools מ-Google..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s מתוך %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "הורדו %s"
+
+msgid "Installing..."
+msgstr "מתקין..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "בודק, מחלץ ובודק את ההורדה"
+
+msgid "Check again"
+msgstr "לבדוק שוב"
+
+msgid "Download adb from Google"
+msgstr "הורדת adb מ-Google"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "מוריד את Android SDK Platform-Tools הרשמיים מ-dl.google.com ושומר אותם ב-%s. שום דבר לא מותקן במערכת."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "בהורדה זו את/ה מקבל/ת את תנאי הרישיון של Android SDK Platform-Tools."
+
+msgid "License terms"
+msgstr "תנאי הרישיון"
+
+msgid "Or install adb with your package manager"
+msgstr "או להתקין את adb בעזרת מנהל החבילות"
+
+msgid "Install adb with your package manager"
+msgstr "התקנת adb בעזרת מנהל החבילות"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "יש להריץ את הפקודה עבור המערכת שלך בטרמינל (לחיצה עליה מעתיקה אותה) ואז ללחוץ על לבדוק שוב."
+
+msgid "Welcome to ADBuddy"
+msgstr "ברוכים הבאים ל-ADBuddy"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "שלושה שלבים מהירים ואפשר להתחיל. אפשר לשנות הכול מאוחר יותר בהגדרות."
+
+msgid "Choose your language"
+msgstr "בחירת שפה"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "ADBuddy משתמש בשפת המערכת, אלא אם בוחרים שפה אחרת."
+
+msgid "Pick a theme"
+msgstr "בחירת ערכת נושא"
+
+msgid "Get adb"
+msgstr "השגת adb"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "ADBuddy מדבר עם הטלפון דרך adb, ה-Android Debug Bridge מתוך Android SDK Platform-Tools של Google."
+
+msgid "Back"
+msgstr "חזרה"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "שלב %d מתוך %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "יש להמתין לסיום ההורדה או לבטל אותה"
+
+msgctxt "button"
+msgid "Done"
+msgstr "סיום"
+
+msgid "Next"
+msgstr "הבא"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "מכין לשחרור... %d%%"
 
@@ -1677,10 +1883,6 @@ msgstr "ברוכים הבאים ל-ADBuddy - מחפש מכשירים..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "מרחק תצוגה %d%%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "לא ניתן היה לשמור את ההגדרות אל %s"
 
 #, c-format
 msgid "Copied %d item to the drop target"

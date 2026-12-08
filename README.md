@@ -114,6 +114,27 @@ Runs on **Linux** (X11) and **Windows**.
   available after ADBuddy closes, and are cleared after a week. APK/XAPK files
   on the computer are installed on the phone instead.
 
+**First start**
+- A short **setup helper** opens the first time ADBuddy runs, in three steps
+  (Back / Next, Enter and Esc work too):
+  1. **Language**: the system language or any of the 41 others, applied at once;
+  2. **Theme**: system, light, dark, Mocha, Dracula or Solarized, previewed live;
+  3. **adb**: if no adb is found, **Download** fetches the official Android SDK
+     Platform-Tools from Google (`dl.google.com/android/repository`). ADBuddy reads
+     Google's repository index, picks the newest stable release for your system,
+     checks the download's size and SHA-1, unpacks it, tests `adb version` and
+     starts using it right away. Nothing is installed system-wide: it goes to
+     `~/.local/share/adbuddy/platform-tools` on Linux, and on Windows next to
+     `ADBuddy.exe` (or `%LOCALAPPDATA%\ADBuddy\platform-tools` when that folder
+     is read-only). The download shows its progress and can be cancelled. On Linux,
+     the step also lists the package-manager command for Ubuntu / Debian / Mint,
+     Fedora, Arch / Manjaro, openSUSE, Gentoo and Alpine in console-style,
+     read-only, colour-highlighted boxes, with your own distribution first. Click
+     a box to copy its command, then press **Check again**.
+- **Done** saves `setup_done=1` and the helper never opens again on its own.
+  Settings → adb → **Setup helper** opens it again. When adb is missing, the
+  phone pane and Settings also offer **Get adb...**.
+
 **Appearance and settings**
 - Five themes: **Light**, **Dark**, **Catppuccin Mocha**, **Dracula** and
   **Solarized Light**, picked from preview cards in Settings. The header's
@@ -244,8 +265,9 @@ cmake --build build
 ```
 
 The result is a single GUI-subsystem `ADBuddy.exe` with an icon and version
-info. Put `adb.exe` (with `AdbWinApi.dll`/`AdbWinUsbApi.dll`) next to it, or
-install Android platform-tools.
+info. On first start the setup helper downloads adb from Google next to it. You
+can also put `adb.exe` (with `AdbWinApi.dll`/`AdbWinUsbApi.dll`) there yourself,
+or install Android platform-tools.
 
 ### Cross-compiling Windows from Linux (zig)
 
@@ -394,10 +416,13 @@ the main window takes over.
 | `ADBUDDY_LIBAVCODEC` | path of the libavcodec library to use for mirroring (instead of the bundled one) |
 | `ADBUDDY_MIRROR_DECODER` | `ffmpeg` or `mf` (Windows) to use only that decoder; `none` for screenshots only |
 | `ADBUDDY_MIRROR_DEBUG=1` | print the mirroring protocol log to stderr |
+| `ADBUDDY_SETUP` | `1`: show the first-start setup helper now; `0`: never show it |
+| `ADBUDDY_SDK_REPO` | download platform-tools from this repository URL instead of `https://dl.google.com/android/repository/` (tests) |
 
 When adb is needed, it is looked up in this order: `--adb`, `$ADB`, the path set
 in Settings, next to the
-executable, `platform-tools/` next to the executable, `PATH`, then
+executable, `platform-tools/` next to the executable, the platform-tools
+downloaded by the setup helper, `PATH`, then
 `ANDROID_HOME`/`ANDROID_SDK_ROOT` (on Windows also
 `%LOCALAPPDATA%\Android\Sdk`).
 
@@ -411,8 +436,10 @@ ctest --test-dir build-headless --output-on-failure
 
 - **`unit_util`** (`tests/test_util.c`) tests the path, formatting, quoting and
   URI helpers, the `photo (1).jpg` numbering, the phone storage (`df` / `sm`) parser, the JPEG-orientation and GIF-delay parsers, the app list parsers (`pm list
-  packages`, scrcpy's `list_apps`, package-name checks, search) and the settings file
-  (round-trip, session override, bad values).
+  packages`, scrcpy's `list_apps`, package-name checks, search), the setup helper
+  (SHA-1, Google's repository index, `adb version`, safe zip entries, Linux
+  distribution detection) and the settings file (round-trip, session override,
+  bad values).
 - **`e2e`** (`tests/run_e2e.py`, headless builds only, needs Python 3) runs the
   real UI against a fake phone. Each scenario scripts mouse/keyboard input,
   takes screenshots and then checks the resulting files:
@@ -451,6 +478,10 @@ ctest --test-dir build-headless --output-on-failure
      the APKs of a split app, *Show system apps* (saved), enable a disabled app from
      the menu, remove a system app for the user; a tab switch still moving 3 frames
      in, and shown at once with animations off.
+  20. setup helper: a download whose SHA-1 doesn't match Google's index is refused
+     and cleaned up; French + Dracula picked in the helper, adb downloaded from a
+     fake repository into `~/.local/share/adbuddy/platform-tools` (executable),
+     **Done** saved, and the helper not shown on the next start.
 - **`i18n`** (`tests/test_i18n.c`) tests the `.po` parser (escapes, contexts,
   plurals, fuzzy entries), the plural formulas, locale matching (`pt_BR.UTF-8`,
   `zh_Hant`, `nb`/`no`, ...) and every embedded catalog: each string translated,
@@ -545,9 +576,10 @@ src/
   core.c             background workers: device polling, listings, transfers, installs
   adb.c              adb server protocol client (host services, sync v1/v2, shell)
   install.c          APK / XAPK installation
+  adbsetup.c         first-start helper: platform-tools download from Google, distro commands
   apps.c, applist.c  Apps tab: app list, names, actions (workers) and the parsers
   dragout_*.c        dragging files out of the window (OLE on Windows, XDND on X11)
-  platform_*.c       UTF-8 file system, threads, sockets, processes
+  platform_*.c       UTF-8 file system, threads, sockets, processes, HTTP downloads
   util.c             strings, paths, formatting
   theme.c            palettes (light, dark, Mocha, Dracula, Solarized), system theme watcher
   settings.c         settings.ini load/save

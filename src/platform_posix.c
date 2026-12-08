@@ -934,6 +934,134 @@ static bool is_executable(const char *p) {
     return stat(p, &st) == 0 && S_ISREG(st.st_mode) && access(p, X_OK) == 0;
 }
 
+const char *plat_data_dir(void) {
+    static char dir[PLAT_PATH_MAX];
+    if (dir[0]) return dir;
+    const char *x = getenv("XDG_DATA_HOME");
+    if (x && x[0] == '/') snprintf(dir, sizeof(dir), "%s/adbuddy", x);
+    else snprintf(dir, sizeof(dir), "%s/.local/share/adbuddy", plat_home_dir());
+    return dir;
+}
+
+bool plat_rename(const char *from, const char *to) {
+    struct stat st;
+    if (lstat(to, &st) == 0) { errno = EEXIST; return false; }
+    return rename(from, to) == 0;
+}
+
+void plat_make_executable(const char *path) {
+    struct stat st;
+    if (stat(path, &st) != 0) return;
+    mode_t m = st.st_mode & 07777;
+    if (m & S_IRUSR) m |= S_IXUSR;
+    if (m & S_IRGRP) m |= S_IXGRP;
+    if (m & S_IROTH) m |= S_IXOTH;
+    chmod(path, m);
+}
+
+bool plat_dir_writable(const char *dir) {
+    return access(dir, W_OK | X_OK) == 0;
+}
+
+// Finds a program on PATH.
+static bool find_in_path(const char *name, char *out, size_t cap) {
+    const char *path = getenv("PATH");
+    if (!path || !path[0]) path = "/usr/local/bin:/usr/bin:/bin";
+    char buf[8192];
+    snprintf(buf, sizeof(buf), "%s", path);
+    char *save = NULL;
+    for (char *dir = strtok_r(buf, ":", &save); dir; dir = strtok_r(NULL, ":", &save)) {
+        char cand[PLAT_PATH_MAX];
+        snprintf(cand, sizeof(cand), "%s/%s", dir[0] ? dir : ".", name);
+        if (is_executable(cand)) { snprintf(out, cap, "%s", cand); return true; }
+    }
+    return false;
+}
+
+// The last non-empty line of a small text file (curl / wget error output).
+static void last_line_of(const char *file, char *out, size_t cap) {
+    out[0] = 0;
+    FILE *f = fopen(file, "rb");
+    if (!f) return;
+    char line[512];
+    while (fgets(line, sizeof(line), f)) {
+        size_t n = strlen(line);
+        while (n && (line[n - 1] == '\n' || line[n - 1] == '\r' || line[n - 1] == ' ')) line[--n] = 0;
+        if (n) snprintf(out, cap, "%s", line);
+    }
+    fclose(f);
+}
+
+bool plat_http_download(const char *url, const char *destPath, uint64_t expectedSize,
+                        PlatHttpProgress progress, void *user, char *err, size_t errCap) {
+    char tool[PLAT_PATH_MAX];
+    bool curl = find_in_path("curl", tool, sizeof(tool));
+    if (!curl && !find_in_path("wget", tool, sizeof(tool))) {
+        snprintf(err, errCap, "%s", _("curl or wget is needed to download files - install one of them with your package manager"));
+        return false;
+    }
+    char errFile[PLAT_PATH_MAX];
+    snprintf(errFile, sizeof(errFile), "%s.log", destPath);
+    unlink(destPath);
+    const char *argv[16];
+    int argc = 0;
+    argv[argc++] = tool;
+    if (curl) {
+        const char *a[] = { "-fsSL", "--retry", "2", "--connect-timeout", "20", "-o", destPath, url };
+        for (size_t i = 0; i < sizeof(a) / sizeof(a[0]); i++) argv[argc++] = a[i];
+    } else {
+        const char *a[] = { "-q", "-T", "30", "-O", destPath, url };
+        for (size_t i = 0; i < sizeof(a) / sizeof(a[0]); i++) argv[argc++] = a[i];
+    }
+    argv[argc] = NULL;
+
+    pid_t pid = fork();
+    if (pid < 0) { snprintf(err, errCap, "%s", strerror(errno)); return false; }
+    if (pid == 0) {
+        int devnull = open("/dev/null", O_RDWR);
+        int ef = open(errFile, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+        if (devnull >= 0) { dup2(devnull, 0); dup2(devnull, 1); }
+        if (ef >= 0) dup2(ef, 2);
+        long maxfd = sysconf(_SC_OPEN_MAX);
+        for (long fd = 3; fd < (maxfd > 0 ? maxfd : 1024) && fd < 4096; fd++) close((int)fd);
+        execv(tool, (char *const *)argv);
+        _exit(127);
+    }
+    int status = 0;
+    bool cancelled = false;
+    for (;;) {
+        pid_t r = waitpid(pid, &status, WNOHANG);
+        if (r == pid || (r < 0 && errno != EINTR)) break;
+        struct stat st;
+        uint64_t done = stat(destPath, &st) == 0 ? (uint64_t)st.st_size : 0;
+        if (progress && !progress(user, done, expectedSize)) {
+            cancelled = true;
+            kill(pid, SIGTERM);
+            waitpid(pid, &status, 0);
+            break;
+        }
+        usleep(100 * 1000);
+    }
+    int code = WIFEXITED(status) ? WEXITSTATUS(status) : -1;
+    bool ok = !cancelled && code == 0;
+    if (!ok) {
+        if (cancelled) snprintf(err, errCap, "%s", _("Cancelled"));
+        else {
+            char line[512];
+            last_line_of(errFile, line, sizeof(line));
+            const char *name = curl ? "curl" : "wget";
+            if (line[0]) snprintf(err, errCap, "%s", line);
+            else snprintf(err, errCap, _("%s failed with exit code %d"), name, code);
+        }
+        unlink(destPath);
+    } else if (progress) {
+        struct stat st;
+        if (stat(destPath, &st) == 0) progress(user, (uint64_t)st.st_size, (uint64_t)st.st_size);
+    }
+    unlink(errFile);
+    return ok;
+}
+
 bool plat_find_adb(char *out, size_t cap) {
     const char *env = getenv("ADB");
     if (env && env[0] && is_executable(env)) { snprintf(out, cap, "%s", env); return true; }
@@ -942,6 +1070,8 @@ bool plat_find_adb(char *out, size_t cap) {
     snprintf(cand, sizeof(cand), "%s/adb", plat_exe_dir());
     if (is_executable(cand)) { snprintf(out, cap, "%s", cand); return true; }
     snprintf(cand, sizeof(cand), "%s/platform-tools/adb", plat_exe_dir());
+    if (is_executable(cand)) { snprintf(out, cap, "%s", cand); return true; }
+    snprintf(cand, sizeof(cand), "%s/platform-tools/adb", plat_data_dir());
     if (is_executable(cand)) { snprintf(out, cap, "%s", cand); return true; }
 
     const char *path = getenv("PATH");

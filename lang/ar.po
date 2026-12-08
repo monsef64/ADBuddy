@@ -46,6 +46,60 @@ msgstr "تعذّر إنشاء %s"
 msgid "write error (disk full?)"
 msgstr "خطأ في الكتابة (هل القرص ممتلئ؟)"
 
+msgid "it could not be started"
+msgstr "تعذّر تشغيله"
+
+msgid "it did not answer"
+msgstr "لم يستجب"
+
+#, c-format
+msgid "exit code %d"
+msgstr "رمز الخروج %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s لا يعمل: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "تعذّر فتح %s"
+
+msgid "The download is not a valid zip file"
+msgstr "الملف الذي تم تنزيله ليس ملف zip صالحًا"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "الملف الذي تم تنزيله يحتوي على ملف غير متوقع: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "تعذّرت الكتابة في %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "فشل استخراج %s (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "تعذّر إنشاء المجلد %s"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "الملف الذي تم تنزيله تالف (مجموع التحقق لا يطابق ما لدى Google). يُرجى المحاولة مرة أخرى."
+
+msgid "The download does not contain adb"
+msgstr "الملف الذي تم تنزيله لا يحتوي على adb"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "أداة adb التي تم تنزيلها لا تعمل على هذا الكمبيوتر: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "تعذّر استبدال %s - أغلق البرامج التي تستخدم adb هذا ثم حاول مرة أخرى"
+
+msgid "The download failed"
+msgstr "فشل التنزيل"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "لم يعرض الهاتف قائمة تطبيقاته: %s"
@@ -335,14 +389,6 @@ msgid "Cannot create temp file %s"
 msgstr "تعذّر إنشاء الملف المؤقت %s"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "فشل استخراج %s (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "تعذّر فتح %s"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "ليس أرشيف XAPK/APKS صالحًا: %s"
 
@@ -497,6 +543,13 @@ msgstr "لا توجد سلة مهملات على هذا المحرك (%s)"
 msgid "File system"
 msgstr "نظام الملفات"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "يلزم curl أو wget لتنزيل الملفات - ثبّت أحدهما باستخدام مدير الحزم"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "فشل %s برمز الخروج %d"
+
 msgid "invalid path"
 msgstr "مسار غير صالح"
 
@@ -536,6 +589,33 @@ msgstr "محرك شبكة"
 
 msgid "DVD Drive"
 msgstr "محرك DVD"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "تعذّر العثور على %s - تحقق من الاتصال بالإنترنت"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "تعذّر الاتصال بـ %s"
+
+msgid "The connection timed out"
+msgstr "انتهت مهلة الاتصال"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "فشل الاتصال الآمن بـ %s (الخطأ %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "خطأ في الشبكة %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "عنوان غير صالح %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "ردّ الخادم بحالة HTTP %lu"
 
 msgid "System"
 msgstr "النظام"
@@ -1071,6 +1151,9 @@ msgstr "سطح المكتب"
 msgid "Downloads"
 msgstr "التنزيلات"
 
+msgid "Get adb..."
+msgstr "احصل على adb..."
+
 msgid "Set adb path..."
 msgstr "تعيين مسار adb..."
 
@@ -1593,6 +1676,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "مدير ملفات Android ومثبّت APK - لينكس وويندوز"
 
+msgid "Setup helper"
+msgstr "مساعد الإعداد"
+
 msgid "Open settings folder"
 msgstr "فتح مجلد الإعدادات"
 
@@ -1712,6 +1798,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "ستحفظه إعادة التسمية التلقائية باسم \"%s\"."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "تعذّر حفظ الإعدادات في %s"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "كل شيء جاهز - وصّل هاتفك بكابل USB"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s مثبّت وجاهز"
+
+msgid "Click to copy"
+msgstr "انقر للنسخ"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "تم نسخ \"%s\" - الصقه في الطرفية"
+
+msgid "Copied"
+msgstr "تم النسخ"
+
+msgid "Looking for adb..."
+msgstr "جارٍ البحث عن adb..."
+
+msgid "adb is ready"
+msgstr "adb جاهز"
+
+msgid "adb was downloaded and is ready"
+msgstr "تم تنزيل adb وهو جاهز"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "الإصدار %s - %s"
+
+msgid "adb was not found"
+msgstr "لم يتم العثور على adb"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "بدون adb لا يستطيع ADBuddy الوصول إلى هاتفك. احصل عليه أدناه - لن يستغرق سوى دقيقة."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "جارٍ تنزيل platform-tools من Google..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s من %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "تم تنزيل %s"
+
+msgid "Installing..."
+msgstr "جارٍ التثبيت..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "جارٍ فحص الملف الذي تم تنزيله وفك ضغطه واختباره"
+
+msgid "Check again"
+msgstr "تحقّق مرة أخرى"
+
+msgid "Download adb from Google"
+msgstr "تنزيل adb من Google"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "يجلب Android SDK Platform-Tools الرسمية من dl.google.com ويحفظها في %s. لا يُثبَّت أي شيء على مستوى النظام."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "بالتنزيل فإنك توافق على شروط ترخيص Android SDK Platform-Tools."
+
+msgid "License terms"
+msgstr "شروط الترخيص"
+
+msgid "Or install adb with your package manager"
+msgstr "أو ثبّت adb باستخدام مدير الحزم"
+
+msgid "Install adb with your package manager"
+msgstr "تثبيت adb باستخدام مدير الحزم"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "شغّل الأمر الخاص بنظامك في الطرفية (انقر عليه لنسخه)، ثم اضغط تحقّق مرة أخرى."
+
+msgid "Welcome to ADBuddy"
+msgstr "مرحبًا بك في ADBuddy"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "ثلاث خطوات سريعة وتكون جاهزًا. يمكن تغيير كل شيء لاحقًا من الإعدادات."
+
+msgid "Choose your language"
+msgstr "اختر لغتك"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "يتبع ADBuddy لغة نظامك ما لم تختر لغة أخرى."
+
+msgid "Pick a theme"
+msgstr "اختر سمة"
+
+msgid "Get adb"
+msgstr "احصل على adb"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "يتواصل ADBuddy مع هاتفك عبر adb، وهو Android Debug Bridge من حزمة Android SDK Platform-Tools من Google."
+
+msgid "Back"
+msgstr "رجوع"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "الخطوة %d من %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "انتظر حتى ينتهي التنزيل أو ألغِه"
+
+msgctxt "button"
+msgid "Done"
+msgstr "تم"
+
+msgid "Next"
+msgstr "التالي"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "جارٍ التجهيز للإفلات... %d%%"
 
@@ -1773,10 +1979,6 @@ msgstr "مرحبًا بك في ADBuddy - جارٍ البحث عن أجهزة..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "التكبير %d%%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "تعذّر حفظ الإعدادات في %s"
 
 #, c-format
 msgid "Copied %d item to the drop target"

@@ -46,6 +46,60 @@ msgstr "nem hozható létre: %s"
 msgid "write error (disk full?)"
 msgstr "írási hiba (megtelt a lemez?)"
 
+msgid "it could not be started"
+msgstr "nem sikerült elindítani"
+
+msgid "it did not answer"
+msgstr "nem válaszolt"
+
+#, c-format
+msgid "exit code %d"
+msgstr "kilépési kód: %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s nem működik: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Nem nyitható meg: %s"
+
+msgid "The download is not a valid zip file"
+msgstr "A letöltött fájl nem érvényes zip-fájl"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "A letöltés váratlan fájlt tartalmaz: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "Nem írható: %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Nem sikerült kibontani: %s (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "Nem hozható létre a mappa: %s"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "A letöltés sérült (az ellenőrzőösszege nem egyezik a Google által megadottal). Próbálja újra."
+
+msgid "The download does not contain adb"
+msgstr "A letöltés nem tartalmaz adb-t"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "A letöltött adb nem fut ezen a számítógépen: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "Nem cserélhető le: %s - zárja be az ezt az adb-t használó programokat, és próbálja újra"
+
+msgid "The download failed"
+msgstr "A letöltés sikertelen"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "A telefon nem listázta az alkalmazásait: %s"
@@ -295,14 +349,6 @@ msgid "Cannot create temp file %s"
 msgstr "Nem hozható létre a(z) %s ideiglenes fájl"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "Nem sikerült kibontani: %s (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "Nem nyitható meg: %s"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "Nem érvényes XAPK/APKS archívum: %s"
 
@@ -453,6 +499,13 @@ msgstr "ezen a meghajtón nincs Kuka (%s)"
 msgid "File system"
 msgstr "Fájlrendszer"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "A letöltéshez curl vagy wget szükséges - telepítse valamelyiket a csomagkezelővel"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s sikertelen, kilépési kód: %d"
+
 msgid "invalid path"
 msgstr "érvénytelen elérési út"
 
@@ -492,6 +545,33 @@ msgstr "Hálózati meghajtó"
 
 msgid "DVD Drive"
 msgstr "DVD-meghajtó"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "Nem található: %s - ellenőrizze az internetkapcsolatot"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "Nem lehet csatlakozni ide: %s"
+
+msgid "The connection timed out"
+msgstr "A kapcsolat túllépte az időkorlátot"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "A biztonságos kapcsolat sikertelen ide: %s (hiba: %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "Hálózati hiba: %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "Érvénytelen cím: %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "A kiszolgáló HTTP-állapota: %lu"
 
 msgid "System"
 msgstr "Rendszer"
@@ -966,6 +1046,9 @@ msgstr "Asztal"
 
 msgid "Downloads"
 msgstr "Letöltések"
+
+msgid "Get adb..."
+msgstr "adb beszerzése..."
 
 msgid "Set adb path..."
 msgstr "adb elérési útjának megadása..."
@@ -1473,6 +1556,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Android fájlkezelő és APK-telepítő - Linux és Windows"
 
+msgid "Setup helper"
+msgstr "Beállítási segéd"
+
 msgid "Open settings folder"
 msgstr "Beállítások mappájának megnyitása"
 
@@ -1588,6 +1674,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "Az automatikus átnevezés „%s” néven menti."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "Nem sikerült menteni a beállításokat ide: %s"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "Minden kész - csatlakoztassa a telefont USB-kábellel"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "Az adb %s telepítve van és kész"
+
+msgid "Click to copy"
+msgstr "Kattintson a másoláshoz"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "„%s” másolva - illessze be egy terminálba"
+
+msgid "Copied"
+msgstr "Másolva"
+
+msgid "Looking for adb..."
+msgstr "adb keresése..."
+
+msgid "adb is ready"
+msgstr "Az adb kész"
+
+msgid "adb was downloaded and is ready"
+msgstr "Az adb letöltődött és kész"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "Verzió: %s - %s"
+
+msgid "adb was not found"
+msgstr "Az adb nem található"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "adb nélkül az ADBuddy nem éri el a telefont. Szerezze be lent - csak egy percig tart."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "platform-tools letöltése a Google-tól..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s / %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "%s letöltve"
+
+msgid "Installing..."
+msgstr "Telepítés..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "A letöltés ellenőrzése, kicsomagolása és tesztelése"
+
+msgid "Check again"
+msgstr "Ellenőrzés újra"
+
+msgid "Download adb from Google"
+msgstr "adb letöltése a Google-tól"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "Letölti a hivatalos Android SDK Platform-Tools csomagot a dl.google.com oldalról, és itt tárolja: %s. A rendszerbe semmi sem települ."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "A letöltéssel elfogadja az Android SDK Platform-Tools licencfeltételeit."
+
+msgid "License terms"
+msgstr "Licencfeltételek"
+
+msgid "Or install adb with your package manager"
+msgstr "Vagy telepítse az adb-t a csomagkezelővel"
+
+msgid "Install adb with your package manager"
+msgstr "adb telepítése a csomagkezelővel"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "Futtassa a rendszeréhez tartozó parancsot egy terminálban (kattintson rá a másoláshoz), majd nyomja meg az Ellenőrzés újra gombot."
+
+msgid "Welcome to ADBuddy"
+msgstr "Üdvözli az ADBuddy"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "Három gyors lépés, és kész. Később mindent módosíthat a Beállításokban."
+
+msgid "Choose your language"
+msgstr "Válasszon nyelvet"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "Az ADBuddy a rendszer nyelvét követi, hacsak nem választ másikat."
+
+msgid "Pick a theme"
+msgstr "Válasszon témát"
+
+msgid "Get adb"
+msgstr "adb beszerzése"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "Az ADBuddy az adb-n keresztül kommunikál a telefonnal, ez a Google Android SDK Platform-Tools csomagjának Android Debug Bridge eszköze."
+
+msgid "Back"
+msgstr "Vissza"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "%d. lépés / %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "Várja meg a letöltés végét, vagy szakítsa meg"
+
+msgctxt "button"
+msgid "Done"
+msgstr "Kész"
+
+msgid "Next"
+msgstr "Tovább"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "Előkészítés ejtésre... %d%%"
 
@@ -1645,10 +1851,6 @@ msgstr "Üdvözli az ADBuddy - eszközök keresése..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "Nagyítás %d%%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "Nem sikerült menteni a beállításokat ide: %s"
 
 #, c-format
 msgid "Copied %d item to the drop target"

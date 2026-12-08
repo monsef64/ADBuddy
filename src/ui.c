@@ -17,6 +17,7 @@
 #include "mirror.h"
 #include "h264dec.h"
 #include "apps.h"
+#include "adbsetup.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -132,7 +133,7 @@ typedef struct Pane {
 
 typedef enum Tab { TAB_FILES, TAB_INSTALL, TAB_APPS, TAB_SETTINGS, TAB_COUNT } Tab;
 
-typedef enum ModalKind { MODAL_NONE, MODAL_INPUT, MODAL_CONFIRM, MODAL_CONFLICT } ModalKind;
+typedef enum ModalKind { MODAL_NONE, MODAL_INPUT, MODAL_CONFIRM, MODAL_CONFLICT, MODAL_SETUP } ModalKind;
 typedef enum InputPurpose {
     INPUT_NEW_FOLDER_REMOTE,
     INPUT_NEW_FOLDER_LOCAL,
@@ -843,11 +844,16 @@ static bool smooth_scrolling(void) {
 
 static void smooth_scroll_update(const UiInput *in, bool acceptWheel) {
     const Clay_ElementId ids[] = { CLAY_IDI("PaneList", 0), CLAY_IDI("PaneList", 1), CLAY_ID("TransferList"),
-                                   CLAY_ID("InstallList"), CLAY_ID("SettingsPage"), CLAY_ID("AppsList") };
-    // the innermost hovered container takes the wheel (the transfer list sits below the panes)
+                                   CLAY_ID("InstallList"), CLAY_ID("SettingsPage"), CLAY_ID("AppsList"), CLAY_ID("SetupBody") };
+    const int setupBody = (int)ARRAY_COUNT(ids) - 1;
+    // the innermost hovered container takes the wheel (the transfer list sits below the panes);
+    // only the setup helper's page scrolls while it is open
     int wheelTarget = -1;
-    if (acceptWheel && in->wheelY != 0)
-        for (int i = 0; i < (int)ARRAY_COUNT(ids); i++) if (Clay_PointerOver(ids[i])) wheelTarget = i;
+    if (U.modal == MODAL_SETUP) {
+        if (in->wheelY != 0 && Clay_PointerOver(ids[setupBody])) wheelTarget = setupBody;
+    } else if (acceptWheel && in->wheelY != 0) {
+        for (int i = 0; i < setupBody; i++) if (Clay_PointerOver(ids[i])) wheelTarget = i;
+    }
     float k = 1.0f - expf(-fmaxf(in->dt, 0.001f) * 18.0f);    // ~95% of the way in 170 ms, frame-rate independent
     if (!anim_on()) k = 1.0f;                                   // animations off: jump straight there
     for (int i = 0; i < (int)ARRAY_COUNT(ids); i++) {
@@ -2891,8 +2897,17 @@ static void EmptyState(IconId icon, Clay_Color iconColor, const char *title, con
             CLAY_TEXT(STR(body), tc);
         }
         if (action == 1) {
-            if (Button(_("Set adb path..."), ICON_PENCIL, BTN_SECONDARY, true))
-                open_input_modal(INPUT_ADB_PATH, _("Path to adb executable"), _("Full path to adb (adb.exe on Windows) from Android platform-tools."), "", _("Use this adb"));
+            CLAY_AUTO_ID({ .layout = { .childGap = S(8) } }) {
+                char adb[PLAT_PATH_MAX];
+                core_get_adb_path(adb, sizeof(adb));
+                if (!adb[0] || !plat_exists(adb)) {   // no adb at all: the setup helper downloads one
+                    CLAY(CLAY_ID("GetAdb"), { .layout = { .sizing = { .height = CLAY_SIZING_FIT(0) } } }) {
+                        if (Button(_("Get adb..."), ICON_DOWNLOAD, BTN_PRIMARY, true)) ui_open_setup(UI_SETUP_ADB);
+                    }
+                }
+                if (Button(_("Set adb path..."), ICON_PENCIL, BTN_SECONDARY, true))
+                    open_input_modal(INPUT_ADB_PATH, _("Path to adb executable"), _("Full path to adb (adb.exe on Windows) from Android platform-tools."), "", _("Use this adb"));
+            }
         }
     }
 }
@@ -3833,14 +3848,16 @@ static void ThemePreview(const Theme *p, Clay_CornerRadius radius) {
 
 // Theme picker: cards with a preview of every palette, in rows of three. Card ids
 // are "Seg" 10 + mode, like the segmented control they replace.
-static void ThemeGallery(void) {
+// Theme cards get ids idName (idBase + mode) for scripted tests.
+static void ThemeGallery(const char *idName, uint32_t idBase) {
     const int perRow = 3;
+    Clay_String idStr = { .isStaticallyAllocated = true, .length = (int32_t)strlen(idName), .chars = idName };
     CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(10) } }) {
         for (int row = 0; row * perRow < THEME_MODE_COUNT; row++) {
             CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(10) } }) {
                 for (int m = row * perRow; m < row * perRow + perRow && m < THEME_MODE_COUNT; m++) {
                     bool active = g_settings.theme == m;
-                    CLAY(CLAY_IDI("Seg", 10 + (uint32_t)m), {
+                    CLAY(CLAY_SIDI(idStr, idBase + (uint32_t)m), {
                         .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(5)),
                                     .childGap = S(6) },
                         .backgroundColor = ACOL(active ? g_theme.accentSoft : (Clay_Hovered() ? C_HOVER : C_PANEL2)),
@@ -3888,9 +3905,9 @@ static void set_language(int choice) {
 }
 
 // Language picker: a card per language with its own name and the English one. Card
-// ids are "Lang" 0 (system language) and "Lang" index + 1.
-static void LanguageGallery(void) {
-    const int perRow = 4;
+// ids are idName 0 (system language) and idName index + 1 ("Lang" in Settings).
+static void LanguageGallery(const char *idName, int perRow) {
+    Clay_String idStr = { .isStaticallyAllocated = true, .length = (int32_t)strlen(idName), .chars = idName };
     const int count = i18n_count() + 1;
     // the saved choice, unless --lang / ADBUDDY_LANG picked another language
     int active = i18n_current() + 1;
@@ -3907,7 +3924,7 @@ static void LanguageGallery(void) {
                     const I18nLang *l = i18n_lang(k == 0 ? i18n_system() : k - 1);
                     const char *title = k == 0 ? _("System language") : l->native;
                     const char *sub = k == 0 ? (l ? l->native : "English") : l->english;
-                    CLAY(CLAY_IDI("Lang", (uint32_t)k), {
+                    CLAY(CLAY_SIDI(idStr, (uint32_t)k), {
                         .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(10), S(8), S(7), S(7) }, .childGap = S(6),
                                     .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
                         .backgroundColor = ACOL(on ? g_theme.accentSoft : (Clay_Hovered() ? C_HOVER : C_PANEL2)),
@@ -3954,7 +3971,7 @@ static void SettingsPage(void) {
                     const char *desc = sys < 0 ? _("Your system theme could not be detected, so System uses the light theme")
                                                : (sys ? _("System is currently using a dark theme") : _("System is currently using a light theme"));
                     SettingLabel(_("Theme"), desc);
-                    ThemeGallery();
+                    ThemeGallery("Seg", 10);
                 }
                 CLAY(CLAY_ID("AnimationsSetting"), { .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
                     if (Checkbox(g_settings.animations, _("Animations"),
@@ -3991,7 +4008,7 @@ static void SettingsPage(void) {
                 CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) },
                                            .padding = { S(8), S(8), S(9), S(9) }, .childGap = S(12) } }) {
                     SettingLabel(_("Interface language"), _("Translations may be incomplete; missing text is shown in English."));
-                    LanguageGallery();
+                    LanguageGallery("Lang", 4);
                 }
             }
 
@@ -4069,6 +4086,7 @@ static void SettingsPage(void) {
                         CLAY_TEXT(g_settings.adbPath[0] ? STR(_("Custom adb executable")) : STR(_("adb executable (auto-detected)")), T(FONT_MEDIUM, C_TEXT));
                         CLAY_TEXT(adb[0] ? STR(adb) : STR(_("Not found - install Android platform-tools or choose the file")), TW(FONT_SMALL, adb[0] ? C_TEXT_MUTE : C_WARN));
                     }
+                    if (!adb[0] && Button(_("Get adb..."), ICON_DOWNLOAD, BTN_PRIMARY, true)) ui_open_setup(UI_SETUP_ADB);
                     if (Button(_("Change..."), ICON_PENCIL, BTN_SECONDARY, true))
                         open_input_modal(INPUT_ADB_PATH, _("Path to adb executable"), _("Full path to adb (adb.exe on Windows) from Android platform-tools."), adb, _("Use this adb"));
                     if (g_settings.adbPath[0] && Button(_("Auto-detect"), ICON_REFRESH, BTN_GHOST, true)) {
@@ -4085,6 +4103,9 @@ static void SettingsPage(void) {
                 SettingsCardTitle(ICON_INFO, _("About"));
                 SETTING_ROW {
                     SettingLabel(FMT(_("ADBuddy %s"), ADBUDDY_VERSION).chars, _("Android file manager and APK installer - Linux and Windows"));
+                    CLAY(CLAY_ID("RunSetup"), { .layout = { .sizing = { .height = CLAY_SIZING_FIT(0) } } }) {
+                        if (Button(_("Setup helper"), ICON_INFO, BTN_GHOST, true)) ui_open_setup(UI_SETUP_LANGUAGE);
+                    }
                     if (Button(_("Open settings folder"), ICON_EXTERNAL, BTN_GHOST, true)) plat_open_path(plat_config_dir());
                 }
             }
@@ -4297,8 +4318,472 @@ static void ConflictModal(void) {
     if (pick != CONFLICT_ASK && !U.modalJustOpened) answer_conflict(pick);
 }
 
+// ---------------------------------------------------------------------------
+// First-launch setup helper: language, theme, and adb (downloaded from Google
+// when missing; on Linux also the package-manager commands). It opens on every
+// start until Done is pressed (settings: setup_done=1); Settings and the "adb is
+// not available" panel can open it again.
+// ---------------------------------------------------------------------------
+enum { SETUP_LANGUAGE = UI_SETUP_LANGUAGE, SETUP_THEME = UI_SETUP_THEME, SETUP_ADB = UI_SETUP_ADB, SETUP_STEPS = UI_SETUP_STEPS };
+static void sync_settings(void);
+#define SETUP_STEP_DUR 0.24
+#define SETUP_OPEN_DUR 0.30
+
+static struct {
+    int    step, stepPrev;
+    double openedAt, stepAt;
+    int    copied;          // distro whose command went to the clipboard last (-1: none)
+    double copiedAt;
+    bool   applied;         // the downloaded adb was handed to the core
+} SU;
+
+static void setup_recheck(void) {
+    char adb[PLAT_PATH_MAX];
+    core_get_adb_path(adb, sizeof(adb));
+    adbsetup_check(adb);
+}
+
+void ui_open_setup(int step) {
+    if (step < 0 || step >= SETUP_STEPS) step = 0;
+    memset(&SU, 0, sizeof(SU));
+    SU.step = SU.stepPrev = step;
+    SU.openedAt = U.time;
+    SU.stepAt = -100;
+    SU.copied = -1;
+    U.modal = MODAL_SETUP;
+    U.modalJustOpened = true;
+    U.ctxOpen = false;
+    U.deviceMenuOpen = false;
+    if (!adbsetup_busy()) setup_recheck();
+}
+
+static void setup_go(int step) {
+    if (step == SU.step || step < 0 || step >= SETUP_STEPS) return;
+    SU.stepPrev = SU.step;
+    SU.step = step;
+    SU.stepAt = U.time;
+    anim_keep(U.time + SETUP_STEP_DUR);
+    Clay_ScrollContainerData sd = Clay_GetScrollContainerData(CLAY_ID("SetupBody"));
+    if (sd.found && sd.scrollPosition) sd.scrollPosition->y = 0;
+    if (step == SETUP_ADB) {
+        AdbSetupStatus st;
+        adbsetup_get(&st);
+        if (st.state == ADBSETUP_IDLE || st.state == ADBSETUP_MISSING) setup_recheck();
+    }
+}
+
+static bool setup_downloading(const AdbSetupStatus *st) {
+    return st->state == ADBSETUP_DOWNLOADING || st->state == ADBSETUP_INSTALLING;
+}
+
+static void setup_finish(void) {
+    AdbSetupStatus st;
+    adbsetup_get(&st);
+    if (setup_downloading(&st)) return;
+    g_settings.setupDone = true;
+    U.modal = MODAL_NONE;
+    sync_settings();
+    if (settings_save()) U.settingsDirty = false;
+    else set_status(true, _("Could not save settings to %s"), settings_path());
+    if (st.state == ADBSETUP_FOUND || st.state == ADBSETUP_INSTALLED) set_status(false, "%s", _("All set - connect your phone with a USB cable"));
+}
+
+// Every frame: hands a freshly downloaded adb to the device thread (also after the
+// helper was closed while the download finished).
+static void setup_poll(void) {
+    AdbSetupStatus st;
+    adbsetup_get(&st);
+    if (st.state != ADBSETUP_INSTALLED || SU.applied) return;
+    SU.applied = true;
+    core_set_adb_path(st.adbPath);
+    if (g_settings.adbPath[0]) {   // auto-detection finds the downloaded copy first
+        g_settings.adbPath[0] = 0;
+        settings_touch();
+    }
+    set_status(false, _("adb %s is installed and ready"), st.version);
+}
+
+static void SetupStepper(void) {
+    const char *names[SETUP_STEPS] = { _("Language"), _("Theme"), "adb" };
+    CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(22), S(22), 0, S(14) }, .childGap = S(8),
+                               .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+        for (int i = 0; i < SETUP_STEPS; i++) {
+            bool cur = i == SU.step, done = i < SU.step;
+            if (i > 0) {
+                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(2)) } },
+                               .backgroundColor = ACOL(i <= SU.step ? C_ACCENT : C_BORDER), .cornerRadius = CLAY_CORNER_RADIUS(SF(1)) }) {}
+            }
+            CLAY(CLAY_IDI("SetupStep", (uint32_t)i), {
+                .layout = { .childGap = S(8), .padding = { S(4), S(10), S(4), S(4) }, .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                .backgroundColor = ACOL(!cur && Clay_Hovered() ? C_HOVER : C_TRANSPARENT),
+                .cornerRadius = CLAY_CORNER_RADIUS(SF(16)),
+            }) {
+                if (!cur && Clay_Hovered()) {
+                    U.cursor = MOUSE_CURSOR_POINTING_HAND;
+                    if (U.in->mousePressed) setup_go(i);
+                }
+                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(24)), CLAY_SIZING_FIXED(SF(24)) },
+                                           .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
+                               .backgroundColor = ACOL(cur || done ? C_ACCENT : C_PANEL3), .cornerRadius = CLAY_CORNER_RADIUS(SF(12)) }) {
+                    if (done) Icon(ICON_CHECK, C_ACCENT_TXT, SF(14));
+                    else CLAY_TEXT(FMT("%d", i + 1), T(FONT_MEDIUM, cur ? C_ACCENT_TXT : C_TEXT_DIM));
+                }
+                CLAY_TEXT(STR(names[i]), T(FONT_MEDIUM, cur ? C_TEXT : C_TEXT_DIM));
+            }
+        }
+    }
+}
+
+static void SetupHeading(const char *title, const char *desc) {
+    CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(4),
+                               .padding = { 0, 0, 0, S(4) } } }) {
+        CLAY_TEXT(STR(title), T(FONT_TITLE, C_TEXT));
+        if (desc && desc[0]) CLAY_TEXT(STR(desc), TW(FONT_BODY, C_TEXT_DIM));
+    }
+}
+
+// Rounded square with an icon, the leading part of the setup cards.
+static void SetupIconTile(IconId icon, Clay_Color fg, Clay_Color bg, float size) {
+    CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(size), CLAY_SIZING_FIXED(size) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
+                   .backgroundColor = bg, .cornerRadius = CLAY_CORNER_RADIUS(size * 0.28f) }) {
+        Icon(icon, fg, roundf(size * 0.55f));
+    }
+}
+
+#if !defined(_WIN32)   // the package-manager commands are for Linux
+// Terminal colours: the command boxes look like a dark console in every theme.
+static const Clay_Color kTermBg     = { 24, 26, 37, 255 };
+static const Clay_Color kTermBgHot  = { 32, 35, 50, 255 };
+static const Clay_Color kTermBorder = { 52, 57, 80, 255 };
+static const Clay_Color kTermPrompt = { 108, 117, 148, 255 };
+static const Clay_Color kTermText   = { 205, 214, 244, 255 };
+static const Clay_Color kTermSudo   = { 243, 139, 168, 255 };
+static const Clay_Color kTermProg   = { 137, 180, 250, 255 };
+static const Clay_Color kTermVerb   = { 249, 226, 175, 255 };
+static const Clay_Color kTermFlag   = { 250, 179, 135, 255 };
+static const Clay_Color kTermArg    = { 166, 227, 161, 255 };
+
+// Read-only shell command with syntax colours; a click copies it to the clipboard.
+static void CommandBox(uint32_t idx, const char *cmd) {
+    bool copiedNow = SU.copied == (int)idx && U.time - SU.copiedAt < 2.0;
+    CLAY(CLAY_IDI("SetupCmd", idx), {
+        .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(38)) }, .padding = { S(14), S(10), 0, 0 }, .childGap = S(10),
+                    .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = ACOL(Clay_Hovered() ? kTermBgHot : kTermBg),
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(8)),
+        .border = { .color = ACOL_BORDER(copiedNow ? kTermArg : (Clay_Hovered() ? kTermProg : kTermBorder)), .width = CLAY_BORDER_OUTSIDE(1) },
+        .clip = { .horizontal = true },
+    }) {
+        bool hot = Clay_Hovered();
+        if (hot) {
+            U.cursor = MOUSE_CURSOR_POINTING_HAND;
+            note_tooltip(_("Click to copy"));
+            if (U.in->mousePressed) {
+                SetClipboardText(cmd);
+                SU.copied = (int)idx;
+                SU.copiedAt = U.time;
+                set_status(false, _("Copied \"%s\" - paste it into a terminal"), cmd);
+            }
+        }
+        // "$ sudo apt install adb": prompt, sudo, program, sub-command, options, packages
+        struct { const char *s; int n; Clay_Color c; } tok[12];
+        int nt = 0, word = 0;
+        tok[nt].s = "$"; tok[nt].n = 1; tok[nt++].c = kTermPrompt;
+        for (const char *p = cmd; *p && nt < 12; ) {
+            while (*p == ' ') p++;
+            int n = (int)strcspn(p, " ");
+            if (!n) break;
+            Clay_Color c;
+            if (nt == 1 && ((n == 4 && !strncmp(p, "sudo", 4)) || (n == 4 && !strncmp(p, "doas", 4)))) c = kTermSudo;
+            else if (p[0] == '-') c = kTermFlag;
+            else if (word++ == 0) c = kTermProg;
+            else if (word == 2 && ((n == 7 && !strncmp(p, "install", 7)) || (n == 3 && !strncmp(p, "add", 3)))) c = kTermVerb;
+            else c = kTermArg;
+            tok[nt].s = p; tok[nt].n = n; tok[nt++].c = c;
+            p += n;
+        }
+        CLAY_AUTO_ID({ .layout = { .childGap = S(7), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+            // the layout is drawn mirrored in right-to-left languages; commands still read left to right
+            bool rtl = i18n_rtl();
+            for (int k = 0; k < nt; k++) {
+                int i = rtl ? nt - 1 - k : k;
+                CLAY_TEXT(STRN(tok[i].s, tok[i].n), T(FONT_MEDIUM, tok[i].c));
+            }
+        }
+        Spacer();
+        if (copiedNow) {
+            CLAY_AUTO_ID({ .layout = { .childGap = S(5), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+                Icon(ICON_CHECK, kTermArg, SF(14));
+                CLAY_TEXT(STR(_("Copied")), T(FONT_SMALL, kTermArg));
+            }
+        } else {
+            Icon(ICON_COPY, hot ? kTermText : kTermPrompt, SF(16));
+        }
+    }
+}
+
+#endif
+
+static void SetupAdbStatus(const AdbSetupStatus *st) {
+    IconId icon = ICON_ANDROID;
+    Clay_Color fg = C_TEXT_DIM, tint = C_PANEL3;
+    const char *title = "";
+    Clay_String sub = STR("");
+    bool spin = false, progress = false;
+    char a[32], b[32];
+    switch (st->state) {
+    case ADBSETUP_IDLE:
+    case ADBSETUP_CHECKING:
+        spin = true; fg = C_ACCENT; tint = g_theme.accentSoft;
+        title = _("Looking for adb...");
+        break;
+    case ADBSETUP_FOUND:
+    case ADBSETUP_INSTALLED:
+        icon = ICON_CHECK; fg = C_ACCENT; tint = g_theme.accentSoft;
+        title = st->state == ADBSETUP_FOUND ? _("adb is ready") : _("adb was downloaded and is ready");
+        sub = FMT(_("Version %s - %s"), st->version, st->adbPath);
+        break;
+    case ADBSETUP_MISSING:
+        icon = ICON_WARNING; fg = C_WARN; tint = mix(C_PANEL2, C_WARN, 0.16f);
+        title = _("adb was not found");
+        sub = STR(st->error[0] ? st->error : _("Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."));
+        break;
+    case ADBSETUP_DOWNLOADING:
+        spin = true; fg = C_ACCENT; tint = g_theme.accentSoft; progress = true;
+        title = _("Downloading platform-tools from Google...");
+        fmt_size(st->done, a, sizeof(a));
+        fmt_size(st->total, b, sizeof(b));
+        sub = st->total ? FMT(_("%s of %s"), a, b) : FMT(_("%s downloaded"), a);
+        break;
+    case ADBSETUP_INSTALLING:
+        spin = true; fg = C_ACCENT; tint = g_theme.accentSoft; progress = true;
+        title = _("Installing...");
+        sub = STR(_("Checking, unpacking and testing the download"));
+        break;
+    case ADBSETUP_FAILED:
+        icon = ICON_WARNING; fg = C_DANGER; tint = g_theme.dangerSoft;
+        title = _("The download failed");
+        sub = STR(st->error);
+        break;
+    }
+    CLAY(CLAY_ID("SetupAdbStatus"), {
+        .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(14)), .childGap = S(14),
+                    .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = C_PANEL2, .cornerRadius = CLAY_CORNER_RADIUS(SF(12)),
+        .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
+    }) {
+        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(42)), CLAY_SIZING_FIXED(SF(42)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
+                       .backgroundColor = tint, .cornerRadius = CLAY_CORNER_RADIUS(SF(21)) }) {
+            if (spin) Spinner(SF(22), fg);
+            else Icon(icon, fg, SF(22));
+        }
+        CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(5) } }) {
+            CLAY_TEXT(STR(title), T(FONT_MEDIUM, C_TEXT));
+            if (progress) {
+                double frac = st->state == ADBSETUP_INSTALLING ? 1.0 : (st->total ? (double)st->done / (double)st->total : 0.0);
+                ProgressBar(frac, C_ACCENT, SF(6));
+            }
+            if (sub.length) CLAY_TEXT(sub, TW(FONT_SMALL, C_TEXT_DIM));
+        }
+        if (st->state == ADBSETUP_DOWNLOADING || st->state == ADBSETUP_INSTALLING) {
+            CLAY(CLAY_ID("SetupCancel"), { .layout = { .sizing = { .height = CLAY_SIZING_FIT(0) } } }) {
+                if (Button(_("Cancel"), ICON_NONE, BTN_SECONDARY, true)) adbsetup_cancel();
+            }
+        } else if (st->state == ADBSETUP_FAILED && adbsetup_can_download()) {
+            CLAY(CLAY_ID("SetupRetry"), { .layout = { .sizing = { .height = CLAY_SIZING_FIT(0) } } }) {
+                if (Button(_("Try again"), ICON_REFRESH, BTN_PRIMARY, true)) { SU.applied = false; adbsetup_download(); }
+            }
+        } else if (st->state == ADBSETUP_MISSING || st->state == ADBSETUP_FAILED) {
+            CLAY(CLAY_ID("SetupRecheck"), { .layout = { .sizing = { .height = CLAY_SIZING_FIT(0) } } }) {
+                if (Button(_("Check again"), ICON_REFRESH, BTN_SECONDARY, true)) setup_recheck();
+            }
+        }
+    }
+}
+
+// "Download adb from Google": the official platform-tools into ADBuddy's folder.
+static void SetupDownloadCard(void) {
+    CLAY(CLAY_ID("SetupGetCard"), {
+        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(14)), .childGap = S(10) },
+        .backgroundColor = C_PANEL2, .cornerRadius = CLAY_CORNER_RADIUS(SF(12)),
+        .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
+    }) {
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(14), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+            SetupIconTile(ICON_DOWNLOAD, C_ACCENT, g_theme.accentSoft, SF(42));
+            CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(4) } }) {
+                CLAY_TEXT(STR(_("Download adb from Google")), T(FONT_MEDIUM, C_TEXT));
+                CLAY_TEXT(FMT(_("Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."),
+                              adbsetup_install_dir()), TW(FONT_SMALL, C_TEXT_DIM));
+            }
+            CLAY(CLAY_ID("SetupDownload"), { .layout = { .sizing = { .height = CLAY_SIZING_FIT(0) } } }) {
+                if (Button(_("Download"), ICON_DOWNLOAD, BTN_PRIMARY, true)) { SU.applied = false; adbsetup_download(); }
+            }
+        }
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(6), .padding = { S(56), 0, 0, 0 },
+                                   .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+            CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
+                CLAY_TEXT(STR(_("By downloading you accept the license terms of the Android SDK Platform-Tools.")), TW(FONT_SMALL, C_TEXT_MUTE));
+            }
+            if (Button(_("License terms"), ICON_EXTERNAL, BTN_GHOST, true)) plat_open_path(ADBSETUP_TERMS_URL);
+        }
+    }
+}
+
+#if !defined(_WIN32)
+// Linux: the adb package of each common distribution, this computer's first.
+static void SetupDistroCard(bool canDownload, float width) {
+    bool stacked = width < SF(560);
+    int mine = adbsetup_system_distro();
+    CLAY(CLAY_ID("SetupDistros"), {
+        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(14)), .childGap = S(10) },
+        .backgroundColor = C_PANEL2, .cornerRadius = CLAY_CORNER_RADIUS(SF(12)),
+        .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
+    }) {
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(14), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER },
+                                   .padding = { 0, 0, 0, S(4) } } }) {
+            SetupIconTile(ICON_TERMINAL, g_theme.blue, g_theme.blueSoft, SF(42));
+            CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(4) } }) {
+                CLAY_TEXT(STR(canDownload ? _("Or install adb with your package manager") : _("Install adb with your package manager")), T(FONT_MEDIUM, C_TEXT));
+                CLAY_TEXT(STR(_("Run the command for your system in a terminal (click it to copy), then press Check again.")), TW(FONT_SMALL, C_TEXT_DIM));
+            }
+        }
+        for (int k = -1; k < DISTRO_COUNT; k++) {
+            int d = k < 0 ? mine : k;
+            if (d < 0 || (k >= 0 && d == mine)) continue;
+            const DistroInfo *di = adbsetup_distro(d);
+            bool own = d == mine;
+            CLAY(CLAY_IDI("SetupDistro", (uint32_t)d), {
+                .layout = { .layoutDirection = stacked ? CLAY_TOP_TO_BOTTOM : CLAY_LEFT_TO_RIGHT, .sizing = { .width = CLAY_SIZING_GROW(0) },
+                            .childGap = S(stacked ? 5 : 12), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+            }) {
+                CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = stacked ? CLAY_SIZING_GROW(0) : CLAY_SIZING_FIXED(SF(176)) },
+                                           .childGap = S(1) }, .clip = { .horizontal = true } }) {
+                    CLAY_TEXT(STR(di->name), T(FONT_MEDIUM, own ? C_TEXT : C_TEXT_DIM));
+                    if (own) CLAY_TEXT(STR(_("This computer")), T(FONT_SMALL, C_ACCENT));
+                }
+                CommandBox((uint32_t)d, di->command);
+            }
+        }
+    }
+}
+#endif
+
+static void SetupModal(void) {
+    float W = fminf(SF(760), U.in->windowW - SF(24));
+    float H = fminf(SF(660), U.in->windowH - SF(24));
+    float appear = ease_out_cubic(anim_progress(SU.openedAt, SETUP_OPEN_DUR));
+    AdbSetupStatus st;
+    adbsetup_get(&st);
+    bool busy = setup_downloading(&st);
+    bool last = SU.step == SETUP_STEPS - 1;
+    Clay_Color scrim = g_theme.scrim;
+    scrim.a *= appear;
+    CLAY(CLAY_ID("ModalBackdrop"), {
+        .layout = { .sizing = { CLAY_SIZING_FIXED(U.in->windowW), CLAY_SIZING_FIXED(U.in->windowH) } },
+        .backgroundColor = scrim,
+        .floating = { .attachTo = CLAY_ATTACH_TO_ROOT, .zIndex = 90 },
+    }) {}
+    CLAY(CLAY_ID("SetupCard"), {
+        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_FIXED(W), CLAY_SIZING_FIXED(H) } },
+        .backgroundColor = C_PANEL,
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(16)),
+        .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
+        .floating = { .attachTo = CLAY_ATTACH_TO_ROOT, .attachPoints = { CLAY_ATTACH_POINT_CENTER_CENTER, CLAY_ATTACH_POINT_CENTER_CENTER },
+                      .offset = { 0, roundf((1 - appear) * SF(18)) }, .zIndex = 91 },
+    }) {   // no clip here: Clay only shrinks the scrolling page to fit when the card doesn't clip
+        // welcome
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(22), S(22), S(20), S(16) }, .childGap = S(14),
+                                   .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+            SetupIconTile(ICON_ANDROID, C_ACCENT_TXT, C_ACCENT, SF(46));
+            CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(4) } }) {
+                CLAY_TEXT(STR(_("Welcome to ADBuddy")), T(FONT_HUGE, C_TEXT));
+                CLAY_TEXT(STR(_("Three quick steps and you are ready. Everything can be changed later in Settings.")), TW(FONT_BODY, C_TEXT_DIM));
+            }
+        }
+        SetupStepper();
+        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(1) } }, .backgroundColor = C_BORDER }) {}
+
+        // the step: slides in from the side of the step it came from
+        float t = ease_out_cubic(anim_progress(SU.stepAt, SETUP_STEP_DUR));
+        float slide = t < 1 ? roundf((1 - t) * SF(28) * (SU.step > SU.stepPrev ? 1.0f : -1.0f)) : 0;
+        Clay_Color veil = C_PANEL;
+        veil.a *= 1 - t;
+        CLAY(CLAY_ID("SetupViewport"), { .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } },
+                                         .clip = { .horizontal = slide != 0, .childOffset = { slide, 0 } } }) {
+            CLAY(CLAY_ID("SetupBody"), {
+                .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) },
+                            .padding = { S(22), S(22), S(18), S(18) }, .childGap = S(14) },
+                .clip = { .vertical = true, .childOffset = Clay_GetScrollOffset() },
+            }) {
+                if (SU.step == SETUP_LANGUAGE) {
+                    SetupHeading(_("Choose your language"), _("ADBuddy follows the language of your system unless you pick another one."));
+                    LanguageGallery("SetupLang", W > SF(640) ? 4 : (W > SF(460) ? 3 : 2));
+                } else if (SU.step == SETUP_THEME) {
+                    int sys = theme_system();
+                    SetupHeading(_("Pick a theme"), sys < 0 ? _("Your system theme could not be detected, so System uses the light theme")
+                                                           : (sys ? _("System is currently using a dark theme") : _("System is currently using a light theme")));
+                    ThemeGallery("SetupTheme", 0);
+                } else {
+                    SetupHeading(_("Get adb"), _("ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."));
+                    SetupAdbStatus(&st);
+                    bool ready = st.state == ADBSETUP_FOUND || st.state == ADBSETUP_INSTALLED;
+                    bool can = adbsetup_can_download();
+                    if (!ready && !busy && st.state != ADBSETUP_CHECKING && st.state != ADBSETUP_IDLE) {
+                        if (can && st.state != ADBSETUP_FAILED) SetupDownloadCard();
+#if !defined(_WIN32)
+                        SetupDistroCard(can, W - SF(44));
+#endif
+                    }
+                    if (ready) {
+                        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(4), S(4), S(2), 0 }, .childGap = S(10) } }) {
+                            Icon(ICON_PHONE, C_TEXT_DIM, SF(18));
+                            CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
+                                CLAY_TEXT(STR(_("Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging).")),
+                                          TW(FONT_SMALL, C_TEXT_DIM));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        Clay_ElementData vp = Clay_GetElementData(CLAY_ID("SetupViewport"));
+        if (veil.a > 1 && vp.found) {
+            CLAY(CLAY_ID("SetupFade"), {
+                .layout = { .sizing = { CLAY_SIZING_FIXED(vp.boundingBox.width), CLAY_SIZING_FIXED(vp.boundingBox.height) } },
+                .backgroundColor = veil,
+                .floating = { .attachTo = CLAY_ATTACH_TO_ELEMENT_WITH_ID, .parentId = CLAY_ID("SetupViewport").id, .zIndex = 92,
+                              .pointerCaptureMode = CLAY_POINTER_CAPTURE_MODE_PASSTHROUGH },
+            }) {}
+        }
+
+        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(1) } }, .backgroundColor = C_BORDER }) {}
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(18), S(18), S(12), S(14) }, .childGap = S(10),
+                                   .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+            bool rtl = i18n_rtl();   // arrows point the way the mirrored layout goes
+            if (SU.step > 0) {
+                CLAY(CLAY_ID("SetupBack"), { .layout = { .sizing = { .height = CLAY_SIZING_FIT(0) } } }) {
+                    if (Button(_("Back"), rtl ? ICON_ARROW_RIGHT : ICON_ARROW_LEFT, BTN_GHOST, true)) setup_go(SU.step - 1);
+                }
+            }
+            CLAY_TEXT(FMT(_("Step %d of %d"), SU.step + 1, SETUP_STEPS), T(FONT_SMALL, C_TEXT_MUTE));
+            Spacer();
+            if (last) {
+                if (busy) CLAY_TEXT(STR(_("Wait for the download to finish or cancel it")), T(FONT_SMALL, C_TEXT_MUTE));
+                CLAY(CLAY_ID("SetupDone"), { .layout = { .sizing = { .height = CLAY_SIZING_FIT(0) } } }) {
+                    if (Button(_c("button", "Done"), ICON_CHECK, BTN_PRIMARY, !busy)) setup_finish();
+                }
+            } else {
+                CLAY(CLAY_ID("SetupNext"), { .layout = { .sizing = { .height = CLAY_SIZING_FIT(0) } } }) {
+                    if (Button(_("Next"), rtl ? ICON_ARROW_LEFT : ICON_ARROW_RIGHT, BTN_PRIMARY, true)) setup_go(SU.step + 1);
+                }
+            }
+        }
+    }
+}
+
 static void Modal(void) {
     if (U.modal == MODAL_CONFLICT) { ConflictModal(); return; }
+    if (U.modal == MODAL_SETUP) { SetupModal(); return; }
     if (U.modal == MODAL_NONE) return;
     CLAY(CLAY_ID("ModalBackdrop"), {
         .layout = { .sizing = { CLAY_SIZING_FIXED(U.in->windowW), CLAY_SIZING_FIXED(U.in->windowH) } },
@@ -4440,6 +4925,15 @@ static void handle_keyboard(void) {
         if (in->kMinus) z -= 0.1f;
         if (in->k0) z = 1.0f;
         apply_zoom(z);
+        return;
+    }
+    if (U.modal == MODAL_SETUP) {
+        // Enter: next step (Done on the last one); Escape: one step back
+        if (in->kEnter && !U.modalJustOpened) {
+            if (SU.step < SETUP_STEPS - 1) setup_go(SU.step + 1);
+            else setup_finish();
+        } else if (in->kEscape && SU.step > 0) setup_go(SU.step - 1);
+        U.modalJustOpened = false;
         return;
     }
     if (U.modal != MODAL_NONE) {
@@ -4785,6 +5279,7 @@ void ui_shutdown(void) {
     sync_settings();
     if (U.settingsDirty) settings_save();
     apps_shutdown();
+    adbsetup_shutdown();
     free(U.apps);
     free(U.appVis);
     pane_free_items(P_local());
@@ -4823,6 +5318,7 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     U.activeTasks = 0;
     for (int i = 0; i < U.taskCount; i++) if (U.tasks[i].state == TS_RUNNING || U.tasks[i].state == TS_QUEUED) U.activeTasks++;
     update_conflicts();
+    setup_poll();
 
     // Clay input
     Clay_SetLayoutDimensions((Clay_Dimensions){ in->windowW, in->windowH });

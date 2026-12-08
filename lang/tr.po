@@ -46,6 +46,60 @@ msgstr "%s oluşturulamıyor"
 msgid "write error (disk full?)"
 msgstr "yazma hatası (disk dolu mu?)"
 
+msgid "it could not be started"
+msgstr "başlatılamadı"
+
+msgid "it did not answer"
+msgstr "yanıt vermedi"
+
+#, c-format
+msgid "exit code %d"
+msgstr "çıkış kodu %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s çalışmıyor: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "%s açılamıyor"
+
+msgid "The download is not a valid zip file"
+msgstr "İndirilen dosya geçerli bir zip dosyası değil"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "İndirilen dosya beklenmeyen bir dosya içeriyor: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "%s yazılamıyor"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "%s çıkarılamadı (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "%s klasörü oluşturulamıyor"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "İndirilen dosya bozuk (sağlama toplamı Google'ınkiyle eşleşmiyor). Lütfen tekrar deneyin."
+
+msgid "The download does not contain adb"
+msgstr "İndirilen dosya adb içermiyor"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "İndirilen adb bu bilgisayarda çalışmıyor: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "%s değiştirilemiyor - o adb'yi kullanan programları kapatıp tekrar deneyin"
+
+msgid "The download failed"
+msgstr "İndirme başarısız oldu"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "Telefon uygulamalarını listelemedi: %s"
@@ -295,14 +349,6 @@ msgid "Cannot create temp file %s"
 msgstr "Geçici dosya %s oluşturulamıyor"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "%s çıkarılamadı (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "%s açılamıyor"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "Geçerli bir XAPK/APKS arşivi değil: %s"
 
@@ -453,6 +499,13 @@ msgstr "bu sürücüde çöp kutusu yok (%s)"
 msgid "File system"
 msgstr "Dosya sistemi"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "Dosya indirmek için curl veya wget gerekir - paket yöneticinizle birini kurun"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s, %d çıkış koduyla başarısız oldu"
+
 msgid "invalid path"
 msgstr "geçersiz yol"
 
@@ -492,6 +545,33 @@ msgstr "Ağ Sürücüsü"
 
 msgid "DVD Drive"
 msgstr "DVD Sürücüsü"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "%s bulunamadı - internet bağlantısını kontrol edin"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "%s ile bağlantı kurulamadı"
+
+msgid "The connection timed out"
+msgstr "Bağlantı zaman aşımına uğradı"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "%s ile güvenli bağlantı başarısız oldu (hata %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "Ağ hatası %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "Geçersiz adres %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "Sunucu HTTP durumu %lu ile yanıt verdi"
 
 msgid "System"
 msgstr "Sistem"
@@ -966,6 +1046,9 @@ msgstr "Masaüstü"
 
 msgid "Downloads"
 msgstr "İndirilenler"
+
+msgid "Get adb..."
+msgstr "adb edin..."
 
 msgid "Set adb path..."
 msgstr "adb yolunu ayarla..."
@@ -1473,6 +1556,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Android dosya yöneticisi ve APK yükleyici - Linux ve Windows"
 
+msgid "Setup helper"
+msgstr "Kurulum yardımcısı"
+
 msgid "Open settings folder"
 msgstr "Ayarlar klasörünü aç"
 
@@ -1588,6 +1674,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "Otomatik yeniden adlandırma onu \"%s\" olarak kaydeder."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "Ayarlar %s konumuna kaydedilemedi"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "Her şey hazır - telefonunuzu USB kablosuyla bağlayın"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s kurulu ve hazır"
+
+msgid "Click to copy"
+msgstr "Kopyalamak için tıklayın"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "\"%s\" kopyalandı - bir terminale yapıştırın"
+
+msgid "Copied"
+msgstr "Kopyalandı"
+
+msgid "Looking for adb..."
+msgstr "adb aranıyor..."
+
+msgid "adb is ready"
+msgstr "adb hazır"
+
+msgid "adb was downloaded and is ready"
+msgstr "adb indirildi ve hazır"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "Sürüm %s - %s"
+
+msgid "adb was not found"
+msgstr "adb bulunamadı"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "adb olmadan ADBuddy telefonunuza ulaşamaz. Aşağıdan edinin - yalnızca bir dakika sürer."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "platform-tools Google'dan indiriliyor..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s / %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "%s indirildi"
+
+msgid "Installing..."
+msgstr "Kuruluyor..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "İndirilen dosya denetleniyor, açılıyor ve test ediliyor"
+
+msgid "Check again"
+msgstr "Tekrar denetle"
+
+msgid "Download adb from Google"
+msgstr "adb'yi Google'dan indir"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "Resmi Android SDK Platform-Tools'u dl.google.com adresinden alır ve %s içinde saklar. Sisteme hiçbir şey kurulmaz."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "İndirerek Android SDK Platform-Tools lisans koşullarını kabul etmiş olursunuz."
+
+msgid "License terms"
+msgstr "Lisans koşulları"
+
+msgid "Or install adb with your package manager"
+msgstr "Ya da adb'yi paket yöneticinizle kurun"
+
+msgid "Install adb with your package manager"
+msgstr "adb'yi paket yöneticisiyle kur"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "Sisteminize uygun komutu bir terminalde çalıştırın (kopyalamak için tıklayın), ardından Tekrar denetle'ye basın."
+
+msgid "Welcome to ADBuddy"
+msgstr "ADBuddy'ye hoş geldiniz"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "Üç hızlı adımda hazırsınız. Her şey daha sonra Ayarlar'dan değiştirilebilir."
+
+msgid "Choose your language"
+msgstr "Dilinizi seçin"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "Başka bir dil seçmediğiniz sürece ADBuddy sisteminizin dilini kullanır."
+
+msgid "Pick a theme"
+msgstr "Bir tema seçin"
+
+msgid "Get adb"
+msgstr "adb edin"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "ADBuddy telefonunuzla adb üzerinden konuşur; adb, Google'ın Android SDK Platform-Tools paketindeki Android Debug Bridge'dir."
+
+msgid "Back"
+msgstr "Geri"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "Adım %d / %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "İndirmenin bitmesini bekleyin veya iptal edin"
+
+msgctxt "button"
+msgid "Done"
+msgstr "Bitti"
+
+msgid "Next"
+msgstr "İleri"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "Bırakmaya hazırlanıyor... %%%d"
 
@@ -1645,10 +1851,6 @@ msgstr "ADBuddy'ye hoş geldiniz - cihazlar aranıyor..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "Yakınlaştırma %%%d"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "Ayarlar %s konumuna kaydedilemedi"
 
 #, c-format
 msgid "Copied %d item to the drop target"

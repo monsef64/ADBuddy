@@ -46,6 +46,60 @@ msgstr "não é possível criar %s"
 msgid "write error (disk full?)"
 msgstr "erro de gravação (disco cheio?)"
 
+msgid "it could not be started"
+msgstr "não foi possível iniciá-lo"
+
+msgid "it did not answer"
+msgstr "ele não respondeu"
+
+#, c-format
+msgid "exit code %d"
+msgstr "código de saída %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "%s não funciona: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Não é possível abrir %s"
+
+msgid "The download is not a valid zip file"
+msgstr "O download não é um arquivo zip válido"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "O download contém um arquivo inesperado: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "Não foi possível gravar %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Falha ao extrair %s (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "Não foi possível criar a pasta %s"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "O download está corrompido (a soma de verificação não corresponde à do Google). Tente novamente."
+
+msgid "The download does not contain adb"
+msgstr "O download não contém o adb"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "O adb baixado não funciona neste computador: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "Não foi possível substituir %s - feche os programas que usam esse adb e tente novamente"
+
+msgid "The download failed"
+msgstr "O download falhou"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "O celular não listou seus apps: %s"
@@ -295,14 +349,6 @@ msgid "Cannot create temp file %s"
 msgstr "Não é possível criar o arquivo temporário %s"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "Falha ao extrair %s (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "Não é possível abrir %s"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "Arquivo XAPK/APKS inválido: %s"
 
@@ -453,6 +499,13 @@ msgstr "esta unidade não tem Lixeira (%s)"
 msgid "File system"
 msgstr "Sistema de arquivos"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "É preciso curl ou wget para baixar arquivos - instale um deles com o gerenciador de pacotes"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "%s falhou com o código de saída %d"
+
 msgid "invalid path"
 msgstr "caminho inválido"
 
@@ -492,6 +545,33 @@ msgstr "Unidade de rede"
 
 msgid "DVD Drive"
 msgstr "Unidade de DVD"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "Não foi possível encontrar %s - verifique a conexão com a internet"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "Não foi possível conectar a %s"
+
+msgid "The connection timed out"
+msgstr "A conexão expirou"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "A conexão segura com %s falhou (erro %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "Erro de rede %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "Endereço inválido %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "O servidor respondeu com o status HTTP %lu"
 
 msgid "System"
 msgstr "Sistema"
@@ -966,6 +1046,9 @@ msgstr "Área de trabalho"
 
 msgid "Downloads"
 msgstr "Downloads"
+
+msgid "Get adb..."
+msgstr "Obter adb..."
 
 msgid "Set adb path..."
 msgstr "Definir caminho do adb..."
@@ -1473,6 +1556,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Gerenciador de arquivos Android e instalador de APK - Linux e Windows"
 
+msgid "Setup helper"
+msgstr "Assistente de configuração"
+
 msgid "Open settings folder"
 msgstr "Abrir a pasta de configurações"
 
@@ -1588,6 +1674,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "Renomear auto. salva como \"%s\"."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "Não foi possível salvar as configurações em %s"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "Tudo pronto - conecte o celular com um cabo USB"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "adb %s está instalado e pronto"
+
+msgid "Click to copy"
+msgstr "Clique para copiar"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "\"%s\" copiado - cole em um terminal"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Looking for adb..."
+msgstr "Procurando o adb..."
+
+msgid "adb is ready"
+msgstr "O adb está pronto"
+
+msgid "adb was downloaded and is ready"
+msgstr "O adb foi baixado e está pronto"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "Versão %s - %s"
+
+msgid "adb was not found"
+msgstr "adb não encontrado"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "Sem o adb, o ADBuddy não consegue acessar o celular. Obtenha-o abaixo - leva só um minuto."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "Baixando platform-tools do Google..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s de %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "%s baixados"
+
+msgid "Installing..."
+msgstr "Instalando..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "Verificando, extraindo e testando o download"
+
+msgid "Check again"
+msgstr "Verificar novamente"
+
+msgid "Download adb from Google"
+msgstr "Baixar adb do Google"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "Obtém as Android SDK Platform-Tools oficiais de dl.google.com e as guarda em %s. Nada é instalado no sistema."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "Ao baixar, você aceita os termos de licença das Android SDK Platform-Tools."
+
+msgid "License terms"
+msgstr "Termos de licença"
+
+msgid "Or install adb with your package manager"
+msgstr "Ou instale o adb com o gerenciador de pacotes"
+
+msgid "Install adb with your package manager"
+msgstr "Instalar o adb com o gerenciador de pacotes"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "Execute o comando do seu sistema em um terminal (clique para copiar) e depois clique em Verificar novamente."
+
+msgid "Welcome to ADBuddy"
+msgstr "Boas-vindas ao ADBuddy"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "Três passos rápidos e pronto. Tudo pode ser alterado depois em Configurações."
+
+msgid "Choose your language"
+msgstr "Escolha o idioma"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "O ADBuddy segue o idioma do sistema, a menos que você escolha outro."
+
+msgid "Pick a theme"
+msgstr "Escolha um tema"
+
+msgid "Get adb"
+msgstr "Obter adb"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "O ADBuddy se comunica com o celular pelo adb, o Android Debug Bridge das Android SDK Platform-Tools do Google."
+
+msgid "Back"
+msgstr "Voltar"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "Passo %d de %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "Aguarde o download terminar ou cancele-o"
+
+msgctxt "button"
+msgid "Done"
+msgstr "Concluir"
+
+msgid "Next"
+msgstr "Avançar"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "Preparando para soltar... %d%%"
 
@@ -1645,10 +1851,6 @@ msgstr "Bem-vindo ao ADBuddy - procurando dispositivos..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "Zoom %d%%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "Não foi possível salvar as configurações em %s"
 
 #, c-format
 msgid "Copied %d item to the drop target"

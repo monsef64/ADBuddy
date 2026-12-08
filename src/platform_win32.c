@@ -15,6 +15,7 @@
 #include <windows.h>
 #include <shellapi.h>
 #include <shlobj.h>
+#include <winhttp.h>
 #include <process.h>
 #include <time.h>
 #include <string.h>
@@ -750,6 +751,132 @@ static bool try_candidate(const char *cand, char *out, size_t cap) {
     return ok;
 }
 
+const char *plat_data_dir(void) {
+    static char dir[PLAT_PATH_MAX];
+    if (dir[0]) return dir;
+    wchar_t w[MAX_PATH];
+    char base[PLAT_PATH_MAX];
+    if (SUCCEEDED(SHGetFolderPathW(NULL, CSIDL_LOCAL_APPDATA, NULL, 0, w))) to_utf8_buf(w, base, sizeof(base));
+    else snprintf(base, sizeof(base), "%s", plat_home_dir());
+    snprintf(dir, sizeof(dir), "%s\\ADBuddy", base);
+    return dir;
+}
+
+bool plat_rename(const char *from, const char *to) {
+    wchar_t *wf = to_wide(from), *wt = to_wide(to);
+    BOOL ok = MoveFileExW(wf, wt, 0);
+    free(wf);
+    free(wt);
+    return ok != 0;
+}
+
+void plat_make_executable(const char *path) { (void)path; }
+
+bool plat_dir_writable(const char *dir) {
+    char probe[PLAT_PATH_MAX];
+    snprintf(probe, sizeof(probe), "%s\\.adbuddy-write-test-%lu", dir, (unsigned long)GetCurrentProcessId());
+    wchar_t *w = to_wide(probe);
+    HANDLE h = CreateFileW(w, GENERIC_WRITE, 0, NULL, CREATE_NEW, FILE_ATTRIBUTE_TEMPORARY | FILE_FLAG_DELETE_ON_CLOSE, NULL);
+    free(w);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    CloseHandle(h);
+    return true;
+}
+
+static void winhttp_error(DWORD code, const wchar_t *host, char *err, size_t cap) {
+    char h[256];
+    to_utf8_buf(host ? host : L"", h, sizeof(h));
+    switch (code) {
+    case ERROR_WINHTTP_NAME_NOT_RESOLVED: snprintf(err, cap, _("Could not find %s - check the internet connection"), h); break;
+    case ERROR_WINHTTP_CANNOT_CONNECT:    snprintf(err, cap, _("Could not connect to %s"), h); break;
+    case ERROR_WINHTTP_TIMEOUT:           snprintf(err, cap, "%s", _("The connection timed out")); break;
+    case ERROR_WINHTTP_SECURE_FAILURE:
+    case ERROR_WINHTTP_SECURE_CHANNEL_ERROR:
+    case ERROR_WINHTTP_SECURE_INVALID_CERT:
+    case ERROR_WINHTTP_SECURE_CERT_DATE_INVALID:
+    case ERROR_WINHTTP_SECURE_CERT_CN_INVALID:
+        snprintf(err, cap, _("Secure connection to %s failed (error %lu)"), h, (unsigned long)code); break;
+    default: snprintf(err, cap, _("Network error %lu"), (unsigned long)code); break;
+    }
+}
+
+bool plat_http_download(const char *url, const char *destPath, uint64_t expectedSize,
+                        PlatHttpProgress progress, void *user, char *err, size_t errCap) {
+    bool ok = false;
+    HINTERNET ses = NULL, con = NULL, req = NULL;
+    FILE *f = NULL;
+    wchar_t *wurl = to_wide(url);
+    wchar_t host[256] = L"", path[4096] = L"";
+    URL_COMPONENTS uc;
+    memset(&uc, 0, sizeof(uc));
+    uc.dwStructSize = sizeof(uc);
+    uc.dwHostNameLength = (DWORD)-1;
+    uc.dwUrlPathLength = (DWORD)-1;
+    uc.dwExtraInfoLength = (DWORD)-1;
+    if (!WinHttpCrackUrl(wurl, 0, 0, &uc) || uc.dwHostNameLength >= 256 || uc.dwUrlPathLength + uc.dwExtraInfoLength >= 4096) {
+        snprintf(err, errCap, _("Invalid address %s"), url);
+        goto done;
+    }
+    wmemcpy(host, uc.lpszHostName, uc.dwHostNameLength);
+    host[uc.dwHostNameLength] = 0;
+    wmemcpy(path, uc.lpszUrlPath, uc.dwUrlPathLength);
+    if (uc.dwExtraInfoLength) wmemcpy(path + uc.dwUrlPathLength, uc.lpszExtraInfo, uc.dwExtraInfoLength);
+    path[uc.dwUrlPathLength + uc.dwExtraInfoLength] = 0;
+    if (!path[0]) wcscpy(path, L"/");
+
+    ses = WinHttpOpen(L"ADBuddy", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+    if (!ses) ses = WinHttpOpen(L"ADBuddy", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+    if (!ses) { winhttp_error(GetLastError(), host, err, errCap); goto done; }
+    DWORD protocols = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2 | WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3;
+    if (!WinHttpSetOption(ses, WINHTTP_OPTION_SECURE_PROTOCOLS, &protocols, sizeof(protocols))) {
+        protocols = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2;   // Windows before 11 / Server 2022
+        WinHttpSetOption(ses, WINHTTP_OPTION_SECURE_PROTOCOLS, &protocols, sizeof(protocols));
+    }
+    WinHttpSetTimeouts(ses, 20000, 20000, 30000, 60000);
+    con = WinHttpConnect(ses, host, uc.nPort, 0);
+    if (!con) { winhttp_error(GetLastError(), host, err, errCap); goto done; }
+    req = WinHttpOpenRequest(con, L"GET", path, NULL, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES,
+                             uc.nScheme == INTERNET_SCHEME_HTTPS ? WINHTTP_FLAG_SECURE : 0);
+    if (!req) { winhttp_error(GetLastError(), host, err, errCap); goto done; }
+    if (!WinHttpSendRequest(req, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) ||
+        !WinHttpReceiveResponse(req, NULL)) {
+        winhttp_error(GetLastError(), host, err, errCap);
+        goto done;
+    }
+    DWORD status = 0, len = sizeof(status);
+    WinHttpQueryHeaders(req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &status, &len, WINHTTP_NO_HEADER_INDEX);
+    if (status != 200) { snprintf(err, errCap, _("The server answered with HTTP status %lu"), (unsigned long)status); goto done; }
+    DWORD clen = 0;
+    len = sizeof(clen);
+    uint64_t total = expectedSize;
+    if (WinHttpQueryHeaders(req, WINHTTP_QUERY_CONTENT_LENGTH | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &clen, &len, WINHTTP_NO_HEADER_INDEX) && clen)
+        total = clen;
+    f = plat_fopen(destPath, "wb");
+    if (!f) { snprintf(err, errCap, _("Cannot write %s"), destPath); goto done; }
+    static char buf[64 * 1024];   // only one download runs at a time
+    uint64_t got = 0;
+    if (progress && !progress(user, 0, total)) { snprintf(err, errCap, "%s", _("Cancelled")); goto done; }
+    for (;;) {
+        DWORD n = 0;
+        if (!WinHttpReadData(req, buf, sizeof(buf), &n)) { winhttp_error(GetLastError(), host, err, errCap); goto done; }
+        if (n == 0) break;
+        if (fwrite(buf, 1, n, f) != n) { snprintf(err, errCap, _("Cannot write %s"), destPath); goto done; }
+        got += n;
+        if (progress && !progress(user, got, total)) { snprintf(err, errCap, "%s", _("Cancelled")); goto done; }
+    }
+    if (fclose(f) != 0) { f = NULL; snprintf(err, errCap, _("Cannot write %s"), destPath); goto done; }
+    f = NULL;
+    ok = true;
+done:
+    if (f) fclose(f);
+    if (!ok) plat_remove_file(destPath);
+    if (req) WinHttpCloseHandle(req);
+    if (con) WinHttpCloseHandle(con);
+    if (ses) WinHttpCloseHandle(ses);
+    free(wurl);
+    return ok;
+}
+
 bool plat_find_adb(char *out, size_t cap) {
     char cand[PLAT_PATH_MAX];
     const wchar_t *env = _wgetenv(L"ADB");
@@ -760,6 +887,8 @@ bool plat_find_adb(char *out, size_t cap) {
     snprintf(cand, sizeof(cand), "%s\\adb.exe", plat_exe_dir());
     if (try_candidate(cand, out, cap)) return true;
     snprintf(cand, sizeof(cand), "%s\\platform-tools\\adb.exe", plat_exe_dir());
+    if (try_candidate(cand, out, cap)) return true;
+    snprintf(cand, sizeof(cand), "%s\\platform-tools\\adb.exe", plat_data_dir());
     if (try_candidate(cand, out, cap)) return true;
 
     wchar_t found[MAX_PATH * 2];

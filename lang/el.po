@@ -46,6 +46,60 @@ msgstr "δεν είναι δυνατή η δημιουργία του %s"
 msgid "write error (disk full?)"
 msgstr "σφάλμα εγγραφής (γεμάτος δίσκος;)"
 
+msgid "it could not be started"
+msgstr "δεν ήταν δυνατή η εκκίνησή του"
+
+msgid "it did not answer"
+msgstr "δεν απάντησε"
+
+#, c-format
+msgid "exit code %d"
+msgstr "κωδικός εξόδου %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "Το %s δεν λειτουργεί: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Δεν είναι δυνατό το άνοιγμα του %s"
+
+msgid "The download is not a valid zip file"
+msgstr "Η λήψη δεν είναι έγκυρο αρχείο zip"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "Η λήψη περιέχει ένα μη αναμενόμενο αρχείο: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "Δεν είναι δυνατή η εγγραφή του %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Η αποσυμπίεση του %s απέτυχε (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "Δεν είναι δυνατή η δημιουργία του φακέλου %s"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "Η λήψη είναι κατεστραμμένη (το άθροισμα ελέγχου δεν ταιριάζει με της Google). Δοκιμάστε ξανά."
+
+msgid "The download does not contain adb"
+msgstr "Η λήψη δεν περιέχει το adb"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "Το adb που λήφθηκε δεν εκτελείται σε αυτόν τον υπολογιστή: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "Δεν είναι δυνατή η αντικατάσταση του %s - κλείστε τα προγράμματα που χρησιμοποιούν αυτό το adb και δοκιμάστε ξανά"
+
+msgid "The download failed"
+msgstr "Η λήψη απέτυχε"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "Το τηλέφωνο δεν εμφάνισε τις εφαρμογές του: %s"
@@ -295,14 +349,6 @@ msgid "Cannot create temp file %s"
 msgstr "Δεν είναι δυνατή η δημιουργία του προσωρινού αρχείου %s"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "Η αποσυμπίεση του %s απέτυχε (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "Δεν είναι δυνατό το άνοιγμα του %s"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "Δεν είναι έγκυρο αρχείο XAPK/APKS: %s"
 
@@ -453,6 +499,13 @@ msgstr "αυτή η μονάδα δεν έχει Απορρίμματα (%s)"
 msgid "File system"
 msgstr "Σύστημα αρχείων"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "Για τη λήψη αρχείων χρειάζεται curl ή wget - εγκαταστήστε ένα από αυτά με τη διαχείριση πακέτων"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "Το %s απέτυχε με κωδικό εξόδου %d"
+
 msgid "invalid path"
 msgstr "μη έγκυρη διαδρομή"
 
@@ -492,6 +545,33 @@ msgstr "Μονάδα δικτύου"
 
 msgid "DVD Drive"
 msgstr "Μονάδα DVD"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "Δεν βρέθηκε το %s - ελέγξτε τη σύνδεση στο διαδίκτυο"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "Δεν ήταν δυνατή η σύνδεση με %s"
+
+msgid "The connection timed out"
+msgstr "Η σύνδεση έληξε"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "Η ασφαλής σύνδεση με %s απέτυχε (σφάλμα %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "Σφάλμα δικτύου %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "Μη έγκυρη διεύθυνση %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "Ο διακομιστής απάντησε με κατάσταση HTTP %lu"
 
 msgid "System"
 msgstr "Σύστημα"
@@ -966,6 +1046,9 @@ msgstr "Επιφάνεια εργασίας"
 
 msgid "Downloads"
 msgstr "Λήψεις"
+
+msgid "Get adb..."
+msgstr "Λήψη adb..."
 
 msgid "Set adb path..."
 msgstr "Ορισμός διαδρομής adb..."
@@ -1473,6 +1556,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "Διαχείριση αρχείων Android και εγκατάσταση APK - Linux και Windows"
 
+msgid "Setup helper"
+msgstr "Βοηθός ρύθμισης"
+
 msgid "Open settings folder"
 msgstr "Άνοιγμα φακέλου ρυθμίσεων"
 
@@ -1588,6 +1674,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "Η αυτόματη μετονομασία το αποθηκεύει ως «%s»."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων στο %s"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "Όλα έτοιμα - συνδέστε το τηλέφωνο με καλώδιο USB"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "Το adb %s είναι εγκατεστημένο και έτοιμο"
+
+msgid "Click to copy"
+msgstr "Κάντε κλικ για αντιγραφή"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "Αντιγράφηκε «%s» - επικολλήστε το σε ένα τερματικό"
+
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+msgid "Looking for adb..."
+msgstr "Αναζήτηση adb..."
+
+msgid "adb is ready"
+msgstr "Το adb είναι έτοιμο"
+
+msgid "adb was downloaded and is ready"
+msgstr "Το adb λήφθηκε και είναι έτοιμο"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "Έκδοση %s - %s"
+
+msgid "adb was not found"
+msgstr "Δεν βρέθηκε το adb"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "Χωρίς το adb το ADBuddy δεν μπορεί να επικοινωνήσει με το τηλέφωνο. Αποκτήστε το παρακάτω - χρειάζεται μόνο ένα λεπτό."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "Λήψη platform-tools από την Google..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s από %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "Λήφθηκαν %s"
+
+msgid "Installing..."
+msgstr "Εγκατάσταση..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "Έλεγχος, αποσυμπίεση και δοκιμή της λήψης"
+
+msgid "Check again"
+msgstr "Έλεγχος ξανά"
+
+msgid "Download adb from Google"
+msgstr "Λήψη adb από την Google"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "Κατεβάζει τα επίσημα Android SDK Platform-Tools από το dl.google.com και τα κρατά στο %s. Τίποτα δεν εγκαθίσταται στο σύστημα."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "Με τη λήψη αποδέχεστε τους όρους άδειας των Android SDK Platform-Tools."
+
+msgid "License terms"
+msgstr "Όροι άδειας"
+
+msgid "Or install adb with your package manager"
+msgstr "Ή εγκαταστήστε το adb με τη διαχείριση πακέτων"
+
+msgid "Install adb with your package manager"
+msgstr "Εγκατάσταση adb με τη διαχείριση πακέτων"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "Εκτελέστε την εντολή για το σύστημά σας σε ένα τερματικό (κάντε κλικ για αντιγραφή) και πατήστε Έλεγχος ξανά."
+
+msgid "Welcome to ADBuddy"
+msgstr "Καλώς ορίσατε στο ADBuddy"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "Τρία γρήγορα βήματα και είστε έτοιμοι. Όλα αλλάζουν αργότερα στις Ρυθμίσεις."
+
+msgid "Choose your language"
+msgstr "Επιλέξτε γλώσσα"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "Το ADBuddy ακολουθεί τη γλώσσα του συστήματος, εκτός αν επιλέξετε άλλη."
+
+msgid "Pick a theme"
+msgstr "Επιλέξτε θέμα"
+
+msgid "Get adb"
+msgstr "Λήψη adb"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "Το ADBuddy μιλά με το τηλέφωνο μέσω του adb, του Android Debug Bridge από τα Android SDK Platform-Tools της Google."
+
+msgid "Back"
+msgstr "Πίσω"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "Βήμα %d από %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "Περιμένετε να ολοκληρωθεί η λήψη ή ακυρώστε την"
+
+msgctxt "button"
+msgid "Done"
+msgstr "Τέλος"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "Προετοιμασία για απόθεση... %d%%"
 
@@ -1645,10 +1851,6 @@ msgstr "Καλώς ορίσατε στο ADBuddy - αναζήτηση συσκε
 #, c-format
 msgid "Zoom %d%%"
 msgstr "Ζουμ %d%%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "Δεν ήταν δυνατή η αποθήκευση των ρυθμίσεων στο %s"
 
 #, c-format
 msgid "Copied %d item to the drop target"

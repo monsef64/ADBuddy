@@ -46,6 +46,60 @@ msgstr "hindi magawa ang %s"
 msgid "write error (disk full?)"
 msgstr "error sa pagsulat (puno ang disk?)"
 
+msgid "it could not be started"
+msgstr "hindi ito masimulan"
+
+msgid "it did not answer"
+msgstr "hindi ito sumagot"
+
+#, c-format
+msgid "exit code %d"
+msgstr "exit code %d"
+
+#, c-format
+msgid "%s does not work: %s"
+msgstr "Hindi gumagana ang %s: %s"
+
+#, c-format
+msgid "Cannot open %s"
+msgstr "Hindi mabuksan ang %s"
+
+msgid "The download is not a valid zip file"
+msgstr "Hindi wastong zip file ang na-download"
+
+#, c-format
+msgid "The download contains an unexpected file: %s"
+msgstr "May hindi inaasahang file sa na-download: %s"
+
+#, c-format
+msgid "Cannot write %s"
+msgstr "Hindi maisulat ang %s"
+
+#, c-format
+msgid "Failed to extract %s (%s)"
+msgstr "Hindi na-extract ang %s (%s)"
+
+#, c-format
+msgid "Cannot create the folder %s"
+msgstr "Hindi magawa ang folder na %s"
+
+msgid "The download is damaged (its checksum does not match Google's). Please try again."
+msgstr "Sira ang na-download (hindi tugma ang checksum nito sa sa Google). Pakisubukang muli."
+
+msgid "The download does not contain adb"
+msgstr "Walang adb sa na-download"
+
+#, c-format
+msgid "The downloaded adb does not run on this computer: %s"
+msgstr "Hindi tumatakbo sa computer na ito ang na-download na adb: %s"
+
+#, c-format
+msgid "Cannot replace %s - close programs that use adb from it and try again"
+msgstr "Hindi mapalitan ang %s - isara ang mga program na gumagamit ng adb na iyon at subukang muli"
+
+msgid "The download failed"
+msgstr "Nabigo ang pag-download"
+
 #, c-format
 msgid "The phone did not list its apps: %s"
 msgstr "Hindi inilista ng phone ang mga app nito: %s"
@@ -295,14 +349,6 @@ msgid "Cannot create temp file %s"
 msgstr "Hindi magawa ang pansamantalang file na %s"
 
 #, c-format
-msgid "Failed to extract %s (%s)"
-msgstr "Hindi na-extract ang %s (%s)"
-
-#, c-format
-msgid "Cannot open %s"
-msgstr "Hindi mabuksan ang %s"
-
-#, c-format
 msgid "Not a valid XAPK/APKS archive: %s"
 msgstr "Hindi valid na XAPK/APKS archive: %s"
 
@@ -453,6 +499,13 @@ msgstr "walang Trash ang drive na ito (%s)"
 msgid "File system"
 msgstr "File System"
 
+msgid "curl or wget is needed to download files - install one of them with your package manager"
+msgstr "Kailangan ng curl o wget para mag-download ng mga file - mag-install ng isa gamit ang package manager"
+
+#, c-format
+msgid "%s failed with exit code %d"
+msgstr "Nabigo ang %s na may exit code %d"
+
 msgid "invalid path"
 msgstr "hindi valid na path"
 
@@ -492,6 +545,33 @@ msgstr "Network Drive"
 
 msgid "DVD Drive"
 msgstr "DVD Drive"
+
+#, c-format
+msgid "Could not find %s - check the internet connection"
+msgstr "Hindi mahanap ang %s - tingnan ang koneksyon sa internet"
+
+#, c-format
+msgid "Could not connect to %s"
+msgstr "Hindi makakonekta sa %s"
+
+msgid "The connection timed out"
+msgstr "Nag-time out ang koneksyon"
+
+#, c-format
+msgid "Secure connection to %s failed (error %lu)"
+msgstr "Nabigo ang secure na koneksyon sa %s (error %lu)"
+
+#, c-format
+msgid "Network error %lu"
+msgstr "Error sa network %lu"
+
+#, c-format
+msgid "Invalid address %s"
+msgstr "Di-wastong address %s"
+
+#, c-format
+msgid "The server answered with HTTP status %lu"
+msgstr "Sumagot ang server ng HTTP status na %lu"
 
 msgid "System"
 msgstr "System"
@@ -966,6 +1046,9 @@ msgstr "Desktop"
 
 msgid "Downloads"
 msgstr "Mga Download"
+
+msgid "Get adb..."
+msgstr "Kunin ang adb..."
 
 msgid "Set adb path..."
 msgstr "Itakda ang path ng adb..."
@@ -1473,6 +1556,9 @@ msgstr "ADBuddy %s"
 msgid "Android file manager and APK installer - Linux and Windows"
 msgstr "File manager para sa Android at installer ng APK - Linux at Windows"
 
+msgid "Setup helper"
+msgstr "Gabay sa pag-setup"
+
 msgid "Open settings folder"
 msgstr "Buksan ang folder ng mga setting"
 
@@ -1588,6 +1674,126 @@ msgid "Auto-rename saves it as \"%s\"."
 msgstr "Sine-save ito ng awtomatikong pagpapalit ng pangalan bilang \"%s\"."
 
 #, c-format
+msgid "Could not save settings to %s"
+msgstr "Hindi ma-save ang mga setting sa %s"
+
+msgid "All set - connect your phone with a USB cable"
+msgstr "Handa na ang lahat - ikonekta ang telepono gamit ang USB cable"
+
+#, c-format
+msgid "adb %s is installed and ready"
+msgstr "Naka-install at handa na ang adb %s"
+
+msgid "Click to copy"
+msgstr "I-click para kopyahin"
+
+#, c-format
+msgid "Copied \"%s\" - paste it into a terminal"
+msgstr "Nakopya ang \"%s\" - i-paste ito sa isang terminal"
+
+msgid "Copied"
+msgstr "Nakopya"
+
+msgid "Looking for adb..."
+msgstr "Hinahanap ang adb..."
+
+msgid "adb is ready"
+msgstr "Handa na ang adb"
+
+msgid "adb was downloaded and is ready"
+msgstr "Na-download at handa na ang adb"
+
+#, c-format
+msgid "Version %s - %s"
+msgstr "Bersyon %s - %s"
+
+msgid "adb was not found"
+msgstr "Hindi nahanap ang adb"
+
+msgid "Without adb ADBuddy cannot reach your phone. Get it below - it only takes a minute."
+msgstr "Kung walang adb, hindi maaabot ng ADBuddy ang telepono mo. Kunin ito sa ibaba - isang minuto lang."
+
+msgid "Downloading platform-tools from Google..."
+msgstr "Dina-download ang platform-tools mula sa Google..."
+
+#, c-format
+msgid "%s of %s"
+msgstr "%s ng %s"
+
+#, c-format
+msgid "%s downloaded"
+msgstr "%s na-download"
+
+msgid "Installing..."
+msgstr "Ini-install..."
+
+msgid "Checking, unpacking and testing the download"
+msgstr "Sinusuri, ine-extract at sinusubok ang na-download"
+
+msgid "Check again"
+msgstr "Suriin muli"
+
+msgid "Download adb from Google"
+msgstr "I-download ang adb mula sa Google"
+
+#, c-format
+msgid "Gets the official Android SDK Platform-Tools from dl.google.com and keeps them in %s. Nothing is installed system-wide."
+msgstr "Kinukuha ang opisyal na Android SDK Platform-Tools mula sa dl.google.com at itinatago sa %s. Walang ini-install sa buong system."
+
+msgid "By downloading you accept the license terms of the Android SDK Platform-Tools."
+msgstr "Sa pag-download, tinatanggap mo ang mga tuntunin ng lisensya ng Android SDK Platform-Tools."
+
+msgid "License terms"
+msgstr "Mga tuntunin ng lisensya"
+
+msgid "Or install adb with your package manager"
+msgstr "O i-install ang adb gamit ang package manager"
+
+msgid "Install adb with your package manager"
+msgstr "I-install ang adb gamit ang package manager"
+
+msgid "Run the command for your system in a terminal (click it to copy), then press Check again."
+msgstr "Patakbuhin ang command para sa system mo sa isang terminal (i-click para kopyahin), pagkatapos ay pindutin ang Suriin muli."
+
+msgid "Welcome to ADBuddy"
+msgstr "Maligayang pagdating sa ADBuddy"
+
+msgid "Three quick steps and you are ready. Everything can be changed later in Settings."
+msgstr "Tatlong mabilis na hakbang at handa ka na. Mababago ang lahat mamaya sa Mga Setting."
+
+msgid "Choose your language"
+msgstr "Piliin ang wika"
+
+msgid "ADBuddy follows the language of your system unless you pick another one."
+msgstr "Sinusunod ng ADBuddy ang wika ng system mo maliban kung pumili ka ng iba."
+
+msgid "Pick a theme"
+msgstr "Pumili ng tema"
+
+msgid "Get adb"
+msgstr "Kunin ang adb"
+
+msgid "ADBuddy talks to your phone through adb, the Android Debug Bridge from Google's Android SDK Platform-Tools."
+msgstr "Nakikipag-usap ang ADBuddy sa telepono mo sa pamamagitan ng adb, ang Android Debug Bridge mula sa Android SDK Platform-Tools ng Google."
+
+msgid "Back"
+msgstr "Bumalik"
+
+#, c-format
+msgid "Step %d of %d"
+msgstr "Hakbang %d ng %d"
+
+msgid "Wait for the download to finish or cancel it"
+msgstr "Hintaying matapos ang pag-download o kanselahin ito"
+
+msgctxt "button"
+msgid "Done"
+msgstr "Tapos na"
+
+msgid "Next"
+msgstr "Susunod"
+
+#, c-format
 msgid "Preparing for drop... %d%%"
 msgstr "Inihahanda ang pag-drop... %d%%"
 
@@ -1645,10 +1851,6 @@ msgstr "Maligayang pagdating sa ADBuddy - naghahanap ng mga device..."
 #, c-format
 msgid "Zoom %d%%"
 msgstr "Zoom %d%%"
-
-#, c-format
-msgid "Could not save settings to %s"
-msgstr "Hindi ma-save ang mga setting sa %s"
 
 #, c-format
 msgid "Copied %d item to the drop target"
