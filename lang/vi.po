@@ -46,6 +46,85 @@ msgstr "không thể tạo %s"
 msgid "write error (disk full?)"
 msgstr "lỗi ghi (ổ đĩa đầy?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Điện thoại không liệt kê các ứng dụng: %s"
+
+msgid "no answer"
+msgstr "không có phản hồi"
+
+msgid "Could not read the app list"
+msgstr "Không thể đọc danh sách ứng dụng"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Không thể lưu APK của %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Lưu APK của %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Đang lưu %s vào %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Đang lưu %d tệp APK vào %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "Đã mở %s trên điện thoại"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s không có màn hình nào để mở"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Không thể mở %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "Đã dừng %s"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Không thể dừng %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Đang hiển thị thông tin ứng dụng %s trên điện thoại"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Không thể mở thông tin ứng dụng %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "Đã gỡ cài đặt %s"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Không thể gỡ cài đặt %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "Đã tắt %s"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Không thể tắt %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "Đã bật %s"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Không thể bật %s: %s"
+
 msgid "adb server is not running"
 msgstr "Máy chủ adb không chạy"
 
@@ -615,6 +694,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Không thể sao chép %s từ điện thoại: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Đang tắt %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Đang gỡ cài đặt %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Không thể tạo thư mục %s"
 
@@ -782,15 +869,18 @@ msgstr "Tệp"
 msgid "Install APK"
 msgstr "Cài APK"
 
+msgid "Apps"
+msgstr "Ứng dụng"
+
 msgid "Settings"
 msgstr "Cài đặt"
+
+msgid "No device"
+msgstr "Không có thiết bị"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Không có thiết bị"
 
 msgid "Connect a phone via USB"
 msgstr "Kết nối điện thoại qua USB"
@@ -1075,6 +1165,127 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Chưa cài đặt gì. Các gói được thả vào sẽ hiện ở đây."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Gỡ ứng dụng hệ thống \"%s\" (%s) cho người dùng của điện thoại? Ứng dụng vẫn nằm trong tệp hệ thống của điện thoại và sẽ quay lại sau khi khôi phục cài đặt gốc. Gỡ ứng dụng hệ thống có thể làm hỏng các ứng dụng hoặc tính năng khác."
+
+msgid "Uninstall system app"
+msgstr "Gỡ cài đặt ứng dụng hệ thống"
+
+msgid "Uninstall"
+msgstr "Gỡ cài đặt"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Gỡ cài đặt \"%s\" (%s) khỏi điện thoại? Dữ liệu của ứng dụng cũng bị xóa."
+
+msgid "Uninstall app"
+msgstr "Gỡ cài đặt ứng dụng"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Tắt \"%s\" (%s)? Ứng dụng biến mất khỏi điện thoại và không thể chạy cho đến khi được bật lại."
+
+msgid "Disable app"
+msgstr "Tắt ứng dụng"
+
+msgid "Disable"
+msgstr "Tắt"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Đang tìm các tệp APK của %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "Đã sao chép %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Đã tắt"
+
+msgctxt "app"
+msgid "System"
+msgstr "Hệ thống"
+
+msgid "Open on the phone (Enter)"
+msgstr "Mở trên điện thoại (Enter)"
+
+msgid "Force stop"
+msgstr "Buộc dừng"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Lưu APK vào thư mục của bảng máy tính"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Gỡ cài đặt cho người dùng của điện thoại (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Gỡ cài đặt (Del)"
+
+msgid "Search apps"
+msgstr "Tìm ứng dụng"
+
+msgid "Show system apps"
+msgstr "Hiện ứng dụng hệ thống"
+
+msgid "Reading app names..."
+msgstr "Đang đọc tên ứng dụng..."
+
+msgid "Refresh"
+msgstr "Làm mới"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Kết nối điện thoại đã bật gỡ lỗi USB để xem các ứng dụng."
+
+msgid "Reading the app list..."
+msgstr "Đang đọc danh sách ứng dụng..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Không có ứng dụng nào khớp với \"%s\""
+
+msgid "No apps to show"
+msgstr "Không có ứng dụng nào để hiển thị"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d trên %d ứng dụng"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d ứng dụng"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Nhấp đúp để mở ứng dụng - nhấp chuột phải để xem thêm"
+
+msgid "Open on the phone"
+msgstr "Mở trên điện thoại"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Thông tin ứng dụng trên điện thoại"
+
+msgid "Save APK to computer"
+msgstr "Lưu APK vào máy tính"
+
+msgid "Copy package name"
+msgstr "Sao chép tên gói"
+
+msgid "Enable"
+msgstr "Bật"
+
+msgid "Uninstall for the phone's user"
+msgstr "Gỡ cài đặt cho người dùng của điện thoại"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Không tải được bản dịch %s"
 
@@ -1099,6 +1310,12 @@ msgstr "Hệ thống hiện đang dùng giao diện sáng"
 
 msgid "Theme"
 msgstr "Chủ đề"
+
+msgid "Animations"
+msgstr "Hiệu ứng động"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Chuyển thẻ, hiệu ứng chọn và di chuột, cuộn mượt, biểu tượng đang tải và hiệu ứng chuyển chủ đề"
 
 msgid "Theme transition"
 msgstr "Hiệu ứng chuyển chủ đề"
@@ -1238,10 +1455,6 @@ msgstr "Cài lên điện thoại"
 msgid "Open with default app"
 msgstr "Mở bằng ứng dụng mặc định"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Tải xuống máy tính (%d)"
@@ -1252,13 +1465,6 @@ msgstr "Tải lên điện thoại (%d)"
 
 msgid "Copy path"
 msgstr "Sao chép đường dẫn"
-
-#, c-format
-msgid "Copied %s"
-msgstr "Đã sao chép %s"
-
-msgid "Refresh"
-msgstr "Làm mới"
 
 msgid "Open in file manager"
 msgstr "Mở trong trình quản lý tệp"
@@ -1271,9 +1477,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Xóa mục đã chọn"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

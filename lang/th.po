@@ -46,6 +46,85 @@ msgstr "ไม่สามารถสร้าง %s"
 msgid "write error (disk full?)"
 msgstr "เกิดข้อผิดพลาดในการเขียน (ดิสก์เต็ม?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "โทรศัพท์ไม่ได้แสดงรายการแอป: %s"
+
+msgid "no answer"
+msgstr "ไม่มีการตอบกลับ"
+
+msgid "Could not read the app list"
+msgstr "อ่านรายการแอปไม่ได้"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "บันทึก APK ของ %s ไม่ได้: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "บันทึก APK ของ %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "กำลังบันทึก %s ไปที่ %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "กำลังบันทึกไฟล์ APK %d ไฟล์ไปที่ %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "เปิด %s บนโทรศัพท์แล้ว"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s ไม่มีหน้าจอให้เปิด"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "เปิด %s ไม่ได้: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "หยุด %s แล้ว"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "หยุด %s ไม่ได้: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "กำลังแสดงข้อมูลแอปของ %s บนโทรศัพท์"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "เปิดข้อมูลแอปของ %s ไม่ได้: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "ถอนการติดตั้ง %s แล้ว"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "ถอนการติดตั้ง %s ไม่ได้: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "ปิดใช้งาน %s แล้ว"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "ปิดใช้งาน %s ไม่ได้: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "เปิดใช้งาน %s แล้ว"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "เปิดใช้งาน %s ไม่ได้: %s"
+
 msgid "adb server is not running"
 msgstr "เซิร์ฟเวอร์ adb ไม่ได้ทำงาน"
 
@@ -615,6 +694,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "ไม่สามารถคัดลอก %s จากโทรศัพท์: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "กำลังปิดใช้งาน %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "กำลังถอนการติดตั้ง %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "ไม่สามารถสร้างโฟลเดอร์ %s"
 
@@ -782,15 +869,18 @@ msgstr "ไฟล์"
 msgid "Install APK"
 msgstr "ติดตั้ง APK"
 
+msgid "Apps"
+msgstr "แอป"
+
 msgid "Settings"
 msgstr "การตั้งค่า"
+
+msgid "No device"
+msgstr "ไม่มีอุปกรณ์"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "ไม่มีอุปกรณ์"
 
 msgid "Connect a phone via USB"
 msgstr "เชื่อมต่อโทรศัพท์ผ่าน USB"
@@ -1075,6 +1165,127 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "ยังไม่ได้ติดตั้งสิ่งใด แพ็กเกจที่คุณวางจะแสดงที่นี่"
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "นำแอประบบ \"%s\" (%s) ออกสำหรับผู้ใช้ของโทรศัพท์หรือไม่ แอปจะยังอยู่ในไฟล์ระบบของโทรศัพท์และกลับมาหลังรีเซ็ตเป็นค่าเริ่มต้น การนำแอประบบออกอาจทำให้แอปหรือฟีเจอร์อื่นเสีย"
+
+msgid "Uninstall system app"
+msgstr "ถอนการติดตั้งแอประบบ"
+
+msgid "Uninstall"
+msgstr "ถอนการติดตั้ง"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "ถอนการติดตั้ง \"%s\" (%s) จากโทรศัพท์หรือไม่ ข้อมูลของแอปจะถูกลบด้วย"
+
+msgid "Uninstall app"
+msgstr "ถอนการติดตั้งแอป"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "ปิดใช้งาน \"%s\" (%s) หรือไม่ แอปจะหายไปจากโทรศัพท์และทำงานไม่ได้จนกว่าจะเปิดใช้งานอีกครั้ง"
+
+msgid "Disable app"
+msgstr "ปิดใช้งานแอป"
+
+msgid "Disable"
+msgstr "ปิดใช้งาน"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "กำลังค้นหาไฟล์ APK ของ %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "คัดลอกแล้ว: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "ปิดใช้งานอยู่"
+
+msgctxt "app"
+msgid "System"
+msgstr "ระบบ"
+
+msgid "Open on the phone (Enter)"
+msgstr "เปิดบนโทรศัพท์ (Enter)"
+
+msgid "Force stop"
+msgstr "บังคับหยุด"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "บันทึก APK ลงในโฟลเดอร์ของแผงคอมพิวเตอร์"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "ถอนการติดตั้งสำหรับผู้ใช้ของโทรศัพท์ (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "ถอนการติดตั้ง (Del)"
+
+msgid "Search apps"
+msgstr "ค้นหาแอป"
+
+msgid "Show system apps"
+msgstr "แสดงแอประบบ"
+
+msgid "Reading app names..."
+msgstr "กำลังอ่านชื่อแอป..."
+
+msgid "Refresh"
+msgstr "รีเฟรช"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "เชื่อมต่อโทรศัพท์ที่เปิดการแก้ไขข้อบกพร่อง USB เพื่อดูแอป"
+
+msgid "Reading the app list..."
+msgstr "กำลังอ่านรายการแอป..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "ไม่มีแอปที่ตรงกับ \"%s\""
+
+msgid "No apps to show"
+msgstr "ไม่มีแอปให้แสดง"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d จาก %d แอป"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d แอป"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "ดับเบิลคลิกเพื่อเปิดแอป - คลิกขวาเพื่อดูเพิ่มเติม"
+
+msgid "Open on the phone"
+msgstr "เปิดบนโทรศัพท์"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "ข้อมูลแอปบนโทรศัพท์"
+
+msgid "Save APK to computer"
+msgstr "บันทึก APK ลงในคอมพิวเตอร์"
+
+msgid "Copy package name"
+msgstr "คัดลอกชื่อแพ็กเกจ"
+
+msgid "Enable"
+msgstr "เปิดใช้งาน"
+
+msgid "Uninstall for the phone's user"
+msgstr "ถอนการติดตั้งสำหรับผู้ใช้ของโทรศัพท์"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "ไม่สามารถโหลดคำแปล %s"
 
@@ -1099,6 +1310,12 @@ msgstr "ขณะนี้ระบบใช้ธีมสว่าง"
 
 msgid "Theme"
 msgstr "ธีม"
+
+msgid "Animations"
+msgstr "ภาพเคลื่อนไหว"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "การสลับแท็บ เอฟเฟกต์การเลือกและการชี้ การเลื่อนอย่างลื่นไหล ตัวบ่งชี้การโหลด และการเปลี่ยนธีม"
 
 msgid "Theme transition"
 msgstr "การเปลี่ยนธีม"
@@ -1238,10 +1455,6 @@ msgstr "ติดตั้งลงโทรศัพท์"
 msgid "Open with default app"
 msgstr "เปิดในแอปเริ่มต้น"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "ดาวน์โหลดลงพีซี (%d)"
@@ -1252,13 +1465,6 @@ msgstr "อัปโหลดไปยังโทรศัพท์ (%d)"
 
 msgid "Copy path"
 msgstr "คัดลอกพาธ"
-
-#, c-format
-msgid "Copied %s"
-msgstr "คัดลอกแล้ว: %s"
-
-msgid "Refresh"
-msgstr "รีเฟรช"
 
 msgid "Open in file manager"
 msgstr "เปิดในตัวจัดการไฟล์"
@@ -1271,9 +1477,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "ลบรายการที่เลือก"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

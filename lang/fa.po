@@ -46,6 +46,86 @@ msgstr "ساختن %s ممکن نیست"
 msgid "write error (disk full?)"
 msgstr "خطای نوشتن (دیسک پر است؟)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "تلفن فهرست برنامه‌هایش را نشان نداد: %s"
+
+msgid "no answer"
+msgstr "بدون پاسخ"
+
+msgid "Could not read the app list"
+msgstr "خواندن فهرست برنامه‌ها ممکن نشد"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "ذخیرهٔ APK برنامهٔ %s ممکن نشد: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "ذخیرهٔ APK برنامهٔ %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "در حال ذخیرهٔ %s در %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "در حال ذخیرهٔ %d فایل APK در %s"
+msgstr[1] "در حال ذخیرهٔ %d فایل APK در %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s روی تلفن باز شد"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s صفحه‌ای برای باز کردن ندارد"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "باز کردن %s ممکن نشد: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s متوقف شد"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "متوقف کردن %s ممکن نشد: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "نمایش اطلاعات برنامهٔ %s روی تلفن"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "باز کردن اطلاعات برنامهٔ %s ممکن نشد: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s حذف نصب شد"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "حذف نصب %s ممکن نشد: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s غیرفعال شد"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "غیرفعال کردن %s ممکن نشد: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s فعال شد"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "فعال کردن %s ممکن نشد: %s"
+
 msgid "adb server is not running"
 msgstr "سرور adb در حال اجرا نیست"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "کپی %s از گوشی ممکن نشد: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "در حال غیرفعال کردن %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "در حال حذف نصب %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "ساختن پوشهٔ %s ممکن نشد"
 
@@ -807,15 +895,18 @@ msgstr "فایل‌ها"
 msgid "Install APK"
 msgstr "نصب APK"
 
+msgid "Apps"
+msgstr "برنامه‌ها"
+
 msgid "Settings"
 msgstr "تنظیمات"
+
+msgid "No device"
+msgstr "بدون دستگاه"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "بدون دستگاه"
 
 msgid "Connect a phone via USB"
 msgstr "گوشی را با USB وصل کنید"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "هنوز چیزی نصب نشده است. بسته‌های رهاشده اینجا نمایش داده می‌شوند."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "برنامهٔ سیستمی «%s» (%s) برای کاربر تلفن حذف شود؟ در فایل‌های سیستمی تلفن می‌ماند و پس از بازنشانی کارخانه برمی‌گردد. حذف برنامه‌های سیستمی ممکن است برنامه‌ها یا قابلیت‌های دیگر را خراب کند."
+
+msgid "Uninstall system app"
+msgstr "حذف نصب برنامهٔ سیستمی"
+
+msgid "Uninstall"
+msgstr "حذف نصب"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "«%s» (%s) از تلفن حذف نصب شود؟ داده‌هایش هم پاک می‌شود."
+
+msgid "Uninstall app"
+msgstr "حذف نصب برنامه"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "«%s» (%s) غیرفعال شود؟ از تلفن ناپدید می‌شود و تا دوباره فعال نشود اجرا نمی‌شود."
+
+msgid "Disable app"
+msgstr "غیرفعال کردن برنامه"
+
+msgid "Disable"
+msgstr "غیرفعال کردن"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "در حال جست‌وجوی فایل‌های APK برنامهٔ %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s کپی شد"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "غیرفعال"
+
+msgctxt "app"
+msgid "System"
+msgstr "سیستمی"
+
+msgid "Open on the phone (Enter)"
+msgstr "باز کردن روی تلفن (Enter)"
+
+msgid "Force stop"
+msgstr "توقف اجباری"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "ذخیرهٔ APK در پوشهٔ پنل رایانه"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "حذف نصب برای کاربر تلفن (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "حذف نصب (Del)"
+
+msgid "Search apps"
+msgstr "جست‌وجوی برنامه‌ها"
+
+msgid "Show system apps"
+msgstr "نمایش برنامه‌های سیستمی"
+
+msgid "Reading app names..."
+msgstr "در حال خواندن نام برنامه‌ها..."
+
+msgid "Refresh"
+msgstr "بازخوانی"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "برای دیدن برنامه‌های تلفن، آن را با اشکال‌زدایی USB فعال وصل کنید."
+
+msgid "Reading the app list..."
+msgstr "در حال خواندن فهرست برنامه‌ها..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "هیچ برنامه‌ای با «%s» مطابقت ندارد"
+
+msgid "No apps to show"
+msgstr "برنامه‌ای برای نمایش نیست"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d از %d برنامه"
+msgstr[1] "%d از %d برنامه"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d برنامه"
+msgstr[1] "%d برنامه"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "دوبار کلیک برنامه را باز می‌کند - برای موارد بیشتر کلیک راست کنید"
+
+msgid "Open on the phone"
+msgstr "باز کردن روی تلفن"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "اطلاعات برنامه روی تلفن"
+
+msgid "Save APK to computer"
+msgstr "ذخیرهٔ APK در رایانه"
+
+msgid "Copy package name"
+msgstr "کپی نام بسته"
+
+msgid "Enable"
+msgstr "فعال کردن"
+
+msgid "Uninstall for the phone's user"
+msgstr "حذف نصب برای کاربر تلفن"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "ترجمهٔ %s بارگیری نشد"
 
@@ -1126,6 +1340,12 @@ msgstr "سیستم اکنون از پوستهٔ روشن استفاده می‌�
 
 msgid "Theme"
 msgstr "پوسته"
+
+msgid "Animations"
+msgstr "پویانمایی‌ها"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "تعویض زبانه، جلوه‌های انتخاب و نشانگر، پیمایش نرم، نشانگرهای بارگذاری و انتقال پوسته"
 
 msgid "Theme transition"
 msgstr "جلوهٔ تغییر پوسته"
@@ -1265,10 +1485,6 @@ msgstr "نصب روی گوشی"
 msgid "Open with default app"
 msgstr "باز کردن با برنامهٔ پیش‌فرض"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "بارگیری در رایانه (%d)"
@@ -1279,13 +1495,6 @@ msgstr "بارگذاری در گوشی (%d)"
 
 msgid "Copy path"
 msgstr "کپی مسیر"
-
-#, c-format
-msgid "Copied %s"
-msgstr "%s کپی شد"
-
-msgid "Refresh"
-msgstr "بازخوانی"
 
 msgid "Open in file manager"
 msgstr "باز کردن در مدیر فایل"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "حذف موارد انتخاب‌شده"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

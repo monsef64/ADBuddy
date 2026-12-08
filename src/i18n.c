@@ -1,6 +1,7 @@
 // ADBuddy - interface languages, see i18n.h
 #include "i18n.h"
 #include "lang_embedded.h"
+#include "miniz.h"
 
 #include <ctype.h>
 #include <stdint.h>
@@ -69,10 +70,41 @@ static const LangDef kLangs[] = {
 int i18n_count(void) { return LANG_COUNT; }
 const I18nLang *i18n_lang(int index) { return index >= 0 && index < LANG_COUNT ? &kLangs[index].info : NULL; }
 
-const char *i18n_embedded(int index, int *len) {
-    if (index <= 0 || index >= LANG_COUNT || !kLangs[index].po) { if (len) *len = 0; return NULL; }
-    if (len) *len = (int)*kLangs[index].poLen;
-    return (const char *)kLangs[index].po;
+// The catalogs are embedded gzip-compressed (cmake/EmbedFiles.cmake with COMPRESS,
+// CMake >= 3.19; older CMake embeds the plain text). Only the language being switched
+// to is inflated, into a temporary buffer that i18n_set frees once it is parsed.
+static char *gunzip(const unsigned char *d, size_t n, size_t *outLen) {
+    if (n < 18 || d[0] != 0x1F || d[1] != 0x8B || d[2] != 8) return NULL;
+    unsigned flags = d[3];
+    size_t p = 10;
+    if (flags & 4) { if (p + 2 > n) return NULL; p += 2 + (size_t)(d[p] | d[p + 1] << 8); }   // FEXTRA
+    for (unsigned bit = 8; bit <= 16; bit <<= 1)                                                  // FNAME, FCOMMENT
+        if (flags & bit) { while (p < n && d[p]) p++; p++; }
+    if (flags & 2) p += 2;                                                                        // FHCRC
+    if (p + 8 > n) return NULL;
+    size_t isize = (size_t)d[n - 4] | (size_t)d[n - 3] << 8 | (size_t)d[n - 2] << 16 | (size_t)d[n - 1] << 24;
+    size_t got = 0;
+    char *out = (char *)tinfl_decompress_mem_to_heap(d + p, n - p - 8, &got, 0);   // raw deflate
+    if (!out || got != isize) { free(out); return NULL; }
+    *outLen = got;
+    return out;
+}
+
+char *i18n_po_text(int index, int *len) {
+    if (len) *len = 0;
+    if (index <= 0 || index >= LANG_COUNT || !kLangs[index].po) return NULL;
+    const unsigned char *d = kLangs[index].po;
+    size_t n = *kLangs[index].poLen, outLen = 0;
+    char *text = NULL;
+    if (n >= 2 && d[0] == 0x1F && d[1] == 0x8B) text = gunzip(d, n, &outLen);
+    else if ((text = (char *)malloc(n + 1)) != NULL) { memcpy(text, d, n); outLen = n; }
+    if (!text || outLen > 0x7FFFFFFF) { free(text); return NULL; }
+    if (len) *len = (int)outLen;
+    return text;
+}
+
+size_t i18n_po_embedded_size(int index) {
+    return index > 0 && index < LANG_COUNT && kLangs[index].po ? *kLangs[index].poLen : 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -405,6 +437,15 @@ I18nCatalog *i18n_parse(const char *data, int len, char *err, int errCap) {
         i18n_free(c);
         return NULL;
     }
+    // give back the growth slack (strings are still offsets, so mem may move)
+    if (c->memLen && c->memLen < c->memCap) {
+        char *m = (char *)realloc(c->mem, c->memLen);
+        if (m) { c->mem = m; c->memCap = c->memLen; }
+    }
+    if (c->count && c->count < c->cap) {
+        PoEntry *e = (PoEntry *)realloc(c->entries, sizeof(PoEntry) * (size_t)c->count);
+        if (e) { c->entries = e; c->cap = c->count; }
+    }
     // offsets -> pointers, keys, hash table
     for (int i = 0; i < c->count; i++) {
         PoEntry *e = &c->entries[i];
@@ -484,7 +525,14 @@ bool i18n_entry(const I18nCatalog *c, int index, const char **context, const cha
 // ---------------------------------------------------------------------------
 // Current language
 // ---------------------------------------------------------------------------
-static I18nCatalog *g_catalogs[LANG_COUNT];        // loaded on first use, never freed
+// Only the current language stays in memory. A catalog switched away from is freed
+// by i18n_collect after a grace period: strings it returned may still be in use for
+// the rest of that frame (Clay draws after the layout pass that switched), and a
+// worker thread may be in the middle of a lookup or of copying a message.
+#define I18N_GRACE_SECONDS 2.0
+static I18nCatalog *g_catalogs[LANG_COUNT];
+static bool         g_retiring[LANG_COUNT];
+static double       g_retiredAt[LANG_COUNT];
 static I18nCatalog *volatile g_cur;
 static volatile int g_curIndex;
 
@@ -493,15 +541,38 @@ bool i18n_set(int index) {
     if (index == 0) { g_cur = NULL; g_curIndex = 0; return true; }
     if (!g_catalogs[index]) {
         char err[128] = "";
-        g_catalogs[index] = i18n_parse((const char *)kLangs[index].po, (int)*kLangs[index].poLen, err, sizeof(err));
+        int len = 0;
+        char *text = i18n_po_text(index, &len);
+        if (!text) snprintf(err, sizeof(err), "embedded data is damaged");
+        else g_catalogs[index] = i18n_parse(text, len, err, sizeof(err));
+        free(text);   // the catalog keeps its own copies of the strings
         if (!g_catalogs[index]) {
             fprintf(stderr, "[i18n] lang/%s.po: %s\n", kLangs[index].info.code, err);
             return false;
         }
     }
+    g_retiring[index] = false;   // switched back before it was freed: keep it
     g_cur = g_catalogs[index];
     g_curIndex = index;
     return true;
+}
+
+void i18n_collect(double now) {
+    for (int i = 1; i < LANG_COUNT; i++) {
+        if (!g_catalogs[i] || i == g_curIndex) { g_retiring[i] = false; continue; }
+        if (!g_retiring[i]) { g_retiring[i] = true; g_retiredAt[i] = now; continue; }
+        if (now - g_retiredAt[i] >= I18N_GRACE_SECONDS) {
+            i18n_free(g_catalogs[i]);
+            g_catalogs[i] = NULL;
+            g_retiring[i] = false;
+        }
+    }
+}
+
+int i18n_loaded(void) {
+    int n = 0;
+    for (int i = 1; i < LANG_COUNT; i++) n += g_catalogs[i] != NULL;
+    return n;
 }
 
 int i18n_current(void) { return g_curIndex; }

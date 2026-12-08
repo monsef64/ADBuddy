@@ -26,6 +26,7 @@ typedef struct Task {
     TaskView v;
     char  **srcs;
     int     srcCount;
+    char  **names;            // optional destination name per source (downloads)
     char    dst[PLAT_PATH_MAX];
     int     flags;
     volatile bool cancel;
@@ -765,8 +766,9 @@ static void run_pull(Task *t, bool exportForDrag) {
             adb_free_entries(probe, n);
         }
         char name[256];
-        str_copy(name, sizeof(name), path_basename(src));
-        if (!exportForDrag && !settle_name(t, &localDst, dstDir, path_basename(src), isDir, size, mtime, t->srcCount - i - 1, name, sizeof(name))) {
+        const char *want = t->names && t->names[i] ? t->names[i] : path_basename(src);
+        str_copy(name, sizeof(name), want);
+        if (!exportForDrag && !settle_name(t, &localDst, dstDir, want, isDir, size, mtime, t->srcCount - i - 1, name, sizeof(name))) {
             skipped++;
             continue;
         }
@@ -1038,8 +1040,9 @@ bool core_take_quick_result(QuickResult *out) {
     return found;
 }
 
-static int add_task(TaskKind kind, const char *serial, const char *const *srcs, int count, const char *dst, int flags, const char *title) {
+static int add_task_named(TaskKind kind, const char *serial, const char *const *srcs, const char *const *names, int count, const char *dst, int flags, const char *title) {
     Task *t = (Task *)calloc(1, sizeof(Task));
+    if (names) t->names = dup_paths(names, count);
     t->v.kind = kind;
     t->v.state = TS_QUEUED;
     str_copy(t->v.serial, sizeof(t->v.serial), serial);
@@ -1057,6 +1060,7 @@ static int add_task(TaskKind kind, const char *serial, const char *const *srcs, 
             Task *o = G.tasks[i];
             if (o->v.state >= TS_DONE) {
                 free_paths(o->srcs, o->srcCount);
+                free_paths(o->names, o->srcCount);
                 free_paths(o->outPaths, o->outCount);
                 free(o);
                 memmove(&G.tasks[i], &G.tasks[i + 1], sizeof(Task *) * (size_t)(G.taskCount - i - 1));
@@ -1071,11 +1075,16 @@ static int add_task(TaskKind kind, const char *serial, const char *const *srcs, 
         id = t->v.id;
     } else {
         free_paths(t->srcs, t->srcCount);
+        free_paths(t->names, t->srcCount);
         free(t);
     }
     plat_cond_broadcast(G.cv);
     plat_mutex_unlock(G.mu);
     return id;
+}
+
+static int add_task(TaskKind kind, const char *serial, const char *const *srcs, int count, const char *dst, int flags, const char *title) {
+    return add_task_named(kind, serial, srcs, NULL, count, dst, flags, title);
 }
 
 int core_add_push(const char *serial, const char *const *localPaths, int count, const char *remoteDir) {
@@ -1090,6 +1099,10 @@ int core_add_pull(const char *serial, const char *const *remotePaths, int count,
     if (count == 1) snprintf(title, sizeof(title), _("Download %s"), path_basename(remotePaths[0]));
     else snprintf(title, sizeof(title), _n("Download %d item", "Download %d items", count), count);
     return add_task(TASK_PULL, serial, remotePaths, count, localDir, 0, title);
+}
+
+int core_add_pull_as(const char *serial, const char *const *remotePaths, const char *const *names, int count, const char *localDir, const char *title) {
+    return add_task_named(TASK_PULL, serial, remotePaths, names, count, localDir, 0, title);
 }
 
 int core_add_install(const char *serial, const char *packagePath, int flags) {
@@ -1190,6 +1203,7 @@ void core_clear_finished(void) {
         Task *t = G.tasks[i];
         if (t->v.state >= TS_DONE && (t->v.kind != TASK_DRAG_EXPORT || !t->outPaths)) {
             free_paths(t->srcs, t->srcCount);
+            free_paths(t->names, t->srcCount);
             free_paths(t->outPaths, t->outCount);
             free(t);
         } else {

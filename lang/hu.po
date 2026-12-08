@@ -46,6 +46,86 @@ msgstr "nem hozható létre: %s"
 msgid "write error (disk full?)"
 msgstr "írási hiba (megtelt a lemez?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "A telefon nem listázta az alkalmazásait: %s"
+
+msgid "no answer"
+msgstr "nincs válasz"
+
+msgid "Could not read the app list"
+msgstr "Nem sikerült beolvasni az alkalmazások listáját"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Nem sikerült menteni a(z) %s APK-ját: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "A(z) %s APK-jának mentése"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "%s mentése ide: %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "%d APK-fájl mentése ide: %s"
+msgstr[1] "%d APK-fájl mentése ide: %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s megnyitva a telefonon"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "A(z) %s alkalmazásnak nincs megnyitható képernyője"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Nem sikerült megnyitni: %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s leállítva"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Nem sikerült leállítani: %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "A(z) %s alkalmazásinformációinak megjelenítése a telefonon"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Nem sikerült megnyitni a(z) %s alkalmazásinformációit: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s eltávolítva"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Nem sikerült eltávolítani: %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s letiltva"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Nem sikerült letiltani: %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s engedélyezve"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Nem sikerült engedélyezni: %s: %s"
+
 msgid "adb server is not running"
 msgstr "Az adb-kiszolgáló nem fut"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Nem sikerült átmásolni a telefonról: %s: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "%s letiltása..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "%s eltávolítása..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Nem sikerült létrehozni a(z) %s mappát"
 
@@ -807,15 +895,18 @@ msgstr "Fájlok"
 msgid "Install APK"
 msgstr "APK telepítése"
 
+msgid "Apps"
+msgstr "Alkalmazások"
+
 msgid "Settings"
 msgstr "Beállítások"
+
+msgid "No device"
+msgstr "Nincs eszköz"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Nincs eszköz"
 
 msgid "Connect a phone via USB"
 msgstr "Csatlakoztasson egy telefont USB-n"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Még semmi sincs telepítve. Az ide ejtett csomagok itt jelennek meg."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Eltávolítja a(z) „%s” (%s) rendszeralkalmazást a telefon felhasználójától? A telefon rendszerfájljai között marad, és a gyári visszaállítás után visszatér. A rendszeralkalmazások eltávolítása más alkalmazások vagy funkciók hibáit okozhatja."
+
+msgid "Uninstall system app"
+msgstr "Rendszeralkalmazás eltávolítása"
+
+msgid "Uninstall"
+msgstr "Eltávolítás"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Eltávolítja a(z) „%s” (%s) alkalmazást a telefonról? Az adatai is törlődnek."
+
+msgid "Uninstall app"
+msgstr "Alkalmazás eltávolítása"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Letiltja a(z) „%s” (%s) alkalmazást? Eltűnik a telefonról, és nem futhat, amíg újra nem engedélyezi."
+
+msgid "Disable app"
+msgstr "Alkalmazás letiltása"
+
+msgid "Disable"
+msgstr "Letiltás"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "A(z) %s APK-fájljainak keresése..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "Másolva: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Letiltva"
+
+msgctxt "app"
+msgid "System"
+msgstr "Rendszer"
+
+msgid "Open on the phone (Enter)"
+msgstr "Megnyitás a telefonon (Enter)"
+
+msgid "Force stop"
+msgstr "Kényszerített leállítás"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Az APK mentése a számítógép-panel mappájába"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Eltávolítás a telefon felhasználójától (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Eltávolítás (Del)"
+
+msgid "Search apps"
+msgstr "Alkalmazások keresése"
+
+msgid "Show system apps"
+msgstr "Rendszeralkalmazások megjelenítése"
+
+msgid "Reading app names..."
+msgstr "Alkalmazásnevek beolvasása..."
+
+msgid "Refresh"
+msgstr "Frissítés"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Csatlakoztasson egy telefont bekapcsolt USB-hibakereséssel az alkalmazásai megtekintéséhez."
+
+msgid "Reading the app list..."
+msgstr "Az alkalmazáslista beolvasása..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Egy alkalmazás sem felel meg ennek: „%s”"
+
+msgid "No apps to show"
+msgstr "Nincs megjeleníthető alkalmazás"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d / %d alkalmazás"
+msgstr[1] "%d / %d alkalmazás"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d alkalmazás"
+msgstr[1] "%d alkalmazás"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Dupla kattintás megnyit egy alkalmazást - jobb kattintás a további lehetőségekért"
+
+msgid "Open on the phone"
+msgstr "Megnyitás a telefonon"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Alkalmazásinformációk a telefonon"
+
+msgid "Save APK to computer"
+msgstr "APK mentése a számítógépre"
+
+msgid "Copy package name"
+msgstr "Csomagnév másolása"
+
+msgid "Enable"
+msgstr "Engedélyezés"
+
+msgid "Uninstall for the phone's user"
+msgstr "Eltávolítás a telefon felhasználójától"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "A(z) %s fordítás nem tölthető be"
 
@@ -1126,6 +1340,12 @@ msgstr "A rendszer jelenleg világos témát használ"
 
 msgid "Theme"
 msgstr "Téma"
+
+msgid "Animations"
+msgstr "Animációk"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Lapváltás, kijelölési és rámutatási effektusok, sima görgetés, betöltésjelzők és a témaváltási átmenet"
 
 msgid "Theme transition"
 msgstr "Témaváltás"
@@ -1265,10 +1485,6 @@ msgstr "Telepítés a telefonra"
 msgid "Open with default app"
 msgstr "Megnyitás az alapértelmezett alkalmazással"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Letöltés a számítógépre (%d)"
@@ -1279,13 +1495,6 @@ msgstr "Feltöltés a telefonra (%d)"
 
 msgid "Copy path"
 msgstr "Elérési út másolása"
-
-#, c-format
-msgid "Copied %s"
-msgstr "Másolva: %s"
-
-msgid "Refresh"
-msgstr "Frissítés"
 
 msgid "Open in file manager"
 msgstr "Megnyitás a fájlkezelőben"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Kijelöltek törlése"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

@@ -46,6 +46,85 @@ msgstr "%s を作成できません"
 msgid "write error (disk full?)"
 msgstr "書き込みエラー（ディスクがいっぱい？）"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "スマートフォンがアプリの一覧を返しませんでした: %s"
+
+msgid "no answer"
+msgstr "応答がありません"
+
+msgid "Could not read the app list"
+msgstr "アプリの一覧を読み込めませんでした"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "%s の APK を保存できませんでした: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "%s の APK を保存"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "%s を %s に保存しています"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "%d 個の APK ファイルを %s に保存しています"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "スマートフォンで %s を開きました"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s には開ける画面がありません"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "%s を開けませんでした: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s を停止しました"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "%s を停止できませんでした: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "スマートフォンに %s のアプリ情報を表示しています"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "%s のアプリ情報を開けませんでした: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s をアンインストールしました"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "%s をアンインストールできませんでした: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s を無効にしました"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "%s を無効にできませんでした: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s を有効にしました"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "%s を有効にできませんでした: %s"
+
 msgid "adb server is not running"
 msgstr "adb サーバーが動作していません"
 
@@ -615,6 +694,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "%s をスマートフォンからコピーできませんでした: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "%s を無効にしています..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "%s をアンインストールしています..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "フォルダー %s を作成できませんでした"
 
@@ -782,15 +869,18 @@ msgstr "ファイル"
 msgid "Install APK"
 msgstr "APK のインストール"
 
+msgid "Apps"
+msgstr "アプリ"
+
 msgid "Settings"
 msgstr "設定"
+
+msgid "No device"
+msgstr "デバイスなし"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "デバイスなし"
 
 msgid "Connect a phone via USB"
 msgstr "USB でスマートフォンを接続"
@@ -1075,6 +1165,127 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "まだ何もインストールされていません。ドロップしたパッケージがここに表示されます。"
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "システムアプリ「%s」(%s) をスマートフォンのユーザーから削除しますか？アプリはスマートフォンのシステムファイルに残り、初期化すると元に戻ります。システムアプリを削除すると、ほかのアプリや機能が動かなくなることがあります。"
+
+msgid "Uninstall system app"
+msgstr "システムアプリをアンインストール"
+
+msgid "Uninstall"
+msgstr "アンインストール"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "「%s」(%s) をスマートフォンからアンインストールしますか？データも削除されます。"
+
+msgid "Uninstall app"
+msgstr "アプリをアンインストール"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "「%s」(%s) を無効にしますか？スマートフォンから見えなくなり、再び有効にするまで動作しません。"
+
+msgid "Disable app"
+msgstr "アプリを無効にする"
+
+msgid "Disable"
+msgstr "無効にする"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "%s の APK ファイルを探しています..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s をコピーしました"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "無効"
+
+msgctxt "app"
+msgid "System"
+msgstr "システム"
+
+msgid "Open on the phone (Enter)"
+msgstr "スマートフォンで開く (Enter)"
+
+msgid "Force stop"
+msgstr "強制停止"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "APK をコンピューター側のフォルダーに保存"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "スマートフォンのユーザーからアンインストール (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "アンインストール (Del)"
+
+msgid "Search apps"
+msgstr "アプリを検索"
+
+msgid "Show system apps"
+msgstr "システムアプリを表示"
+
+msgid "Reading app names..."
+msgstr "アプリ名を読み込んでいます..."
+
+msgid "Refresh"
+msgstr "更新"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "USB デバッグを有効にしたスマートフォンを接続すると、アプリが表示されます。"
+
+msgid "Reading the app list..."
+msgstr "アプリの一覧を読み込んでいます..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "「%s」に一致するアプリはありません"
+
+msgid "No apps to show"
+msgstr "表示するアプリはありません"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d / %d 個のアプリ"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d 個のアプリ"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "ダブルクリックでアプリを開く - 右クリックでその他の操作"
+
+msgid "Open on the phone"
+msgstr "スマートフォンで開く"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "スマートフォンでアプリ情報を表示"
+
+msgid "Save APK to computer"
+msgstr "APK をコンピューターに保存"
+
+msgid "Copy package name"
+msgstr "パッケージ名をコピー"
+
+msgid "Enable"
+msgstr "有効にする"
+
+msgid "Uninstall for the phone's user"
+msgstr "スマートフォンのユーザーからアンインストール"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "%s の翻訳を読み込めませんでした"
 
@@ -1099,6 +1310,12 @@ msgstr "システムは現在ライトテーマを使用しています"
 
 msgid "Theme"
 msgstr "テーマ"
+
+msgid "Animations"
+msgstr "アニメーション"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "タブの切り替え、選択やホバーの効果、スムーズスクロール、読み込み中の表示、テーマの切り替え効果"
 
 msgid "Theme transition"
 msgstr "テーマの切り替え効果"
@@ -1238,10 +1455,6 @@ msgstr "スマートフォンにインストール"
 msgid "Open with default app"
 msgstr "既定のアプリで開く"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "コンピューターにダウンロード (%d)"
@@ -1252,13 +1465,6 @@ msgstr "スマートフォンにアップロード (%d)"
 
 msgid "Copy path"
 msgstr "パスをコピー"
-
-#, c-format
-msgid "Copied %s"
-msgstr "%s をコピーしました"
-
-msgid "Refresh"
-msgstr "更新"
 
 msgid "Open in file manager"
 msgstr "ファイルマネージャーで開く"
@@ -1271,9 +1477,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "選択した項目を削除"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

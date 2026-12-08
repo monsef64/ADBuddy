@@ -46,6 +46,86 @@ msgstr "%s не може да се създаде"
 msgid "write error (disk full?)"
 msgstr "грешка при запис (дискът е пълен?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Телефонът не изброи приложенията си: %s"
+
+msgid "no answer"
+msgstr "няма отговор"
+
+msgid "Could not read the app list"
+msgstr "Списъкът с приложения не можа да бъде прочетен"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "APK файлът на %s не можа да бъде запазен: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Запазване на APK на %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Запазване на %s в %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Запазване на %d APK файл в %s"
+msgstr[1] "Запазване на %d APK файла в %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s е отворено на телефона"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s няма екран за отваряне"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "%s не можа да бъде отворено: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s е спряно"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "%s не можа да бъде спряно: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Показване на информацията за приложението %s на телефона"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Информацията за приложението %s не можа да бъде отворена: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s е деинсталирано"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "%s не можа да бъде деинсталирано: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s е деактивирано"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "%s не можа да бъде деактивирано: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s е активирано"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "%s не можа да бъде активирано: %s"
+
 msgid "adb server is not running"
 msgstr "adb сървърът не работи"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "%s не може да бъде копиран от телефона: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Деактивиране на %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Деинсталиране на %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Папката %s не може да бъде създадена"
 
@@ -807,15 +895,18 @@ msgstr "Файлове"
 msgid "Install APK"
 msgstr "Инсталиране на APK"
 
+msgid "Apps"
+msgstr "Приложения"
+
 msgid "Settings"
 msgstr "Настройки"
+
+msgid "No device"
+msgstr "Няма устройство"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Няма устройство"
 
 msgid "Connect a phone via USB"
 msgstr "Свържете телефон през USB"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Все още нищо не е инсталирано. Пуснатите пакети ще се появят тук."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Да се премахне ли системното приложение „%s“ (%s) за потребителя на телефона? То остава в системните файлове на телефона и се връща след възстановяване на фабричните настройки. Премахването на системни приложения може да повреди други приложения или функции."
+
+msgid "Uninstall system app"
+msgstr "Деинсталиране на системно приложение"
+
+msgid "Uninstall"
+msgstr "Деинсталиране"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Да се деинсталира ли „%s“ (%s) от телефона? Данните му също се изтриват."
+
+msgid "Uninstall app"
+msgstr "Деинсталиране на приложение"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Да се деактивира ли „%s“ (%s)? То изчезва от телефона и не може да работи, докато не бъде активирано отново."
+
+msgid "Disable app"
+msgstr "Деактивиране на приложение"
+
+msgid "Disable"
+msgstr "Деактивиране"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Търсене на APK файловете на %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "Копирано: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Деактивирано"
+
+msgctxt "app"
+msgid "System"
+msgstr "Системно"
+
+msgid "Open on the phone (Enter)"
+msgstr "Отваряне на телефона (Enter)"
+
+msgid "Force stop"
+msgstr "Принудително спиране"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Запазване на APK в папката на панела на компютъра"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Деинсталиране за потребителя на телефона (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Деинсталиране (Del)"
+
+msgid "Search apps"
+msgstr "Търсене на приложения"
+
+msgid "Show system apps"
+msgstr "Показване на системните приложения"
+
+msgid "Reading app names..."
+msgstr "Четене на имената на приложенията..."
+
+msgid "Refresh"
+msgstr "Опресняване"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Свържете телефон с включено отстраняване на грешки през USB, за да видите приложенията му."
+
+msgid "Reading the app list..."
+msgstr "Четене на списъка с приложения..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Няма приложение, отговарящо на „%s“"
+
+msgid "No apps to show"
+msgstr "Няма приложения за показване"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d от %d приложение"
+msgstr[1] "%d от %d приложения"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d приложение"
+msgstr[1] "%d приложения"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Двойно щракване отваря приложение - десен бутон за още"
+
+msgid "Open on the phone"
+msgstr "Отваряне на телефона"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Информация за приложението на телефона"
+
+msgid "Save APK to computer"
+msgstr "Запазване на APK на компютъра"
+
+msgid "Copy package name"
+msgstr "Копиране на името на пакета"
+
+msgid "Enable"
+msgstr "Активиране"
+
+msgid "Uninstall for the phone's user"
+msgstr "Деинсталиране за потребителя на телефона"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Преводът на %s не може да бъде зареден"
 
@@ -1126,6 +1340,12 @@ msgstr "В момента системата използва светла те�
 
 msgid "Theme"
 msgstr "Тема"
+
+msgid "Animations"
+msgstr "Анимации"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Смяна на раздели, ефекти при избор и посочване, плавно превъртане, индикатори за зареждане и преходът на темата"
 
 msgid "Theme transition"
 msgstr "Преход на темата"
@@ -1265,10 +1485,6 @@ msgstr "Инсталиране на телефона"
 msgid "Open with default app"
 msgstr "Отваряне с приложението по подразбиране"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Изтегляне на компютъра (%d)"
@@ -1279,13 +1495,6 @@ msgstr "Качване на телефона (%d)"
 
 msgid "Copy path"
 msgstr "Копиране на пътя"
-
-#, c-format
-msgid "Copied %s"
-msgstr "Копирано: %s"
-
-msgid "Refresh"
-msgstr "Опресняване"
 
 msgid "Open in file manager"
 msgstr "Отваряне във файловия мениджър"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Изтриване на избраните"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

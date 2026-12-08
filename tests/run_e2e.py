@@ -347,7 +347,7 @@ def main():
         print("[6] settings page: light by default, switch to dark, persisted")
         cfg = os.path.join(work, "settings.ini")
         run_app(binary, home, """
-10 key 3 ctrl
+10 key 4 ctrl
 +5 shot $OUT/6-settings-light.png
 +1 moveto Seg 12
 +1 click
@@ -377,7 +377,7 @@ def main():
 10 moveto ThemeToggle 0
 +1 click
 +80 shot $OUT/6-toggle-dark.png
-+1 key 3 ctrl
++1 key 4 ctrl
 +3 moveto Seg 21
 +1 click
 +3 moveto ThemeToggle 0
@@ -392,7 +392,7 @@ def main():
         # named themes: Mocha, then Solarized Light; the header button then goes back to Mocha
         cfg3 = os.path.join(work, "named.ini")
         run_app(binary, home, """
-10 key 3 ctrl
+10 key 4 ctrl
 +3 moveto Seg 13
 +1 click
 +80 shot $OUT/6-mocha.png
@@ -969,7 +969,7 @@ def main():
         check(len(codes) >= 41 and codes[0] == "en", f"language table read ({len(codes)} languages)")
         lang_env = {"ADBUDDY_THEME": "light", "LANG": "C", "LC_ALL": "C", "LANGUAGE": "", "ADBUDDY_LANG": ""}
         settings_scroll = """
-10 key 3 ctrl
+10 key 4 ctrl
 +10 move 640 500
 +1 wheel -10
 +40 moveto Lang %d
@@ -997,7 +997,7 @@ def main():
             f.write("language=ar\n")
         run_app(binary, home, """
 40 shot $OUT/18-arabic.png
-+1 key 3 ctrl
++1 key 4 ctrl
 +10 move 640 500
 +1 wheel -10
 +40 moveto Lang 0
@@ -1010,6 +1010,79 @@ def main():
         side = logo_side(os.path.join(out, "18-system.png"))
         check(side == "left", f"back to the system language (English here) is left to right again (logo on the {side})")
         check("language=system\n" in open(ar_ini, encoding="utf-8").read(), "choosing System language saves language=system")
+
+        # 19 ------------------------------------------------------------------
+        print("[19] Apps tab: names from the phone, system apps checkbox, open / save APK / enable / uninstall; animations off")
+        run_app(binary, home, """
+10 key 3 ctrl
++150 shot $OUT/19-apps.png
++1 text whats
++5 key down
++2 key enter
++20 key escape
++2 text spot
++5 key down
++2 moveto Tool 100018
++1 click
++60 key escape
++2 moveto ShowSystemApps
++1 click
++30 shot $OUT/19-system.png
++1 text face
++10 key down
++2 moveto AppRow 0
++1 rclick
++15 shot $OUT/19-menu.png
++1 moveto MenuItem 5
++1 click
++90 key escape
++2 text chrome
++10 key down
++2 key delete
++15 shot $OUT/19-uninstall-system.png
++1 key enter
++90 shot $OUT/19-after.png
++1 quit
+""", out, "19-apps", env_extra=dict(mirror_env, ADBUDDY_THEME="light"))
+        time.sleep(0.3)
+        srv_log.flush()
+        flog = open(os.path.join(out, "fake-adb.log"), encoding="utf-8", errors="replace").read()
+        check("apps: listed app names" in flog, "the app names are read with the scrcpy server's list_apps")
+        check("apps: launched com.whatsapp" in flog, "search + Enter opens WhatsApp on the phone")
+        spot = os.path.join(home, "com.spotify.music")
+        check(sorted(os.listdir(spot)) == ["base.apk", "split_config.arm64_v8a.apk", "split_config.xxhdpi.apk"] if os.path.isdir(spot) else False,
+              "Save APK of a split app copies all its APKs into a com.spotify.music folder")
+        check("apps: enabled com.facebook.katana" in flog, "the context menu enables the disabled system app")
+        check("apps: uninstalled com.android.chrome for user 0" in flog, "Del + confirm removes a system app for the phone's user only")
+        ini = open(os.path.join(out, "19-apps.ini"), encoding="utf-8").read()
+        check("apps_show_system=1\n" in ini, "the Show system apps checkbox is saved")
+
+        def count_diff(a, b, box):
+            try:
+                _, _, pa = read_png(a)
+                _, _, pb = read_png(b)
+            except (OSError, ValueError):
+                return -1
+            x0, y0, x1, y1 = box
+            return sum(1 for x in range(x0, x1, 2) for y in range(y0, y1, 2) if pa(x, y)[:3] != pb(x, y)[:3])
+
+        def tab_switch_shots(name, env):
+            run_app(binary, home, """
+90 key 4 ctrl
++3 shot $OUT/%s-early.png
++60 shot $OUT/%s-late.png
++1 quit
+""" % (name, name), out, name, env_extra=dict(env, ADBUDDY_THEME="light"))
+            return count_diff(os.path.join(out, name + "-early.png"), os.path.join(out, name + "-late.png"), (0, 0, 1280, 760))
+
+        moving = tab_switch_shots("19-anim-on", {})
+        check(moving > 200, f"switching tabs animates: 3 frames in the page is still moving ({moving} pixels differ)")
+        off_ini = os.path.join(out, "19-anim-off.ini")
+        with open(off_ini, "w", encoding="utf-8") as f:
+            f.write("animations=0\n")
+        still = tab_switch_shots("19-anim-off", {"ADBUDDY_CONFIG": off_ini})
+        check(still == 0, f"with animations turned off in Settings the new tab is shown at once ({still} pixels differ)")
+        check("animations=0\n" in open(off_ini, encoding="utf-8").read(), "animations=0 stays saved")
     finally:
         srv.terminate()
         srv_log.close()

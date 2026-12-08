@@ -46,6 +46,86 @@ msgstr "kohdetta %s ei voi luoda"
 msgid "write error (disk full?)"
 msgstr "kirjoitusvirhe (levy täynnä?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Puhelin ei luetellut sovelluksiaan: %s"
+
+msgid "no answer"
+msgstr "ei vastausta"
+
+msgid "Could not read the app list"
+msgstr "Sovellusluetteloa ei voitu lukea"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Sovelluksen %s APK-tiedostoa ei voitu tallentaa: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Tallenna sovelluksen %s APK"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Tallennetaan %s kansioon %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Tallennetaan %d APK-tiedosto kansioon %s"
+msgstr[1] "Tallennetaan %d APK-tiedostoa kansioon %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s avattiin puhelimessa"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "Sovelluksella %s ei ole avattavaa näkymää"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Sovellusta %s ei voitu avata: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s pysäytettiin"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Sovellusta %s ei voitu pysäyttää: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Näytetään sovelluksen %s tiedot puhelimessa"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Sovelluksen %s tietoja ei voitu avata: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s poistettiin"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Sovellusta %s ei voitu poistaa: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s poistettiin käytöstä"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Sovellusta %s ei voitu poistaa käytöstä: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s otettiin käyttöön"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Sovellusta %s ei voitu ottaa käyttöön: %s"
+
 msgid "adb server is not running"
 msgstr "adb-palvelin ei ole käynnissä"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Kohdetta %s ei voitu kopioida puhelimesta: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Poistetaan %s käytöstä..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Poistetaan %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Kansiota %s ei voitu luoda"
 
@@ -807,15 +895,18 @@ msgstr "Tiedostot"
 msgid "Install APK"
 msgstr "Asenna APK"
 
+msgid "Apps"
+msgstr "Sovellukset"
+
 msgid "Settings"
 msgstr "Asetukset"
+
+msgid "No device"
+msgstr "Ei laitetta"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Ei laitetta"
 
 msgid "Connect a phone via USB"
 msgstr "Liitä puhelin USB:llä"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Mitään ei ole vielä asennettu. Pudotetut paketit näkyvät tässä."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Poistetaanko järjestelmäsovellus ”%s” (%s) puhelimen käyttäjältä? Se jää puhelimen järjestelmätiedostoihin ja palaa tehdasasetusten palautuksen jälkeen. Järjestelmäsovellusten poistaminen voi rikkoa muita sovelluksia tai toimintoja."
+
+msgid "Uninstall system app"
+msgstr "Poista järjestelmäsovellus"
+
+msgid "Uninstall"
+msgstr "Poista asennus"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Poistetaanko ”%s” (%s) puhelimesta? Myös sen tiedot poistetaan."
+
+msgid "Uninstall app"
+msgstr "Poista sovellus"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Poistetaanko ”%s” (%s) käytöstä? Se katoaa puhelimesta eikä voi toimia, ennen kuin se otetaan uudelleen käyttöön."
+
+msgid "Disable app"
+msgstr "Poista sovellus käytöstä"
+
+msgid "Disable"
+msgstr "Poista käytöstä"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Etsitään sovelluksen %s APK-tiedostoja..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s kopioitiin"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Poistettu käytöstä"
+
+msgctxt "app"
+msgid "System"
+msgstr "Järjestelmä"
+
+msgid "Open on the phone (Enter)"
+msgstr "Avaa puhelimessa (Enter)"
+
+msgid "Force stop"
+msgstr "Pakota lopetus"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Tallenna APK tietokonepaneelin kansioon"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Poista puhelimen käyttäjältä (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Poista asennus (Del)"
+
+msgid "Search apps"
+msgstr "Hae sovelluksia"
+
+msgid "Show system apps"
+msgstr "Näytä järjestelmäsovellukset"
+
+msgid "Reading app names..."
+msgstr "Luetaan sovellusten nimiä..."
+
+msgid "Refresh"
+msgstr "Päivitä"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Liitä puhelin, jossa USB-virheenkorjaus on käytössä, niin näet sen sovellukset."
+
+msgid "Reading the app list..."
+msgstr "Luetaan sovellusluetteloa..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Mikään sovellus ei vastaa hakua ”%s”"
+
+msgid "No apps to show"
+msgstr "Ei näytettäviä sovelluksia"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d / %d sovellus"
+msgstr[1] "%d / %d sovellusta"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d sovellus"
+msgstr[1] "%d sovellusta"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Kaksoisnapsautus avaa sovelluksen - lisää toimintoja hiiren oikealla"
+
+msgid "Open on the phone"
+msgstr "Avaa puhelimessa"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Sovelluksen tiedot puhelimessa"
+
+msgid "Save APK to computer"
+msgstr "Tallenna APK tietokoneelle"
+
+msgid "Copy package name"
+msgstr "Kopioi paketin nimi"
+
+msgid "Enable"
+msgstr "Ota käyttöön"
+
+msgid "Uninstall for the phone's user"
+msgstr "Poista puhelimen käyttäjältä"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Käännöstä %s ei voitu ladata"
 
@@ -1126,6 +1340,12 @@ msgstr "Järjestelmä käyttää nyt vaaleaa teemaa"
 
 msgid "Theme"
 msgstr "Teema"
+
+msgid "Animations"
+msgstr "Animaatiot"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Välilehden vaihto, valinta- ja osoitustehosteet, pehmeä vieritys, latausilmaisimet ja teeman vaihtotehoste"
 
 msgid "Theme transition"
 msgstr "Teeman vaihtotehoste"
@@ -1265,10 +1485,6 @@ msgstr "Asenna puhelimeen"
 msgid "Open with default app"
 msgstr "Avaa oletussovelluksella"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Lataa tietokoneelle (%d)"
@@ -1279,13 +1495,6 @@ msgstr "Lähetä puhelimeen (%d)"
 
 msgid "Copy path"
 msgstr "Kopioi polku"
-
-#, c-format
-msgid "Copied %s"
-msgstr "%s kopioitiin"
-
-msgid "Refresh"
-msgstr "Päivitä"
 
 msgid "Open in file manager"
 msgstr "Avaa tiedostonhallinnassa"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Poista valitut"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Vaihto+Del"

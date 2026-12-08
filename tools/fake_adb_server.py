@@ -280,8 +280,13 @@ def run_simple(dev, cmd):
         return f"sh: syntax error: {e}\n", 2
     if not argv:
         return "", 0
+    argv = [a for a in argv if not re.fullmatch(r"\d?>&\d|2>/dev/null", a)]   # redirections
     prog, args = argv[0], argv[1:]
     serial = dev["serial"]
+    if prog == "am":
+        return run_am(dev, args)
+    if prog == "monkey":
+        return run_monkey(dev, args)
     if prog == "getprop":
         props = dev["props"]
         if not args:
@@ -356,6 +361,145 @@ def check_apk(dev, path):
     return None
 
 
+# ---------------------------------------------------------------------------
+# Installed apps (Apps tab): package manager, activity manager, monkey and the
+# scrcpy server's list_apps
+# ---------------------------------------------------------------------------
+# (package, name or None when it has no launcher screen, system, disabled, split APKs)
+SAMPLE_APPS = [
+    ("android", None, True, False, []),
+    ("com.android.systemui", None, True, False, []),
+    ("com.android.providers.media", None, True, False, []),
+    ("com.android.bluetooth", None, True, False, []),
+    ("com.android.settings", "Settings", True, False, []),
+    ("com.android.chrome", "Chrome", True, False, ["split_chrome.apk"]),
+    ("com.android.vending", "Google Play Store", True, False, []),
+    ("com.sec.android.app.camera", "Camera", True, False, []),
+    ("com.sec.android.gallery3d", "Gallery", True, False, []),
+    ("com.samsung.android.dialer", "Phone", True, False, []),
+    ("com.facebook.katana", "Facebook", True, True, []),
+    ("com.whatsapp", "WhatsApp", False, False, []),
+    ("com.spotify.music", "Spotify", False, False, ["split_config.arm64_v8a.apk", "split_config.xxhdpi.apk"]),
+    ("org.videolan.vlc", "VLC", False, False, []),
+    ("com.termux", "Termux", False, False, []),
+    ("com.lensdistortions.ld", "Lens Distortions: Photo Effects Editor", False, False, []),
+    ("ru.yandex.yandexmaps", "Яндекс Карты", False, False, []),
+    ("com.quran.labs.androidquran", "القرآن الكريم", False, False, []),
+    ("com.example.service", None, False, False, []),
+]
+
+
+def device_apps(dev):
+    """The device's app list (created on first use, with real APK files on the fake phone)."""
+    if "apps" not in dev:
+        apps = {}
+        for i, (pkg, name, system, disabled, splits) in enumerate(SAMPLE_APPS):
+            if system:
+                base = f"/system/app/{pkg.split('.')[-1].capitalize()}/{pkg.split('.')[-1].capitalize()}.apk" if not splits else \
+                    f"/system/priv-app/{pkg.split('.')[-1]}/base.apk"
+            else:   # the random part of real paths contains '='
+                base = f"/data/app/~~Zk{i}Qx_w==/{pkg}-Ab{i}9Tq==/base.apk"
+            paths = [base] + [os.path.dirname(base) + "/" + sp for sp in splits]
+            for path in paths:
+                hp = host_path(dev, path)
+                os.makedirs(os.path.dirname(hp), exist_ok=True)
+                if not os.path.exists(hp):
+                    with open(hp, "wb") as f:
+                        f.write(b"PK\x03\x04" + (pkg + ":" + os.path.basename(path)).encode() * 50)
+            apps[pkg] = {"pkg": pkg, "name": name, "system": system, "disabled": disabled, "paths": paths, "removed": False}
+        dev["apps"] = apps
+    return dev["apps"]
+
+
+def run_pm_apps(dev, sub, args):
+    apps = device_apps(dev)
+    serial = dev["serial"]
+    flags = [a for a in args if a.startswith("-")]
+    pos = [a for a in args if not a.startswith("-") and a not in ("0",)]
+    if sub == "list":
+        sel = [a for a in apps.values() if not a["removed"]]
+        if "-s" in flags:
+            sel = [a for a in sel if a["system"]]
+        if "-3" in flags:
+            sel = [a for a in sel if not a["system"]]
+        if "-d" in flags:
+            sel = [a for a in sel if a["disabled"]]
+        if "-e" in flags:
+            sel = [a for a in sel if not a["disabled"]]
+        out = ""
+        for a in sel:
+            out += f"package:{a['paths'][0]}={a['pkg']}\n" if "-f" in flags else f"package:{a['pkg']}\n"
+        return out, 0
+    pkg = pos[-1] if pos else ""
+    a = apps.get(pkg)
+    if sub == "path":
+        if not a or a["removed"]:
+            return "", 1
+        return "".join(f"package:{p}\n" for p in a["paths"]), 0
+    if sub == "uninstall":
+        if not a or a["removed"]:
+            return "Failure [DELETE_FAILED_INTERNAL_ERROR]\n", 1
+        if a["system"] and "--user" not in flags:
+            return "Failure [DELETE_FAILED_INTERNAL_ERROR]\n", 1
+        a["removed"] = True
+        log(f"{serial}: apps: uninstalled {pkg}" + (" for user 0" if "--user" in flags else ""))
+        return "Success\n", 0
+    if sub in ("disable-user", "disable"):
+        if not a or a["removed"]:
+            return f"Error: Unknown package: {pkg}\n", 1
+        a["disabled"] = True
+        log(f"{serial}: apps: disabled {pkg}")
+        return f"Package {pkg} new state: disabled-user\n", 0
+    if sub == "enable":
+        if not a or a["removed"]:
+            return f"Error: Unknown package: {pkg}\n", 1
+        a["disabled"] = False
+        log(f"{serial}: apps: enabled {pkg}")
+        return f"Package {pkg} new state: enabled\n", 0
+    return f"Unknown command: {sub}\n", 1
+
+
+def run_am(dev, args):
+    apps = device_apps(dev)
+    serial = dev["serial"]
+    if args[:1] == ["force-stop"] and len(args) == 2:
+        if args[1] in apps:
+            log(f"{serial}: apps: force-stopped {args[1]}")
+        return "", 0
+    if args[:1] == ["start"] and "-d" in args:
+        data = args[args.index("-d") + 1]
+        pkg = data.split(":", 1)[1] if data.startswith("package:") else ""
+        if pkg in apps and not apps[pkg]["removed"]:
+            log(f"{serial}: apps: info page of {pkg}")
+            return f"Starting: Intent {{ act=android.settings.APPLICATION_DETAILS_SETTINGS dat=package:{pkg} }}\n", 0
+        return "Error: Activity not started, unable to resolve Intent\n", 1
+    return "usage: am ...\n", 1
+
+
+def run_monkey(dev, args):
+    apps = device_apps(dev)
+    pkg = args[args.index("-p") + 1] if "-p" in args else ""
+    a = apps.get(pkg)
+    if not a or a["removed"] or a["disabled"] or not a["name"]:
+        return "  bash arg: -p\n  bash arg: " + pkg + "\n** No activities found to run, monkey aborted.\n", 252
+    log(f"{dev['serial']}: apps: launched {pkg}")
+    return f"  bash arg: -p\n  bash arg: {pkg}\nEvents injected: 1\n## Network stats: elapsed time=12ms (0ms mobile, 0ms wifi, 12ms not connected)\n", 0
+
+
+def app_list_message(dev):
+    """scrcpy's LogUtils.buildAppListMessage: enabled apps with a launcher screen."""
+    apps = [a for a in device_apps(dev).values() if a["name"] and not a["removed"] and not a["disabled"]]
+    apps.sort(key=lambda a: (not a["system"], a["name"], a["pkg"]))
+    out = "List of apps:"
+    for a in apps:
+        name = a["name"]
+        out += "\n " + ("* " if a["system"] else "- ") + name
+        pad = 30 - len(name)
+        out += " " * pad if pad > 0 else "\n   " + " " * 30
+        out += " " + a["pkg"]
+    return out
+
+
 def run_pm(dev, args):
     serial = dev["serial"]
     delay = dev.get("install_delay", 1.5)
@@ -403,7 +547,9 @@ def run_pm(dev, args):
         SESSIONS.pop(int(args[1]), None)
         return "Success\n", 0
     if sub == "list" and len(args) > 1 and args[1] == "packages":
-        return "".join(f"package:{n}\n" for n, _ in INSTALLED.get(serial, [])), 0
+        return run_pm_apps(dev, "list", args[2:])
+    if sub in ("path", "uninstall", "disable-user", "disable", "enable"):
+        return run_pm_apps(dev, sub, args[1:])
     return f"Unknown command: {sub}\n", 1
 
 
@@ -606,6 +752,16 @@ def scrcpy_launch(sock, dev, cmd):
             return
         k, v = kv.split("=", 1)
         opts[k] = v
+    if opts.get("list_apps") == "true":
+        if opts.get("cleanup", "true") == "true":
+            os.remove(path)   # list mode deletes the jar unless cleanup=false
+        time.sleep(0.4)
+        sock.sendall(f"[server] INFO: Device: [{dev['props'].get('ro.product.manufacturer')}] {dev['model']} "
+                     f"(Android {dev['props'].get('ro.build.version.release')})\n"
+                     "[server] INFO: Processing Android apps... (this may take some time)\n"
+                     f"[server] INFO: {app_list_message(dev)}\n".encode())
+        log(f"{dev['serial']}: apps: listed app names")
+        return
     scid = opts.get("scid", "")
     if not re.fullmatch(r"[0-9a-f]{8}", scid) or int(scid, 16) >= 0x80000000:
         sock.sendall(b"[server] ERROR: Invalid scid\n")

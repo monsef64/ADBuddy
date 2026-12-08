@@ -46,6 +46,87 @@ msgstr "не удаётся создать %s"
 msgid "write error (disk full?)"
 msgstr "ошибка записи (диск заполнен?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Телефон не выдал список приложений: %s"
+
+msgid "no answer"
+msgstr "нет ответа"
+
+msgid "Could not read the app list"
+msgstr "Не удалось прочитать список приложений"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Не удалось сохранить APK приложения %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Сохранить APK приложения %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Сохранение %s в %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Сохранение %d файла APK в %s"
+msgstr[1] "Сохранение %d файлов APK в %s"
+msgstr[2] "Сохранение %d файлов APK в %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s открыто на телефоне"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "У %s нет экрана, который можно открыть"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Не удалось открыть %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s остановлено"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Не удалось остановить %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Сведения о приложении %s открыты на телефоне"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Не удалось открыть сведения о приложении %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s удалено"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Не удалось удалить %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s отключено"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Не удалось отключить %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s включено"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Не удалось включить %s: %s"
+
 msgid "adb server is not running"
 msgstr "сервер adb не запущен"
 
@@ -665,6 +746,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Не удалось скопировать %s с телефона: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Отключение %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Удаление %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Не удалось создать папку %s"
 
@@ -832,15 +921,18 @@ msgstr "Файлы"
 msgid "Install APK"
 msgstr "Установка APK"
 
+msgid "Apps"
+msgstr "Приложения"
+
 msgid "Settings"
 msgstr "Настройки"
+
+msgid "No device"
+msgstr "Нет устройства"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Нет устройства"
 
 msgid "Connect a phone via USB"
 msgstr "Подключите телефон по USB"
@@ -1129,6 +1221,131 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Пока ничего не установлено. Перетащенные пакеты появятся здесь."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Удалить системное приложение «%s» (%s) для пользователя телефона? Оно останется в системных файлах телефона и вернётся после сброса к заводским настройкам. Удаление системных приложений может нарушить работу других приложений или функций."
+
+msgid "Uninstall system app"
+msgstr "Удалить системное приложение"
+
+msgid "Uninstall"
+msgstr "Удалить"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Удалить «%s» (%s) с телефона? Его данные тоже будут удалены."
+
+msgid "Uninstall app"
+msgstr "Удалить приложение"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Отключить «%s» (%s)? Оно исчезнет с телефона и не сможет работать, пока его снова не включат."
+
+msgid "Disable app"
+msgstr "Отключить приложение"
+
+msgid "Disable"
+msgstr "Отключить"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Поиск файлов APK приложения %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "Скопировано: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Отключено"
+
+msgctxt "app"
+msgid "System"
+msgstr "Системное"
+
+msgid "Open on the phone (Enter)"
+msgstr "Открыть на телефоне (Enter)"
+
+msgid "Force stop"
+msgstr "Остановить"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Сохранить APK в папку панели компьютера"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Удалить для пользователя телефона (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Удалить (Del)"
+
+msgid "Search apps"
+msgstr "Поиск приложений"
+
+msgid "Show system apps"
+msgstr "Показывать системные приложения"
+
+msgid "Reading app names..."
+msgstr "Чтение названий приложений..."
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Подключите телефон с включённой отладкой по USB, чтобы увидеть его приложения."
+
+msgid "Reading the app list..."
+msgstr "Чтение списка приложений..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Нет приложений по запросу «%s»"
+
+msgid "No apps to show"
+msgstr "Нет приложений для показа"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d из %d приложения"
+msgstr[1] "%d из %d приложений"
+msgstr[2] "%d из %d приложений"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d приложение"
+msgstr[1] "%d приложения"
+msgstr[2] "%d приложений"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Двойной щелчок открывает приложение - правый щелчок для других действий"
+
+msgid "Open on the phone"
+msgstr "Открыть на телефоне"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Сведения о приложении на телефоне"
+
+msgid "Save APK to computer"
+msgstr "Сохранить APK на компьютер"
+
+msgid "Copy package name"
+msgstr "Копировать имя пакета"
+
+msgid "Enable"
+msgstr "Включить"
+
+msgid "Uninstall for the phone's user"
+msgstr "Удалить для пользователя телефона"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Не удалось загрузить перевод: %s"
 
@@ -1153,6 +1370,12 @@ msgstr "Сейчас в системе светлая тема"
 
 msgid "Theme"
 msgstr "Тема"
+
+msgid "Animations"
+msgstr "Анимация"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Переключение вкладок, эффекты выделения и наведения, плавная прокрутка, индикаторы загрузки и смена темы"
 
 msgid "Theme transition"
 msgstr "Смена темы"
@@ -1292,10 +1515,6 @@ msgstr "Установить на телефон"
 msgid "Open with default app"
 msgstr "Открыть в приложении по умолчанию"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Скачать на компьютер (%d)"
@@ -1306,13 +1525,6 @@ msgstr "Отправить на телефон (%d)"
 
 msgid "Copy path"
 msgstr "Копировать путь"
-
-#, c-format
-msgid "Copied %s"
-msgstr "Скопировано: %s"
-
-msgid "Refresh"
-msgstr "Обновить"
 
 msgid "Open in file manager"
 msgstr "Открыть в файловом менеджере"
@@ -1325,9 +1537,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Удалить выбранное"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

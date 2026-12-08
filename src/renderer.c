@@ -251,6 +251,11 @@ static Texture2D  g_arAtlas;
 static int        g_arSide, g_arShelfX, g_arShelfY, g_arShelfH;
 static unsigned char *g_arBmp, *g_arPx;
 static int        g_arBmpCap;
+static double     g_arLastUse;                 // g_frameTime of the last glyph drawn from the atlas
+static double     g_frameTime;                 // GetTime() at the start of renderer_draw
+// System fonts and the glyph atlas are given back after this long without drawing
+// anything with them (e.g. CJK fonts loaded only for the language list in Settings).
+#define TEXT_IDLE_SECONDS 20.0
 
 static void arabic_cache_clear(void);
 
@@ -297,7 +302,7 @@ static int system_font_for(void *user, uint32_t cp) {
         if (f) {
             g_face[f].file = ff;
             TraceLog(LOG_INFO, "FONT: using %s (%d) for U+%04X", ff.path, ff.index, (unsigned)cp);
-        } else free(ff.data);
+        } else fontfind_release(&ff);
     }
     if (!f && cp < 0x40000) {
         uint32_t block = cp >> 7;
@@ -308,7 +313,7 @@ static int system_font_for(void *user, uint32_t cp) {
 
 static void drop_system_faces(void) {
     for (int f = g_bundledFaces + 1; f <= tl_face_count(); f++) {
-        free(g_face[f].file.data);
+        fontfind_release(&g_face[f].file);
         memset(&g_face[f], 0, sizeof(g_face[f]));
     }
     tl_truncate_faces(g_bundledFaces);
@@ -361,6 +366,40 @@ static void arabic_atlas_release(void) {
     if (g_arAtlas.id) UnloadTexture(g_arAtlas);
     memset(&g_arAtlas, 0, sizeof(g_arAtlas));
     arabic_cache_clear();
+    free(g_arSlots);
+    free(g_arBmp);
+    free(g_arPx);
+    g_arSlots = NULL;
+    g_arBmp = g_arPx = NULL;
+    g_arBmpCap = 0;
+}
+
+// Once a second: unloads system fonts that drew nothing for TEXT_IDLE_SECONDS (the
+// bundled ones are part of the executable and stay), and the glyph atlas when no
+// non-Latin text was drawn for that long. Both come back on demand.
+static void release_idle_text_memory(double now) {
+    static double lastCheck;
+    if (now - lastCheck < 1.0) return;
+    lastCheck = now;
+    bool removed = false;
+    for (int f = tl_face_count(); f > g_bundledFaces; f--) {
+        if (now - tl_face_last_used(f) < TEXT_IDLE_SECONDS) continue;
+        int count = tl_face_count();
+        TraceLog(LOG_INFO, "FONT: unloading %s (unused)", g_face[f].file.path);
+        fontfind_release(&g_face[f].file);
+        memmove(&g_face[f], &g_face[f + 1], sizeof(g_face[0]) * (size_t)(count - f));
+        memset(&g_face[count], 0, sizeof(g_face[0]));
+        tl_remove_face(f);   // later faces move down one index
+        removed = true;
+    }
+    if (removed) {
+        rlDrawRenderBatchActive();
+        arabic_cache_clear();   // keyed by face index
+    }
+    if ((g_arAtlas.id || g_arSlots) && now - g_arLastUse >= TEXT_IDLE_SECONDS) {
+        rlDrawRenderBatchActive();
+        arabic_atlas_release();
+    }
 }
 
 static bool arabic_atlas_ensure(void) {
@@ -394,6 +433,7 @@ static bool arabic_atlas_alloc(int w, int h, int *ox, int *oy) {
 // The cached bitmap of a glyph at em size emPx and sub-pixel offset sub (0..3).
 static const ArSlot *arabic_glyph(int face, bool medium, int glyph, float emPx, int sub) {
     if (face < 1 || face > TL_MAX_FACES || !g_face[face].ready || !arabic_atlas_ensure()) return NULL;
+    g_arLastUse = g_frameTime;
     uint64_t key = (uint64_t)(glyph & 0x1FFFF) | ((uint64_t)medium << 17) | ((uint64_t)sub << 18) |
                    ((uint64_t)face << 20) | ((uint64_t)lroundf(emPx * 8.0f) << 26) | (1ull << 63);
     uint32_t h = (uint32_t)((key * 0x9E3779B97F4A7C15ull) >> 40) & (AR_CACHE_SLOTS - 1);
@@ -952,11 +992,12 @@ static void paint_icon(IconId icon, IconBox b, Color c) {
         }
     } break;
     case ICON_ZOOM_IN:
-    case ICON_ZOOM_OUT: {
+    case ICON_ZOOM_OUT:
+    case ICON_SEARCH: {
         Vector2 ctr = P(b, 0.43f, 0.43f);
         cv_ring(ctr, 0.28f * s - b.t * 0.5f, 0.28f * s + b.t * 0.5f, 0, 360, 32, c);
         L(b, 0.64f, 0.64f, 0.88f, 0.88f, c);
-        L(b, 0.30f, 0.43f, 0.56f, 0.43f, c);
+        if (icon != ICON_SEARCH) L(b, 0.30f, 0.43f, 0.56f, 0.43f, c);
         if (icon == ICON_ZOOM_IN) L(b, 0.43f, 0.30f, 0.43f, 0.56f, c);
     } break;
     case ICON_FIT:
@@ -1240,6 +1281,9 @@ void renderer_set_mirror(float windowWidth) { g_mirrorW = windowWidth > 0 ? wind
 
 void renderer_draw(Clay_RenderCommandArray commands) {
     g_scissorDepth = 0;
+    g_frameTime = GetTime();
+    tl_set_time(g_frameTime);
+    release_idle_text_memory(g_frameTime);
     for (int j = 0; j < commands.length; j++) {
         Clay_RenderCommand *cmd = Clay_RenderCommandArray_Get(&commands, j);
         Clay_BoundingBox bb = cmd->boundingBox;

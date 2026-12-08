@@ -16,6 +16,7 @@
 #include "settings.h"
 #include "mirror.h"
 #include "h264dec.h"
+#include "apps.h"
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -129,7 +130,7 @@ typedef struct Pane {
     int       histMove;     // -1 / +1 while a back / forward navigation is loading
 } Pane;
 
-typedef enum Tab { TAB_FILES, TAB_INSTALL, TAB_SETTINGS } Tab;
+typedef enum Tab { TAB_FILES, TAB_INSTALL, TAB_APPS, TAB_SETTINGS, TAB_COUNT } Tab;
 
 typedef enum ModalKind { MODAL_NONE, MODAL_INPUT, MODAL_CONFIRM, MODAL_CONFLICT } ModalKind;
 typedef enum InputPurpose {
@@ -139,7 +140,10 @@ typedef enum InputPurpose {
     INPUT_ADB_PATH,
     INPUT_INSTALL_PATH,
 } InputPurpose;
-typedef enum ConfirmPurpose { CONFIRM_DELETE_REMOTE, CONFIRM_TRASH_LOCAL, CONFIRM_DELETE_LOCAL } ConfirmPurpose;
+typedef enum ConfirmPurpose {
+    CONFIRM_DELETE_REMOTE, CONFIRM_TRASH_LOCAL, CONFIRM_DELETE_LOCAL,
+    CONFIRM_UNINSTALL_APP, CONFIRM_UNINSTALL_SYSTEM_APP, CONFIRM_DISABLE_APP,
+} ConfirmPurpose;
 
 typedef struct DragState {
     bool   pressed;        // button went down on a row
@@ -234,6 +238,30 @@ static struct {
     float  themeOriginX, themeOriginY;
     bool   settingsDirty;
     double settingsChangedAt;
+
+    // tab switching animation
+    Tab    tabPrev;
+    double tabSwitchAt;
+
+    // Apps tab
+    AppEntry  *apps;              // snapshot from apps.c, sorted by package
+    int        appCount;
+    uint32_t   appsGen;
+    AppsStatus appsSt;
+    char       appsReqSerial[128];   // phone the list was requested for
+    int       *appVis;            // indexes into apps: filtered and in display order
+    int        appVisCount;
+    bool       appVisDirty;
+    char       appSel[192];       // selected package
+    TextField  appSearch;
+    char       appSearchShown[256];
+    bool       appScrollToSel;
+    double     appLastClick;
+    int        appLastClickRow;
+    bool       appCtxOpen, appCtxJustOpened;
+    float      appCtxX, appCtxY;
+    char       confirmPkg[192];   // app the confirmation dialog is about
+    char       confirmPkgName[160];
 
     int    cursor;            // raylib mouse cursor
     const UiInput *in;
@@ -354,6 +382,106 @@ static Clay_Color mix(Clay_Color a, Clay_Color b, float t) {
     return r;
 }
 
+// ---------------------------------------------------------------------------
+// Animations
+// ---------------------------------------------------------------------------
+// Everything that moves goes through these helpers, so Settings > Animations (or
+// ADBUDDY_ANIMATIONS=0) turns all of it off at once. While something animates,
+// ui_is_busy() keeps the frames coming.
+#define ANIM_COLOR_DUR 0.15   // selection / hover / toggle colour fades
+#define ANIM_TAB_DUR   0.26   // page slide + fade and the tab indicator
+
+static double   g_animUntil;   // keep drawing at full rate until then
+static uint32_t g_frameNo;
+
+static bool anim_on(void) { return settings_animations(); }
+static void anim_keep(double until) { if (until > g_animUntil) g_animUntil = until; }
+static bool anim_running(void) { return anim_on() && U.time < g_animUntil; }
+
+static float ease_out_cubic(float x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    float f = 1 - x;
+    return 1 - f * f * f;
+}
+
+// 0..1 progress of an animation that started at `start`; always 1 when animations are off.
+static float anim_progress(double start, double dur) {
+    if (!anim_on() || dur <= 0) return 1;
+    double t = (U.time - start) / dur;
+    return t >= 1 ? 1 : (t <= 0 ? 0 : (float)t);
+}
+
+// Blends colours where one side may be fully transparent without passing through
+// a dark half-transparent grey (transparent is stored as black).
+static Clay_Color mix_alpha(Clay_Color a, Clay_Color b, float t) {
+    if (a.a <= 0.5f) { a.r = b.r; a.g = b.g; a.b = b.b; }
+    if (b.a <= 0.5f) { b.r = a.r; b.g = a.g; b.b = a.b; }
+    return mix(a, b, t);
+}
+
+// Animated colours: a background or border fades to its new colour instead of
+// jumping (selection, hover, the active tab, check boxes, theme cards...). Call it
+// inside the element's CLAY(...) declaration: it is keyed by the element being
+// declared, plus a salt for a second property of the same element.
+#define ACOL_SLOTS 1024
+static struct AnimColor {
+    uint32_t   key;
+    uint32_t   seen;    // frame number it was last asked for
+    Clay_Color from, to;
+    double     start;
+} g_acol[ACOL_SLOTS];
+
+static bool col_eq(Clay_Color a, Clay_Color b) { return a.r == b.r && a.g == b.g && a.b == b.b && a.a == b.a; }
+
+static Clay_Color anim_color_k(uint32_t salt, Clay_Color target) {
+    if (!anim_on()) return target;
+    uint32_t key = (Clay_GetOpenElementId() * 2654435761u) ^ salt;
+    if (!key) key = 1;
+    uint32_t h = (key ^ (key >> 15)) & (ACOL_SLOTS - 1);
+    struct AnimColor *slot = NULL, *spare = NULL;
+    for (int i = 0; i < 8; i++) {
+        struct AnimColor *e = &g_acol[(h + (uint32_t)i) & (ACOL_SLOTS - 1)];
+        if (e->key == key) { slot = e; break; }
+        if (!spare && (e->key == 0 || e->seen + 2 < g_frameNo)) spare = e;
+    }
+    if (!slot || slot->seen + 2 < g_frameNo) {
+        // first sighting (or back after being hidden): show the colour as it is
+        if (!slot) slot = spare;
+        if (!slot) return target;
+        slot->key = key;
+        slot->from = slot->to = target;
+        slot->start = -1e9;
+        slot->seen = g_frameNo;
+        return target;
+    }
+    slot->seen = g_frameNo;
+    float k = ease_out_cubic(anim_progress(slot->start, ANIM_COLOR_DUR));
+    Clay_Color cur = k >= 1 ? slot->to : mix_alpha(slot->from, slot->to, k);
+    if (!col_eq(slot->to, target)) {
+        slot->from = cur;
+        slot->to = target;
+        slot->start = U.time;
+        anim_keep(U.time + ANIM_COLOR_DUR);
+        return cur;
+    }
+    if (k < 1) anim_keep(slot->start + ANIM_COLOR_DUR);
+    return cur;
+}
+#define ACOL(c)        anim_color_k(0, (c))
+#define ACOL_BORDER(c) anim_color_k(0x9E3779B9u, (c))
+
+// Switches the page; the new one slides in from the side of its tab.
+static void set_tab(Tab t) {
+    if (U.tab == t) return;
+    U.tabPrev = U.tab;
+    U.tab = t;
+    U.tabSwitchAt = U.time;
+    U.ctxOpen = false;
+    U.appCtxOpen = false;
+    if (anim_on()) anim_keep(U.time + ANIM_TAB_DUR);
+}
+
 static void file_icon_for(const char *name, bool isDir, IconId *icon, Clay_Color *color) {
     if (isDir) { *icon = ICON_FOLDER; *color = C_FOLDER; return; }
     char ext[16];
@@ -407,9 +535,9 @@ static bool Button(const char *label, IconId icon, BtnStyle style, bool enabled)
     CLAY_AUTO_ID({
         .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(30)) }, .padding = { S(11), S(12), 0, 0 }, .childGap = S(7),
                     .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-        .backgroundColor = (enabled && Clay_Hovered())
+        .backgroundColor = ACOL((enabled && Clay_Hovered())
             ? (style == BTN_PRIMARY ? C_ACCENT_HI : style == BTN_DANGER ? g_theme.dangerHi : style == BTN_SECONDARY ? g_theme.btnSecondaryHover : C_HOVER)
-            : bg,
+            : bg),
         .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
         .border = { .color = border, .width = { (uint16_t)(border.a > 0), (uint16_t)(border.a > 0), (uint16_t)(border.a > 0), (uint16_t)(border.a > 0), 0 } },
     }) {
@@ -436,7 +564,7 @@ static bool IconButton(IconId icon, const char *tooltip, bool enabled, bool togg
     CLAY(id, {
         .layout = { .sizing = { CLAY_SIZING_FIXED(SF(30)), CLAY_SIZING_FIXED(SF(30)) },
                     .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
-        .backgroundColor = (enabled && Clay_Hovered()) ? C_PANEL3 : (toggled ? g_theme.accentSoft : C_TRANSPARENT),
+        .backgroundColor = ACOL((enabled && Clay_Hovered()) ? C_PANEL3 : (toggled ? g_theme.accentSoft : C_TRANSPARENT)),
         .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
     }) {
         if (Clay_Hovered()) {
@@ -451,20 +579,28 @@ static bool IconButton(IconId icon, const char *tooltip, bool enabled, bool togg
     return clicked;
 }
 
+// The box of a check box: fills with the accent colour and the tick fades in.
+static void CheckBoxSquare(bool value) {
+    CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(18)), CLAY_SIZING_FIXED(SF(18)) },
+                               .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
+                   .backgroundColor = ACOL(value ? C_ACCENT : C_PANEL),
+                   .cornerRadius = CLAY_CORNER_RADIUS(SF(4)),
+                   .border = { .color = ACOL_BORDER(value ? C_ACCENT : C_TEXT_MUTE), .width = CLAY_BORDER_OUTSIDE(1) } }) {
+        Clay_Color tick = C_ACCENT_TXT;
+        if (!value) tick.a = 0;
+        tick = anim_color_k(0x7F4A7C15u, tick);   // keyed by the box (the open element)
+        if (tick.a > 1) Icon(ICON_CHECK, tick, SF(14));
+    }
+}
+
 static bool Checkbox(bool value, const char *label, const char *hint) {
     bool clicked = false;
     CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(8), S(8), S(7), S(7) }, .childGap = S(10),
                                .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-                   .backgroundColor = Clay_Hovered() ? C_HOVER : C_TRANSPARENT,
+                   .backgroundColor = ACOL(Clay_Hovered() ? C_HOVER : C_TRANSPARENT),
                    .cornerRadius = CLAY_CORNER_RADIUS(SF(7)) }) {
         if (Clay_Hovered()) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) clicked = true; }
-        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(18)), CLAY_SIZING_FIXED(SF(18)) },
-                                   .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
-                       .backgroundColor = value ? C_ACCENT : C_PANEL,
-                       .cornerRadius = CLAY_CORNER_RADIUS(SF(4)),
-                       .border = { .color = value ? C_ACCENT : C_TEXT_MUTE, .width = CLAY_BORDER_OUTSIDE(1) } }) {
-            if (value) Icon(ICON_CHECK, C_ACCENT_TXT, SF(14));
-        }
+        CheckBoxSquare(value);
         CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .childGap = S(2), .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
             CLAY_TEXT(STR(label), T(FONT_BODY, C_TEXT));
             if (hint) CLAY_TEXT(STR(hint), TW(FONT_SMALL, C_TEXT_MUTE));
@@ -579,6 +715,10 @@ static void tf_handle(TextField *tf, const UiInput *in) {
 // Floating layer the text field is drawn in: the caret of right-to-left text floats
 // just above it (modals are zIndex 91).
 static int16_t g_tfLayer;
+// Hint shown in an empty text field (set around a tf_render call).
+static const char *g_tfPlaceholder;
+// Menu items drawn so far this frame (gives them stable ids).
+static uint32_t g_menuItemSeq;
 
 static void tf_render(TextField *tf, bool focused, float height) {
     CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(height) }, .padding = { S(10), S(10), 0, 0 },
@@ -600,7 +740,8 @@ static void tf_render(TextField *tf, bool focused, float height) {
             // the letter joining and the right-to-left order); the caret floats at its
             // visual position. Also used when the whole interface is mirrored, where
             // split pieces would swap places.
-            CLAY_TEXT(STR(tf->buf), T(FONT_BODY, C_TEXT));
+            if (len == 0 && g_tfPlaceholder) CLAY_TEXT(STR(g_tfPlaceholder), T(FONT_BODY, C_TEXT_MUTE));
+            else CLAY_TEXT(STR(tf->buf), T(FONT_BODY, C_TEXT));
             float size = (float)renderer_font_size(FONT_BODY);
             float cx = renderer_caret_x(FONT_BODY, size, tf->buf, len, tf->cursor);
             if (i18n_rtl()) cx = renderer_text_width(FONT_BODY, size, tf->buf, len) - cx;   // mirrored back when drawn
@@ -616,6 +757,9 @@ static void tf_render(TextField *tf, bool focused, float height) {
             CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(SF(2)), CLAY_SIZING_FIXED(SF(17)) } },
                            .backgroundColor = (focused && blink) ? C_ACCENT : C_TRANSPARENT }) {}
             if (tf->cursor < len) CLAY_TEXT(STRN(tf->buf + tf->cursor, len - tf->cursor), T(FONT_BODY, C_TEXT));
+            if (len == 0 && g_tfPlaceholder) {
+                CLAY_AUTO_ID({ .layout = { .padding = { S(4), 0, 0, 0 } } }) { CLAY_TEXT(STR(g_tfPlaceholder), T(FONT_BODY, C_TEXT_MUTE)); }
+            }
         }
     }
 }
@@ -699,12 +843,13 @@ static bool smooth_scrolling(void) {
 
 static void smooth_scroll_update(const UiInput *in, bool acceptWheel) {
     const Clay_ElementId ids[] = { CLAY_IDI("PaneList", 0), CLAY_IDI("PaneList", 1), CLAY_ID("TransferList"),
-                                   CLAY_ID("InstallList"), CLAY_ID("SettingsPage") };
+                                   CLAY_ID("InstallList"), CLAY_ID("SettingsPage"), CLAY_ID("AppsList") };
     // the innermost hovered container takes the wheel (the transfer list sits below the panes)
     int wheelTarget = -1;
     if (acceptWheel && in->wheelY != 0)
         for (int i = 0; i < (int)ARRAY_COUNT(ids); i++) if (Clay_PointerOver(ids[i])) wheelTarget = i;
     float k = 1.0f - expf(-fmaxf(in->dt, 0.001f) * 18.0f);    // ~95% of the way in 170 ms, frame-rate independent
+    if (!anim_on()) k = 1.0f;                                   // animations off: jump straight there
     for (int i = 0; i < (int)ARRAY_COUNT(ids); i++) {
         Clay_ScrollContainerData sd = Clay_GetScrollContainerData(ids[i]);
         if (!sd.found || !sd.scrollPosition) continue;
@@ -1252,7 +1397,7 @@ static void Spinner(float size, Clay_Color color) {
     SpinnerData *d = (SpinnerData *)arena_alloc(sizeof(SpinnerData));
     if (!d) return;
     d->kind = CUSTOM_SPINNER;
-    d->time = (float)U.time;
+    d->time = anim_on() ? (float)U.time : 0.0f;   // a still arc when animations are off
     d->color = color;
     CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(size), CLAY_SIZING_FIXED(size) } }, .custom = { .customData = d } }) {}
 }
@@ -1374,6 +1519,12 @@ static void submit_modal(void) {
             local_delete_start(U.confirmPaths, U.confirmCount, U.confirmPurpose == CONFIRM_DELETE_LOCAL);
             U.confirmPaths = NULL;
             U.confirmCount = 0;
+        } else if ((U.confirmPurpose == CONFIRM_UNINSTALL_APP || U.confirmPurpose == CONFIRM_UNINSTALL_SYSTEM_APP ||
+                    U.confirmPurpose == CONFIRM_DISABLE_APP) && require_device()) {
+            AppAction a = U.confirmPurpose == CONFIRM_UNINSTALL_APP ? APP_UNINSTALL
+                        : U.confirmPurpose == CONFIRM_UNINSTALL_SYSTEM_APP ? APP_UNINSTALL_SYSTEM : APP_DISABLE;
+            apps_action(U.serial, U.confirmPkg, U.confirmPkgName, a, NULL);
+            set_status(false, a == APP_DISABLE ? _("Disabling %s...") : _("Uninstalling %s..."), U.confirmPkgName);
         }
         close_modal();
         return;
@@ -2056,13 +2207,14 @@ static void MirrorToggle(bool compact) {
 // iconOnly: the header is too narrow for every label (long translations, small windows)
 static void TabButton(const char *label, IconId icon, Tab tab, bool iconOnly) {
     bool active = U.tab == tab;
-    CLAY_AUTO_ID({ .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(32)) }, .padding = { iconOnly ? S(10) : S(14), iconOnly ? S(10) : S(14), 0, 0 }, .childGap = S(8),
+    CLAY(CLAY_IDI("TabBtn", (uint32_t)tab), {
+                   .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(32)) }, .padding = { iconOnly ? S(10) : S(14), iconOnly ? S(10) : S(14), 0, 0 }, .childGap = S(8),
                                .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-                   .backgroundColor = active ? C_PANEL3 : (Clay_Hovered() ? C_HOVER : C_TRANSPARENT),
+                   .backgroundColor = ACOL(active ? C_PANEL3 : (Clay_Hovered() ? C_HOVER : C_TRANSPARENT)),
                    .cornerRadius = CLAY_CORNER_RADIUS(SF(8)) }) {
         if (Clay_Hovered()) {
             U.cursor = MOUSE_CURSOR_POINTING_HAND;
-            if (U.in->mousePressed) U.tab = tab;
+            if (U.in->mousePressed) set_tab(tab);
             if (iconOnly) note_tooltip(label);
         }
         Icon(icon, active ? C_ACCENT : C_TEXT_DIM, SF(16));
@@ -2095,7 +2247,7 @@ static void DeviceMenu(void) {
             bool sel = !strcmp(d->serial, U.serial);
             CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(10), S(10), S(8), S(8) }, .childGap = S(10),
                                        .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-                           .backgroundColor = Clay_Hovered() ? C_HOVER : (sel ? C_PANEL3 : C_TRANSPARENT),
+                           .backgroundColor = ACOL(Clay_Hovered() ? C_HOVER : (sel ? C_PANEL3 : C_TRANSPARENT)),
                            .cornerRadius = CLAY_CORNER_RADIUS(SF(7)) }) {
                 if (Clay_Hovered()) {
                     U.cursor = MOUSE_CURSOR_POINTING_HAND;
@@ -2161,10 +2313,10 @@ static float text_w(FontId f, const char *s) {
 // How much the header has to collapse to fit the window: 0 = everything,
 // 1 = only the active tab keeps its label, 2 = icons only (tabs and Screen).
 static int header_compact_level(const AdbDevice *d) {
-    static const char *tabs[3] = { N_("Files"), N_("Install APK"), N_("Settings") };
+    static const char *tabs[TAB_COUNT] = { N_("Files"), N_("Install APK"), N_("Apps"), N_("Settings") };
     float fixed = SF(16) * 2 + SF(18) * 4;                                    // padding + gaps
     fixed += SF(32) + SF(10) + text_w(FONT_TITLE, "ADBuddy");                 // logo
-    fixed += SF(6) + SF(4) * 2 + 3 * (SF(20) + SF(16));                       // tab strip, icon-only tabs
+    fixed += SF(6) + SF(4) * (TAB_COUNT - 1) + TAB_COUNT * (SF(20) + SF(16)); // tab strip, icon-only tabs
     fixed += SF(20) + SF(19);                                                 // Screen button, icon only
     char sub[160];
     const char *name = d ? device_display_name(d) : _("No device");
@@ -2174,12 +2326,35 @@ static int header_compact_level(const AdbDevice *d) {
     fixed += SF(22) + SF(20) + SF(10) + (dw > sw ? dw : sw) + SF(10) + SF(16) + (U.deviceCount > 1 ? SF(34) : 0);
     fixed += SF(40);                                                          // theme toggle
     float avail = U.in->windowW - SF(12);                                     // a little slack
-    float labels[3], all = 0;
-    for (int i = 0; i < 3; i++) { labels[i] = SF(12) + text_w(FONT_MEDIUM, _(tabs[i])); all += labels[i]; }
+    float labels[TAB_COUNT], all = 0;
+    for (int i = 0; i < TAB_COUNT; i++) { labels[i] = SF(12) + text_w(FONT_MEDIUM, _(tabs[i])); all += labels[i]; }
     float screen = SF(10) + text_w(FONT_MEDIUM, _("Screen"));
     if (fixed + all + screen <= avail) return 0;
     if (fixed + labels[U.tab] + screen <= avail) return 1;
     return 2;
+}
+
+// Accent bar under the active tab; slides over to the new tab when it changes.
+static void TabIndicator(void) {
+    Clay_ElementData strip = Clay_GetElementData(CLAY_ID("TabStrip"));
+    Clay_ElementData to = Clay_GetElementData(CLAY_IDI("TabBtn", (uint32_t)U.tab));
+    if (!strip.found || !to.found) return;
+    float x = to.boundingBox.x - strip.boundingBox.x, w = to.boundingBox.width;
+    float k = ease_out_cubic(anim_progress(U.tabSwitchAt, ANIM_TAB_DUR));
+    Clay_ElementData from = Clay_GetElementData(CLAY_IDI("TabBtn", (uint32_t)U.tabPrev));
+    if (k < 1 && from.found) {
+        float fx = from.boundingBox.x - strip.boundingBox.x, fw = from.boundingBox.width;
+        x = fx + (x - fx) * k;
+        w = fw + (w - fw) * k;
+    }
+    float inset = fminf(SF(12), w * 0.25f);
+    CLAY(CLAY_ID("TabIndicator"), {
+        .layout = { .sizing = { CLAY_SIZING_FIXED(fmaxf(w - inset * 2, SF(6))), CLAY_SIZING_FIXED(SF(3)) } },
+        .backgroundColor = C_ACCENT,
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(1.5f)),
+        .floating = { .attachTo = CLAY_ATTACH_TO_PARENT, .attachPoints = { CLAY_ATTACH_POINT_LEFT_BOTTOM, CLAY_ATTACH_POINT_LEFT_BOTTOM },
+                      .offset = { roundf(x + inset), -SF(4) }, .zIndex = 2, .pointerCaptureMode = CLAY_POINTER_CAPTURE_MODE_PASSTHROUGH },
+    }) {}
 }
 
 static void Header(void) {
@@ -2199,11 +2374,13 @@ static void Header(void) {
             }
             CLAY_TEXT(CLAY_STRING("ADBuddy"), T(FONT_TITLE, C_TEXT));
         }
-        CLAY_AUTO_ID({ .layout = { .childGap = S(4), .padding = CLAY_PADDING_ALL(S(3)), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        CLAY(CLAY_ID("TabStrip"), { .layout = { .childGap = S(4), .padding = CLAY_PADDING_ALL(S(3)), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
                        .backgroundColor = C_PANEL, .cornerRadius = CLAY_CORNER_RADIUS(SF(10)) }) {
             TabButton(_("Files"), ICON_FILES, TAB_FILES, compact == 2 || (compact == 1 && U.tab != TAB_FILES));
             TabButton(_("Install APK"), ICON_PACKAGE, TAB_INSTALL, compact == 2 || (compact == 1 && U.tab != TAB_INSTALL));
+            TabButton(_("Apps"), ICON_ANDROID, TAB_APPS, compact == 2 || (compact == 1 && U.tab != TAB_APPS));
             TabButton(_("Settings"), ICON_GEAR, TAB_SETTINGS, compact == 2 || (compact == 1 && U.tab != TAB_SETTINGS));
+            TabIndicator();
         }
         Spacer();
         MirrorToggle(compact == 2);
@@ -2653,8 +2830,8 @@ static void FileRow(int paneIdx, int row, bool showDate, float rowH) {
     CLAY(CLAY_IDI("Row", (uint32_t)(paneIdx * 1000000 + row)), {
         .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(rowH) }, .padding = { S(12), S(12), 0, 0 }, .childGap = S(10),
                     .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-        .backgroundColor = it->selected ? (Clay_Hovered() ? C_SEL_HOVER : C_SEL)
-                         : ((Clay_Hovered() && (!U.drag.active || dropTarget)) ? (dropTarget ? g_theme.accentSoft : C_HOVER) : ((row & 1) ? g_theme.rowStripe : C_TRANSPARENT)),
+        .backgroundColor = ACOL(it->selected ? (Clay_Hovered() ? C_SEL_HOVER : C_SEL)
+                         : ((Clay_Hovered() && (!U.drag.active || dropTarget)) ? (dropTarget ? g_theme.accentSoft : C_HOVER) : ((row & 1) ? g_theme.rowStripe : C_TRANSPARENT))),
         .cornerRadius = CLAY_CORNER_RADIUS(SF(6)),
         .border = { .color = (dropTarget && Clay_Hovered()) ? C_ACCENT : C_TRANSPARENT, .width = CLAY_BORDER_OUTSIDE((uint16_t)((dropTarget && Clay_Hovered()) ? 1 : 0)) },
     }) {
@@ -2753,9 +2930,9 @@ static void DeviceTabs(void) {
             CLAY(CLAY_IDI("DeviceTab", (uint32_t)i), {
                 .layout = { .sizing = { CLAY_SIZING_FIT(0, SF(240)), CLAY_SIZING_FIXED(SF(34)) }, .padding = { S(12), S(12), 0, 0 }, .childGap = S(8),
                             .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-                .backgroundColor = sel ? C_PANEL2 : (Clay_Hovered() ? C_HOVER : C_TRANSPARENT),
+                .backgroundColor = ACOL(sel ? C_PANEL2 : (Clay_Hovered() ? C_HOVER : C_TRANSPARENT)),
                 .cornerRadius = { SF(8), SF(8), 0, 0 },
-                .border = { .color = sel ? C_ACCENT : C_TRANSPARENT, .width = { 0, 0, 0, 2, 0 } },
+                .border = { .color = ACOL_BORDER(sel ? C_ACCENT : C_TRANSPARENT), .width = { 0, 0, 0, 2, 0 } },
                 .clip = { .horizontal = true },
             }) {
                 if (Clay_Hovered()) {
@@ -3102,7 +3279,7 @@ static void InstallPage(void) {
     }) {
         CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(16) } }) {
             // Drop zone
-            float pulse = 0.5f + 0.5f * sinf((float)U.time * 2.2f);
+            float pulse = anim_on() ? 0.5f + 0.5f * sinf((float)U.time * 2.2f) : 0.0f;
             CLAY(CLAY_ID("InstallDrop"), {
                 .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(SF(300)) }, .padding = CLAY_PADDING_ALL(S(24)),
                             .childGap = S(12), .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
@@ -3121,7 +3298,7 @@ static void InstallPage(void) {
                 CLAY_AUTO_ID({ .layout = { .padding = { 0, 0, S(6), 0 }, .childGap = S(8) } }) {
                     if (Button(_("Install from path..."), ICON_PENCIL, BTN_SECONDARY, U.deviceReady))
                         open_input_modal(INPUT_INSTALL_PATH, _("Install from path"), _("Paste the full path of an .apk / .xapk / .apks file on this computer."), "", _("Install"));
-                    if (Button(_("Browse in Files tab"), ICON_FILES, BTN_GHOST, true)) U.tab = TAB_FILES;
+                    if (Button(_("Browse in Files tab"), ICON_FILES, BTN_GHOST, true)) set_tab(TAB_FILES);
                 }
             }
             // Options card
@@ -3174,6 +3351,381 @@ static void InstallPage(void) {
 }
 
 // ---------------------------------------------------------------------------
+// Layout: apps page
+// ---------------------------------------------------------------------------
+static bool MenuItem(IconId icon, const char *label, const char *shortcut, bool enabled, bool danger);
+static void MenuSeparator(void);
+static int app_vis_cmp(const void *a, const void *b) {
+    return applist_cmp(&U.apps[*(const int *)a], &U.apps[*(const int *)b]);
+}
+
+// Filters (system apps, search) and sorts the list for display.
+static void apps_rebuild_visible(void) {
+    U.appVisDirty = false;
+    str_copy(U.appSearchShown, sizeof(U.appSearchShown), U.appSearch.buf);
+    free(U.appVis);
+    U.appVis = U.appCount > 0 ? (int *)malloc(sizeof(int) * (size_t)U.appCount) : NULL;
+    U.appVisCount = 0;
+    char q[256];
+    str_copy(q, sizeof(q), U.appSearch.buf);
+    str_trim(q);
+    for (int i = 0; i < U.appCount && U.appVis; i++) {
+        const AppEntry *e = &U.apps[i];
+        if (e->system && !g_settings.appsShowSystem) continue;
+        if (!applist_matches(e, q)) continue;
+        U.appVis[U.appVisCount++] = i;
+    }
+    if (U.appVisCount > 1) qsort(U.appVis, (size_t)U.appVisCount, sizeof(int), app_vis_cmp);
+}
+
+static int app_selected_row(void) {
+    if (!U.appSel[0]) return -1;
+    for (int r = 0; r < U.appVisCount; r++) if (!strcmp(U.apps[U.appVis[r]].pkg, U.appSel)) return r;
+    return -1;
+}
+
+static const AppEntry *app_selected(void) {
+    int r = app_selected_row();
+    return r >= 0 ? &U.apps[U.appVis[r]] : NULL;
+}
+
+// Loads the list when the Apps tab shows another phone than last time, picks up
+// new snapshots and the results of app actions.
+static void apps_poll(void) {
+    if (U.tab == TAB_APPS && U.deviceReady && strcmp(U.appsReqSerial, U.serial) != 0) {
+        str_copy(U.appsReqSerial, sizeof(U.appsReqSerial), U.serial);
+        U.appSel[0] = 0;
+        apps_refresh(U.serial);
+    }
+    AppEntry *items = NULL;
+    int count = 0;
+    if (apps_snapshot(&U.appsGen, &items, &count, &U.appsSt)) {
+        free(U.apps);
+        U.apps = items;
+        U.appCount = count;
+        U.appVisDirty = true;
+    }
+    if (U.appVisDirty || strcmp(U.appSearchShown, U.appSearch.buf) != 0) apps_rebuild_visible();
+    AppsResult r;
+    while (apps_take_result(&r)) {
+        set_status(!r.ok, "%s", r.message);
+        if (r.refresh && U.appsReqSerial[0]) apps_refresh(U.appsReqSerial);
+    }
+}
+
+static void act_app(AppAction action) {
+    const AppEntry *e = app_selected();
+    if (!e || !require_device()) return;
+    const char *name = applist_display_name(e);
+    char msg[1024];
+    switch (action) {
+    case APP_UNINSTALL:
+    case APP_UNINSTALL_SYSTEM:
+        str_copy(U.confirmPkg, sizeof(U.confirmPkg), e->pkg);
+        str_copy(U.confirmPkgName, sizeof(U.confirmPkgName), name);
+        if (e->system) {
+            snprintf(msg, sizeof(msg), _("Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."), name, e->pkg);
+            open_confirm_modal(CONFIRM_UNINSTALL_SYSTEM_APP, _("Uninstall system app"), msg, _("Uninstall"), NULL, 0);
+        } else {
+            snprintf(msg, sizeof(msg), _("Uninstall \"%s\" (%s) from the phone? Its data is deleted too."), name, e->pkg);
+            open_confirm_modal(CONFIRM_UNINSTALL_APP, _("Uninstall app"), msg, _("Uninstall"), NULL, 0);
+        }
+        return;
+    case APP_DISABLE:
+        str_copy(U.confirmPkg, sizeof(U.confirmPkg), e->pkg);
+        str_copy(U.confirmPkgName, sizeof(U.confirmPkgName), name);
+        snprintf(msg, sizeof(msg), _("Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."), name, e->pkg);
+        open_confirm_modal(CONFIRM_DISABLE_APP, _("Disable app"), msg, _("Disable"), NULL, 0);
+        return;
+    default:
+        break;
+    }
+    apps_action(U.serial, e->pkg, name, action, P_local()->path);
+    if (action == APP_SAVE_APK) set_status(false, _("Looking for the APK files of %s..."), name);
+}
+
+static void app_copy_package(void) {
+    const AppEntry *e = app_selected();
+    if (!e) return;
+    SetClipboardText(e->pkg);
+    set_status(false, _("Copied %s"), e->pkg);
+}
+
+// Round badge with the first letter of the app's name, in a colour picked from its package.
+static void AppAvatar(const AppEntry *e, float size) {
+    const Clay_Color palette[] = { g_theme.fileImage, g_theme.fileVideo, g_theme.fileAudio, g_theme.fileApk, g_theme.fileArchive,
+                                   g_theme.fileDoc, g_theme.fileText, g_theme.blue, g_theme.accent, g_theme.warn };
+    uint32_t h = 2166136261u;
+    for (const char *p = e->pkg; *p; p++) h = (h ^ (unsigned char)*p) * 16777619u;
+    Clay_Color c = palette[h % ARRAY_COUNT(palette)];
+    Clay_Color bg = c;
+    bg.a = g_theme.dark ? 46 : 38;
+    const char *name = applist_display_name(e);
+    int n = 1;
+    unsigned char b0 = (unsigned char)name[0];
+    if (b0 >= 0xF0) n = 4; else if (b0 >= 0xE0) n = 3; else if (b0 >= 0xC0) n = 2;
+    char letter[8] = { 0 };
+    for (int i = 0; i < n && name[i]; i++) letter[i] = name[i];
+    if (n == 1 && letter[0] >= 'a' && letter[0] <= 'z') letter[0] = (char)(letter[0] - 'a' + 'A');
+    CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_FIXED(size), CLAY_SIZING_FIXED(size) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } },
+                   .backgroundColor = bg, .cornerRadius = CLAY_CORNER_RADIUS(size * 0.3f) }) {
+        if (e->label[0]) CLAY_TEXT(STR(letter), T(FONT_TITLE, c));
+        else Icon(ICON_ANDROID, c, size * 0.55f);   // no name: a package without a screen
+    }
+}
+
+static void open_app_ctx(void) {
+    U.appCtxOpen = true;
+    U.appCtxJustOpened = true;
+    U.appCtxX = U.in->mouseX;
+    U.appCtxY = U.in->mouseY;
+    U.deviceMenuOpen = false;
+}
+
+static void AppRow(int row, float rowH, bool narrow) {
+    const AppEntry *e = &U.apps[U.appVis[row]];
+    bool sel = !strcmp(e->pkg, U.appSel);
+    Clay_ElementId actsId = CLAY_IDI("AppActs", (uint32_t)row);
+    CLAY(CLAY_IDI("AppRow", (uint32_t)row), {
+        .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(rowH) }, .padding = { S(10), S(10), 0, 0 }, .childGap = S(12),
+                    .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+        .backgroundColor = ACOL(sel ? (Clay_Hovered() ? C_SEL_HOVER : C_SEL) : (Clay_Hovered() ? C_HOVER : ((row & 1) ? g_theme.rowStripe : C_TRANSPARENT))),
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(8)),
+    }) {
+        bool hot = Clay_Hovered();
+        if (hot && U.modal == MODAL_NONE && !U.appCtxOpen) {
+            if (U.in->mousePressed && !Clay_PointerOver(actsId)) {
+                bool dbl = U.appLastClickRow == row && sel && U.time - U.appLastClick < 0.42;
+                str_copy(U.appSel, sizeof(U.appSel), e->pkg);
+                U.appLastClick = dbl ? 0 : U.time;
+                U.appLastClickRow = row;
+                if (dbl) act_app(APP_OPEN);
+            }
+            if (U.in->rightPressed) {
+                str_copy(U.appSel, sizeof(U.appSel), e->pkg);
+                open_app_ctx();
+            }
+        }
+        AppAvatar(e, SF(34));
+        CLAY_AUTO_ID({ .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(2) },
+                       .clip = { .horizontal = true } }) {
+            CLAY_TEXT(STR(applist_display_name(e)), T(FONT_MEDIUM, e->disabled ? C_TEXT_DIM : C_TEXT));
+            if (e->label[0]) CLAY_TEXT(STR(e->pkg), T(FONT_SMALL, C_TEXT_MUTE));
+        }
+        if (e->disabled) Badge(_c("app", "Disabled"), C_WARN, C_PANEL3);
+        if (e->system) Badge(_c("app", "System"), C_TEXT_DIM, C_PANEL3);
+        // quick actions on the selected / hovered row
+        CLAY(actsId, { .layout = { .childGap = S(2), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+            if ((sel || hot) && !narrow) {
+                bool selectFirst = false;
+                g_toolPane = 1000 + row;   // stable ids "Tool" (1000 + row) * 100 + icon for scripted tests
+                AppAction a = (AppAction)-1;
+                if (IconButton(ICON_PLAY, _("Open on the phone (Enter)"), !e->disabled, false)) a = APP_OPEN;
+                if (IconButton(ICON_NAV_RECENTS, _("Force stop"), true, false)) a = APP_STOP;
+                if (IconButton(ICON_DOWNLOAD, _("Save the APK to the computer panel's folder"), true, false)) a = APP_SAVE_APK;
+                if (IconButton(ICON_TRASH, e->system ? _("Uninstall for the phone's user (Del)") : _("Uninstall (Del)"), true, false)) a = e->system ? APP_UNINSTALL_SYSTEM : APP_UNINSTALL;
+                g_toolPane = -1;
+                if ((int)a >= 0) { str_copy(U.appSel, sizeof(U.appSel), e->pkg); selectFirst = true; }
+                if (selectFirst) act_app(a);
+            }
+        }
+    }
+}
+
+// Small inline check box (a label next to it, as wide as needed).
+static bool InlineCheck(Clay_ElementId id, bool value, const char *label) {
+    bool clicked = false;
+    CLAY(id, { .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(36)) }, .padding = { S(10), S(12), 0, 0 }, .childGap = S(9),
+                           .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+               .backgroundColor = ACOL(Clay_Hovered() ? C_HOVER : C_TRANSPARENT),
+               .cornerRadius = CLAY_CORNER_RADIUS(SF(8)) }) {
+        if (Clay_Hovered()) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) clicked = true; }
+        CheckBoxSquare(value);
+        CLAY_TEXT(STR(label), T(FONT_BODY, C_TEXT));
+    }
+    return clicked;
+}
+
+static void AppsPage(void) {
+    const AppEntry *selApp = app_selected();
+    CLAY(CLAY_ID("AppsPage"), {
+        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(16)), .childGap = S(12) },
+    }) {
+        // toolbar: search, system apps, refresh
+        CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+            CLAY(CLAY_ID("AppSearch"), { .layout = { .sizing = { .width = CLAY_SIZING_FIT(SF(200), SF(360)) }, .childGap = S(8), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } } }) {
+                Icon(ICON_SEARCH, C_TEXT_DIM, SF(18));
+                CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_FIXED(SF(300)) } } }) {
+                    g_tfPlaceholder = _("Search apps");
+                    tf_render(&U.appSearch, U.modal == MODAL_NONE && !U.appCtxOpen, SF(36));
+                    g_tfPlaceholder = NULL;
+                }
+            }
+            if (InlineCheck(CLAY_ID("ShowSystemApps"), g_settings.appsShowSystem, _("Show system apps"))) {
+                g_settings.appsShowSystem = !g_settings.appsShowSystem;
+                U.appVisDirty = true;
+                settings_touch();
+            }
+            Spacer();
+            if (U.appsSt.labelsLoading) {
+                Spinner(SF(16), C_TEXT_DIM);
+                CLAY_TEXT(STR(_("Reading app names...")), T(FONT_SMALL, C_TEXT_MUTE));
+            }
+            if (Button(_("Refresh"), ICON_REFRESH, BTN_SECONDARY, U.deviceReady && !U.appsSt.loading) && U.deviceReady) {
+                str_copy(U.appsReqSerial, sizeof(U.appsReqSerial), U.serial);
+                apps_refresh(U.serial);
+            }
+        }
+
+        CLAY(CLAY_ID("AppsCard"), {
+            .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } },
+            .backgroundColor = C_PANEL,
+            .cornerRadius = CLAY_CORNER_RADIUS(SF(12)),
+            .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
+        }) {
+            bool listed = U.appsSt.loaded && !strcmp(U.appsSt.serial, U.serial);
+            if (!U.deviceReady) {
+                EmptyState(ICON_PHONE, C_TEXT_MUTE, _("No phone connected"), _("Connect a phone with USB debugging enabled to see its apps."), 0);
+            } else if (!listed && U.appsSt.error[0] && !U.appsSt.loading) {
+                EmptyState(ICON_WARNING, C_DANGER, _("Could not read the app list"), U.appsSt.error, 0);
+            } else if (!listed) {
+                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .childGap = S(10),
+                                           .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } } }) {
+                    Spinner(SF(20), C_ACCENT);
+                    CLAY_TEXT(STR(_("Reading the app list...")), T(FONT_BODY, C_TEXT_DIM));
+                }
+            } else {
+                Clay_ElementData card = Clay_GetElementData(CLAY_ID("AppsCard"));
+                bool narrow = card.found && card.boundingBox.width < SF(520);
+                float rowH = roundf(SF(52));
+                Clay_ScrollContainerData sd = Clay_GetScrollContainerData(CLAY_ID("AppsList"));
+                float viewH = sd.found ? sd.scrollContainerDimensions.height : SF(600);
+                float scrollY = sd.found ? -sd.scrollPosition->y : 0;
+                float pad = SF(6);
+                int first = (int)floorf((scrollY - pad) / rowH) - 2;
+                if (first < 0) first = 0;
+                int last = first + (int)ceilf(viewH / rowH) + 5;
+                if (last > U.appVisCount) last = U.appVisCount;
+                CLAY(CLAY_ID("AppsList"), {
+                    .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(6)) },
+                    .clip = { .vertical = true, .childOffset = Clay_GetScrollOffset() },
+                }) {
+                    if (first > 0) CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(first * rowH) } } }) {}
+                    for (int r = first; r < last; r++) AppRow(r, rowH, narrow);
+                    if (last < U.appVisCount) CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED((U.appVisCount - last) * rowH) } } }) {}
+                    if (U.appVisCount == 0) {
+                        CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(120)) }, .childAlignment = { CLAY_ALIGN_X_CENTER, CLAY_ALIGN_Y_CENTER } } }) {
+                            if (U.appSearch.buf[0]) CLAY_TEXT(FMT(_("No app matches \"%s\""), U.appSearch.buf), T(FONT_BODY, C_TEXT_MUTE));
+                            else CLAY_TEXT(STR(_("No apps to show")), T(FONT_BODY, C_TEXT_MUTE));
+                        }
+                    }
+                }
+                Scrollbar(CLAY_ID("AppsList"));
+                if (U.appScrollToSel) {
+                    U.appScrollToSel = false;
+                    int r = app_selected_row();
+                    if (r >= 0 && sd.found) {
+                        float top = pad + r * rowH, bottom = top + rowH, scroll = scrollY;
+                        if (top < scroll) scroll = top - pad;
+                        else if (bottom > scroll + viewH) scroll = bottom - viewH + pad;
+                        sd.scrollPosition->y = -fmaxf(0, scroll);
+                    }
+                }
+                // footer
+                int total = 0;
+                for (int i = 0; i < U.appCount; i++) if (!U.apps[i].system || g_settings.appsShowSystem) total++;
+                CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_FIXED(SF(30)) }, .padding = { S(14), S(14), 0, 0 }, .childGap = S(8),
+                                           .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                               .border = { .color = C_BORDER, .width = { 0, 0, 1, 0, 0 } } }) {
+                    if (U.appVisCount != total) CLAY_TEXT(FMT(_n("%d of %d app", "%d of %d apps", total), U.appVisCount, total), T(FONT_SMALL, C_TEXT_DIM));
+                    else CLAY_TEXT(FMT(_n("%d app", "%d apps", total), total), T(FONT_SMALL, C_TEXT_MUTE));
+                    if (U.appsSt.loading) Spinner(SF(14), C_TEXT_DIM);
+                    CLAY_AUTO_ID({ .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .childAlignment = { .x = CLAY_ALIGN_X_RIGHT, .y = CLAY_ALIGN_Y_CENTER } },
+                                   .clip = { .horizontal = true } }) {
+                        if (selApp && selApp->apk[0]) CLAY_TEXT(STR(selApp->apk), T(FONT_SMALL, C_TEXT_MUTE));
+                        else CLAY_TEXT(STR(_("Double-click opens an app - right-click for more")), T(FONT_SMALL, C_TEXT_MUTE));
+                    }
+                }
+            }
+        }
+    }
+}
+
+static void AppContextMenu(void) {
+    if (!U.appCtxOpen) return;
+    const AppEntry *e = app_selected();
+    if (!e || U.tab != TAB_APPS) { U.appCtxOpen = false; return; }
+    CLAY(CLAY_ID("AppCtxBackdrop"), {
+        .layout = { .sizing = { CLAY_SIZING_FIXED(U.in->windowW), CLAY_SIZING_FIXED(U.in->windowH) } },
+        .floating = { .attachTo = CLAY_ATTACH_TO_ROOT, .zIndex = 80 },
+    }) {
+        if (Clay_Hovered() && (U.in->mousePressed || U.in->rightPressed) && !U.appCtxJustOpened && !Clay_PointerOver(CLAY_ID("AppCtxMenu"))) U.appCtxOpen = false;
+    }
+    Clay_ElementData md = Clay_GetElementData(CLAY_ID("AppCtxMenu"));
+    float mw = md.found ? md.boundingBox.width : SF(260), mh = md.found ? md.boundingBox.height : SF(300);
+    float x = U.appCtxX, y = U.appCtxY;
+    if (x + mw > U.in->windowW - 4) x = U.in->windowW - mw - 4;
+    if (y + mh > U.in->windowH - 4) y = U.in->windowH - mh - 4;
+    if (x < 4) x = 4;
+    if (y < 4) y = 4;
+    CLAY(CLAY_ID("AppCtxMenu"), {
+        .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_FIXED(SF(270)) }, .padding = CLAY_PADDING_ALL(S(5)), .childGap = S(1) },
+        .backgroundColor = C_PANEL2,
+        .cornerRadius = CLAY_CORNER_RADIUS(SF(10)),
+        .border = { .color = C_BORDER, .width = CLAY_BORDER_OUTSIDE(1) },
+        .floating = { .attachTo = CLAY_ATTACH_TO_ROOT, .offset = { x, y }, .zIndex = 81 },
+    }) {
+        bool en = U.deviceReady;
+        int act = -1;
+        CLAY_AUTO_ID({ .layout = { .padding = { S(10), S(10), S(6), S(6) }, .sizing = { .width = CLAY_SIZING_GROW(0) } }, .clip = { .horizontal = true } }) {
+            CLAY_TEXT(STR(applist_display_name(e)), T(FONT_MEDIUM, C_TEXT_DIM));
+        }
+        MenuSeparator();
+        if (MenuItem(ICON_PLAY, _("Open on the phone"), _c("key", "Enter"), en && !e->disabled, false)) act = APP_OPEN;
+        if (MenuItem(ICON_NAV_RECENTS, _("Force stop"), NULL, en, false)) act = APP_STOP;
+        if (MenuItem(ICON_INFO, _("App info on the phone"), NULL, en, false)) act = APP_INFO;
+        if (MenuItem(ICON_DOWNLOAD, _("Save APK to computer"), NULL, en, false)) act = APP_SAVE_APK;
+        if (MenuItem(ICON_FILES, _("Copy package name"), NULL, true, false)) { app_copy_package(); U.appCtxOpen = false; }
+        MenuSeparator();
+        if (e->disabled) { if (MenuItem(ICON_POWER, _("Enable"), NULL, en, false)) act = APP_ENABLE; }
+        else if (MenuItem(ICON_POWER, _("Disable"), NULL, en, false)) act = APP_DISABLE;
+        if (MenuItem(ICON_TRASH, e->system ? _("Uninstall for the phone's user") : _("Uninstall"), _("Del"), en, true))
+            act = e->system ? APP_UNINSTALL_SYSTEM : APP_UNINSTALL;
+        if (act >= 0) { U.appCtxOpen = false; act_app((AppAction)act); }
+    }
+    U.appCtxJustOpened = false;
+}
+
+// Keys on the Apps tab: typing searches, arrows pick an app, Enter opens it.
+static void apps_keyboard(const UiInput *in) {
+    if (U.appCtxOpen) { if (in->kEscape) U.appCtxOpen = false; return; }
+    if (in->kF5 && U.deviceReady) { str_copy(U.appsReqSerial, sizeof(U.appsReqSerial), U.serial); apps_refresh(U.serial); return; }
+    if (in->kEscape) { tf_set(&U.appSearch, ""); return; }
+    if (in->kEnter) { act_app(APP_OPEN); return; }
+    if (in->kDelete && U.appSearch.cursor >= (int)strlen(U.appSearch.buf) && !U.appSearch.selAll) {   // nothing for Delete to erase
+        const AppEntry *e = app_selected();
+        if (e) act_app(e->system ? APP_UNINSTALL_SYSTEM : APP_UNINSTALL);
+        return;
+    }
+    if (in->ctrl && in->kC && app_selected()) { app_copy_package(); return; }
+    int move = 0;
+    if (in->kUp) move = -1;
+    if (in->kDown) move = 1;
+    if (in->kPageUp) move = -10;
+    if (in->kPageDown) move = 10;
+    if (move && U.appVisCount > 0) {
+        int r = app_selected_row();
+        r = r < 0 ? (move > 0 ? 0 : U.appVisCount - 1) : r + move;
+        if (r < 0) r = 0;
+        if (r >= U.appVisCount) r = U.appVisCount - 1;
+        str_copy(U.appSel, sizeof(U.appSel), U.apps[U.appVis[r]].pkg);
+        U.appScrollToSel = true;
+        return;
+    }
+    tf_handle(&U.appSearch, in);
+}
+
+// ---------------------------------------------------------------------------
 // Layout: overlays
 // ---------------------------------------------------------------------------
 // ---------------------------------------------------------------------------
@@ -3199,9 +3751,9 @@ static int Segmented(uint32_t group, const char *const *labels, const IconId *ic
             CLAY(CLAY_IDI("Seg", group * 10 + (uint32_t)i), {
                 .layout = { .sizing = { .height = CLAY_SIZING_FIXED(SF(30)) }, .padding = { S(12), S(13), 0, 0 }, .childGap = S(7),
                             .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-                .backgroundColor = active ? (g_theme.dark ? C_PANEL3 : C_PANEL) : (Clay_Hovered() ? C_HOVER : C_TRANSPARENT),
+                .backgroundColor = ACOL(active ? (g_theme.dark ? C_PANEL3 : C_PANEL) : (Clay_Hovered() ? C_HOVER : C_TRANSPARENT)),
                 .cornerRadius = CLAY_CORNER_RADIUS(SF(7)),
-                .border = { .color = active ? C_BORDER : C_TRANSPARENT, .width = CLAY_BORDER_OUTSIDE((uint16_t)(active ? 1 : 0)) },
+                .border = { .color = ACOL_BORDER(active ? C_BORDER : C_TRANSPARENT), .width = CLAY_BORDER_OUTSIDE(1) },
             }) {
                 if (Clay_Hovered()) {
                     U.cursor = MOUSE_CURSOR_POINTING_HAND;
@@ -3291,9 +3843,9 @@ static void ThemeGallery(void) {
                     CLAY(CLAY_IDI("Seg", 10 + (uint32_t)m), {
                         .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = CLAY_PADDING_ALL(S(5)),
                                     .childGap = S(6) },
-                        .backgroundColor = active ? g_theme.accentSoft : (Clay_Hovered() ? C_HOVER : C_PANEL2),
+                        .backgroundColor = ACOL(active ? g_theme.accentSoft : (Clay_Hovered() ? C_HOVER : C_PANEL2)),
                         .cornerRadius = CLAY_CORNER_RADIUS(SF(11)),
-                        .border = { .color = active ? C_ACCENT : (Clay_Hovered() ? g_theme.borderActive : C_BORDER),
+                        .border = { .color = ACOL_BORDER(active ? C_ACCENT : (Clay_Hovered() ? g_theme.borderActive : C_BORDER)),
                                     .width = CLAY_BORDER_OUTSIDE((uint16_t)(active ? 2 : 1)) },
                     }) {
                         if (Clay_Hovered()) {
@@ -3358,9 +3910,9 @@ static void LanguageGallery(void) {
                     CLAY(CLAY_IDI("Lang", (uint32_t)k), {
                         .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(10), S(8), S(7), S(7) }, .childGap = S(6),
                                     .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-                        .backgroundColor = on ? g_theme.accentSoft : (Clay_Hovered() ? C_HOVER : C_PANEL2),
+                        .backgroundColor = ACOL(on ? g_theme.accentSoft : (Clay_Hovered() ? C_HOVER : C_PANEL2)),
                         .cornerRadius = CLAY_CORNER_RADIUS(SF(9)),
-                        .border = { .color = on ? C_ACCENT : C_BORDER, .width = CLAY_BORDER_OUTSIDE((uint16_t)(on ? 2 : 1)) },
+                        .border = { .color = ACOL_BORDER(on ? C_ACCENT : C_BORDER), .width = CLAY_BORDER_OUTSIDE((uint16_t)(on ? 2 : 1)) },
                         .clip = { .horizontal = true },
                     }) {
                         if (Clay_Hovered()) {
@@ -3404,11 +3956,21 @@ static void SettingsPage(void) {
                     SettingLabel(_("Theme"), desc);
                     ThemeGallery();
                 }
-                SETTING_ROW {
-                    SettingLabel(_("Theme transition"), _("Animation played when the theme changes"));
-                    const char *labels[] = { _("Reveal"), _("Fade"), _("Off") };
-                    int c = Segmented(2, labels, NULL, 3, g_settings.themeFx);
-                    if (c >= 0) { g_settings.themeFx = c; settings_touch(); }
+                CLAY(CLAY_ID("AnimationsSetting"), { .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) } } }) {
+                    if (Checkbox(g_settings.animations, _("Animations"),
+                                 _("Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition")))
+                    {
+                        g_settings.animations = !g_settings.animations;
+                        settings_touch();
+                    }
+                }
+                if (g_settings.animations) {
+                    SETTING_ROW {
+                        SettingLabel(_("Theme transition"), _("Animation played when the theme changes"));
+                        const char *labels[] = { _("Reveal"), _("Fade"), _("Off") };
+                        int c = Segmented(2, labels, NULL, 3, g_settings.themeFx);
+                        if (c >= 0) { g_settings.themeFx = c; settings_touch(); }
+                    }
                 }
                 SETTING_ROW {
                     SettingLabel(_("Interface size"), _("Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"));
@@ -3533,8 +4095,9 @@ static void SettingsPage(void) {
 static bool MenuItem(IconId icon, const char *label, const char *shortcut, bool enabled, bool danger) {
     bool clicked = false;
     Clay_Color fg = !enabled ? C_TEXT_MUTE : (danger ? C_DANGER : C_TEXT);
-    CLAY_AUTO_ID({ .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(10), S(12), S(7), S(7) }, .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
-                   .backgroundColor = (enabled && Clay_Hovered()) ? (danger ? g_theme.dangerSoft : C_PANEL3) : C_TRANSPARENT,
+    // "MenuItem n": the n-th item drawn this frame (scripted tests)
+    CLAY(CLAY_IDI("MenuItem", g_menuItemSeq++), { .layout = { .sizing = { .width = CLAY_SIZING_GROW(0) }, .padding = { S(10), S(12), S(7), S(7) }, .childGap = S(10), .childAlignment = { .y = CLAY_ALIGN_Y_CENTER } },
+                   .backgroundColor = ACOL((enabled && Clay_Hovered()) ? (danger ? g_theme.dangerSoft : C_PANEL3) : C_TRANSPARENT),
                    .cornerRadius = CLAY_CORNER_RADIUS(SF(6)) }) {
         if (enabled && Clay_Hovered()) { U.cursor = MOUSE_CURSOR_POINTING_HAND; if (U.in->mousePressed) clicked = true; }
         Icon(icon, danger && enabled ? C_DANGER : (enabled ? C_TEXT_DIM : C_TEXT_MUTE), SF(16));
@@ -3915,15 +4478,17 @@ static void handle_keyboard(void) {
         return;
     }
 
-    if (in->ctrl && in->k1) U.tab = TAB_FILES;
-    if (in->ctrl && in->k2) U.tab = TAB_INSTALL;
-    if (in->ctrl && in->k3) U.tab = TAB_SETTINGS;
+    if (in->ctrl && in->k1) set_tab(TAB_FILES);
+    if (in->ctrl && in->k2) set_tab(TAB_INSTALL);
+    if (in->ctrl && in->k3) set_tab(TAB_APPS);
+    if (in->ctrl && in->k4) set_tab(TAB_SETTINGS);
     if (in->ctrl && in->kH) {
         U.showHidden = !U.showHidden;
         pane_rebuild_visible(P_local());
         pane_rebuild_visible(P_remote());
         set_status(false, U.showHidden ? _("Showing hidden files") : _("Hiding hidden files"));
     }
+    if (U.tab == TAB_APPS) { apps_keyboard(in); return; }
     if (in->kF5) { pane_refresh(P_local()); pane_refresh(P_remote()); }
     if (U.tab != TAB_FILES) return;
     if (in->ctrl && in->kTab) { cycle_device(in->shift ? -1 : 1); return; }
@@ -4127,6 +4692,7 @@ static void process_deferred(void) {
         }
         if (p->scrollToCursor) { ensure_cursor_visible(p, i); p->scrollToCursor = false; }
     }
+    apps_poll();
     QuickResult qr;
     while (core_take_quick_result(&qr)) {
         set_status(!qr.ok, "%s", qr.message);
@@ -4177,6 +4743,9 @@ void ui_init(float scale) {
     U.installFlags = g_settings.installFlags;
     U.showHidden = g_settings.showHidden;
     U.activePane = PANE_LOCAL;
+    U.tabSwitchAt = -100;
+    U.appLastClickRow = -1;
+    apps_init();
 
     // Sized from measurement: the busiest screen in the e2e run (mirror panel + dialog +
     // two virtualised file lists) needs ~410 elements and ~380 cached words, so 4096 /
@@ -4215,6 +4784,9 @@ void ui_shutdown(void) {
     mirror_ui_close_child();
     sync_settings();
     if (U.settingsDirty) settings_save();
+    apps_shutdown();
+    free(U.apps);
+    free(U.appVis);
     pane_free_items(P_local());
     pane_free_items(P_remote());
     free(P_local()->vis);
@@ -4230,6 +4802,8 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     U.time = in->time;
     U.cursor = MOUSE_CURSOR_DEFAULT;
     U.tipSeen = false;
+    g_frameNo++;
+    g_menuItemSeq = 0;
     g_arenaUsed = 0;
     g_iconSeq = 0;
 
@@ -4286,7 +4860,12 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
     }) {
         Header();
         CLAY(CLAY_ID("Main"), { .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } } }) {
-            CLAY(CLAY_ID("Content"), { .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } } }) {
+            // switching tabs: the new page slides in from the side of its tab and fades in
+            float tabT = anim_progress(U.tabSwitchAt, ANIM_TAB_DUR);
+            float tabK = ease_out_cubic(tabT);
+            float slide = tabK < 1 ? roundf((1 - tabK) * SF(32) * (U.tab > U.tabPrev ? 1.0f : -1.0f)) : 0;
+            CLAY(CLAY_ID("Content"), { .layout = { .layoutDirection = CLAY_TOP_TO_BOTTOM, .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) } },
+                                       .clip = { .horizontal = slide != 0, .childOffset = { slide, 0 } } }) {
                 if (U.tab == TAB_FILES) {
                     CLAY(CLAY_ID("FilesBody"), {
                         .layout = { .sizing = { CLAY_SIZING_GROW(0), CLAY_SIZING_GROW(0) }, .padding = { S(12), M.m ? 0 : S(12), S(12), S(12) }, .childGap = S(12) },
@@ -4296,8 +4875,24 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
                     }
                 } else if (U.tab == TAB_INSTALL) {
                     InstallPage();
+                } else if (U.tab == TAB_APPS) {
+                    AppsPage();
                 } else {
                     SettingsPage();
+                }
+            }
+            if (tabT < 1) {
+                Clay_ElementData cd = Clay_GetElementData(CLAY_ID("Content"));
+                float fade = 1 - ease_out_cubic(fminf(1, tabT * 1.4f));   // gone a little before the slide ends
+                Clay_Color veil = C_BG;
+                veil.a *= fade;
+                if (cd.found && veil.a > 1) {
+                    CLAY(CLAY_ID("TabFade"), {
+                        .layout = { .sizing = { CLAY_SIZING_FIXED(cd.boundingBox.width), CLAY_SIZING_FIXED(cd.boundingBox.height) } },
+                        .backgroundColor = veil,
+                        .floating = { .attachTo = CLAY_ATTACH_TO_ELEMENT_WITH_ID, .parentId = CLAY_ID("Content").id, .zIndex = 35,
+                                      .pointerCaptureMode = CLAY_POINTER_CAPTURE_MODE_PASSTHROUGH },
+                    }) {}
                 }
             }
             if (M.m) MirrorDock();
@@ -4306,6 +4901,7 @@ Clay_RenderCommandArray ui_frame(const UiInput *in) {
         StatusBar();
     }
     ContextMenu();
+    AppContextMenu();
     Modal();
     DragGhost();
     Tooltip();
@@ -4397,5 +4993,6 @@ bool ui_should_quit(int *exitCode) {
 }
 
 bool ui_is_busy(void) {
-    return M.m != NULL || M.shot != NULL || g_localDel != NULL || U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || U.tab == TAB_INSTALL || g_openingCount > 0 || U.themeReq || smooth_scrolling();
+    return M.m != NULL || M.shot != NULL || g_localDel != NULL || U.activeTasks > 0 || U.drag.pressed || U.modal != MODAL_NONE || P_remote()->loading || (U.tab == TAB_INSTALL && anim_on()) || g_openingCount > 0 || U.themeReq || smooth_scrolling() ||
+           anim_running() || (U.tab == TAB_APPS && (U.appsSt.loading || U.appsSt.labelsLoading));
 }

@@ -221,11 +221,13 @@ bool mirror_supported(char *why, size_t cap) {
 
 const char *mirror_server_version(void) { return ADBUDDY_SCRCPY_VERSION; }
 
-static bool push_server(Mirror *m, const char *remote, char *err, size_t cap) {
+// `tag` keeps the local copy apart for each user of the server (the screen session
+// and the app list may push at the same time).
+static bool push_server(const char *serial, const char *remote, const char *tag, char *err, size_t cap) {
     char features[1024] = "";
-    adb_get_features(m->serial, features, sizeof(features), err, cap);
+    adb_get_features(serial, features, sizeof(features), err, cap);
     AdbConn c;
-    if (!adb_sync_open(&c, m->serial, features)) { str_copy(err, cap, c.err); return false; }
+    if (!adb_sync_open(&c, serial, features)) { str_copy(err, cap, c.err); return false; }
     uint32_t mode = 0;
     uint64_t size = 0;
     int64_t mtime = 0;
@@ -235,7 +237,7 @@ static bool push_server(Mirror *m, const char *remote, char *err, size_t cap) {
         return true;
     }
     char local[PLAT_PATH_MAX];
-    snprintf(local, sizeof(local), "%s%cscrcpy-server-%s.jar", plat_app_temp_dir(), PLAT_SEP, ADBUDDY_SCRCPY_VERSION);
+    snprintf(local, sizeof(local), "%s%cscrcpy-server-%s%s.jar", plat_app_temp_dir(), PLAT_SEP, ADBUDDY_SCRCPY_VERSION, tag);
     bool ok = true;
     if (!plat_exists(local)) {
         FILE *f = plat_fopen(local, "wb");
@@ -249,6 +251,23 @@ static bool push_server(Mirror *m, const char *remote, char *err, size_t cap) {
     }
     adb_sync_close(&c);
     return ok;
+}
+
+char *mirror_list_apps(const char *serial, char *err, size_t cap) {
+    if (!load_blob()) { str_copy(err, cap, g_blobWhy); return NULL; }
+    char remote[160];
+    // its own copy on the phone too, so it never races a screen session's upload
+    snprintf(remote, sizeof(remote), "/data/local/tmp/adbuddy-scrcpy-server-%s-apps.jar", ADBUDDY_SCRCPY_VERSION);
+    if (!push_server(serial, remote, "-apps", err, cap)) return NULL;
+    char cmd[512];
+    // cleanup=false: keep the jar for the next screen session (list mode would delete it)
+    snprintf(cmd, sizeof(cmd), "CLASSPATH=%s app_process / com.genymobile.scrcpy.Server %s list_apps=true log_level=info cleanup=false",
+             remote, ADBUDDY_SCRCPY_VERSION);
+    size_t outCap = 1 << 20;
+    char *out = (char *)malloc(outCap);
+    if (!out) { str_copy(err, cap, "out of memory"); return NULL; }
+    if (!adb_shell(serial, cmd, out, outCap, err, cap)) { free(out); return NULL; }
+    return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -522,7 +541,7 @@ static void worker(void *arg) {
     char remote[160];
     snprintf(remote, sizeof(remote), "/data/local/tmp/adbuddy-scrcpy-server-%s.jar", ADBUDDY_SCRCPY_VERSION);
 
-    if (!push_server(m, remote, err, sizeof(err))) {
+    if (!push_server(m->serial, remote, "", err, sizeof(err))) {
         set_state(m, MIRROR_FAILED, _("Could not copy the mirroring service to the phone: %s"), err);
         goto out;
     }

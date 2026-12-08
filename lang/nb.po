@@ -46,6 +46,86 @@ msgstr "kan ikke opprette %s"
 msgid "write error (disk full?)"
 msgstr "skrivefeil (disken full?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Telefonen viste ikke appene sine: %s"
+
+msgid "no answer"
+msgstr "ikke noe svar"
+
+msgid "Could not read the app list"
+msgstr "Kunne ikke lese applisten"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Kunne ikke lagre APK-en til %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Lagre APK for %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Lagrer %s i %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Lagrer %d APK-fil i %s"
+msgstr[1] "Lagrer %d APK-filer i %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "Åpnet %s på telefonen"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s har ingen skjerm å åpne"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Kunne ikke åpne %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "Stoppet %s"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Kunne ikke stoppe %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Viser appinfo for %s på telefonen"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Kunne ikke åpne appinfo for %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "Avinstallerte %s"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Kunne ikke avinstallere %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "Deaktiverte %s"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Kunne ikke deaktivere %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "Aktiverte %s"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Kunne ikke aktivere %s: %s"
+
 msgid "adb server is not running"
 msgstr "adb-serveren kjører ikke"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Kunne ikke kopiere %s fra telefonen: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Deaktiverer %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Avinstallerer %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Kunne ikke opprette mappen %s"
 
@@ -807,15 +895,18 @@ msgstr "Filer"
 msgid "Install APK"
 msgstr "Installer APK"
 
+msgid "Apps"
+msgstr "Apper"
+
 msgid "Settings"
 msgstr "Innstillinger"
+
+msgid "No device"
+msgstr "Ingen enhet"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Ingen enhet"
 
 msgid "Connect a phone via USB"
 msgstr "Koble til en telefon via USB"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Ingenting er installert ennå. Pakker du slipper, vises her."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Fjerne systemappen «%s» (%s) for telefonens bruker? Den blir værende i telefonens systemfiler og kommer tilbake etter en fabrikktilbakestilling. Å fjerne systemapper kan ødelegge andre apper eller funksjoner."
+
+msgid "Uninstall system app"
+msgstr "Avinstaller systemapp"
+
+msgid "Uninstall"
+msgstr "Avinstaller"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Avinstallere «%s» (%s) fra telefonen? Dataene slettes også."
+
+msgid "Uninstall app"
+msgstr "Avinstaller app"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Deaktivere «%s» (%s)? Den forsvinner fra telefonen og kan ikke kjøre før den aktiveres igjen."
+
+msgid "Disable app"
+msgstr "Deaktiver app"
+
+msgid "Disable"
+msgstr "Deaktiver"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Leter etter APK-filene til %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s kopiert"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Deaktivert"
+
+msgctxt "app"
+msgid "System"
+msgstr "System"
+
+msgid "Open on the phone (Enter)"
+msgstr "Åpne på telefonen (Enter)"
+
+msgid "Force stop"
+msgstr "Tving avslutning"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Lagre APK-en i mappen i datamaskinpanelet"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Avinstaller for telefonens bruker (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Avinstaller (Del)"
+
+msgid "Search apps"
+msgstr "Søk i apper"
+
+msgid "Show system apps"
+msgstr "Vis systemapper"
+
+msgid "Reading app names..."
+msgstr "Leser appnavn..."
+
+msgid "Refresh"
+msgstr "Oppdater"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Koble til en telefon med USB-feilsøking slått på for å se appene."
+
+msgid "Reading the app list..."
+msgstr "Leser applisten..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Ingen app samsvarer med «%s»"
+
+msgid "No apps to show"
+msgstr "Ingen apper å vise"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d av %d app"
+msgstr[1] "%d av %d apper"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d app"
+msgstr[1] "%d apper"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Dobbeltklikk åpner en app - høyreklikk for mer"
+
+msgid "Open on the phone"
+msgstr "Åpne på telefonen"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Appinfo på telefonen"
+
+msgid "Save APK to computer"
+msgstr "Lagre APK på datamaskinen"
+
+msgid "Copy package name"
+msgstr "Kopier pakkenavn"
+
+msgid "Enable"
+msgstr "Aktiver"
+
+msgid "Uninstall for the phone's user"
+msgstr "Avinstaller for telefonens bruker"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Oversettelsen %s kunne ikke lastes inn"
 
@@ -1126,6 +1340,12 @@ msgstr "Systemet bruker for øyeblikket et lyst tema"
 
 msgid "Theme"
 msgstr "Tema"
+
+msgid "Animations"
+msgstr "Animasjoner"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Fanebytte, markerings- og pekeeffekter, jevn rulling, lasteindikatorer og temaovergangen"
 
 msgid "Theme transition"
 msgstr "Temaovergang"
@@ -1265,10 +1485,6 @@ msgstr "Installer på telefonen"
 msgid "Open with default app"
 msgstr "Åpne med standardappen"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Last ned til datamaskinen (%d)"
@@ -1279,13 +1495,6 @@ msgstr "Last opp til telefonen (%d)"
 
 msgid "Copy path"
 msgstr "Kopier bane"
-
-#, c-format
-msgid "Copied %s"
-msgstr "%s kopiert"
-
-msgid "Refresh"
-msgstr "Oppdater"
 
 msgid "Open in file manager"
 msgstr "Åpne i filbehandler"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Slett valgte"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

@@ -46,6 +46,86 @@ msgstr "kan %s niet aanmaken"
 msgid "write error (disk full?)"
 msgstr "schrijffout (schijf vol?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "De telefoon heeft zijn apps niet getoond: %s"
+
+msgid "no answer"
+msgstr "geen antwoord"
+
+msgid "Could not read the app list"
+msgstr "Kan de lijst met apps niet lezen"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Kan de APK van %s niet opslaan: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "APK van %s opslaan"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "%s opslaan in %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "%d APK-bestand opslaan in %s"
+msgstr[1] "%d APK-bestanden opslaan in %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s geopend op de telefoon"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s heeft geen scherm om te openen"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Kan %s niet openen: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s gestopt"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Kan %s niet stoppen: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "App-info van %s wordt op de telefoon getoond"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Kan de app-info van %s niet openen: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s verwijderd"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Kan %s niet verwijderen: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s uitgeschakeld"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Kan %s niet uitschakelen: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s ingeschakeld"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Kan %s niet inschakelen: %s"
+
 msgid "adb server is not running"
 msgstr "De adb-server draait niet"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Kon %s niet van de telefoon kopiëren: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "%s uitschakelen..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "%s verwijderen..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Kon map %s niet aanmaken"
 
@@ -807,15 +895,18 @@ msgstr "Bestanden"
 msgid "Install APK"
 msgstr "APK installeren"
 
+msgid "Apps"
+msgstr "Apps"
+
 msgid "Settings"
 msgstr "Instellingen"
+
+msgid "No device"
+msgstr "Geen apparaat"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Geen apparaat"
 
 msgid "Connect a phone via USB"
 msgstr "Sluit een telefoon aan via USB"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Nog niets geïnstalleerd. Neergezette pakketten verschijnen hier."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "De systeemapp \"%s\" (%s) verwijderen voor de gebruiker van de telefoon? Hij blijft in de systeembestanden van de telefoon en komt terug na een fabrieksreset. Het verwijderen van systeemapps kan andere apps of functies laten vastlopen."
+
+msgid "Uninstall system app"
+msgstr "Systeemapp verwijderen"
+
+msgid "Uninstall"
+msgstr "Verwijderen"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "\"%s\" (%s) van de telefoon verwijderen? De gegevens worden ook gewist."
+
+msgid "Uninstall app"
+msgstr "App verwijderen"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "\"%s\" (%s) uitschakelen? De app verdwijnt van de telefoon en kan niet worden uitgevoerd tot hij weer wordt ingeschakeld."
+
+msgid "Disable app"
+msgstr "App uitschakelen"
+
+msgid "Disable"
+msgstr "Uitschakelen"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "APK-bestanden van %s zoeken..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s gekopieerd"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+msgctxt "app"
+msgid "System"
+msgstr "Systeem"
+
+msgid "Open on the phone (Enter)"
+msgstr "Openen op de telefoon (Enter)"
+
+msgid "Force stop"
+msgstr "Geforceerd stoppen"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "De APK opslaan in de map van het computerpaneel"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Verwijderen voor de gebruiker van de telefoon (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Verwijderen (Del)"
+
+msgid "Search apps"
+msgstr "Apps zoeken"
+
+msgid "Show system apps"
+msgstr "Systeemapps tonen"
+
+msgid "Reading app names..."
+msgstr "Namen van apps lezen..."
+
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Sluit een telefoon aan met USB-foutopsporing ingeschakeld om de apps te zien."
+
+msgid "Reading the app list..."
+msgstr "Lijst met apps lezen..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Geen app komt overeen met \"%s\""
+
+msgid "No apps to show"
+msgstr "Geen apps om te tonen"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d van %d app"
+msgstr[1] "%d van %d apps"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d app"
+msgstr[1] "%d apps"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Dubbelklik opent een app - rechtsklik voor meer"
+
+msgid "Open on the phone"
+msgstr "Openen op de telefoon"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "App-info op de telefoon"
+
+msgid "Save APK to computer"
+msgstr "APK opslaan op de computer"
+
+msgid "Copy package name"
+msgstr "Pakketnaam kopiëren"
+
+msgid "Enable"
+msgstr "Inschakelen"
+
+msgid "Uninstall for the phone's user"
+msgstr "Verwijderen voor de gebruiker van de telefoon"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "De vertaling %s kon niet worden geladen"
 
@@ -1126,6 +1340,12 @@ msgstr "Het systeem gebruikt momenteel een licht thema"
 
 msgid "Theme"
 msgstr "Thema"
+
+msgid "Animations"
+msgstr "Animaties"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Wisselen van tabblad, selectie- en hover-effecten, vloeiend scrollen, laadindicatoren en de themaovergang"
 
 msgid "Theme transition"
 msgstr "Themaovergang"
@@ -1265,10 +1485,6 @@ msgstr "Op telefoon installeren"
 msgid "Open with default app"
 msgstr "Openen met standaardapp"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Downloaden naar computer (%d)"
@@ -1279,13 +1495,6 @@ msgstr "Uploaden naar telefoon (%d)"
 
 msgid "Copy path"
 msgstr "Pad kopiëren"
-
-#, c-format
-msgid "Copied %s"
-msgstr "%s gekopieerd"
-
-msgid "Refresh"
-msgstr "Vernieuwen"
 
 msgid "Open in file manager"
 msgstr "Openen in bestandsbeheer"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Selectie verwijderen"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

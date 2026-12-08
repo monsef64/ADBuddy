@@ -40,6 +40,13 @@ int  tl_face_count(void);                  // highest face index in use
 // Forgets the faces added after the first `keep` ones (e.g. system fonts chosen
 // for another language). The caller owns the font data.
 void tl_truncate_faces(int keep);
+// Forgets one face; the faces after it move down one index (glyph caches keyed by
+// face index must be cleared). The caller owns the font data.
+void tl_remove_face(int face);
+// Clock for tl_face_last_used (seconds, any origin): set it once per frame.
+void tl_set_time(double now);
+// When the face last shaped text (or was added), in tl_set_time's clock.
+double tl_face_last_used(int face);
 bool tl_face_has(int face, uint32_t codepoint);
 // Asked for a character no registered face has (once per character until the faces
 // change). May register a new face and return its index; 0 = none.

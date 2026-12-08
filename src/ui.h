@@ -21,7 +21,7 @@ typedef struct UiInput {
     bool kEnter, kEscape, kBackspace, kDelete, kTab;
     bool kUp, kDown, kLeft, kRight, kHome, kEnd, kPageUp, kPageDown;
     bool kF2, kF5;
-    bool kA, kC, kV, kX, kH, kL, kR, kM, k1, k2, k3, kPlus, kMinus, k0, kSpace;
+    bool kA, kC, kV, kX, kH, kL, kR, kM, k1, k2, k3, k4, kPlus, kMinus, k0, kSpace;
 
     int    chars[32];        // unicode codepoints typed this frame
     int    charCount;

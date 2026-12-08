@@ -46,6 +46,85 @@ msgstr "%s을(를) 만들 수 없습니다"
 msgid "write error (disk full?)"
 msgstr "쓰기 오류(디스크가 가득 찼나요?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "휴대폰이 앱 목록을 보내지 않았습니다: %s"
+
+msgid "no answer"
+msgstr "응답 없음"
+
+msgid "Could not read the app list"
+msgstr "앱 목록을 읽을 수 없습니다"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "%s의 APK를 저장할 수 없습니다: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "%s의 APK 저장"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "%s을(를) %s에 저장하는 중"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "APK 파일 %d개를 %s에 저장하는 중"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "휴대폰에서 %s을(를) 열었습니다"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s에는 열 수 있는 화면이 없습니다"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "%s을(를) 열 수 없습니다: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s을(를) 중지했습니다"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "%s을(를) 중지할 수 없습니다: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "휴대폰에 %s의 앱 정보를 표시하는 중"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "%s의 앱 정보를 열 수 없습니다: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s을(를) 제거했습니다"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "%s을(를) 제거할 수 없습니다: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s을(를) 사용 중지했습니다"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "%s을(를) 사용 중지할 수 없습니다: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s을(를) 사용 설정했습니다"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "%s을(를) 사용 설정할 수 없습니다: %s"
+
 msgid "adb server is not running"
 msgstr "adb 서버가 실행 중이 아닙니다"
 
@@ -615,6 +694,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "휴대전화에서 %s을(를) 복사할 수 없습니다: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "%s 사용 중지 중..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "%s 제거 중..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "%s 폴더를 만들 수 없습니다"
 
@@ -782,15 +869,18 @@ msgstr "파일"
 msgid "Install APK"
 msgstr "APK 설치"
 
+msgid "Apps"
+msgstr "앱"
+
 msgid "Settings"
 msgstr "설정"
+
+msgid "No device"
+msgstr "기기 없음"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "기기 없음"
 
 msgid "Connect a phone via USB"
 msgstr "USB로 휴대전화 연결"
@@ -1075,6 +1165,127 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "아직 설치된 항목이 없습니다. 놓은 패키지가 여기에 표시됩니다."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "휴대폰 사용자에게서 시스템 앱 \"%s\"(%s)을(를) 제거할까요? 앱은 휴대폰의 시스템 파일에 남아 있으며 초기화하면 다시 돌아옵니다. 시스템 앱을 제거하면 다른 앱이나 기능이 고장 날 수 있습니다."
+
+msgid "Uninstall system app"
+msgstr "시스템 앱 제거"
+
+msgid "Uninstall"
+msgstr "제거"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "\"%s\"(%s)을(를) 휴대폰에서 제거할까요? 데이터도 삭제됩니다."
+
+msgid "Uninstall app"
+msgstr "앱 제거"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "\"%s\"(%s)을(를) 사용 중지할까요? 휴대폰에서 사라지며 다시 사용 설정할 때까지 실행할 수 없습니다."
+
+msgid "Disable app"
+msgstr "앱 사용 중지"
+
+msgid "Disable"
+msgstr "사용 중지"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "%s의 APK 파일을 찾는 중..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s 복사됨"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "사용 중지됨"
+
+msgctxt "app"
+msgid "System"
+msgstr "시스템"
+
+msgid "Open on the phone (Enter)"
+msgstr "휴대폰에서 열기(Enter)"
+
+msgid "Force stop"
+msgstr "강제 중지"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "APK를 컴퓨터 패널의 폴더에 저장"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "휴대폰 사용자에게서 제거(Del)"
+
+msgid "Uninstall (Del)"
+msgstr "제거(Del)"
+
+msgid "Search apps"
+msgstr "앱 검색"
+
+msgid "Show system apps"
+msgstr "시스템 앱 표시"
+
+msgid "Reading app names..."
+msgstr "앱 이름을 읽는 중..."
+
+msgid "Refresh"
+msgstr "새로 고침"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "USB 디버깅이 켜진 휴대폰을 연결하면 앱을 볼 수 있습니다."
+
+msgid "Reading the app list..."
+msgstr "앱 목록을 읽는 중..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "\"%s\"와(과) 일치하는 앱이 없습니다"
+
+msgid "No apps to show"
+msgstr "표시할 앱이 없습니다"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "앱 %d/%d개"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "앱 %d개"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "더블클릭하면 앱이 열립니다 - 더 보려면 마우스 오른쪽 버튼을 클릭하세요"
+
+msgid "Open on the phone"
+msgstr "휴대폰에서 열기"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "휴대폰의 앱 정보"
+
+msgid "Save APK to computer"
+msgstr "APK를 컴퓨터에 저장"
+
+msgid "Copy package name"
+msgstr "패키지 이름 복사"
+
+msgid "Enable"
+msgstr "사용 설정"
+
+msgid "Uninstall for the phone's user"
+msgstr "휴대폰 사용자에게서 제거"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "%s 번역을 불러올 수 없습니다"
 
@@ -1099,6 +1310,12 @@ msgstr "시스템이 현재 밝은 테마를 사용 중입니다"
 
 msgid "Theme"
 msgstr "테마"
+
+msgid "Animations"
+msgstr "애니메이션"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "탭 전환, 선택 및 마우스오버 효과, 부드러운 스크롤, 로딩 표시, 테마 전환 효과"
 
 msgid "Theme transition"
 msgstr "테마 전환 효과"
@@ -1238,10 +1455,6 @@ msgstr "휴대전화에 설치"
 msgid "Open with default app"
 msgstr "기본 앱으로 열기"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "컴퓨터로 다운로드(%d)"
@@ -1252,13 +1465,6 @@ msgstr "휴대전화로 업로드(%d)"
 
 msgid "Copy path"
 msgstr "경로 복사"
-
-#, c-format
-msgid "Copied %s"
-msgstr "%s 복사됨"
-
-msgid "Refresh"
-msgstr "새로 고침"
 
 msgid "Open in file manager"
 msgstr "파일 관리자에서 열기"
@@ -1271,9 +1477,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "선택 항목 삭제"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

@@ -46,6 +46,86 @@ msgstr "δεν είναι δυνατή η δημιουργία του %s"
 msgid "write error (disk full?)"
 msgstr "σφάλμα εγγραφής (γεμάτος δίσκος;)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Το τηλέφωνο δεν εμφάνισε τις εφαρμογές του: %s"
+
+msgid "no answer"
+msgstr "καμία απάντηση"
+
+msgid "Could not read the app list"
+msgstr "Δεν ήταν δυνατή η ανάγνωση της λίστας εφαρμογών"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του APK της εφαρμογής %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Αποθήκευση APK της εφαρμογής %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Αποθήκευση του %s στο %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Αποθήκευση %d αρχείου APK στο %s"
+msgstr[1] "Αποθήκευση %d αρχείων APK στο %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "Η εφαρμογή %s άνοιξε στο τηλέφωνο"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "Η εφαρμογή %s δεν έχει οθόνη για άνοιγμα"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Δεν ήταν δυνατό το άνοιγμα της εφαρμογής %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "Η εφαρμογή %s σταμάτησε"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Δεν ήταν δυνατή η διακοπή της εφαρμογής %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Εμφάνιση των πληροφοριών της εφαρμογής %s στο τηλέφωνο"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Δεν ήταν δυνατό το άνοιγμα των πληροφοριών της εφαρμογής %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "Η εφαρμογή %s απεγκαταστάθηκε"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Δεν ήταν δυνατή η απεγκατάσταση της εφαρμογής %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "Η εφαρμογή %s απενεργοποιήθηκε"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Δεν ήταν δυνατή η απενεργοποίηση της εφαρμογής %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "Η εφαρμογή %s ενεργοποιήθηκε"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Δεν ήταν δυνατή η ενεργοποίηση της εφαρμογής %s: %s"
+
 msgid "adb server is not running"
 msgstr "Ο διακομιστής adb δεν εκτελείται"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Δεν ήταν δυνατή η αντιγραφή του %s από το τηλέφωνο: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Απενεργοποίηση της εφαρμογής %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Απεγκατάσταση της εφαρμογής %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Δεν ήταν δυνατή η δημιουργία του φακέλου %s"
 
@@ -807,15 +895,18 @@ msgstr "Αρχεία"
 msgid "Install APK"
 msgstr "Εγκατάσταση APK"
 
+msgid "Apps"
+msgstr "Εφαρμογές"
+
 msgid "Settings"
 msgstr "Ρυθμίσεις"
+
+msgid "No device"
+msgstr "Καμία συσκευή"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Καμία συσκευή"
 
 msgid "Connect a phone via USB"
 msgstr "Συνδέστε ένα τηλέφωνο μέσω USB"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Δεν έχει εγκατασταθεί τίποτα ακόμα. Τα πακέτα που αφήνετε θα εμφανίζονται εδώ."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Να αφαιρεθεί η εφαρμογή συστήματος «%s» (%s) για τον χρήστη του τηλεφώνου; Παραμένει στα αρχεία συστήματος του τηλεφώνου και επιστρέφει μετά από επαναφορά εργοστασιακών ρυθμίσεων. Η αφαίρεση εφαρμογών συστήματος μπορεί να χαλάσει άλλες εφαρμογές ή λειτουργίες."
+
+msgid "Uninstall system app"
+msgstr "Απεγκατάσταση εφαρμογής συστήματος"
+
+msgid "Uninstall"
+msgstr "Απεγκατάσταση"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Να απεγκατασταθεί η «%s» (%s) από το τηλέφωνο; Διαγράφονται και τα δεδομένα της."
+
+msgid "Uninstall app"
+msgstr "Απεγκατάσταση εφαρμογής"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Να απενεργοποιηθεί η «%s» (%s); Εξαφανίζεται από το τηλέφωνο και δεν μπορεί να εκτελεστεί μέχρι να ενεργοποιηθεί ξανά."
+
+msgid "Disable app"
+msgstr "Απενεργοποίηση εφαρμογής"
+
+msgid "Disable"
+msgstr "Απενεργοποίηση"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Αναζήτηση των αρχείων APK της εφαρμογής %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "Αντιγράφηκε: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Απενεργοποιημένη"
+
+msgctxt "app"
+msgid "System"
+msgstr "Συστήματος"
+
+msgid "Open on the phone (Enter)"
+msgstr "Άνοιγμα στο τηλέφωνο (Enter)"
+
+msgid "Force stop"
+msgstr "Αναγκαστική διακοπή"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Αποθήκευση του APK στον φάκελο του πλαισίου του υπολογιστή"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Απεγκατάσταση για τον χρήστη του τηλεφώνου (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Απεγκατάσταση (Del)"
+
+msgid "Search apps"
+msgstr "Αναζήτηση εφαρμογών"
+
+msgid "Show system apps"
+msgstr "Εμφάνιση εφαρμογών συστήματος"
+
+msgid "Reading app names..."
+msgstr "Ανάγνωση ονομάτων εφαρμογών..."
+
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Συνδέστε ένα τηλέφωνο με ενεργό τον εντοπισμό σφαλμάτων USB για να δείτε τις εφαρμογές του."
+
+msgid "Reading the app list..."
+msgstr "Ανάγνωση της λίστας εφαρμογών..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Καμία εφαρμογή δεν ταιριάζει με «%s»"
+
+msgid "No apps to show"
+msgstr "Δεν υπάρχουν εφαρμογές για εμφάνιση"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d από %d εφαρμογή"
+msgstr[1] "%d από %d εφαρμογές"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d εφαρμογή"
+msgstr[1] "%d εφαρμογές"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Διπλό κλικ ανοίγει μια εφαρμογή - δεξί κλικ για περισσότερα"
+
+msgid "Open on the phone"
+msgstr "Άνοιγμα στο τηλέφωνο"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Πληροφορίες εφαρμογής στο τηλέφωνο"
+
+msgid "Save APK to computer"
+msgstr "Αποθήκευση APK στον υπολογιστή"
+
+msgid "Copy package name"
+msgstr "Αντιγραφή ονόματος πακέτου"
+
+msgid "Enable"
+msgstr "Ενεργοποίηση"
+
+msgid "Uninstall for the phone's user"
+msgstr "Απεγκατάσταση για τον χρήστη του τηλεφώνου"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Δεν ήταν δυνατή η φόρτωση της μετάφρασης %s"
 
@@ -1126,6 +1340,12 @@ msgstr "Το σύστημα χρησιμοποιεί αυτήν τη στιγμ�
 
 msgid "Theme"
 msgstr "Θέμα"
+
+msgid "Animations"
+msgstr "Κινούμενα εφέ"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Εναλλαγή καρτελών, εφέ επιλογής και κατάδειξης, ομαλή κύλιση, δείκτες φόρτωσης και η μετάβαση θέματος"
 
 msgid "Theme transition"
 msgstr "Μετάβαση θέματος"
@@ -1265,10 +1485,6 @@ msgstr "Εγκατάσταση στο τηλέφωνο"
 msgid "Open with default app"
 msgstr "Άνοιγμα με την προεπιλεγμένη εφαρμογή"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Λήψη στον υπολογιστή (%d)"
@@ -1279,13 +1495,6 @@ msgstr "Μεταφόρτωση στο τηλέφωνο (%d)"
 
 msgid "Copy path"
 msgstr "Αντιγραφή διαδρομής"
-
-#, c-format
-msgid "Copied %s"
-msgstr "Αντιγράφηκε: %s"
-
-msgid "Refresh"
-msgstr "Ανανέωση"
 
 msgid "Open in file manager"
 msgstr "Άνοιγμα στη διαχείριση αρχείων"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Διαγραφή επιλεγμένων"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

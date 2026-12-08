@@ -46,6 +46,86 @@ msgstr "%s oluşturulamıyor"
 msgid "write error (disk full?)"
 msgstr "yazma hatası (disk dolu mu?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Telefon uygulamalarını listelemedi: %s"
+
+msgid "no answer"
+msgstr "yanıt yok"
+
+msgid "Could not read the app list"
+msgstr "Uygulama listesi okunamadı"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "%s uygulamasının APK'sı kaydedilemedi: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "%s uygulamasının APK'sını kaydet"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "%s, %s konumuna kaydediliyor"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "%d APK dosyası %s konumuna kaydediliyor"
+msgstr[1] "%d APK dosyası %s konumuna kaydediliyor"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s telefonda açıldı"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s uygulamasının açılacak bir ekranı yok"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "%s açılamadı: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s durduruldu"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "%s durdurulamadı: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "%s uygulamasının bilgileri telefonda gösteriliyor"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "%s uygulamasının bilgileri açılamadı: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s kaldırıldı"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "%s kaldırılamadı: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s devre dışı bırakıldı"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "%s devre dışı bırakılamadı: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s etkinleştirildi"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "%s etkinleştirilemedi: %s"
+
 msgid "adb server is not running"
 msgstr "adb sunucusu çalışmıyor"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "%s telefondan kopyalanamadı: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "%s devre dışı bırakılıyor..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "%s kaldırılıyor..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "%s klasörü oluşturulamadı"
 
@@ -807,15 +895,18 @@ msgstr "Dosyalar"
 msgid "Install APK"
 msgstr "APK Kur"
 
+msgid "Apps"
+msgstr "Uygulamalar"
+
 msgid "Settings"
 msgstr "Ayarlar"
+
+msgid "No device"
+msgstr "Cihaz yok"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Cihaz yok"
 
 msgid "Connect a phone via USB"
 msgstr "USB ile bir telefon bağlayın"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Henüz hiçbir şey kurulmadı. Bırakılan paketler burada görünecek."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "\"%s\" (%s) sistem uygulaması telefonun kullanıcısı için kaldırılsın mı? Telefonun sistem dosyalarında kalır ve fabrika ayarlarına sıfırlamadan sonra geri gelir. Sistem uygulamalarını kaldırmak başka uygulamaları veya özellikleri bozabilir."
+
+msgid "Uninstall system app"
+msgstr "Sistem uygulamasını kaldır"
+
+msgid "Uninstall"
+msgstr "Kaldır"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "\"%s\" (%s) telefondan kaldırılsın mı? Verileri de silinir."
+
+msgid "Uninstall app"
+msgstr "Uygulamayı kaldır"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "\"%s\" (%s) devre dışı bırakılsın mı? Telefondan kaybolur ve yeniden etkinleştirilene kadar çalışamaz."
+
+msgid "Disable app"
+msgstr "Uygulamayı devre dışı bırak"
+
+msgid "Disable"
+msgstr "Devre dışı bırak"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "%s uygulamasının APK dosyaları aranıyor..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s kopyalandı"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Devre dışı"
+
+msgctxt "app"
+msgid "System"
+msgstr "Sistem"
+
+msgid "Open on the phone (Enter)"
+msgstr "Telefonda aç (Enter)"
+
+msgid "Force stop"
+msgstr "Durmaya zorla"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "APK'yı bilgisayar panelinin klasörüne kaydet"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Telefonun kullanıcısı için kaldır (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Kaldır (Del)"
+
+msgid "Search apps"
+msgstr "Uygulama ara"
+
+msgid "Show system apps"
+msgstr "Sistem uygulamalarını göster"
+
+msgid "Reading app names..."
+msgstr "Uygulama adları okunuyor..."
+
+msgid "Refresh"
+msgstr "Yenile"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Uygulamalarını görmek için USB hata ayıklaması açık bir telefon bağlayın."
+
+msgid "Reading the app list..."
+msgstr "Uygulama listesi okunuyor..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "\"%s\" ile eşleşen uygulama yok"
+
+msgid "No apps to show"
+msgstr "Gösterilecek uygulama yok"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d / %d uygulama"
+msgstr[1] "%d / %d uygulama"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d uygulama"
+msgstr[1] "%d uygulama"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Çift tıklama bir uygulamayı açar - daha fazlası için sağ tıklayın"
+
+msgid "Open on the phone"
+msgstr "Telefonda aç"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Telefondaki uygulama bilgileri"
+
+msgid "Save APK to computer"
+msgstr "APK'yı bilgisayara kaydet"
+
+msgid "Copy package name"
+msgstr "Paket adını kopyala"
+
+msgid "Enable"
+msgstr "Etkinleştir"
+
+msgid "Uninstall for the phone's user"
+msgstr "Telefonun kullanıcısı için kaldır"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "%s çevirisi yüklenemedi"
 
@@ -1126,6 +1340,12 @@ msgstr "Sistem şu anda açık tema kullanıyor"
 
 msgid "Theme"
 msgstr "Tema"
+
+msgid "Animations"
+msgstr "Animasyonlar"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Sekme geçişi, seçim ve üzerine gelme efektleri, akıcı kaydırma, yükleme göstergeleri ve tema geçişi"
 
 msgid "Theme transition"
 msgstr "Tema geçişi"
@@ -1265,10 +1485,6 @@ msgstr "Telefona kur"
 msgid "Open with default app"
 msgstr "Varsayılan uygulamayla aç"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Bilgisayara indir (%d)"
@@ -1279,13 +1495,6 @@ msgstr "Telefona yükle (%d)"
 
 msgid "Copy path"
 msgstr "Yolu kopyala"
-
-#, c-format
-msgid "Copied %s"
-msgstr "%s kopyalandı"
-
-msgid "Refresh"
-msgstr "Yenile"
 
 msgid "Open in file manager"
 msgstr "Dosya yöneticisinde aç"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Seçileni sil"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

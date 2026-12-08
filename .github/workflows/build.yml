@@ -350,8 +350,8 @@ jobs:
       # The decoder test (not built by CMake when cross-compiling) next to the DLL, run under Wine
       - name: Test the H.264 decoder (Wine)
         run: |
-          python3 -m ziglang cc -target ${{ matrix.zig_target }} -O2 -Isrc -Ibuild/generated -o build/test_h264dec.exe \
-            tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/yuv.c src/i18n.c -lole32 -luuid
+          python3 -m ziglang cc -target ${{ matrix.zig_target }} -O2 -Isrc -Ibuild/generated -Ivendor/miniz -o build/test_h264dec.exe \
+            tests/test_h264dec.c src/h264dec.c src/h264dec_av.c src/h264dec_mf.c src/yuv.c src/i18n.c vendor/miniz/miniz.c -lole32 -luuid
           export WINEPREFIX="$RUNNER_TEMP/wine" WINEDEBUG=-all ADBUDDY_MIRROR_DECODER=ffmpeg
           wine wineboot --init >/dev/null 2>&1 || true
           {

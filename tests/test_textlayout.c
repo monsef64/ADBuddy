@@ -218,6 +218,28 @@ static void test_faces(const char *assets, unsigned char *arabic, int arabicLen)
     tl_layout(ugaritic, 4, false, 20, 0, adv10, NULL, &g, &w);
     CHECK(g_fallbackCount == 1 && g_fallbackAsked[0] == 0x10380);
 
+    // usage clock: shaping stamps the faces it used, nothing else
+    tl_set_time(100.0);
+    tl_layout(shalom, (int)strlen(shalom), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(tl_face_last_used(fHe) == 100.0 && tl_face_last_used(fDe) < 100.0 && tl_face_last_used(fTh) < 100.0);
+    tl_set_time(130.0);
+    tl_layout(thai, (int)strlen(thai), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(tl_face_last_used(fTh) == 130.0 && tl_face_last_used(fHe) == 100.0);
+    CHECK(tl_face_last_used(0) == 0 && tl_face_last_used(99) == 0);
+
+    // dropping an idle face from the middle: the later ones move down one index
+    tl_remove_face(fDe);
+    CHECK(tl_face_count() == 4);
+    n = tl_layout(thai, (int)strlen(thai), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(n == 4 && all_face(g, n, fTh - 1));
+    CHECK(tl_face_last_used(fTh - 1) == 130.0 && tl_face_last_used(fHe) == 100.0);
+    n = tl_layout(hindi, (int)strlen(hindi), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(n > 0 && g[0].face != fDe && g[0].face != fDe - 1);   // nobody draws Devanagari now
+    n = tl_layout(zh, (int)strlen(zh), false, 20, 0, adv10, NULL, &g, &w);
+    CHECK(n == 2 && all_face(g, n, fCjk - 1));
+    tl_remove_face(0); tl_remove_face(99);
+    CHECK(tl_face_count() == 4);
+
     // forgetting faces (another language picked other system fonts)
     tl_truncate_faces(2);
     CHECK(tl_face_count() == 2);

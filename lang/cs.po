@@ -46,6 +46,87 @@ msgstr "nelze vytvořit %s"
 msgid "write error (disk full?)"
 msgstr "chyba zápisu (plný disk?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Telefon nevypsal své aplikace: %s"
+
+msgid "no answer"
+msgstr "žádná odpověď"
+
+msgid "Could not read the app list"
+msgstr "Seznam aplikací nelze načíst"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "APK aplikace %s nelze uložit: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Uložit APK aplikace %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Ukládání %s do %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Ukládání %d souboru APK do %s"
+msgstr[1] "Ukládání %d souborů APK do %s"
+msgstr[2] "Ukládání %d souborů APK do %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "Aplikace %s byla otevřena v telefonu"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s nemá žádnou obrazovku k otevření"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "%s nelze otevřít: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "Aplikace %s byla zastavena"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "%s nelze zastavit: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Zobrazují se informace o aplikaci %s v telefonu"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Informace o aplikaci %s nelze otevřít: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "Aplikace %s byla odinstalována"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "%s nelze odinstalovat: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "Aplikace %s byla zakázána"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "%s nelze zakázat: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "Aplikace %s byla povolena"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "%s nelze povolit: %s"
+
 msgid "adb server is not running"
 msgstr "Server adb neběží"
 
@@ -665,6 +746,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "%s se nepodařilo zkopírovat z telefonu: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Zakazování %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Odinstalovávání %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Složku %s se nepodařilo vytvořit"
 
@@ -832,15 +921,18 @@ msgstr "Soubory"
 msgid "Install APK"
 msgstr "Instalace APK"
 
+msgid "Apps"
+msgstr "Aplikace"
+
 msgid "Settings"
 msgstr "Nastavení"
+
+msgid "No device"
+msgstr "Žádné zařízení"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Žádné zařízení"
 
 msgid "Connect a phone via USB"
 msgstr "Připojte telefon přes USB"
@@ -1129,6 +1221,131 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Zatím nic nenainstalováno. Puštěné balíčky se zobrazí zde."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Odebrat systémovou aplikaci „%s“ (%s) pro uživatele telefonu? Zůstane v systémových souborech telefonu a vrátí se po obnovení továrního nastavení. Odebrání systémových aplikací může narušit jiné aplikace nebo funkce."
+
+msgid "Uninstall system app"
+msgstr "Odinstalovat systémovou aplikaci"
+
+msgid "Uninstall"
+msgstr "Odinstalovat"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Odinstalovat „%s“ (%s) z telefonu? Smažou se i její data."
+
+msgid "Uninstall app"
+msgstr "Odinstalovat aplikaci"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Zakázat „%s“ (%s)? Zmizí z telefonu a nebude možné ji spustit, dokud ji znovu nepovolíte."
+
+msgid "Disable app"
+msgstr "Zakázat aplikaci"
+
+msgid "Disable"
+msgstr "Zakázat"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Hledání souborů APK aplikace %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "Zkopírováno: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Zakázaná"
+
+msgctxt "app"
+msgid "System"
+msgstr "Systémová"
+
+msgid "Open on the phone (Enter)"
+msgstr "Otevřít v telefonu (Enter)"
+
+msgid "Force stop"
+msgstr "Vynutit ukončení"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Uložit APK do složky panelu počítače"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Odinstalovat pro uživatele telefonu (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Odinstalovat (Del)"
+
+msgid "Search apps"
+msgstr "Hledat aplikace"
+
+msgid "Show system apps"
+msgstr "Zobrazit systémové aplikace"
+
+msgid "Reading app names..."
+msgstr "Načítání názvů aplikací..."
+
+msgid "Refresh"
+msgstr "Obnovit"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Připojte telefon se zapnutým laděním USB, abyste viděli jeho aplikace."
+
+msgid "Reading the app list..."
+msgstr "Načítání seznamu aplikací..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Hledání „%s“ neodpovídá žádná aplikace"
+
+msgid "No apps to show"
+msgstr "Žádné aplikace k zobrazení"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d z %d aplikace"
+msgstr[1] "%d z %d aplikací"
+msgstr[2] "%d z %d aplikací"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d aplikace"
+msgstr[1] "%d aplikace"
+msgstr[2] "%d aplikací"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Dvojklik otevře aplikaci - pravé tlačítko pro další možnosti"
+
+msgid "Open on the phone"
+msgstr "Otevřít v telefonu"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Informace o aplikaci v telefonu"
+
+msgid "Save APK to computer"
+msgstr "Uložit APK do počítače"
+
+msgid "Copy package name"
+msgstr "Kopírovat název balíčku"
+
+msgid "Enable"
+msgstr "Povolit"
+
+msgid "Uninstall for the phone's user"
+msgstr "Odinstalovat pro uživatele telefonu"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Překlad %s se nepodařilo načíst"
 
@@ -1153,6 +1370,12 @@ msgstr "Systém nyní používá světlý motiv"
 
 msgid "Theme"
 msgstr "Motiv"
+
+msgid "Animations"
+msgstr "Animace"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Přepínání karet, efekty výběru a najetí myší, plynulé posouvání, indikátory načítání a přechod motivu"
 
 msgid "Theme transition"
 msgstr "Přechod motivu"
@@ -1292,10 +1515,6 @@ msgstr "Nainstalovat do telefonu"
 msgid "Open with default app"
 msgstr "Otevřít ve výchozí aplikaci"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Stáhnout do počítače (%d)"
@@ -1306,13 +1525,6 @@ msgstr "Nahrát do telefonu (%d)"
 
 msgid "Copy path"
 msgstr "Kopírovat cestu"
-
-#, c-format
-msgid "Copied %s"
-msgstr "Zkopírováno: %s"
-
-msgid "Refresh"
-msgstr "Obnovit"
 
 msgid "Open in file manager"
 msgstr "Otevřít ve správci souborů"
@@ -1325,9 +1537,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Smazat vybrané"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

@@ -46,6 +46,86 @@ msgstr "hindi magawa ang %s"
 msgid "write error (disk full?)"
 msgstr "error sa pagsulat (puno ang disk?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Hindi inilista ng phone ang mga app nito: %s"
+
+msgid "no answer"
+msgstr "walang sagot"
+
+msgid "Could not read the app list"
+msgstr "Hindi mabasa ang listahan ng mga app"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Hindi ma-save ang APK ng %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "I-save ang APK ng %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Sine-save ang %s sa %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Sine-save ang %d APK file sa %s"
+msgstr[1] "Sine-save ang %d APK file sa %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "Nabuksan ang %s sa phone"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "Walang screen na mabubuksan ang %s"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Hindi mabuksan ang %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "Nahinto ang %s"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Hindi mahinto ang %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Ipinapakita ang app info ng %s sa phone"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Hindi mabuksan ang app info ng %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "Na-uninstall ang %s"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Hindi ma-uninstall ang %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "Na-disable ang %s"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Hindi ma-disable ang %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "Na-enable ang %s"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Hindi ma-enable ang %s: %s"
+
 msgid "adb server is not running"
 msgstr "Hindi tumatakbo ang adb server"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Hindi makopya ang %s mula sa telepono: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Dini-disable ang %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Ina-uninstall ang %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Hindi magawa ang folder na %s"
 
@@ -807,15 +895,18 @@ msgstr "Mga File"
 msgid "Install APK"
 msgstr "I-install ang APK"
 
+msgid "Apps"
+msgstr "Mga app"
+
 msgid "Settings"
 msgstr "Mga Setting"
+
+msgid "No device"
+msgstr "Walang device"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Walang device"
 
 msgid "Connect a phone via USB"
 msgstr "Magkonekta ng telepono gamit ang USB"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Wala pang na-install. Lalabas dito ang mga package na i-drop mo."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Alisin ang system app na \"%s\" (%s) para sa user ng phone? Mananatili ito sa mga system file ng phone at babalik pagkatapos ng factory reset. Maaaring masira ang ibang app o feature kapag nag-alis ng system app."
+
+msgid "Uninstall system app"
+msgstr "I-uninstall ang system app"
+
+msgid "Uninstall"
+msgstr "I-uninstall"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "I-uninstall ang \"%s\" (%s) sa phone? Mabubura rin ang data nito."
+
+msgid "Uninstall app"
+msgstr "I-uninstall ang app"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "I-disable ang \"%s\" (%s)? Mawawala ito sa phone at hindi tatakbo hangga't hindi ito muling ine-enable."
+
+msgid "Disable app"
+msgstr "I-disable ang app"
+
+msgid "Disable"
+msgstr "I-disable"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Hinahanap ang mga APK file ng %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "Nakopya: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Naka-disable"
+
+msgctxt "app"
+msgid "System"
+msgstr "System"
+
+msgid "Open on the phone (Enter)"
+msgstr "Buksan sa phone (Enter)"
+
+msgid "Force stop"
+msgstr "Sapilitang ihinto"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "I-save ang APK sa folder ng panel ng computer"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "I-uninstall para sa user ng phone (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "I-uninstall (Del)"
+
+msgid "Search apps"
+msgstr "Maghanap ng app"
+
+msgid "Show system apps"
+msgstr "Ipakita ang mga system app"
+
+msgid "Reading app names..."
+msgstr "Binabasa ang mga pangalan ng app..."
+
+msgid "Refresh"
+msgstr "I-refresh"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Magkonekta ng phone na naka-on ang USB debugging para makita ang mga app nito."
+
+msgid "Reading the app list..."
+msgstr "Binabasa ang listahan ng mga app..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Walang app na tumutugma sa \"%s\""
+
+msgid "No apps to show"
+msgstr "Walang app na maipapakita"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d sa %d app"
+msgstr[1] "%d sa %d na app"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d app"
+msgstr[1] "%d na app"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "I-double click para buksan ang app - i-right click para sa iba pa"
+
+msgid "Open on the phone"
+msgstr "Buksan sa phone"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "App info sa phone"
+
+msgid "Save APK to computer"
+msgstr "I-save ang APK sa computer"
+
+msgid "Copy package name"
+msgstr "Kopyahin ang pangalan ng package"
+
+msgid "Enable"
+msgstr "I-enable"
+
+msgid "Uninstall for the phone's user"
+msgstr "I-uninstall para sa user ng phone"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Hindi ma-load ang %s na salin"
 
@@ -1126,6 +1340,12 @@ msgstr "Kasalukuyang gumagamit ng maliwanag na tema ang system"
 
 msgid "Theme"
 msgstr "Tema"
+
+msgid "Animations"
+msgstr "Mga animation"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Paglipat ng tab, mga effect sa pagpili at pag-hover, maayos na pag-scroll, mga loading indicator at ang transition ng tema"
 
 msgid "Theme transition"
 msgstr "Paglipat ng tema"
@@ -1265,10 +1485,6 @@ msgstr "I-install sa telepono"
 msgid "Open with default app"
 msgstr "Buksan sa default na app"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "I-download sa PC (%d)"
@@ -1279,13 +1495,6 @@ msgstr "I-upload sa telepono (%d)"
 
 msgid "Copy path"
 msgstr "Kopyahin ang path"
-
-#, c-format
-msgid "Copied %s"
-msgstr "Nakopya: %s"
-
-msgid "Refresh"
-msgstr "I-refresh"
 
 msgid "Open in file manager"
 msgstr "Buksan sa file manager"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Burahin ang napili"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"
