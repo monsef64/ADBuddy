@@ -38,7 +38,7 @@ msgstr ""
 msgid "cannot open %s"
 msgstr ""
 
-#: src/adb.c:456 adb.c:505 core.c:683 core.c:811 core.c:854 core.c:873 core.c:1165 install.c:71 install.c:92 install.c:151 install.c:323 ui.c:2989
+#: src/adb.c:456 adb.c:505 core.c:684 core.c:813 core.c:856 core.c:875 core.c:1178 install.c:71 install.c:92 install.c:151 install.c:323 ui.c:3166
 msgid "Cancelled"
 msgstr ""
 
@@ -56,142 +56,242 @@ msgstr ""
 msgid "write error (disk full?)"
 msgstr ""
 
-#: src/core.c:192
+#: src/apps.c:149
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr ""
+
+#: src/apps.c:149 apps.c:251
+msgid "no answer"
+msgstr ""
+
+#: src/apps.c:167 apps.c:225 ui.c:3590
+msgid "Could not read the app list"
+msgstr ""
+
+#: src/apps.c:259 apps.c:276
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr ""
+
+#: src/apps.c:281
+#, c-format
+msgid "Save APK of %s"
+msgstr ""
+
+#: src/apps.c:288
+#, c-format
+msgid "Saving %s to %s"
+msgstr ""
+
+#: src/apps.c:295
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/apps.c:331
+#, c-format
+msgid "Opened %s on the phone"
+msgstr ""
+
+#: src/apps.c:332
+#, c-format
+msgid "%s has no screen to open"
+msgstr ""
+
+#: src/apps.c:333
+#, c-format
+msgid "Could not open %s: %s"
+msgstr ""
+
+#: src/apps.c:337
+#, c-format
+msgid "Stopped %s"
+msgstr ""
+
+#: src/apps.c:338
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr ""
+
+#: src/apps.c:342
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr ""
+
+#: src/apps.c:343
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr ""
+
+#: src/apps.c:349
+#, c-format
+msgid "Uninstalled %s"
+msgstr ""
+
+#: src/apps.c:350
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr ""
+
+#: src/apps.c:356
+#, c-format
+msgid "Disabled %s"
+msgstr ""
+
+#: src/apps.c:357
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr ""
+
+#: src/apps.c:362
+#, c-format
+msgid "Enabled %s"
+msgstr ""
+
+#: src/apps.c:363
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr ""
+
+#: src/core.c:193
 msgid "adb server is not running"
 msgstr ""
 
-#: src/core.c:269
+#: src/core.c:270
 #, c-format
 msgid "Not a directory: %s"
 msgstr ""
 
-#: src/core.c:271
+#: src/core.c:272
 #, c-format
 msgid "No such directory (or permission denied): %s"
 msgstr ""
 
-#: src/core.c:308
+#: src/core.c:309
 msgid "Failed to list directory"
 msgstr ""
 
-#: src/core.c:342
+#: src/core.c:343
 #, c-format
 msgid "Create folder failed: %s"
 msgstr ""
 
-#: src/core.c:342 core.c:350 core.c:369
+#: src/core.c:343 core.c:351 core.c:370
 msgid "unknown error"
 msgstr ""
 
-#: src/core.c:343 ui.c:1401
+#: src/core.c:344 ui.c:1552
 #, c-format
 msgid "Created folder %s"
 msgstr ""
 
-#: src/core.c:350
+#: src/core.c:351
 #, c-format
 msgid "Rename failed: %s"
 msgstr ""
 
-#: src/core.c:351
+#: src/core.c:352
 msgid "Renamed"
 msgstr ""
 
-#: src/core.c:369
+#: src/core.c:370
 #, c-format
 msgid "Delete failed: %s"
 msgstr ""
 
-#: src/core.c:370 ui.c:1199
+#: src/core.c:371 ui.c:1344
 #, c-format
 msgid "Deleted %d item"
 msgid_plural "Deleted %d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core.c:574
+#: src/core.c:575
 msgid "Waiting for your choice: the name is already taken"
 msgstr ""
 
-#: src/core.c:606
+#: src/core.c:607
 #, c-format
 msgid ", skipped %d existing item"
 msgid_plural ", skipped %d existing items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core.c:607
+#: src/core.c:608
 #, c-format
 msgid "Nothing copied: skipped %d existing item"
 msgid_plural "Nothing copied: skipped %d existing items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core.c:613 core.c:726
+#: src/core.c:614 core.c:727
 msgid "Scanning files..."
 msgstr ""
 
-#: src/core.c:684 core.c:814
+#: src/core.c:685 core.c:816
 #, c-format
 msgid "%d of %d file failed - %s"
 msgid_plural "%d of %d files failed - %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core.c:689 core.c:823
+#: src/core.c:690 core.c:825
 #, c-format
 msgid "Copied %d file (%s) to %s"
 msgid_plural "Copied %d files (%s) to %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core.c:820
+#: src/core.c:822
 #, c-format
 msgid "Ready to drop: %d file (%s)"
 msgid_plural "Ready to drop: %d files (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core.c:1083
+#: src/core.c:1092
 #, c-format
 msgid "Upload %s"
 msgstr ""
 
-#: src/core.c:1084
+#: src/core.c:1093
 #, c-format
 msgid "Upload %d item"
 msgid_plural "Upload %d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core.c:1090
+#: src/core.c:1099
 #, c-format
 msgid "Download %s"
 msgstr ""
 
-#: src/core.c:1091
+#: src/core.c:1100
 #, c-format
 msgid "Download %d item"
 msgid_plural "Download %d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/core.c:1097
+#: src/core.c:1110
 #, c-format
 msgid "Install %s"
 msgstr ""
 
-#: src/core.c:1106
+#: src/core.c:1119
 #, c-format
 msgid "Open %s"
 msgstr ""
 
-#: src/core.c:1113
+#: src/core.c:1126
 #, c-format
 msgid "Prepare %s for drag"
 msgstr ""
 
-#: src/core.c:1114
+#: src/core.c:1127
 #, c-format
 msgid "Prepare %d item for drag"
 msgid_plural "Prepare %d items for drag"
@@ -334,93 +434,93 @@ msgid_plural " + %d/%d OBB files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/install.c:390 ui.c:1414 ui.c:1425
+#: src/install.c:390 ui.c:1565 ui.c:1576
 #, c-format
 msgid "File not found: %s"
 msgstr ""
 
-#: src/main.c:483
+#: src/main.c:485
 msgid "Phone screen - ADBuddy"
 msgstr ""
 
-#: src/mirror.c:401
+#: src/mirror.c:420
 msgid "The phone closed the video stream"
 msgstr ""
 
-#: src/mirror.c:403
+#: src/mirror.c:422
 msgid "The phone refused to capture its screen"
 msgstr ""
 
-#: src/mirror.c:407
+#: src/mirror.c:426
 #, c-format
 msgid "The phone's video encoder could not be started%s%s"
 msgstr ""
 
-#: src/mirror.c:425
+#: src/mirror.c:444
 #, c-format
 msgid "Video decoder: %s"
 msgstr ""
 
-#: src/mirror.c:451
+#: src/mirror.c:470
 msgid "The video decoder keeps failing"
 msgstr ""
 
-#: src/mirror.c:471
+#: src/mirror.c:490
 #, c-format
 msgid "Mirroring stopped: %s"
 msgstr ""
 
-#: src/mirror.c:472
+#: src/mirror.c:491
 msgid "The phone disconnected"
 msgstr ""
 
-#: src/mirror.c:509
+#: src/mirror.c:528
 #, c-format
 msgid "Could not take screenshots of the phone%s%s"
 msgstr ""
 
-#: src/mirror.c:526
+#: src/mirror.c:545
 #, c-format
 msgid "Could not copy the mirroring service to the phone: %s"
 msgstr ""
 
-#: src/mirror.c:540
+#: src/mirror.c:559
 #, c-format
 msgid "Could not start the mirroring service: %s"
 msgstr ""
 
-#: src/mirror.c:568
+#: src/mirror.c:587
 #, c-format
 msgid "The phone did not start the mirroring service%s%s"
 msgstr ""
 
-#: src/mirror.c:568
+#: src/mirror.c:587
 msgid " (Android 5.0 or newer is needed)"
 msgstr ""
 
-#: src/mirror.c:576
+#: src/mirror.c:595
 #, c-format
 msgid "Could not open the control channel: %s"
 msgstr ""
 
-#: src/mirror.c:582
+#: src/mirror.c:601
 msgid "The mirroring service did not answer"
 msgstr ""
 
-#: src/mirror.c:625 ui.c:3027
+#: src/mirror.c:644 ui.c:3204
 msgid "Starting..."
 msgstr ""
 
-#: src/mirror.c:630 ui.c:3483
+#: src/mirror.c:649 ui.c:4045
 #, c-format
 msgid "Screen mirroring is unavailable: %s"
 msgstr ""
 
-#: src/mirror.c:644
+#: src/mirror.c:663
 msgid "Could not start a thread"
 msgstr ""
 
-#: src/mirror.c:896
+#: src/mirror.c:915
 msgid "the phone did not return a screenshot"
 msgstr ""
 
@@ -533,1345 +633,1508 @@ msgstr ""
 msgid "Dark"
 msgstr ""
 
-#: src/ui.c:842
+#: src/ui.c:987
 #, c-format
 msgid "Cannot open folder: %s"
 msgstr ""
 
-#: src/ui.c:842 ui.c:2303 ui.c:2602
+#: src/ui.c:987 ui.c:2480 ui.c:2779
 msgid "This PC"
 msgstr ""
 
-#: src/ui.c:984
+#: src/ui.c:1129
 msgid "No device selected. Connect a phone with USB debugging enabled."
 msgstr ""
 
-#: src/ui.c:985
+#: src/ui.c:1130
 msgid "The selected device is not ready (check the phone for the USB debugging prompt)."
 msgstr ""
 
-#: src/ui.c:993
+#: src/ui.c:1138
 #, c-format
 msgid "Uploading %d item to %s"
 msgid_plural "Uploading %d items to %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:998
+#: src/ui.c:1143
 msgid "Choose a folder on the computer first (not the drive list)."
 msgstr ""
 
-#: src/ui.c:1001
+#: src/ui.c:1146
 #, c-format
 msgid "Downloading %d item to %s"
 msgid_plural "Downloading %d items to %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1011
+#: src/ui.c:1156
 #, c-format
 msgid "Queued %d package for installation (non-APK files were ignored)"
 msgid_plural "Queued %d packages for installation (non-APK files were ignored)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1012
+#: src/ui.c:1157
 #, c-format
 msgid "Queued %d package for installation"
 msgid_plural "Queued %d packages for installation"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1013
+#: src/ui.c:1158
 msgid "Only .apk, .xapk, .apks and .apkm files can be installed."
 msgstr ""
 
-#: src/ui.c:1020
+#: src/ui.c:1165
 msgid "Select files first."
 msgstr ""
 
-#: src/ui.c:1067 ui.c:1388
+#: src/ui.c:1212 ui.c:1539
 msgid "Invalid name."
 msgstr ""
 
-#: src/ui.c:1068
+#: src/ui.c:1213
 msgid "That name is taken - type a different one."
 msgstr ""
 
-#: src/ui.c:1099
+#: src/ui.c:1244
 msgid "New folder on phone"
 msgstr ""
 
-#: src/ui.c:1099 ui.c:1102 ui.c:2819 ui.c:3620
+#: src/ui.c:1244 ui.c:1247 ui.c:2996 ui.c:4183
 msgid "New folder"
 msgstr ""
 
-#: src/ui.c:1099 ui.c:1102
+#: src/ui.c:1244 ui.c:1247
 msgid "Create"
 msgstr ""
 
-#: src/ui.c:1101
+#: src/ui.c:1246
 msgid "Open a drive first."
 msgstr ""
 
-#: src/ui.c:1102
+#: src/ui.c:1247
 msgid "New folder on computer"
 msgstr ""
 
-#: src/ui.c:1109
+#: src/ui.c:1254
 msgid "Select exactly one item to rename."
 msgstr ""
 
-#: src/ui.c:1114 ui.c:1114 ui.c:3616 ui.c:3711
+#: src/ui.c:1259 ui.c:1259 ui.c:4179 ui.c:4274
 msgid "Rename"
 msgstr ""
 
-#: src/ui.c:1124 ui.c:1223
+#: src/ui.c:1269 ui.c:1368
 msgid "Select files to delete."
 msgstr ""
 
-#: src/ui.c:1126
+#: src/ui.c:1271
 #, c-format
 msgid "Permanently delete \"%s\" from the phone? This cannot be undone."
 msgstr ""
 
-#: src/ui.c:1127
+#: src/ui.c:1272
 #, c-format
 msgid "Permanently delete %d item from the phone? This cannot be undone."
 msgid_plural "Permanently delete %d items from the phone? This cannot be undone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1128
+#: src/ui.c:1273
 msgid "Delete from phone"
 msgstr ""
 
-#: src/ui.c:1128 ui.c:1232 ui.c:3631
+#: src/ui.c:1273 ui.c:1377 ui.c:4194
 msgid "Delete"
 msgstr ""
 
-#: src/ui.c:1155
+#: src/ui.c:1300
 msgid "it is in use or you lack permission"
 msgstr ""
 
-#: src/ui.c:1182 ui.c:1371
+#: src/ui.c:1327 ui.c:1516
 #, c-format
 msgid "Deleting %d item..."
 msgid_plural "Deleting %d items..."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1183
+#: src/ui.c:1328
 #, c-format
 msgid "Moving %d item to the Recycle Bin..."
 msgid_plural "Moving %d items to the Recycle Bin..."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1184
+#: src/ui.c:1329
 #, c-format
 msgid "Moving %d item to the Trash..."
 msgid_plural "Moving %d items to the Trash..."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1197
+#: src/ui.c:1342
 #, c-format
 msgid " and %d more"
 msgid_plural " and %d more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1200
+#: src/ui.c:1345
 #, c-format
 msgid "Moved %d item to the Recycle Bin"
 msgid_plural "Moved %d items to the Recycle Bin"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1201
+#: src/ui.c:1346
 #, c-format
 msgid "Moved %d item to the Trash"
 msgid_plural "Moved %d items to the Trash"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1203
+#: src/ui.c:1348
 #, c-format
 msgid "Could not delete \"%s\"%s: %s"
 msgstr ""
 
-#: src/ui.c:1206
+#: src/ui.c:1351
 #, c-format
 msgid "Could not move \"%s\"%s to the Recycle Bin: %s. Shift+Delete deletes permanently."
 msgstr ""
 
-#: src/ui.c:1207
+#: src/ui.c:1352
 #, c-format
 msgid "Could not move \"%s\"%s to the Trash: %s. Shift+Delete deletes permanently."
 msgstr ""
 
-#: src/ui.c:1219
+#: src/ui.c:1364
 msgid "Still deleting the previous items..."
 msgstr ""
 
-#: src/ui.c:1220
+#: src/ui.c:1365
 msgid "Drives cannot be deleted."
 msgstr ""
 
-#: src/ui.c:1226
+#: src/ui.c:1371
 #, c-format
 msgid "Permanently delete \"%s\" from this computer? It does not go to the Recycle Bin and cannot be undone."
 msgstr ""
 
-#: src/ui.c:1227
+#: src/ui.c:1372
 #, c-format
 msgid "Permanently delete \"%s\" from this computer? It does not go to the Trash and cannot be undone."
 msgstr ""
 
-#: src/ui.c:1228
+#: src/ui.c:1373
 #, c-format
 msgid "Permanently delete %d item from this computer? It does not go to the Recycle Bin and cannot be undone."
 msgid_plural "Permanently delete %d items from this computer? They do not go to the Recycle Bin and this cannot be undone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1230
+#: src/ui.c:1375
 #, c-format
 msgid "Permanently delete %d item from this computer? It does not go to the Trash and cannot be undone."
 msgid_plural "Permanently delete %d items from this computer? They do not go to the Trash and this cannot be undone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1232 ui.c:3636
+#: src/ui.c:1377 ui.c:4199
 msgid "Delete permanently"
 msgstr ""
 
-#: src/ui.c:1234
+#: src/ui.c:1379
 #, c-format
 msgid "Move \"%s\" to the Recycle Bin? You can restore it from there."
 msgstr ""
 
-#: src/ui.c:1235
+#: src/ui.c:1380
 #, c-format
 msgid "Move \"%s\" to the Trash? You can restore it from there."
 msgstr ""
 
-#: src/ui.c:1236
+#: src/ui.c:1381
 #, c-format
 msgid "Move %d item to the Recycle Bin? You can restore it from there."
 msgid_plural "Move %d items to the Recycle Bin? You can restore them from there."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1237
+#: src/ui.c:1382
 #, c-format
 msgid "Move %d item to the Trash? You can restore it from there."
 msgid_plural "Move %d items to the Trash? You can restore them from there."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:1238 ui.c:3635
+#: src/ui.c:1383 ui.c:4198
 msgid "Move to Recycle Bin"
 msgstr ""
 
-#: src/ui.c:1238 ui.c:3635
+#: src/ui.c:1383 ui.c:4198
 msgid "Move to Trash"
 msgstr ""
 
-#: src/ui.c:1300
+#: src/ui.c:1445
 msgid "Still copying other files to open..."
 msgstr ""
 
-#: src/ui.c:1307 ui.c:1328
+#: src/ui.c:1452 ui.c:1473
 #, c-format
 msgid "Could not copy %s from the phone."
 msgstr ""
 
-#: src/ui.c:1311
+#: src/ui.c:1456
 #, c-format
 msgid "Opening %s..."
 msgstr ""
 
-#: src/ui.c:1326 ui.c:1352
+#: src/ui.c:1471 ui.c:1497
 #, c-format
 msgid "Opened %s with the default app"
 msgstr ""
 
-#: src/ui.c:1332
+#: src/ui.c:1477
 #, c-format
 msgid "Could not copy %s from the phone: %s"
 msgstr ""
 
-#: src/ui.c:1402
+#: src/ui.c:1527
+#, c-format
+msgid "Disabling %s..."
+msgstr ""
+
+#: src/ui.c:1527
+#, c-format
+msgid "Uninstalling %s..."
+msgstr ""
+
+#: src/ui.c:1553
 #, c-format
 msgid "Could not create folder %s"
 msgstr ""
 
-#: src/ui.c:1419
+#: src/ui.c:1570
 #, c-format
 msgid "Using adb at %s"
 msgstr ""
 
-#: src/ui.c:1489
+#: src/ui.c:1640
 #, c-format
 msgid "Connected to %s"
 msgstr ""
 
-#: src/ui.c:1492
+#: src/ui.c:1643
 msgid "Device disconnected"
 msgstr ""
 
-#: src/ui.c:1601
+#: src/ui.c:1752
 msgid "The phone screen is already open in its own window"
 msgstr ""
 
-#: src/ui.c:1614
+#: src/ui.c:1765
 msgid "Could not open a separate window - showing the phone screen here instead"
 msgstr ""
 
-#: src/ui.c:1619
+#: src/ui.c:1770
 #, c-format
 msgid "Opened the screen of %s in its own window"
 msgstr ""
 
-#: src/ui.c:1624 ui.c:1729
+#: src/ui.c:1775 ui.c:1880
 msgid "Stopped showing the phone screen"
 msgstr ""
 
-#: src/ui.c:1625
+#: src/ui.c:1776
 msgid "Closed the phone screen window"
 msgstr ""
 
-#: src/ui.c:1637
+#: src/ui.c:1788
 #, c-format
 msgid "Could not create the folder %s"
 msgstr ""
 
-#: src/ui.c:1659
+#: src/ui.c:1810
 #, c-format
 msgid "Taking a screenshot of %s..."
 msgstr ""
 
-#: src/ui.c:1660
+#: src/ui.c:1811
 msgid "Could not take a screenshot"
 msgstr ""
 
-#: src/ui.c:1670
+#: src/ui.c:1821
 #, c-format
 msgid "Screenshot failed: %s"
 msgstr ""
 
-#: src/ui.c:1671
+#: src/ui.c:1822
 #, c-format
 msgid "Screenshot saved (mirror resolution) to %s"
 msgstr ""
 
-#: src/ui.c:1671
+#: src/ui.c:1822
 #, c-format
 msgid "Screenshot saved to %s"
 msgstr ""
 
-#: src/ui.c:1720
+#: src/ui.c:1871
 #, c-format
 msgid "Showing the screen of %s"
 msgstr ""
 
-#: src/ui.c:1722
+#: src/ui.c:1873
 msgid "Stopped showing the screen of the previous phone"
 msgstr ""
 
-#: src/ui.c:1738
+#: src/ui.c:1889
 msgid "The phone screen is back in the main window"
 msgstr ""
 
-#: src/ui.c:1746
+#: src/ui.c:1897
 #, c-format
 msgid "Showing the screen of %s - click it to control the phone"
 msgstr ""
 
-#: src/ui.c:1760
+#: src/ui.c:1911
 msgid "Copied from the phone"
 msgstr ""
 
-#: src/ui.c:1921
+#: src/ui.c:2072
 #, c-format
 msgid "%d fps  ·  %s"
 msgstr ""
 
-#: src/ui.c:1924
+#: src/ui.c:2075
 msgid "Connecting..."
 msgstr ""
 
-#: src/ui.c:1924 ui.c:2809
+#: src/ui.c:2075 ui.c:2986
 msgid "Not connected"
 msgstr ""
 
-#: src/ui.c:1927
+#: src/ui.c:2078
 msgid "Saving the screenshot..."
 msgstr ""
 
-#: src/ui.c:1927
+#: src/ui.c:2078
 msgid "Save a screenshot to Pictures/ADBuddy"
 msgstr ""
 
-#: src/ui.c:1929
+#: src/ui.c:2080
 msgid "Rotate the phone"
 msgstr ""
 
-#: src/ui.c:1931
+#: src/ui.c:2082
 msgid "Turn the phone's display off (mirroring continues)"
 msgstr ""
 
-#: src/ui.c:1931
+#: src/ui.c:2082
 msgid "Turn the phone's display back on"
 msgstr ""
 
-#: src/ui.c:1934
+#: src/ui.c:2085
 msgid "Attach to the main window"
 msgstr ""
 
-#: src/ui.c:1936
+#: src/ui.c:2087
 msgid "Open in a separate window"
 msgstr ""
 
-#: src/ui.c:1937 ui.c:2045
+#: src/ui.c:2088 ui.c:2196
 msgid "Stop showing the phone screen"
 msgstr ""
 
-#: src/ui.c:1974
+#: src/ui.c:2125
 msgid "Starting screen mirroring..."
 msgstr ""
 
-#: src/ui.c:1976
+#: src/ui.c:2127
 msgid "Unlock the phone if it asks for permission."
 msgstr ""
 
-#: src/ui.c:1981
+#: src/ui.c:2132
 msgid "The phone screen is not available"
 msgstr ""
 
-#: src/ui.c:1983
+#: src/ui.c:2134
 msgid "Try again"
 msgstr ""
 
-#: src/ui.c:1990
+#: src/ui.c:2141
 msgid "Back (right click, Esc)"
 msgstr ""
 
-#: src/ui.c:1991 ui.c:2596
+#: src/ui.c:2142 ui.c:2773
 msgid "Home"
 msgstr ""
 
-#: src/ui.c:1992
+#: src/ui.c:2143
 msgid "Recent apps"
 msgstr ""
 
-#: src/ui.c:1994
+#: src/ui.c:2145
 msgid "Volume down"
 msgstr ""
 
-#: src/ui.c:1995
+#: src/ui.c:2146
 msgid "Volume up"
 msgstr ""
 
-#: src/ui.c:1996
+#: src/ui.c:2147
 msgid "Power (lock / wake)"
 msgstr ""
 
-#: src/ui.c:1997
+#: src/ui.c:2148
 msgid "Notifications"
 msgstr ""
 
-#: src/ui.c:2002
+#: src/ui.c:2153
 msgid "Typing goes to the phone  ·  Ctrl+V pastes  ·  Esc = Back"
 msgstr ""
 
-#: src/ui.c:2003
+#: src/ui.c:2154
 msgid "Click the screen to use the phone  ·  drop files to copy them"
 msgstr ""
 
-#: src/ui.c:2045
+#: src/ui.c:2196
 msgid "Show and control the phone screen"
 msgstr ""
 
-#: src/ui.c:2045
+#: src/ui.c:2196
 msgid "Connect a phone to show its screen"
 msgstr ""
 
-#: src/ui.c:2049 ui.c:2179
+#: src/ui.c:2200 ui.c:2331
 msgid "Screen"
 msgstr ""
 
-#: src/ui.c:2090
+#: src/ui.c:2242
 msgid "No devices found"
 msgstr ""
 
-#: src/ui.c:2144
+#: src/ui.c:2296
 msgid "Switch to light theme"
 msgstr ""
 
-#: src/ui.c:2144
+#: src/ui.c:2296
 msgid "Switch to dark theme"
 msgstr ""
 
-#: src/ui.c:2164 ui.c:2204
+#: src/ui.c:2316 ui.c:2379
 msgid "Files"
 msgstr ""
 
-#: src/ui.c:2164 ui.c:2205
+#: src/ui.c:2316 ui.c:2380
 msgid "Install APK"
 msgstr ""
 
-#: src/ui.c:2164 ui.c:2206 ui.c:3392
+#: src/ui.c:2316 ui.c:2381
+msgid "Apps"
+msgstr ""
+
+#: src/ui.c:2316 ui.c:2382 ui.c:3944
 msgid "Settings"
 msgstr ""
 
-#: src/ui.c:2170 ui.c:2232
+#: src/ui.c:2322 ui.c:2409
 msgid "No device"
 msgstr ""
 
-#: src/ui.c:2171 ui.c:2228 ui.c:3143
+#: src/ui.c:2323 ui.c:2405 ui.c:3320
 #, c-format
 msgid "Android %s  -  %s"
 msgstr ""
 
-#: src/ui.c:2172 ui.c:2233
+#: src/ui.c:2324 ui.c:2410
 msgid "Connect a phone via USB"
 msgstr ""
 
-#: src/ui.c:2233
+#: src/ui.c:2410
 msgid "adb server not running"
 msgstr ""
 
-#: src/ui.c:2340
+#: src/ui.c:2517
 msgid "Loading..."
 msgstr ""
 
-#: src/ui.c:2395
+#: src/ui.c:2572
 msgid "Drives on this computer"
 msgstr ""
 
-#: src/ui.c:2399
+#: src/ui.c:2576
 msgid "No drives found"
 msgstr ""
 
-#: src/ui.c:2428 ui.c:2511
+#: src/ui.c:2605 ui.c:2688
 #, c-format
 msgid "  ·  %s free of %s"
 msgstr ""
 
-#: src/ui.c:2450
+#: src/ui.c:2627
 msgid "Choose a drive: disks, USB sticks and network shares"
 msgstr ""
 
-#: src/ui.c:2457
+#: src/ui.c:2634
 msgid "Drives"
 msgstr ""
 
-#: src/ui.c:2483
+#: src/ui.c:2660
 msgid "Storage on the phone"
 msgstr ""
 
-#: src/ui.c:2524
+#: src/ui.c:2701
 msgid "No SD card or USB drive found"
 msgstr ""
 
-#: src/ui.c:2536 ui.c:2817 util.c:240
+#: src/ui.c:2713 ui.c:2994 util.c:240
 msgid "Internal storage"
 msgstr ""
 
-#: src/ui.c:2549
+#: src/ui.c:2726
 msgid "Choose the phone storage: internal storage or SD card"
 msgstr ""
 
-#: src/ui.c:2549
+#: src/ui.c:2726
 msgid "Phone storage"
 msgstr ""
 
-#: src/ui.c:2573
+#: src/ui.c:2750
 msgctxt "folder"
 msgid "Download"
 msgstr ""
 
-#: src/ui.c:2575 ui.c:2600
+#: src/ui.c:2752 ui.c:2777
 msgid "Pictures"
 msgstr ""
 
-#: src/ui.c:2576 ui.c:2599
+#: src/ui.c:2753 ui.c:2776
 msgid "Documents"
 msgstr ""
 
-#: src/ui.c:2577
+#: src/ui.c:2754
 msgid "Music"
 msgstr ""
 
-#: src/ui.c:2597
+#: src/ui.c:2774
 msgid "Desktop"
 msgstr ""
 
-#: src/ui.c:2598
+#: src/ui.c:2775
 msgid "Downloads"
 msgstr ""
 
-#: src/ui.c:2717
+#: src/ui.c:2894
 msgid "Set adb path..."
 msgstr ""
 
-#: src/ui.c:2718 ui.c:3511
+#: src/ui.c:2895 ui.c:4073
 msgid "Path to adb executable"
 msgstr ""
 
-#: src/ui.c:2718 ui.c:3511
+#: src/ui.c:2895 ui.c:4073
 msgid "Full path to adb (adb.exe on Windows) from Android platform-tools."
 msgstr ""
 
-#: src/ui.c:2718 ui.c:3511
+#: src/ui.c:2895 ui.c:4073
 msgid "Use this adb"
 msgstr ""
 
-#: src/ui.c:2728
+#: src/ui.c:2905
 #, c-format
 msgid "Showing the files of %s"
 msgstr ""
 
-#: src/ui.c:2762
+#: src/ui.c:2939
 #, c-format
 msgid "%s  -  %s  (Ctrl+Tab: next phone)"
 msgstr ""
 
-#: src/ui.c:2805
+#: src/ui.c:2982
 msgid "Phone"
 msgstr ""
 
-#: src/ui.c:2806
+#: src/ui.c:2983
 msgid "This computer"
 msgstr ""
 
-#: src/ui.c:2807
+#: src/ui.c:2984
 #, c-format
 msgid "%s  -  Android %s (API %s)"
 msgstr ""
 
-#: src/ui.c:2808
+#: src/ui.c:2985
 msgid "Local files"
 msgstr ""
 
-#: src/ui.c:2814
+#: src/ui.c:2991
 msgid "Back (Alt+Left)"
 msgstr ""
 
-#: src/ui.c:2815
+#: src/ui.c:2992
 msgid "Forward (Alt+Right)"
 msgstr ""
 
-#: src/ui.c:2816
+#: src/ui.c:2993
 msgid "Up one level (Backspace)"
 msgstr ""
 
-#: src/ui.c:2817
+#: src/ui.c:2994
 msgid "Home folder"
 msgstr ""
 
-#: src/ui.c:2818
+#: src/ui.c:2995
 msgid "Refresh (F5)"
 msgstr ""
 
-#: src/ui.c:2822
+#: src/ui.c:2999
 msgid "Rename (F2)"
 msgstr ""
 
-#: src/ui.c:2823
+#: src/ui.c:3000
 msgid "Delete (Del)"
 msgstr ""
 
-#: src/ui.c:2825
+#: src/ui.c:3002
 msgid "Move to the Recycle Bin (Del)  -  Shift+Del deletes permanently"
 msgstr ""
 
-#: src/ui.c:2826
+#: src/ui.c:3003
 msgid "Move to the Trash (Del)  -  Shift+Del deletes permanently"
 msgstr ""
 
-#: src/ui.c:2833
+#: src/ui.c:3010
 msgid "Download"
 msgstr ""
 
-#: src/ui.c:2835
+#: src/ui.c:3012
 msgid "Upload"
 msgstr ""
 
-#: src/ui.c:2842
+#: src/ui.c:3019
 msgid "adb is not available"
 msgstr ""
 
-#: src/ui.c:2843
+#: src/ui.c:3020
 msgid "Could not reach the adb server."
 msgstr ""
 
-#: src/ui.c:2845
+#: src/ui.c:3022
 msgid "Waiting for authorization"
 msgstr ""
 
-#: src/ui.c:2846
+#: src/ui.c:3023
 msgid "Unlock your phone and tap \"Allow\" on the USB debugging prompt. Tick \"Always allow from this computer\" to skip this next time."
 msgstr ""
 
-#: src/ui.c:2848
+#: src/ui.c:3025
 msgid "Device not ready"
 msgstr ""
 
-#: src/ui.c:2849
+#: src/ui.c:3026
 #, c-format
 msgid "The device reports state \"%s\". Try reconnecting the cable or restarting adb."
 msgstr ""
 
-#: src/ui.c:2851
+#: src/ui.c:3028 ui.c:3588
 msgid "No phone connected"
 msgstr ""
 
-#: src/ui.c:2852
+#: src/ui.c:3029
 msgid "Connect your Android phone with a USB cable and enable USB debugging (Settings > About phone > tap Build number 7 times, then Developer options > USB debugging)."
 msgstr ""
 
-#: src/ui.c:2864
+#: src/ui.c:3041
 msgid "Name"
 msgstr ""
 
-#: src/ui.c:2867
+#: src/ui.c:3044
 msgid "Size"
 msgstr ""
 
-#: src/ui.c:2871
+#: src/ui.c:3048
 msgid "Modified"
 msgstr ""
 
-#: src/ui.c:2895
+#: src/ui.c:3072
 msgid "This folder is empty"
 msgstr ""
 
-#: src/ui.c:2931
+#: src/ui.c:3108
 #, c-format
 msgid "%d of %d selected  -  %s"
 msgstr ""
 
-#: src/ui.c:2932
+#: src/ui.c:3109
 #, c-format
 msgid "%d of %d selected"
 msgstr ""
 
-#: src/ui.c:2934 ui.c:3800
+#: src/ui.c:3111 ui.c:4363
 #, c-format
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:2939
+#: src/ui.c:3116
 msgid "Drop files here to upload"
 msgstr ""
 
-#: src/ui.c:2940
+#: src/ui.c:3117
 msgid "Drag to the phone panel to upload"
 msgstr ""
 
-#: src/ui.c:2954
+#: src/ui.c:3131
 #, c-format
 msgid "Upload to %s"
 msgstr ""
 
-#: src/ui.c:2954
+#: src/ui.c:3131
 #, c-format
 msgid "Download to %s"
 msgstr ""
 
-#: src/ui.c:2985
+#: src/ui.c:3162
 msgid "Queued"
 msgstr ""
 
-#: src/ui.c:2986
+#: src/ui.c:3163
 msgid "Running"
 msgstr ""
 
-#: src/ui.c:2987
+#: src/ui.c:3164
 msgid "Done"
 msgstr ""
 
-#: src/ui.c:2988
+#: src/ui.c:3165
 msgid "Failed"
 msgstr ""
 
-#: src/ui.c:3027
+#: src/ui.c:3204
 msgid "Waiting..."
 msgstr ""
 
-#: src/ui.c:3036 ui.c:3765
+#: src/ui.c:3213 ui.c:4328
 msgid "Cancel"
 msgstr ""
 
-#: src/ui.c:3067
+#: src/ui.c:3244
 msgid "Transfers"
 msgstr ""
 
-#: src/ui.c:3068
+#: src/ui.c:3245
 #, c-format
 msgid "%d active"
 msgid_plural "%d active"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:3077 ui.c:3158
+#: src/ui.c:3254 ui.c:3335
 msgid "Clear finished"
 msgstr ""
 
-#: src/ui.c:3117
+#: src/ui.c:3294
 msgid "Drop APK / XAPK files here"
 msgstr ""
 
-#: src/ui.c:3118
+#: src/ui.c:3295
 #, c-format
 msgid "They will be installed on %s"
 msgstr ""
 
-#: src/ui.c:3119
+#: src/ui.c:3296
 msgid "Connect a phone with USB debugging enabled to install"
 msgstr ""
 
-#: src/ui.c:3120
+#: src/ui.c:3297
 msgid "Supports .apk, .xapk (with OBB data), .apks and unencrypted .apkm bundles"
 msgstr ""
 
-#: src/ui.c:3122
+#: src/ui.c:3299
 msgid "Install from path..."
 msgstr ""
 
-#: src/ui.c:3123
+#: src/ui.c:3300
 msgid "Install from path"
 msgstr ""
 
-#: src/ui.c:3123
+#: src/ui.c:3300
 msgid "Paste the full path of an .apk / .xapk / .apks file on this computer."
 msgstr ""
 
-#: src/ui.c:3123
+#: src/ui.c:3300
 msgid "Install"
 msgstr ""
 
-#: src/ui.c:3124
+#: src/ui.c:3301
 msgid "Browse in Files tab"
 msgstr ""
 
-#: src/ui.c:3131
+#: src/ui.c:3308
 msgid "Install options"
 msgstr ""
 
-#: src/ui.c:3132 ui.c:3494
+#: src/ui.c:3309 ui.c:4056
 msgid "Replace existing app (-r)"
 msgstr ""
 
-#: src/ui.c:3132 ui.c:3494
+#: src/ui.c:3309 ui.c:4056
 msgid "Update an installed app, keeping its data"
 msgstr ""
 
-#: src/ui.c:3133 ui.c:3495
+#: src/ui.c:3310 ui.c:4057
 msgid "Allow downgrade (-d)"
 msgstr ""
 
-#: src/ui.c:3133 ui.c:3495
+#: src/ui.c:3310 ui.c:4057
 msgid "Install an older version over a newer one"
 msgstr ""
 
-#: src/ui.c:3134 ui.c:3496
+#: src/ui.c:3311 ui.c:4058
 msgid "Grant all permissions (-g)"
 msgstr ""
 
-#: src/ui.c:3134 ui.c:3496
+#: src/ui.c:3311 ui.c:4058
 msgid "Grant every runtime permission on install"
 msgstr ""
 
-#: src/ui.c:3135 ui.c:3497
+#: src/ui.c:3312 ui.c:4059
 msgid "Allow test packages (-t)"
 msgstr ""
 
-#: src/ui.c:3141
+#: src/ui.c:3318
 msgid "Target device"
 msgstr ""
 
-#: src/ui.c:3142
+#: src/ui.c:3319
 msgid "None"
 msgstr ""
 
-#: src/ui.c:3153
+#: src/ui.c:3330
 msgid "Installations"
 msgstr ""
 
-#: src/ui.c:3167
+#: src/ui.c:3344
 msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr ""
 
-#: src/ui.c:3331
+#: src/ui.c:3427
 #, c-format
-msgid "The %s translation could not be loaded"
-msgstr ""
-
-#: src/ui.c:3356
-msgid "System language"
-msgstr ""
-
-#: src/ui.c:3393
-#, c-format
-msgid "Saved automatically to %s"
-msgstr ""
-
-#: src/ui.c:3398
-msgid "Appearance"
-msgstr ""
-
-#: src/ui.c:3402
-msgid "Your system theme could not be detected, so System uses the light theme"
-msgstr ""
-
-#: src/ui.c:3403
-msgid "System is currently using a dark theme"
-msgstr ""
-
-#: src/ui.c:3403
-msgid "System is currently using a light theme"
-msgstr ""
-
-#: src/ui.c:3404
-msgid "Theme"
-msgstr ""
-
-#: src/ui.c:3408
-msgid "Theme transition"
-msgstr ""
-
-#: src/ui.c:3408
-msgid "Animation played when the theme changes"
-msgstr ""
-
-#: src/ui.c:3409
-msgid "Reveal"
-msgstr ""
-
-#: src/ui.c:3409
-msgid "Fade"
-msgstr ""
-
-#: src/ui.c:3409
-msgid "Off"
-msgstr ""
-
-#: src/ui.c:3414
-msgid "Interface size"
-msgstr ""
-
-#: src/ui.c:3414
-msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
-msgstr ""
-
-#: src/ui.c:3416
-msgid "Smaller"
-msgstr ""
-
-#: src/ui.c:3420
-msgid "Larger"
-msgstr ""
-
-#: src/ui.c:3421
-msgid "Reset"
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
 msgstr ""
 
 #: src/ui.c:3428
-msgid "Language"
+msgid "Uninstall system app"
+msgstr ""
+
+#: src/ui.c:3428 ui.c:3431 ui.c:3692
+msgid "Uninstall"
+msgstr ""
+
+#: src/ui.c:3430
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
 msgstr ""
 
 #: src/ui.c:3431
-msgid "Interface language"
+msgid "Uninstall app"
 msgstr ""
 
-#: src/ui.c:3431
-msgid "Translations may be incomplete; missing text is shown in English."
+#: src/ui.c:3437
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
 msgstr ""
 
 #: src/ui.c:3438
-msgid "Files & media"
+msgid "Disable app"
 msgstr ""
 
-#: src/ui.c:3439 ui.c:3623
-msgid "Show hidden files"
+#: src/ui.c:3438 ui.c:3691
+msgid "Disable"
 msgstr ""
 
-#: src/ui.c:3439
-msgid "Files and folders whose name starts with a dot (Ctrl+H)"
-msgstr ""
-
-#: src/ui.c:3448
-msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
-msgstr ""
-
-#: src/ui.c:3456
-msgid "Phone screen"
-msgstr ""
-
-#: src/ui.c:3458
-msgid "Show the phone screen"
-msgstr ""
-
-#: src/ui.c:3458
-msgid "Where the Screen button opens it. A separate window can be attached back at any time."
-msgstr ""
-
-#: src/ui.c:3459
-msgid "In this window"
-msgstr ""
-
-#: src/ui.c:3459
-msgid "Separate window"
-msgstr ""
-
-#: src/ui.c:3465
-msgid "Quality"
-msgstr ""
-
-#: src/ui.c:3465
-msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
-msgstr ""
-
-#: src/ui.c:3466
-msgid "Low"
-msgstr ""
-
-#: src/ui.c:3466
-msgid "Balanced"
-msgstr ""
-
-#: src/ui.c:3466
-msgid "High"
-msgstr ""
-
-#: src/ui.c:3470
-msgid "Turn the phone's display off while mirroring"
-msgstr ""
-
-#: src/ui.c:3471
-msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
-msgstr ""
-
-#: src/ui.c:3484
+#: src/ui.c:3444
 #, c-format
-msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgid "Looking for the APK files of %s..."
 msgstr ""
 
-#: src/ui.c:3485
-#, c-format
-msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
-msgstr ""
-
-#: src/ui.c:3493
-msgid "Install defaults"
-msgstr ""
-
-#: src/ui.c:3507
-msgid "Custom adb executable"
-msgstr ""
-
-#: src/ui.c:3507
-msgid "adb executable (auto-detected)"
-msgstr ""
-
-#: src/ui.c:3508
-msgid "Not found - install Android platform-tools or choose the file"
-msgstr ""
-
-#: src/ui.c:3510
-msgid "Change..."
-msgstr ""
-
-#: src/ui.c:3512
-msgid "Auto-detect"
-msgstr ""
-
-#: src/ui.c:3516
-msgid "adb will be detected automatically"
-msgstr ""
-
-#: src/ui.c:3523
-msgid "About"
-msgstr ""
-
-#: src/ui.c:3525
-#, c-format
-msgid "ADBuddy %s"
-msgstr ""
-
-#: src/ui.c:3525
-msgid "Android file manager and APK installer - Linux and Windows"
-msgstr ""
-
-#: src/ui.c:3526
-msgid "Open settings folder"
-msgstr ""
-
-#: src/ui.c:3588
-msgid "Open"
-msgstr ""
-
-#: src/ui.c:3588 ui.c:3600
-msgid "Install on phone"
-msgstr ""
-
-#: src/ui.c:3588
-msgid "Open with default app"
-msgstr ""
-
-#: src/ui.c:3588
-msgctxt "key"
-msgid "Enter"
-msgstr ""
-
-#: src/ui.c:3595
-#, c-format
-msgid "Download to computer (%d)"
-msgstr ""
-
-#: src/ui.c:3597
-#, c-format
-msgid "Upload to phone (%d)"
-msgstr ""
-
-#: src/ui.c:3608
-msgid "Copy path"
-msgstr ""
-
-#: src/ui.c:3612
+#: src/ui.c:3451 ui.c:4175
 #, c-format
 msgid "Copied %s"
 msgstr ""
 
-#: src/ui.c:3621
+#: src/ui.c:3515
+msgctxt "app"
+msgid "Disabled"
+msgstr ""
+
+#: src/ui.c:3516
+msgctxt "app"
+msgid "System"
+msgstr ""
+
+#: src/ui.c:3523
+msgid "Open on the phone (Enter)"
+msgstr ""
+
+#: src/ui.c:3524 ui.c:3685
+msgid "Force stop"
+msgstr ""
+
+#: src/ui.c:3525
+msgid "Save the APK to the computer panel's folder"
+msgstr ""
+
+#: src/ui.c:3526
+msgid "Uninstall for the phone's user (Del)"
+msgstr ""
+
+#: src/ui.c:3526
+msgid "Uninstall (Del)"
+msgstr ""
+
+#: src/ui.c:3559
+msgid "Search apps"
+msgstr ""
+
+#: src/ui.c:3564
+msgid "Show system apps"
+msgstr ""
+
+#: src/ui.c:3572
+msgid "Reading app names..."
+msgstr ""
+
+#: src/ui.c:3574 ui.c:4184
 msgid "Refresh"
 msgstr ""
 
-#: src/ui.c:3622
-msgid "Open in file manager"
+#: src/ui.c:3588
+msgid "Connect a phone with USB debugging enabled to see its apps."
 msgstr ""
 
-#: src/ui.c:3623
-msgid "Hide hidden files"
+#: src/ui.c:3595
+msgid "Reading the app list..."
 msgstr ""
 
-#: src/ui.c:3623
-msgid "Ctrl+H"
+#: src/ui.c:3618
+#, c-format
+msgid "No app matches \"%s\""
 msgstr ""
 
-#: src/ui.c:3631
-msgid "Delete selected"
+#: src/ui.c:3619
+msgid "No apps to show"
 msgstr ""
 
-#: src/ui.c:3631 ui.c:3635
+#: src/ui.c:3640
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui.c:3641
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/ui.c:3646
+msgid "Double-click opens an app - right-click for more"
+msgstr ""
+
+#: src/ui.c:3684
+msgid "Open on the phone"
+msgstr ""
+
+#: src/ui.c:3684 ui.c:4151
+msgctxt "key"
+msgid "Enter"
+msgstr ""
+
+#: src/ui.c:3686
+msgid "App info on the phone"
+msgstr ""
+
+#: src/ui.c:3687
+msgid "Save APK to computer"
+msgstr ""
+
+#: src/ui.c:3688
+msgid "Copy package name"
+msgstr ""
+
+#: src/ui.c:3690
+msgid "Enable"
+msgstr ""
+
+#: src/ui.c:3692
+msgid "Uninstall for the phone's user"
+msgstr ""
+
+#: src/ui.c:3692 ui.c:4194 ui.c:4198
 msgid "Del"
 msgstr ""
 
-#: src/ui.c:3636
+#: src/ui.c:3883
+#, c-format
+msgid "The %s translation could not be loaded"
+msgstr ""
+
+#: src/ui.c:3908
+msgid "System language"
+msgstr ""
+
+#: src/ui.c:3945
+#, c-format
+msgid "Saved automatically to %s"
+msgstr ""
+
+#: src/ui.c:3950
+msgid "Appearance"
+msgstr ""
+
+#: src/ui.c:3954
+msgid "Your system theme could not be detected, so System uses the light theme"
+msgstr ""
+
+#: src/ui.c:3955
+msgid "System is currently using a dark theme"
+msgstr ""
+
+#: src/ui.c:3955
+msgid "System is currently using a light theme"
+msgstr ""
+
+#: src/ui.c:3956
+msgid "Theme"
+msgstr ""
+
+#: src/ui.c:3960
+msgid "Animations"
+msgstr ""
+
+#: src/ui.c:3961
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr ""
+
+#: src/ui.c:3969
+msgid "Theme transition"
+msgstr ""
+
+#: src/ui.c:3969
+msgid "Animation played when the theme changes"
+msgstr ""
+
+#: src/ui.c:3970
+msgid "Reveal"
+msgstr ""
+
+#: src/ui.c:3970
+msgid "Fade"
+msgstr ""
+
+#: src/ui.c:3970
+msgid "Off"
+msgstr ""
+
+#: src/ui.c:3976
+msgid "Interface size"
+msgstr ""
+
+#: src/ui.c:3976
+msgid "Ctrl + and Ctrl - also work anywhere, Ctrl 0 resets"
+msgstr ""
+
+#: src/ui.c:3978
+msgid "Smaller"
+msgstr ""
+
+#: src/ui.c:3982
+msgid "Larger"
+msgstr ""
+
+#: src/ui.c:3983
+msgid "Reset"
+msgstr ""
+
+#: src/ui.c:3990
+msgid "Language"
+msgstr ""
+
+#: src/ui.c:3993
+msgid "Interface language"
+msgstr ""
+
+#: src/ui.c:3993
+msgid "Translations may be incomplete; missing text is shown in English."
+msgstr ""
+
+#: src/ui.c:4000
+msgid "Files & media"
+msgstr ""
+
+#: src/ui.c:4001 ui.c:4186
+msgid "Show hidden files"
+msgstr ""
+
+#: src/ui.c:4001
+msgid "Files and folders whose name starts with a dot (Ctrl+H)"
+msgstr ""
+
+#: src/ui.c:4010
+msgid "Double-click opens files with your system's default apps (photos, videos, PDF, text, ...). Phone files are copied to a temporary folder first."
+msgstr ""
+
+#: src/ui.c:4018
+msgid "Phone screen"
+msgstr ""
+
+#: src/ui.c:4020
+msgid "Show the phone screen"
+msgstr ""
+
+#: src/ui.c:4020
+msgid "Where the Screen button opens it. A separate window can be attached back at any time."
+msgstr ""
+
+#: src/ui.c:4021
+msgid "In this window"
+msgstr ""
+
+#: src/ui.c:4021
+msgid "Separate window"
+msgstr ""
+
+#: src/ui.c:4027
+msgid "Quality"
+msgstr ""
+
+#: src/ui.c:4027
+msgid "Resolution and bit rate. Low is smoother over slow USB cables. Used the next time the screen opens."
+msgstr ""
+
+#: src/ui.c:4028
+msgid "Low"
+msgstr ""
+
+#: src/ui.c:4028
+msgid "Balanced"
+msgstr ""
+
+#: src/ui.c:4028
+msgid "High"
+msgstr ""
+
+#: src/ui.c:4032
+msgid "Turn the phone's display off while mirroring"
+msgstr ""
+
+#: src/ui.c:4033
+msgid "Saves the phone's battery; the screen still shows here. It turns back on when mirroring stops."
+msgstr ""
+
+#: src/ui.c:4046
+#, c-format
+msgid "Video is decoded with %s. Uses scrcpy %s on the phone (Android 5.0 or newer)."
+msgstr ""
+
+#: src/ui.c:4047
+#, c-format
+msgid "No H.264 decoder (%s): the screen is updated from screenshots a few times per second. Reinstall ADBuddy (the decoder comes with it) for smooth video."
+msgstr ""
+
+#: src/ui.c:4055
+msgid "Install defaults"
+msgstr ""
+
+#: src/ui.c:4069
+msgid "Custom adb executable"
+msgstr ""
+
+#: src/ui.c:4069
+msgid "adb executable (auto-detected)"
+msgstr ""
+
+#: src/ui.c:4070
+msgid "Not found - install Android platform-tools or choose the file"
+msgstr ""
+
+#: src/ui.c:4072
+msgid "Change..."
+msgstr ""
+
+#: src/ui.c:4074
+msgid "Auto-detect"
+msgstr ""
+
+#: src/ui.c:4078
+msgid "adb will be detected automatically"
+msgstr ""
+
+#: src/ui.c:4085
+msgid "About"
+msgstr ""
+
+#: src/ui.c:4087
+#, c-format
+msgid "ADBuddy %s"
+msgstr ""
+
+#: src/ui.c:4087
+msgid "Android file manager and APK installer - Linux and Windows"
+msgstr ""
+
+#: src/ui.c:4088
+msgid "Open settings folder"
+msgstr ""
+
+#: src/ui.c:4151
+msgid "Open"
+msgstr ""
+
+#: src/ui.c:4151 ui.c:4163
+msgid "Install on phone"
+msgstr ""
+
+#: src/ui.c:4151
+msgid "Open with default app"
+msgstr ""
+
+#: src/ui.c:4158
+#, c-format
+msgid "Download to computer (%d)"
+msgstr ""
+
+#: src/ui.c:4160
+#, c-format
+msgid "Upload to phone (%d)"
+msgstr ""
+
+#: src/ui.c:4171
+msgid "Copy path"
+msgstr ""
+
+#: src/ui.c:4185
+msgid "Open in file manager"
+msgstr ""
+
+#: src/ui.c:4186
+msgid "Hide hidden files"
+msgstr ""
+
+#: src/ui.c:4186
+msgid "Ctrl+H"
+msgstr ""
+
+#: src/ui.c:4194
+msgid "Delete selected"
+msgstr ""
+
+#: src/ui.c:4199
 msgid "Shift+Del"
 msgstr ""
 
-#: src/ui.c:3654
+#: src/ui.c:4217
 #, c-format
 msgid "Folder  -  modified %s"
 msgstr ""
 
-#: src/ui.c:3654
+#: src/ui.c:4217
 #, c-format
 msgid "%s  -  modified %s"
 msgstr ""
 
-#: src/ui.c:3657
+#: src/ui.c:4220
 msgid "newer"
 msgstr ""
 
-#: src/ui.c:3689
+#: src/ui.c:4252
 #, c-format
 msgid "\"%s\" already exists"
 msgstr ""
 
-#: src/ui.c:3693
+#: src/ui.c:4256
 #, c-format
 msgid "The phone folder %s already has a folder with this name."
 msgstr ""
 
-#: src/ui.c:3694
+#: src/ui.c:4257
 #, c-format
 msgid "The phone folder %s already has a file with this name."
 msgstr ""
 
-#: src/ui.c:3695
+#: src/ui.c:4258
 #, c-format
 msgid "The computer folder %s already has a folder with this name."
 msgstr ""
 
-#: src/ui.c:3696
+#: src/ui.c:4259
 #, c-format
 msgid "The computer folder %s already has a file with this name."
 msgstr ""
 
-#: src/ui.c:3705
+#: src/ui.c:4268
 msgid "From computer"
 msgstr ""
 
-#: src/ui.c:3705
+#: src/ui.c:4268
 msgid "From phone"
 msgstr ""
 
-#: src/ui.c:3706
+#: src/ui.c:4269
 msgid "Already there"
 msgstr ""
 
-#: src/ui.c:3714
+#: src/ui.c:4277
 #, c-format
 msgid "Do the same for the other %d item"
 msgid_plural "Do the same for the other %d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:3715
+#: src/ui.c:4278
 msgid "Replace, auto-rename or skip every other name that is taken in this transfer"
 msgstr ""
 
-#: src/ui.c:3719
+#: src/ui.c:4282
 msgid "Cancel transfer"
 msgstr ""
 
-#: src/ui.c:3721
+#: src/ui.c:4284
 msgid "Skip"
 msgstr ""
 
-#: src/ui.c:3722
+#: src/ui.c:4285
 msgid "Auto-rename"
 msgstr ""
 
-#: src/ui.c:3723
+#: src/ui.c:4286
 msgid "Merge"
 msgstr ""
 
-#: src/ui.c:3723
+#: src/ui.c:4286
 msgid "Replace"
 msgstr ""
 
-#: src/ui.c:3727
+#: src/ui.c:4290
 #, c-format
 msgid "A file and a folder can't replace each other. Auto-rename saves it as \"%s\"."
 msgstr ""
 
-#: src/ui.c:3728
+#: src/ui.c:4291
 #, c-format
 msgid "Merge copies into the existing folder and replaces files with the same name. Auto-rename: \"%s\"."
 msgstr ""
 
-#: src/ui.c:3729
+#: src/ui.c:4292
 #, c-format
 msgid "Auto-rename saves it as \"%s\"."
 msgstr ""
 
-#: src/ui.c:3804
+#: src/ui.c:4367
 #, c-format
 msgid "Preparing for drop... %d%%"
 msgstr ""
 
-#: src/ui.c:3806
+#: src/ui.c:4369
 msgid "Release to copy here"
 msgstr ""
 
-#: src/ui.c:3809
+#: src/ui.c:4372
 msgid "Drag to another app"
 msgstr ""
 
-#: src/ui.c:3811
+#: src/ui.c:4374
 msgid "Release to upload to the phone"
 msgstr ""
 
-#: src/ui.c:3811
+#: src/ui.c:4374
 msgid "Release to download to this computer"
 msgstr ""
 
-#: src/ui.c:3813
+#: src/ui.c:4376
 msgid "Drop on the phone to upload"
 msgstr ""
 
-#: src/ui.c:3813
+#: src/ui.c:4376
 msgid "Drop on the computer or outside the window"
 msgstr ""
 
-#: src/ui.c:3851
+#: src/ui.c:4414
 #, c-format
 msgid "adb connected  -  %d device"
 msgid_plural "adb connected  -  %d devices"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:3851
+#: src/ui.c:4414
 msgid "adb offline"
 msgstr ""
 
-#: src/ui.c:3909
+#: src/ui.c:4472
 msgid "Phone paths must start with /"
 msgstr ""
 
-#: src/ui.c:3925
+#: src/ui.c:4489
 msgid "Showing hidden files"
 msgstr ""
 
-#: src/ui.c:3925
+#: src/ui.c:4489
 msgid "Hiding hidden files"
 msgstr ""
 
-#: src/ui.c:4012
+#: src/ui.c:4577
 #, c-format
 msgid "Showing %s - drop on the phone panel to upload"
 msgstr ""
 
-#: src/ui.c:4016
+#: src/ui.c:4581
 #, c-format
 msgid "Uploading to %s  (tip: use the Install APK tab to install packages)"
 msgstr ""
 
-#: src/ui.c:4102
+#: src/ui.c:4667
 #, c-format
 msgid "Could not prepare files for dragging: %s"
 msgstr ""
 
-#: src/ui.c:4200
+#: src/ui.c:4769
 msgid "Welcome to ADBuddy - looking for devices..."
 msgstr ""
 
-#: src/ui.c:4240
+#: src/ui.c:4814
 #, c-format
 msgid "Zoom %d%%"
 msgstr ""
 
-#: src/ui.c:4331
+#: src/ui.c:4927
 #, c-format
 msgid "Could not save settings to %s"
 msgstr ""
 
-#: src/ui.c:4346
+#: src/ui.c:4942
 #, c-format
 msgid "Copied %d item to the drop target"
 msgid_plural "Copied %d items to the drop target"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/ui.c:4349
+#: src/ui.c:4945
 msgid "Drag cancelled"
 msgstr ""
 
-#: src/ui.c:4352
+#: src/ui.c:4948
 msgid "Dragging out of the window is not supported on this display server - use the computer panel instead"
 msgstr ""
 
-#: src/ui.c:4355
+#: src/ui.c:4951
 msgid "Drag and drop failed"
 msgstr ""
 

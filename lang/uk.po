@@ -46,6 +46,87 @@ msgstr "не вдається створити %s"
 msgid "write error (disk full?)"
 msgstr "помилка запису (диск заповнено?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Телефон не видав список застосунків: %s"
+
+msgid "no answer"
+msgstr "немає відповіді"
+
+msgid "Could not read the app list"
+msgstr "Не вдалося прочитати список застосунків"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Не вдалося зберегти APK застосунку %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Зберегти APK застосунку %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Збереження %s у %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Збереження %d файлу APK у %s"
+msgstr[1] "Збереження %d файлів APK у %s"
+msgstr[2] "Збереження %d файлів APK у %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s відкрито на телефоні"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s не має екрана, який можна відкрити"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Не вдалося відкрити %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s зупинено"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Не вдалося зупинити %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Відомості про застосунок %s відкрито на телефоні"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Не вдалося відкрити відомості про застосунок %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s видалено"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Не вдалося видалити %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s вимкнено"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Не вдалося вимкнути %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s увімкнено"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Не вдалося увімкнути %s: %s"
+
 msgid "adb server is not running"
 msgstr "сервер adb не запущено"
 
@@ -665,6 +746,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Не вдалося скопіювати %s з телефона: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Вимкнення %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Видалення %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Не вдалося створити теку %s"
 
@@ -832,15 +921,18 @@ msgstr "Файли"
 msgid "Install APK"
 msgstr "Встановлення APK"
 
+msgid "Apps"
+msgstr "Застосунки"
+
 msgid "Settings"
 msgstr "Налаштування"
+
+msgid "No device"
+msgstr "Немає пристрою"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Немає пристрою"
 
 msgid "Connect a phone via USB"
 msgstr "Підключіть телефон через USB"
@@ -1129,6 +1221,131 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Поки нічого не встановлено. Перетягнуті пакети з'являться тут."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Видалити системний застосунок «%s» (%s) для користувача телефона? Він залишиться в системних файлах телефона й повернеться після скидання до заводських налаштувань. Видалення системних застосунків може порушити роботу інших застосунків або функцій."
+
+msgid "Uninstall system app"
+msgstr "Видалити системний застосунок"
+
+msgid "Uninstall"
+msgstr "Видалити"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Видалити «%s» (%s) з телефона? Його дані теж буде видалено."
+
+msgid "Uninstall app"
+msgstr "Видалити застосунок"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Вимкнути «%s» (%s)? Він зникне з телефона й не зможе працювати, доки його знову не ввімкнуть."
+
+msgid "Disable app"
+msgstr "Вимкнути застосунок"
+
+msgid "Disable"
+msgstr "Вимкнути"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Пошук файлів APK застосунку %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "Скопійовано: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Вимкнено"
+
+msgctxt "app"
+msgid "System"
+msgstr "Системний"
+
+msgid "Open on the phone (Enter)"
+msgstr "Відкрити на телефоні (Enter)"
+
+msgid "Force stop"
+msgstr "Примусово зупинити"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Зберегти APK у папку панелі комп'ютера"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Видалити для користувача телефона (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Видалити (Del)"
+
+msgid "Search apps"
+msgstr "Пошук застосунків"
+
+msgid "Show system apps"
+msgstr "Показувати системні застосунки"
+
+msgid "Reading app names..."
+msgstr "Читання назв застосунків..."
+
+msgid "Refresh"
+msgstr "Оновити"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Підключіть телефон з увімкненим налагодженням через USB, щоб побачити його застосунки."
+
+msgid "Reading the app list..."
+msgstr "Читання списку застосунків..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Немає застосунків за запитом «%s»"
+
+msgid "No apps to show"
+msgstr "Немає застосунків для показу"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d з %d застосунку"
+msgstr[1] "%d з %d застосунків"
+msgstr[2] "%d з %d застосунків"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d застосунок"
+msgstr[1] "%d застосунки"
+msgstr[2] "%d застосунків"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Подвійне клацання відкриває застосунок - праве клацання для інших дій"
+
+msgid "Open on the phone"
+msgstr "Відкрити на телефоні"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Відомості про застосунок на телефоні"
+
+msgid "Save APK to computer"
+msgstr "Зберегти APK на комп'ютер"
+
+msgid "Copy package name"
+msgstr "Копіювати назву пакета"
+
+msgid "Enable"
+msgstr "Увімкнути"
+
+msgid "Uninstall for the phone's user"
+msgstr "Видалити для користувача телефона"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Не вдалося завантажити переклад: %s"
 
@@ -1153,6 +1370,12 @@ msgstr "Зараз у системі світла тема"
 
 msgid "Theme"
 msgstr "Тема"
+
+msgid "Animations"
+msgstr "Анімація"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Перемикання вкладок, ефекти виділення й наведення, плавне прокручування, індикатори завантаження та зміна теми"
 
 msgid "Theme transition"
 msgstr "Зміна теми"
@@ -1292,10 +1515,6 @@ msgstr "Встановити на телефон"
 msgid "Open with default app"
 msgstr "Відкрити в типовій програмі"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Завантажити на комп'ютер (%d)"
@@ -1306,13 +1525,6 @@ msgstr "Надіслати на телефон (%d)"
 
 msgid "Copy path"
 msgstr "Копіювати шлях"
-
-#, c-format
-msgid "Copied %s"
-msgstr "Скопійовано: %s"
-
-msgid "Refresh"
-msgstr "Оновити"
 
 msgid "Open in file manager"
 msgstr "Відкрити у файловому менеджері"
@@ -1325,9 +1537,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Видалити вибране"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

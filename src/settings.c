@@ -30,6 +30,18 @@ void settings_defaults(Settings *s) {
     s->installFlags = INSTALL_REPLACE;
     s->mirrorAttach = MIRROR_ATTACH_SAME_WINDOW;
     s->mirrorQuality = MIRROR_Q_BALANCED;
+    s->animations = true;
+}
+
+static bool parse_bool(const char *v);
+
+bool settings_animations(void) {
+    static int env = -2;   // -2 = not read yet, -1 = not set
+    if (env == -2) {
+        const char *v = getenv("ADBUDDY_ANIMATIONS");
+        env = (v && v[0]) ? (parse_bool(v) ? 1 : 0) : -1;
+    }
+    return env >= 0 ? env == 1 : g_settings.animations;
 }
 
 static bool s_readOnly;
@@ -76,6 +88,8 @@ bool settings_load(void) {
         else if (!strcmp(k, "theme_transition")) s->themeFx = name_index(v, kFxNames, 3, THEME_FX_REVEAL);
         else if (!strcmp(k, "zoom")) s->zoom = clampf((float)atof(v), 0.7f, 2.0f);
         else if (!strcmp(k, "show_hidden")) s->showHidden = parse_bool(v);
+        else if (!strcmp(k, "animations")) s->animations = parse_bool(v);
+        else if (!strcmp(k, "apps_show_system")) s->appsShowSystem = parse_bool(v);
         else if (!strcmp(k, "install_flags")) s->installFlags = atoi(v) & 0xF;
         else if (!strcmp(k, "adb_path")) str_copy(s->adbPath, sizeof(s->adbPath), v);
         else if (!strcmp(k, "mirror_window")) s->mirrorAttach = name_index(v, kAttachNames, 2, MIRROR_ATTACH_SAME_WINDOW);
@@ -101,9 +115,11 @@ bool settings_save(void) {
     fprintf(f, "# ADBuddy settings\n");
     fprintf(f, "theme=%s\n", theme_mode_key((ThemeMode)theme));
     fprintf(f, "language=%s\n", s->language[0] ? s->language : "system");
+    fprintf(f, "animations=%d\n", s->animations ? 1 : 0);
     fprintf(f, "theme_transition=%s\n", kFxNames[s->themeFx >= 0 && s->themeFx < 3 ? s->themeFx : 0]);
     fprintf(f, "zoom=%.2f\n", s->zoom);
     fprintf(f, "show_hidden=%d\n", s->showHidden ? 1 : 0);
+    fprintf(f, "apps_show_system=%d\n", s->appsShowSystem ? 1 : 0);
     fprintf(f, "install_flags=%d\n", s->installFlags);
     fprintf(f, "adb_path=%s\n", s->adbPath);
     fprintf(f, "mirror_window=%s\n", kAttachNames[s->mirrorAttach == MIRROR_ATTACH_SEPARATE ? 1 : 0]);

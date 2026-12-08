@@ -51,6 +51,10 @@ enum { AMOTION_DOWN = 0, AMOTION_UP = 1, AMOTION_MOVE = 2 };
 bool        mirror_supported(char *why, size_t cap);
 // Version of the bundled scrcpy server ("5.0.1").
 const char *mirror_server_version(void);
+// Asks the scrcpy server for the phone's launchable apps and their names
+// (list_apps=true). Blocks for a few seconds; call it from a worker thread.
+// Returns the raw server output (caller frees) or NULL with err set.
+char       *mirror_list_apps(const char *serial, char *err, size_t cap);
 
 Mirror     *mirror_start(const char *serial, const MirrorOptions *opt);
 // Stops the session; returns immediately (threads wind down on their own).

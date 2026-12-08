@@ -89,6 +89,22 @@ Runs on **Linux** (X11) and **Windows**.
 - Shows clear pass/fail results with the `pm` error text (e.g.
   `INSTALL_PARSE_FAILED_NOT_APK`). Temporary files on the phone are always removed.
 
+**Apps**
+- The **Apps** tab (Ctrl+3) lists the apps installed on the phone with their
+  names, packages and *System* / *Disabled* badges. **Show system apps** (off by
+  default, remembered) adds the preinstalled ones. Type to search by name or
+  package.
+- Double-click (or Enter) **opens** an app on the phone. The row buttons and the
+  right-click menu also **force stop**, open the phone's **app info** page,
+  **save the APK** to the computer panel's folder (split apps go into a
+  `<package>` folder with every APK), copy the package name, **disable / enable**,
+  and **uninstall** (Del). Uninstall and disable ask first. System apps are removed
+  for the phone's user only (`pm uninstall -k --user 0`), so they come back after
+  a factory reset.
+- The package list comes from `pm list packages`. App names are read on the
+  phone by the embedded scrcpy server (`list_apps`), so nothing is installed and
+  the list shows packages first, then fills in the names a moment later.
+
 **Opening files**
 - Double-click a file to open it with the system's **default app**: photos in
   your photo viewer, videos and music in your player, PDFs in your PDF reader,
@@ -110,7 +126,12 @@ Runs on **Linux** (X11) and **Windows**.
   **fade**, or off. The Windows title bar follows the theme.
 - Icons are rasterized for the exact pixel size on screen, with strokes snapped
   to the pixel grid, so they stay sharp at every interface size.
-- The **Settings** page (header tab or Ctrl+3) has theme, transition,
+- **Animations**: switching tabs slides the new page in, and the tab marker
+  glides to it. Selection, hover, buttons and check boxes fade between states;
+  scrolling is smooth. Settings → **Animations** turns all of it off, including
+  the theme transition and the loading spinners (`ADBUDDY_ANIMATIONS=0|1`
+  overrides it for one session).
+- The **Settings** page (header tab or Ctrl+4) has theme, animations, transition,
   interface size, hidden files, phone screen, default install options and the
   adb path, plus version and settings-file information.
 - **41 interface languages**: English, العربية, Български, বাংলা, Català, Čeština,
@@ -158,7 +179,7 @@ Runs on **Linux** (X11) and **Windows**.
 
 | Key | Action |
 | --- | --- |
-| Ctrl+1 / Ctrl+2 / Ctrl+3 | Files / Install / Settings page |
+| Ctrl+1 / Ctrl+2 / Ctrl+3 / Ctrl+4 | Files / Install / Apps / Settings page |
 | Tab | Switch active pane |
 | Ctrl+Tab / Ctrl+Shift+Tab | Next / previous phone (when several are connected) |
 | ↑ ↓ PgUp PgDn Home End | Move selection |
@@ -171,6 +192,9 @@ Runs on **Linux** (X11) and **Windows**.
 | F5 | Refresh |
 | Ctrl+H | Show hidden files |
 | Ctrl + / Ctrl − / Ctrl 0 | Zoom in / out / reset |
+
+On the Apps tab: typing searches, ↑ ↓ PgUp PgDn pick an app, Enter opens it, Del
+uninstalls it, Ctrl+C copies its package name, Esc clears the search, F5 reloads.
 
 On the phone screen (after clicking it), keys go to the phone: letters and
 symbols, Enter, Backspace, Delete, Tab, arrows, Home/End, PgUp/PgDn, Esc = Back,
@@ -364,6 +388,7 @@ the main window takes over.
 | `ADBUDDY_LANG` | interface language for this session (like `--lang`; not saved) |
 | `ADBUDDY_CONFIG` | use this settings file instead of the default location |
 | `ADBUDDY_SCALE` | UI scale factor, e.g. `1.25` (the default comes from the monitor DPI) |
+| `ADBUDDY_ANIMATIONS` | `0` / `1`: animations off / on for this session (not saved) |
 | `ANDROID_ADB_SERVER_PORT` | adb server port (default 5037) |
 | `ADBUDDY_SCRCPY_SERVER` | use this scrcpy-server file instead of the embedded one |
 | `ADBUDDY_LIBAVCODEC` | path of the libavcodec library to use for mirroring (instead of the bundled one) |
@@ -385,7 +410,8 @@ ctest --test-dir build-headless --output-on-failure
 ```
 
 - **`unit_util`** (`tests/test_util.c`) tests the path, formatting, quoting and
-  URI helpers, the `photo (1).jpg` numbering, the phone storage (`df` / `sm`) parser, the JPEG-orientation and GIF-delay parsers and the settings file
+  URI helpers, the `photo (1).jpg` numbering, the phone storage (`df` / `sm`) parser, the JPEG-orientation and GIF-delay parsers, the app list parsers (`pm list
+  packages`, scrcpy's `list_apps`, package-name checks, search) and the settings file
   (round-trip, session override, bad values).
 - **`e2e`** (`tests/run_e2e.py`, headless builds only, needs Python 3) runs the
   real UI against a fake phone. Each scenario scripts mouse/keyboard input,
@@ -420,7 +446,11 @@ ctest --test-dir build-headless --output-on-failure
   16. storage menu: open the SD card of a phone that has one and copy from it;
   17. Arabic file names: shaped on screen and copied both ways byte-exact;
   18. languages: choose Français in Settings (saved), Arabic mirrors the window,
-     and back to the system language.
+     and back to the system language;
+  19. Apps tab: names from scrcpy's `list_apps`, search + Enter opens an app, save
+     the APKs of a split app, *Show system apps* (saved), enable a disabled app from
+     the menu, remove a system app for the user; a tab switch still moving 3 frames
+     in, and shown at once with animations off.
 - **`i18n`** (`tests/test_i18n.c`) tests the `.po` parser (escapes, contexts,
   plurals, fuzzy entries), the plural formulas, locale matching (`pt_BR.UTF-8`,
   `zh_Hant`, `nb`/`no`, ...) and every embedded catalog: each string translated,
@@ -448,10 +478,12 @@ ctest --test-dir build-headless --output-on-failure
 `tools/fake_adb_server.py` implements enough of the adb server/device protocol
 to develop without a phone: `host:devices-l`, `host:transport`, the sync
 service (`LIST/LIS2`, `STAT/STA2`, `SEND`, `RECV`), and `shell:` with the
-`ls`/`mkdir`/`mv`/`rm`/`pm`/`getprop`/`df`/`sm` commands ADBuddy uses. Files live in a
+`ls`/`mkdir`/`mv`/`rm`/`pm`/`am`/`monkey`/`getprop`/`df`/`sm` commands ADBuddy uses,
+with a set of sample apps (user, system, disabled, split APKs). Files live in a
 local directory. It also plays the phone side of screen mirroring: it starts a
 fake scrcpy server that streams the H.264 test fixtures, logs every control
-message, and answers `screencap -p` for the screenshot fallback.
+message, answers `screencap -p` for the screenshot fallback, and prints the app
+names for `list_apps`.
 
 ```sh
 python3 tools/fake_adb_server.py --root /tmp/fakephone --init --port 15037 -v &
@@ -513,6 +545,7 @@ src/
   core.c             background workers: device polling, listings, transfers, installs
   adb.c              adb server protocol client (host services, sync v1/v2, shell)
   install.c          APK / XAPK installation
+  apps.c, applist.c  Apps tab: app list, names, actions (workers) and the parsers
   dragout_*.c        dragging files out of the window (OLE on Windows, XDND on X11)
   platform_*.c       UTF-8 file system, threads, sockets, processes
   util.c             strings, paths, formatting

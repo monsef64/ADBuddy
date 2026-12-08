@@ -46,6 +46,85 @@ msgstr "tidak dapat membuat %s"
 msgid "write error (disk full?)"
 msgstr "kesalahan tulis (disk penuh?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Ponsel tidak menampilkan daftar aplikasinya: %s"
+
+msgid "no answer"
+msgstr "tidak ada jawaban"
+
+msgid "Could not read the app list"
+msgstr "Tidak dapat membaca daftar aplikasi"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Tidak dapat menyimpan APK %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Simpan APK %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Menyimpan %s ke %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Menyimpan %d file APK ke %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s dibuka di ponsel"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s tidak memiliki layar untuk dibuka"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Tidak dapat membuka %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s dihentikan"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Tidak dapat menghentikan %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Menampilkan info aplikasi %s di ponsel"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Tidak dapat membuka info aplikasi %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s di-uninstal"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Tidak dapat meng-uninstal %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s dinonaktifkan"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Tidak dapat menonaktifkan %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s diaktifkan"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Tidak dapat mengaktifkan %s: %s"
+
 msgid "adb server is not running"
 msgstr "Server adb tidak berjalan"
 
@@ -615,6 +694,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Tidak dapat menyalin %s dari ponsel: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Menonaktifkan %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Meng-uninstal %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Tidak dapat membuat folder %s"
 
@@ -782,15 +869,18 @@ msgstr "File"
 msgid "Install APK"
 msgstr "Instal APK"
 
+msgid "Apps"
+msgstr "Aplikasi"
+
 msgid "Settings"
 msgstr "Pengaturan"
+
+msgid "No device"
+msgstr "Tidak ada perangkat"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Tidak ada perangkat"
 
 msgid "Connect a phone via USB"
 msgstr "Hubungkan ponsel melalui USB"
@@ -1075,6 +1165,127 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Belum ada yang diinstal. Paket yang dilepas akan muncul di sini."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Hapus aplikasi sistem \"%s\" (%s) untuk pengguna ponsel? Aplikasi tetap ada di file sistem ponsel dan kembali setelah reset pabrik. Menghapus aplikasi sistem dapat merusak aplikasi atau fitur lain."
+
+msgid "Uninstall system app"
+msgstr "Uninstal aplikasi sistem"
+
+msgid "Uninstall"
+msgstr "Uninstal"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Uninstal \"%s\" (%s) dari ponsel? Datanya juga dihapus."
+
+msgid "Uninstall app"
+msgstr "Uninstal aplikasi"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Nonaktifkan \"%s\" (%s)? Aplikasi akan hilang dari ponsel dan tidak dapat berjalan sampai diaktifkan lagi."
+
+msgid "Disable app"
+msgstr "Nonaktifkan aplikasi"
+
+msgid "Disable"
+msgstr "Nonaktifkan"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Mencari file APK %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s disalin"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Nonaktif"
+
+msgctxt "app"
+msgid "System"
+msgstr "Sistem"
+
+msgid "Open on the phone (Enter)"
+msgstr "Buka di ponsel (Enter)"
+
+msgid "Force stop"
+msgstr "Paksa berhenti"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Simpan APK ke folder panel komputer"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Uninstal untuk pengguna ponsel (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Uninstal (Del)"
+
+msgid "Search apps"
+msgstr "Cari aplikasi"
+
+msgid "Show system apps"
+msgstr "Tampilkan aplikasi sistem"
+
+msgid "Reading app names..."
+msgstr "Membaca nama aplikasi..."
+
+msgid "Refresh"
+msgstr "Segarkan"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Hubungkan ponsel dengan debugging USB aktif untuk melihat aplikasinya."
+
+msgid "Reading the app list..."
+msgstr "Membaca daftar aplikasi..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Tidak ada aplikasi yang cocok dengan \"%s\""
+
+msgid "No apps to show"
+msgstr "Tidak ada aplikasi untuk ditampilkan"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d dari %d aplikasi"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d aplikasi"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Klik dua kali untuk membuka aplikasi - klik kanan untuk opsi lain"
+
+msgid "Open on the phone"
+msgstr "Buka di ponsel"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Info aplikasi di ponsel"
+
+msgid "Save APK to computer"
+msgstr "Simpan APK ke komputer"
+
+msgid "Copy package name"
+msgstr "Salin nama paket"
+
+msgid "Enable"
+msgstr "Aktifkan"
+
+msgid "Uninstall for the phone's user"
+msgstr "Uninstal untuk pengguna ponsel"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Terjemahan %s tidak dapat dimuat"
 
@@ -1099,6 +1310,12 @@ msgstr "Sistem sedang memakai tema terang"
 
 msgid "Theme"
 msgstr "Tema"
+
+msgid "Animations"
+msgstr "Animasi"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Perpindahan tab, efek pilihan dan arahkan kursor, gulir halus, indikator pemuatan, dan transisi tema"
 
 msgid "Theme transition"
 msgstr "Transisi tema"
@@ -1238,10 +1455,6 @@ msgstr "Instal di ponsel"
 msgid "Open with default app"
 msgstr "Buka dengan aplikasi default"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Unduh ke komputer (%d)"
@@ -1252,13 +1465,6 @@ msgstr "Unggah ke ponsel (%d)"
 
 msgid "Copy path"
 msgstr "Salin jalur"
-
-#, c-format
-msgid "Copied %s"
-msgstr "%s disalin"
-
-msgid "Refresh"
-msgstr "Segarkan"
 
 msgid "Open in file manager"
 msgstr "Buka di pengelola file"
@@ -1271,9 +1477,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Hapus yang dipilih"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

@@ -46,6 +46,87 @@ msgstr "nije moguće stvoriti %s"
 msgid "write error (disk full?)"
 msgstr "pogreška pisanja (disk je pun?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Telefon nije naveo svoje aplikacije: %s"
+
+msgid "no answer"
+msgstr "nema odgovora"
+
+msgid "Could not read the app list"
+msgstr "Nije moguće pročitati popis aplikacija"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Nije moguće spremiti APK aplikacije %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Spremi APK aplikacije %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Spremanje %s u %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Spremanje %d APK datoteke u %s"
+msgstr[1] "Spremanje %d APK datoteke u %s"
+msgstr[2] "Spremanje %d APK datoteka u %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "Aplikacija %s otvorena je na telefonu"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s nema zaslon koji se može otvoriti"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Nije moguće otvoriti %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "Aplikacija %s je zaustavljena"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Nije moguće zaustaviti %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Prikazuju se podaci o aplikaciji %s na telefonu"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Nije moguće otvoriti podatke o aplikaciji %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "Aplikacija %s je deinstalirana"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Nije moguće deinstalirati %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "Aplikacija %s je onemogućena"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Nije moguće onemogućiti %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "Aplikacija %s je omogućena"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Nije moguće omogućiti %s: %s"
+
 msgid "adb server is not running"
 msgstr "adb poslužitelj nije pokrenut"
 
@@ -665,6 +746,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Nije moguće kopirati %s s telefona: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Onemogućavanje %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Deinstaliranje %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Nije moguće stvoriti mapu %s"
 
@@ -832,15 +921,18 @@ msgstr "Datoteke"
 msgid "Install APK"
 msgstr "Instaliraj APK"
 
+msgid "Apps"
+msgstr "Aplikacije"
+
 msgid "Settings"
 msgstr "Postavke"
+
+msgid "No device"
+msgstr "Nema uređaja"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Nema uređaja"
 
 msgid "Connect a phone via USB"
 msgstr "Povežite telefon putem USB-a"
@@ -1129,6 +1221,131 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Još ništa nije instalirano. Ispušteni paketi pojavit će se ovdje."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Ukloniti sustavnu aplikaciju „%s” (%s) za korisnika telefona? Ostaje u sustavnim datotekama telefona i vraća se nakon vraćanja na tvorničke postavke. Uklanjanje sustavnih aplikacija može pokvariti druge aplikacije ili značajke."
+
+msgid "Uninstall system app"
+msgstr "Deinstaliraj sustavnu aplikaciju"
+
+msgid "Uninstall"
+msgstr "Deinstaliraj"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Deinstalirati „%s” (%s) s telefona? Brišu se i njezini podaci."
+
+msgid "Uninstall app"
+msgstr "Deinstaliraj aplikaciju"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Onemogućiti „%s” (%s)? Nestaje s telefona i ne može se pokrenuti dok se ponovno ne omogući."
+
+msgid "Disable app"
+msgstr "Onemogući aplikaciju"
+
+msgid "Disable"
+msgstr "Onemogući"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Traženje APK datoteka aplikacije %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "Kopirano: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Onemogućena"
+
+msgctxt "app"
+msgid "System"
+msgstr "Sustavna"
+
+msgid "Open on the phone (Enter)"
+msgstr "Otvori na telefonu (Enter)"
+
+msgid "Force stop"
+msgstr "Prisilno zaustavi"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Spremi APK u mapu ploče računala"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Deinstaliraj za korisnika telefona (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Deinstaliraj (Del)"
+
+msgid "Search apps"
+msgstr "Pretraži aplikacije"
+
+msgid "Show system apps"
+msgstr "Prikaži sustavne aplikacije"
+
+msgid "Reading app names..."
+msgstr "Čitanje naziva aplikacija..."
+
+msgid "Refresh"
+msgstr "Osvježi"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Povežite telefon s uključenim otklanjanjem pogrešaka putem USB-a da biste vidjeli njegove aplikacije."
+
+msgid "Reading the app list..."
+msgstr "Čitanje popisa aplikacija..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Nijedna aplikacija ne odgovara „%s”"
+
+msgid "No apps to show"
+msgstr "Nema aplikacija za prikaz"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d od %d aplikacije"
+msgstr[1] "%d od %d aplikacije"
+msgstr[2] "%d od %d aplikacija"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d aplikacija"
+msgstr[1] "%d aplikacije"
+msgstr[2] "%d aplikacija"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Dvostruki klik otvara aplikaciju - desni klik za više"
+
+msgid "Open on the phone"
+msgstr "Otvori na telefonu"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Podaci o aplikaciji na telefonu"
+
+msgid "Save APK to computer"
+msgstr "Spremi APK na računalo"
+
+msgid "Copy package name"
+msgstr "Kopiraj naziv paketa"
+
+msgid "Enable"
+msgstr "Omogući"
+
+msgid "Uninstall for the phone's user"
+msgstr "Deinstaliraj za korisnika telefona"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Prijevod %s nije moguće učitati"
 
@@ -1153,6 +1370,12 @@ msgstr "Sustav trenutačno koristi svijetlu temu"
 
 msgid "Theme"
 msgstr "Tema"
+
+msgid "Animations"
+msgstr "Animacije"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Promjena kartica, efekti odabira i prelaska mišem, glatko pomicanje, pokazatelji učitavanja i prijelaz teme"
 
 msgid "Theme transition"
 msgstr "Prijelaz teme"
@@ -1292,10 +1515,6 @@ msgstr "Instaliraj na telefon"
 msgid "Open with default app"
 msgstr "Otvori u zadanoj aplikaciji"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Preuzmi na računalo (%d)"
@@ -1306,13 +1525,6 @@ msgstr "Prenesi na telefon (%d)"
 
 msgid "Copy path"
 msgstr "Kopiraj putanju"
-
-#, c-format
-msgid "Copied %s"
-msgstr "Kopirano: %s"
-
-msgid "Refresh"
-msgstr "Osvježi"
 
 msgid "Open in file manager"
 msgstr "Otvori u upravitelju datoteka"
@@ -1325,9 +1537,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Izbriši odabrano"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

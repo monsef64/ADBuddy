@@ -46,6 +46,86 @@ msgstr "no es pot crear %s"
 msgid "write error (disk full?)"
 msgstr "error d'escriptura (disc ple?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "El telèfon no ha llistat les seves aplicacions: %s"
+
+msgid "no answer"
+msgstr "sense resposta"
+
+msgid "Could not read the app list"
+msgstr "No s'ha pogut llegir la llista d'aplicacions"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "No s'ha pogut desar l'APK de %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Desa l'APK de %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "S'està desant %s a %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "S'està desant %d fitxer APK a %s"
+msgstr[1] "S'estan desant %d fitxers APK a %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "S'ha obert %s al telèfon"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s no té cap pantalla per obrir"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "No s'ha pogut obrir %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "S'ha aturat %s"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "No s'ha pogut aturar %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "S'està mostrant la informació de l'aplicació %s al telèfon"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "No s'ha pogut obrir la informació de l'aplicació %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "S'ha desinstal·lat %s"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "No s'ha pogut desinstal·lar %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "S'ha desactivat %s"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "No s'ha pogut desactivar %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "S'ha activat %s"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "No s'ha pogut activar %s: %s"
+
 msgid "adb server is not running"
 msgstr "El servidor adb no s'està executant"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "No s'ha pogut copiar %s del telèfon: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "S'està desactivant %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "S'està desinstal·lant %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "No s'ha pogut crear la carpeta %s"
 
@@ -807,15 +895,18 @@ msgstr "Fitxers"
 msgid "Install APK"
 msgstr "Instal·la APK"
 
+msgid "Apps"
+msgstr "Aplicacions"
+
 msgid "Settings"
 msgstr "Configuració"
+
+msgid "No device"
+msgstr "Cap dispositiu"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Cap dispositiu"
 
 msgid "Connect a phone via USB"
 msgstr "Connecteu un telèfon per USB"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Encara no s'ha instal·lat res. Els paquets que deixeu anar apareixeran aquí."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Voleu eliminar l'aplicació del sistema «%s» (%s) per a l'usuari del telèfon? Es queda als fitxers del sistema del telèfon i torna després d'un restabliment de fàbrica. Eliminar aplicacions del sistema pot fer fallar altres aplicacions o funcions."
+
+msgid "Uninstall system app"
+msgstr "Desinstal·la l'aplicació del sistema"
+
+msgid "Uninstall"
+msgstr "Desinstal·la"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Voleu desinstal·lar «%s» (%s) del telèfon? També se n'eliminen les dades."
+
+msgid "Uninstall app"
+msgstr "Desinstal·la l'aplicació"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Voleu desactivar «%s» (%s)? Desapareix del telèfon i no es pot executar fins que es torni a activar."
+
+msgid "Disable app"
+msgstr "Desactiva l'aplicació"
+
+msgid "Disable"
+msgstr "Desactiva"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "S'estan cercant els fitxers APK de %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "Copiat: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Desactivada"
+
+msgctxt "app"
+msgid "System"
+msgstr "Sistema"
+
+msgid "Open on the phone (Enter)"
+msgstr "Obre al telèfon (Retorn)"
+
+msgid "Force stop"
+msgstr "Força l'aturada"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Desa l'APK a la carpeta del tauler de l'ordinador"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Desinstal·la per a l'usuari del telèfon (Supr)"
+
+msgid "Uninstall (Del)"
+msgstr "Desinstal·la (Supr)"
+
+msgid "Search apps"
+msgstr "Cerca aplicacions"
+
+msgid "Show system apps"
+msgstr "Mostra les aplicacions del sistema"
+
+msgid "Reading app names..."
+msgstr "S'estan llegint els noms de les aplicacions..."
+
+msgid "Refresh"
+msgstr "Actualitza"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Connecteu un telèfon amb la depuració USB activada per veure'n les aplicacions."
+
+msgid "Reading the app list..."
+msgstr "S'està llegint la llista d'aplicacions..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Cap aplicació coincideix amb «%s»"
+
+msgid "No apps to show"
+msgstr "No hi ha aplicacions per mostrar"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d de %d aplicació"
+msgstr[1] "%d de %d aplicacions"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d aplicació"
+msgstr[1] "%d aplicacions"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Doble clic per obrir una aplicació - clic dret per a més opcions"
+
+msgid "Open on the phone"
+msgstr "Obre al telèfon"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Retorn"
+
+msgid "App info on the phone"
+msgstr "Informació de l'aplicació al telèfon"
+
+msgid "Save APK to computer"
+msgstr "Desa l'APK a l'ordinador"
+
+msgid "Copy package name"
+msgstr "Copia el nom del paquet"
+
+msgid "Enable"
+msgstr "Activa"
+
+msgid "Uninstall for the phone's user"
+msgstr "Desinstal·la per a l'usuari del telèfon"
+
+msgid "Del"
+msgstr "Supr"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "No s'ha pogut carregar la traducció %s"
 
@@ -1126,6 +1340,12 @@ msgstr "Ara el sistema utilitza un tema clar"
 
 msgid "Theme"
 msgstr "Tema"
+
+msgid "Animations"
+msgstr "Animacions"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Canvi de pestanya, efectes de selecció i en passar el ratolí, desplaçament suau, indicadors de càrrega i la transició del tema"
 
 msgid "Theme transition"
 msgstr "Transició del tema"
@@ -1265,10 +1485,6 @@ msgstr "Instal·la al telèfon"
 msgid "Open with default app"
 msgstr "Obre amb l'aplicació predeterminada"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Retorn"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Baixa a l'ordinador (%d)"
@@ -1279,13 +1495,6 @@ msgstr "Puja al telèfon (%d)"
 
 msgid "Copy path"
 msgstr "Copia el camí"
-
-#, c-format
-msgid "Copied %s"
-msgstr "Copiat: %s"
-
-msgid "Refresh"
-msgstr "Actualitza"
 
 msgid "Open in file manager"
 msgstr "Obre al gestor de fitxers"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Suprimeix la selecció"
-
-msgid "Del"
-msgstr "Supr"
 
 msgid "Shift+Del"
 msgstr "Maj+Supr"

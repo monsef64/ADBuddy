@@ -992,11 +992,12 @@ static void paint_icon(IconId icon, IconBox b, Color c) {
         }
     } break;
     case ICON_ZOOM_IN:
-    case ICON_ZOOM_OUT: {
+    case ICON_ZOOM_OUT:
+    case ICON_SEARCH: {
         Vector2 ctr = P(b, 0.43f, 0.43f);
         cv_ring(ctr, 0.28f * s - b.t * 0.5f, 0.28f * s + b.t * 0.5f, 0, 360, 32, c);
         L(b, 0.64f, 0.64f, 0.88f, 0.88f, c);
-        L(b, 0.30f, 0.43f, 0.56f, 0.43f, c);
+        if (icon != ICON_SEARCH) L(b, 0.30f, 0.43f, 0.56f, 0.43f, c);
         if (icon == ICON_ZOOM_IN) L(b, 0.43f, 0.30f, 0.43f, 0.56f, c);
     } break;
     case ICON_FIT:

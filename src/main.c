@@ -94,6 +94,7 @@ static void collect_input(UiInput *in, double startTime, char **droppedStorage, 
     in->kMinus = IsKeyPressed(KEY_MINUS) || IsKeyPressed(KEY_KP_SUBTRACT);
     in->k0 = IsKeyPressed(KEY_ZERO) || IsKeyPressed(KEY_KP_0);
     in->k3 = IsKeyPressed(KEY_THREE);
+    in->k4 = IsKeyPressed(KEY_FOUR);
     in->kM = IsKeyPressed(KEY_M);
     in->kSpace = IsKeyPressed(KEY_SPACE);
 
@@ -152,7 +153,7 @@ static int sim_key_code(const char *name) {
         { "tab", KEY_TAB }, { "up", KEY_UP }, { "down", KEY_DOWN }, { "left", KEY_LEFT }, { "right", KEY_RIGHT },
         { "home", KEY_HOME }, { "end", KEY_END }, { "f2", KEY_F2 }, { "f5", KEY_F5 }, { "a", KEY_A }, { "h", KEY_H },
         { "l", KEY_L }, { "1", KEY_ONE }, { "2", KEY_TWO }, { "plus", KEY_EQUAL }, { "minus", KEY_MINUS }, { "0", KEY_ZERO },
-        { "3", KEY_THREE }, { "r", KEY_R }, { "m", KEY_M }, { "space", KEY_SPACE }, { "pageup", KEY_PAGE_UP }, { "pagedown", KEY_PAGE_DOWN },
+        { "3", KEY_THREE }, { "4", KEY_FOUR }, { "r", KEY_R }, { "m", KEY_M }, { "space", KEY_SPACE }, { "pageup", KEY_PAGE_UP }, { "pagedown", KEY_PAGE_DOWN },
         { "c", KEY_C }, { "v", KEY_V }, { "x", KEY_X },
     };
     for (size_t i = 0; i < ARRAY_COUNT(keys); i++) if (!strcmp(keys[i].n, name)) return keys[i].k;
@@ -206,6 +207,7 @@ static bool sim_apply(UiInput *in, int frame, char ***dropStore, int *dropCount)
             case KEY_EQUAL: in->kPlus = true; break;       case KEY_MINUS: in->kMinus = true; break;
             case KEY_ZERO: in->k0 = true; break;
             case KEY_THREE: in->k3 = true; break;          case KEY_R: in->kR = true; break;
+            case KEY_FOUR: in->k4 = true; break;
             case KEY_M: in->kM = true; break;              case KEY_SPACE: in->kSpace = true; break;
             case KEY_PAGE_UP: in->kPageUp = true; break;   case KEY_PAGE_DOWN: in->kPageDown = true; break;
             case KEY_C: in->kC = true; break;              case KEY_V: in->kV = true; break;
@@ -330,7 +332,7 @@ static void draw_rt_circle(RenderTexture2D rt, float cx, float cy, float r) {
 
 static void fx_start(ThemeMode mode, float ox, float oy, Clay_RenderCommandArray lastFrame) {
     fx_end();
-    int style = g_settings.themeFx;
+    int style = settings_animations() ? g_settings.themeFx : THEME_FX_NONE;   // all animations can be turned off
     int w = GetScreenWidth(), h = GetScreenHeight();
     if (style != THEME_FX_NONE && w > 0 && h > 0) {
         g_fx.oldRT = LoadRenderTexture(w, h);

@@ -46,6 +46,87 @@ msgstr "nu se poate crea %s"
 msgid "write error (disk full?)"
 msgstr "eroare de scriere (disc plin?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Telefonul nu și-a listat aplicațiile: %s"
+
+msgid "no answer"
+msgstr "niciun răspuns"
+
+msgid "Could not read the app list"
+msgstr "Lista de aplicații nu a putut fi citită"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "APK-ul aplicației %s nu a putut fi salvat: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Salvează APK-ul aplicației %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Se salvează %s în %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Se salvează %d fișier APK în %s"
+msgstr[1] "Se salvează %d fișiere APK în %s"
+msgstr[2] "Se salvează %d de fișiere APK în %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s a fost deschisă pe telefon"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s nu are niciun ecran de deschis"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "%s nu a putut fi deschisă: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s a fost oprită"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "%s nu a putut fi oprită: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Se afișează informațiile aplicației %s pe telefon"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Informațiile aplicației %s nu au putut fi deschise: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s a fost dezinstalată"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "%s nu a putut fi dezinstalată: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s a fost dezactivată"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "%s nu a putut fi dezactivată: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s a fost activată"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "%s nu a putut fi activată: %s"
+
 msgid "adb server is not running"
 msgstr "Serverul adb nu rulează"
 
@@ -665,6 +746,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "%s nu a putut fi copiat de pe telefon: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Se dezactivează %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Se dezinstalează %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Dosarul %s nu a putut fi creat"
 
@@ -832,15 +921,18 @@ msgstr "Fișiere"
 msgid "Install APK"
 msgstr "Instalare APK"
 
+msgid "Apps"
+msgstr "Aplicații"
+
 msgid "Settings"
 msgstr "Setări"
+
+msgid "No device"
+msgstr "Niciun dispozitiv"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Niciun dispozitiv"
 
 msgid "Connect a phone via USB"
 msgstr "Conectați un telefon prin USB"
@@ -1129,6 +1221,131 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Nimic instalat încă. Pachetele plasate vor apărea aici."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Elimini aplicația de sistem „%s” (%s) pentru utilizatorul telefonului? Rămâne în fișierele de sistem ale telefonului și revine după o resetare la setările din fabrică. Eliminarea aplicațiilor de sistem poate strica alte aplicații sau funcții."
+
+msgid "Uninstall system app"
+msgstr "Dezinstalează aplicația de sistem"
+
+msgid "Uninstall"
+msgstr "Dezinstalează"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Dezinstalezi „%s” (%s) de pe telefon? Și datele ei sunt șterse."
+
+msgid "Uninstall app"
+msgstr "Dezinstalează aplicația"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Dezactivezi „%s” (%s)? Dispare de pe telefon și nu poate rula până când nu este activată din nou."
+
+msgid "Disable app"
+msgstr "Dezactivează aplicația"
+
+msgid "Disable"
+msgstr "Dezactivează"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Se caută fișierele APK ale aplicației %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "S-a copiat %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Dezactivată"
+
+msgctxt "app"
+msgid "System"
+msgstr "Sistem"
+
+msgid "Open on the phone (Enter)"
+msgstr "Deschide pe telefon (Enter)"
+
+msgid "Force stop"
+msgstr "Oprire forțată"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Salvează APK-ul în dosarul panoului calculatorului"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Dezinstalează pentru utilizatorul telefonului (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Dezinstalează (Del)"
+
+msgid "Search apps"
+msgstr "Caută aplicații"
+
+msgid "Show system apps"
+msgstr "Afișează aplicațiile de sistem"
+
+msgid "Reading app names..."
+msgstr "Se citesc numele aplicațiilor..."
+
+msgid "Refresh"
+msgstr "Reîmprospătează"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Conectează un telefon cu depanarea USB activată pentru a-i vedea aplicațiile."
+
+msgid "Reading the app list..."
+msgstr "Se citește lista de aplicații..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Nicio aplicație nu se potrivește cu „%s”"
+
+msgid "No apps to show"
+msgstr "Nicio aplicație de afișat"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d din %d aplicație"
+msgstr[1] "%d din %d aplicații"
+msgstr[2] "%d din %d de aplicații"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d aplicație"
+msgstr[1] "%d aplicații"
+msgstr[2] "%d de aplicații"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Dublu clic deschide o aplicație - clic dreapta pentru mai multe"
+
+msgid "Open on the phone"
+msgstr "Deschide pe telefon"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Informațiile aplicației pe telefon"
+
+msgid "Save APK to computer"
+msgstr "Salvează APK-ul pe calculator"
+
+msgid "Copy package name"
+msgstr "Copiază numele pachetului"
+
+msgid "Enable"
+msgstr "Activează"
+
+msgid "Uninstall for the phone's user"
+msgstr "Dezinstalează pentru utilizatorul telefonului"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Traducerea %s nu a putut fi încărcată"
 
@@ -1153,6 +1370,12 @@ msgstr "Sistemul folosește acum o temă luminoasă"
 
 msgid "Theme"
 msgstr "Temă"
+
+msgid "Animations"
+msgstr "Animații"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Schimbarea filelor, efecte de selecție și de trecere cu mouse-ul, derulare lină, indicatoare de încărcare și tranziția temei"
 
 msgid "Theme transition"
 msgstr "Tranziția temei"
@@ -1292,10 +1515,6 @@ msgstr "Instalează pe telefon"
 msgid "Open with default app"
 msgstr "Deschide cu aplicația implicită"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Descarcă pe computer (%d)"
@@ -1306,13 +1525,6 @@ msgstr "Încarcă pe telefon (%d)"
 
 msgid "Copy path"
 msgstr "Copiază calea"
-
-#, c-format
-msgid "Copied %s"
-msgstr "S-a copiat %s"
-
-msgid "Refresh"
-msgstr "Reîmprospătează"
 
 msgid "Open in file manager"
 msgstr "Deschide în managerul de fișiere"
@@ -1325,9 +1537,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Șterge selecția"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

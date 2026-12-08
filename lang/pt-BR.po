@@ -46,6 +46,86 @@ msgstr "não é possível criar %s"
 msgid "write error (disk full?)"
 msgstr "erro de gravação (disco cheio?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "O celular não listou seus apps: %s"
+
+msgid "no answer"
+msgstr "sem resposta"
+
+msgid "Could not read the app list"
+msgstr "Não foi possível ler a lista de apps"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Não foi possível salvar o APK de %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Salvar APK de %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Salvando %s em %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Salvando %d arquivo APK em %s"
+msgstr[1] "Salvando %d arquivos APK em %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s aberto no celular"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s não tem tela para abrir"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Não foi possível abrir %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s parado"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Não foi possível parar %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Mostrando as informações do app %s no celular"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Não foi possível abrir as informações do app %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s desinstalado"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Não foi possível desinstalar %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s desativado"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Não foi possível desativar %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s ativado"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Não foi possível ativar %s: %s"
+
 msgid "adb server is not running"
 msgstr "o servidor adb não está em execução"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Não foi possível copiar %s do celular: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Desativando %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Desinstalando %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Não foi possível criar a pasta %s"
 
@@ -807,15 +895,18 @@ msgstr "Arquivos"
 msgid "Install APK"
 msgstr "Instalar APK"
 
+msgid "Apps"
+msgstr "Apps"
+
 msgid "Settings"
 msgstr "Configurações"
+
+msgid "No device"
+msgstr "Nenhum dispositivo"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Nenhum dispositivo"
 
 msgid "Connect a phone via USB"
 msgstr "Conecte um celular via USB"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Nada instalado ainda. Os pacotes soltos aparecerão aqui."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Remover o app do sistema \"%s\" (%s) para o usuário do celular? Ele continua nos arquivos de sistema do celular e volta após uma redefinição de fábrica. Remover apps do sistema pode quebrar outros apps ou recursos."
+
+msgid "Uninstall system app"
+msgstr "Desinstalar app do sistema"
+
+msgid "Uninstall"
+msgstr "Desinstalar"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Desinstalar \"%s\" (%s) do celular? Os dados dele também são apagados."
+
+msgid "Uninstall app"
+msgstr "Desinstalar app"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Desativar \"%s\" (%s)? Ele some do celular e não pode ser executado até ser ativado de novo."
+
+msgid "Disable app"
+msgstr "Desativar app"
+
+msgid "Disable"
+msgstr "Desativar"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Procurando os arquivos APK de %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s copiado"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Desativado"
+
+msgctxt "app"
+msgid "System"
+msgstr "Sistema"
+
+msgid "Open on the phone (Enter)"
+msgstr "Abrir no celular (Enter)"
+
+msgid "Force stop"
+msgstr "Forçar parada"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Salvar o APK na pasta do painel do computador"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Desinstalar para o usuário do celular (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Desinstalar (Del)"
+
+msgid "Search apps"
+msgstr "Pesquisar apps"
+
+msgid "Show system apps"
+msgstr "Mostrar apps do sistema"
+
+msgid "Reading app names..."
+msgstr "Lendo os nomes dos apps..."
+
+msgid "Refresh"
+msgstr "Atualizar"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Conecte um celular com a depuração USB ativada para ver os apps dele."
+
+msgid "Reading the app list..."
+msgstr "Lendo a lista de apps..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Nenhum app corresponde a \"%s\""
+
+msgid "No apps to show"
+msgstr "Nenhum app para mostrar"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d de %d app"
+msgstr[1] "%d de %d apps"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d app"
+msgstr[1] "%d apps"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Clique duas vezes para abrir um app - clique com o botão direito para mais opções"
+
+msgid "Open on the phone"
+msgstr "Abrir no celular"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Informações do app no celular"
+
+msgid "Save APK to computer"
+msgstr "Salvar APK no computador"
+
+msgid "Copy package name"
+msgstr "Copiar nome do pacote"
+
+msgid "Enable"
+msgstr "Ativar"
+
+msgid "Uninstall for the phone's user"
+msgstr "Desinstalar para o usuário do celular"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Não foi possível carregar a tradução %s"
 
@@ -1126,6 +1340,12 @@ msgstr "O sistema está usando um tema claro"
 
 msgid "Theme"
 msgstr "Tema"
+
+msgid "Animations"
+msgstr "Animações"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Troca de abas, efeitos de seleção e de passar o mouse, rolagem suave, indicadores de carregamento e a transição de tema"
 
 msgid "Theme transition"
 msgstr "Transição de tema"
@@ -1265,10 +1485,6 @@ msgstr "Instalar no celular"
 msgid "Open with default app"
 msgstr "Abrir com o app padrão"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Baixar para o computador (%d)"
@@ -1279,13 +1495,6 @@ msgstr "Enviar para o celular (%d)"
 
 msgid "Copy path"
 msgstr "Copiar caminho"
-
-#, c-format
-msgid "Copied %s"
-msgstr "%s copiado"
-
-msgid "Refresh"
-msgstr "Atualizar"
 
 msgid "Open in file manager"
 msgstr "Abrir no gerenciador de arquivos"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Excluir selecionados"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

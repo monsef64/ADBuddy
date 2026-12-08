@@ -46,6 +46,86 @@ msgstr "%s তৈরি করা যাচ্ছে না"
 msgid "write error (disk full?)"
 msgstr "লিখতে ত্রুটি (ডিস্ক পূর্ণ?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "ফোন তার অ্যাপের তালিকা দেখায়নি: %s"
+
+msgid "no answer"
+msgstr "কোনো উত্তর নেই"
+
+msgid "Could not read the app list"
+msgstr "অ্যাপের তালিকা পড়া যায়নি"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "%s-এর APK সেভ করা যায়নি: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "%s-এর APK সেভ করুন"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "%s সেভ করা হচ্ছে %s-এ"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "%dটি APK ফাইল %s-এ সেভ করা হচ্ছে"
+msgstr[1] "%dটি APK ফাইল %s-এ সেভ করা হচ্ছে"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "ফোনে %s খোলা হয়েছে"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s-এ খোলার মতো কোনো স্ক্রিন নেই"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "%s খোলা যায়নি: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s বন্ধ করা হয়েছে"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "%s বন্ধ করা যায়নি: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "ফোনে %s-এর অ্যাপ তথ্য দেখানো হচ্ছে"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "%s-এর অ্যাপ তথ্য খোলা যায়নি: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s আনইনস্টল করা হয়েছে"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "%s আনইনস্টল করা যায়নি: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s নিষ্ক্রিয় করা হয়েছে"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "%s নিষ্ক্রিয় করা যায়নি: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s সক্রিয় করা হয়েছে"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "%s সক্রিয় করা যায়নি: %s"
+
 msgid "adb server is not running"
 msgstr "adb সার্ভার চলছে না"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "ফোন থেকে %s কপি করা যায়নি: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "%s নিষ্ক্রিয় করা হচ্ছে..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "%s আনইনস্টল করা হচ্ছে..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "ফোল্ডার %s তৈরি করা যায়নি"
 
@@ -807,15 +895,18 @@ msgstr "ফাইল"
 msgid "Install APK"
 msgstr "APK ইনস্টল"
 
+msgid "Apps"
+msgstr "অ্যাপ"
+
 msgid "Settings"
 msgstr "সেটিংস"
+
+msgid "No device"
+msgstr "কোনো ডিভাইস নেই"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "কোনো ডিভাইস নেই"
 
 msgid "Connect a phone via USB"
 msgstr "USB দিয়ে একটি ফোন সংযুক্ত করুন"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "এখনও কিছু ইনস্টল হয়নি। ছাড়া প্যাকেজগুলো এখানে দেখা যাবে।"
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "ফোনের ব্যবহারকারীর জন্য সিস্টেম অ্যাপ \"%s\" (%s) সরাবেন? এটি ফোনের সিস্টেম ফাইলে থেকে যায় এবং ফ্যাক্টরি রিসেটের পরে ফিরে আসে। সিস্টেম অ্যাপ সরালে অন্য অ্যাপ বা ফিচার নষ্ট হতে পারে।"
+
+msgid "Uninstall system app"
+msgstr "সিস্টেম অ্যাপ আনইনস্টল করুন"
+
+msgid "Uninstall"
+msgstr "আনইনস্টল করুন"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "\"%s\" (%s) ফোন থেকে আনইনস্টল করবেন? এর ডেটাও মুছে যাবে।"
+
+msgid "Uninstall app"
+msgstr "অ্যাপ আনইনস্টল করুন"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "\"%s\" (%s) নিষ্ক্রিয় করবেন? এটি ফোন থেকে অদৃশ্য হয়ে যাবে এবং আবার সক্রিয় না করা পর্যন্ত চলবে না।"
+
+msgid "Disable app"
+msgstr "অ্যাপ নিষ্ক্রিয় করুন"
+
+msgid "Disable"
+msgstr "নিষ্ক্রিয় করুন"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "%s-এর APK ফাইল খোঁজা হচ্ছে..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "কপি করা হয়েছে: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "নিষ্ক্রিয়"
+
+msgctxt "app"
+msgid "System"
+msgstr "সিস্টেম"
+
+msgid "Open on the phone (Enter)"
+msgstr "ফোনে খুলুন (Enter)"
+
+msgid "Force stop"
+msgstr "জোর করে থামান"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "APK কম্পিউটার প্যানেলের ফোল্ডারে সেভ করুন"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "ফোনের ব্যবহারকারীর জন্য আনইনস্টল করুন (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "আনইনস্টল করুন (Del)"
+
+msgid "Search apps"
+msgstr "অ্যাপ খুঁজুন"
+
+msgid "Show system apps"
+msgstr "সিস্টেম অ্যাপ দেখান"
+
+msgid "Reading app names..."
+msgstr "অ্যাপের নাম পড়া হচ্ছে..."
+
+msgid "Refresh"
+msgstr "রিফ্রেশ"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "অ্যাপ দেখতে USB ডিবাগিং চালু থাকা একটি ফোন সংযুক্ত করুন।"
+
+msgid "Reading the app list..."
+msgstr "অ্যাপের তালিকা পড়া হচ্ছে..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "\"%s\"-এর সাথে কোনো অ্যাপ মেলেনি"
+
+msgid "No apps to show"
+msgstr "দেখানোর মতো কোনো অ্যাপ নেই"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d / %dটি অ্যাপ"
+msgstr[1] "%d / %dটি অ্যাপ"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%dটি অ্যাপ"
+msgstr[1] "%dটি অ্যাপ"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "ডাবল-ক্লিক করলে অ্যাপ খোলে - আরও বিকল্পের জন্য রাইট-ক্লিক করুন"
+
+msgid "Open on the phone"
+msgstr "ফোনে খুলুন"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "ফোনে অ্যাপের তথ্য"
+
+msgid "Save APK to computer"
+msgstr "APK কম্পিউটারে সেভ করুন"
+
+msgid "Copy package name"
+msgstr "প্যাকেজের নাম কপি করুন"
+
+msgid "Enable"
+msgstr "সক্রিয় করুন"
+
+msgid "Uninstall for the phone's user"
+msgstr "ফোনের ব্যবহারকারীর জন্য আনইনস্টল করুন"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "%s অনুবাদ লোড করা যায়নি"
 
@@ -1126,6 +1340,12 @@ msgstr "সিস্টেম বর্তমানে হালকা থিম
 
 msgid "Theme"
 msgstr "থিম"
+
+msgid "Animations"
+msgstr "অ্যানিমেশন"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "ট্যাব বদল, নির্বাচন ও হোভার ইফেক্ট, মসৃণ স্ক্রলিং, লোডিং নির্দেশক এবং থিম পরিবর্তনের ইফেক্ট"
 
 msgid "Theme transition"
 msgstr "থিম পরিবর্তনের অ্যানিমেশন"
@@ -1265,10 +1485,6 @@ msgstr "ফোনে ইনস্টল করুন"
 msgid "Open with default app"
 msgstr "ডিফল্ট অ্যাপে খুলুন"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "PC-তে ডাউনলোড (%d)"
@@ -1279,13 +1495,6 @@ msgstr "ফোনে আপলোড (%d)"
 
 msgid "Copy path"
 msgstr "পাথ কপি করুন"
-
-#, c-format
-msgid "Copied %s"
-msgstr "কপি করা হয়েছে: %s"
-
-msgid "Refresh"
-msgstr "রিফ্রেশ"
 
 msgid "Open in file manager"
 msgstr "ফাইল ম্যানেজারে খুলুন"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "নির্বাচিতগুলো মুছুন"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

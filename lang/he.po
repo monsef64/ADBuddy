@@ -46,6 +46,87 @@ msgstr "לא ניתן ליצור את %s"
 msgid "write error (disk full?)"
 msgstr "שגיאת כתיבה (הדיסק מלא?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "הטלפון לא הציג את רשימת האפליקציות שלו: %s"
+
+msgid "no answer"
+msgstr "אין תשובה"
+
+msgid "Could not read the app list"
+msgstr "לא ניתן לקרוא את רשימת האפליקציות"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "לא ניתן לשמור את ה-APK של %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "שמירת ה-APK של %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "שומר את %s אל %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "שומר %d קובץ APK אל %s"
+msgstr[1] "שומר %d קובצי APK אל %s"
+msgstr[2] "שומר %d קובצי APK אל %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s נפתחה בטלפון"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "אין ל-%s מסך שאפשר לפתוח"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "לא ניתן לפתוח את %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s הופסקה"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "לא ניתן לעצור את %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "מוצג מידע על האפליקציה %s בטלפון"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "לא ניתן לפתוח את המידע על האפליקציה %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s הוסרה"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "לא ניתן להסיר את %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s הושבתה"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "לא ניתן להשבית את %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s הופעלה"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "לא ניתן להפעיל את %s: %s"
+
 msgid "adb server is not running"
 msgstr "שרת adb אינו פועל"
 
@@ -665,6 +746,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "לא ניתן היה להעתיק את %s מהטלפון: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "משבית את %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "מסיר את %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "לא ניתן היה ליצור את התיקייה %s"
 
@@ -832,15 +921,18 @@ msgstr "קבצים"
 msgid "Install APK"
 msgstr "התקנת APK"
 
+msgid "Apps"
+msgstr "אפליקציות"
+
 msgid "Settings"
 msgstr "הגדרות"
+
+msgid "No device"
+msgstr "אין מכשיר"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "אין מכשיר"
 
 msgid "Connect a phone via USB"
 msgstr "חברו טלפון באמצעות USB"
@@ -1129,6 +1221,131 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "עדיין לא הותקן דבר. חבילות ששוחררו יופיעו כאן."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "להסיר את אפליקציית המערכת \"%s\" (%s) עבור המשתמש בטלפון? היא נשארת בקובצי המערכת של הטלפון וחוזרת אחרי איפוס להגדרות היצרן. הסרת אפליקציות מערכת עלולה לשבש אפליקציות או תכונות אחרות."
+
+msgid "Uninstall system app"
+msgstr "הסרת אפליקציית מערכת"
+
+msgid "Uninstall"
+msgstr "הסרה"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "להסיר את \"%s\" (%s) מהטלפון? גם הנתונים שלה יימחקו."
+
+msgid "Uninstall app"
+msgstr "הסרת אפליקציה"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "להשבית את \"%s\" (%s)? היא תיעלם מהטלפון ולא תוכל לפעול עד שתופעל שוב."
+
+msgid "Disable app"
+msgstr "השבתת אפליקציה"
+
+msgid "Disable"
+msgstr "השבתה"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "מחפש את קובצי ה-APK של %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "%s הועתק"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "מושבתת"
+
+msgctxt "app"
+msgid "System"
+msgstr "מערכת"
+
+msgid "Open on the phone (Enter)"
+msgstr "פתיחה בטלפון (Enter)"
+
+msgid "Force stop"
+msgstr "עצירה בכפייה"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "שמירת ה-APK בתיקייה של חלונית המחשב"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "הסרה עבור המשתמש בטלפון (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "הסרה (Del)"
+
+msgid "Search apps"
+msgstr "חיפוש אפליקציות"
+
+msgid "Show system apps"
+msgstr "הצגת אפליקציות מערכת"
+
+msgid "Reading app names..."
+msgstr "קורא את שמות האפליקציות..."
+
+msgid "Refresh"
+msgstr "רענון"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "יש לחבר טלפון שבו ניפוי באגים ב-USB מופעל כדי לראות את האפליקציות שלו."
+
+msgid "Reading the app list..."
+msgstr "קורא את רשימת האפליקציות..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "אין אפליקציה שמתאימה ל-\"%s\""
+
+msgid "No apps to show"
+msgstr "אין אפליקציות להצגה"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d מתוך %d אפליקציה"
+msgstr[1] "%d מתוך %d אפליקציות"
+msgstr[2] "%d מתוך %d אפליקציות"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d אפליקציה"
+msgstr[1] "%d אפליקציות"
+msgstr[2] "%d אפליקציות"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "לחיצה כפולה פותחת אפליקציה - לחיצה ימנית לאפשרויות נוספות"
+
+msgid "Open on the phone"
+msgstr "פתיחה בטלפון"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "מידע על האפליקציה בטלפון"
+
+msgid "Save APK to computer"
+msgstr "שמירת ה-APK במחשב"
+
+msgid "Copy package name"
+msgstr "העתקת שם החבילה"
+
+msgid "Enable"
+msgstr "הפעלה"
+
+msgid "Uninstall for the phone's user"
+msgstr "הסרה עבור המשתמש בטלפון"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "לא ניתן היה לטעון את התרגום ל%s"
 
@@ -1153,6 +1370,12 @@ msgstr "המערכת משתמשת כעת בערכת נושא בהירה"
 
 msgid "Theme"
 msgstr "ערכת נושא"
+
+msgid "Animations"
+msgstr "הנפשות"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "מעבר בין כרטיסיות, אפקטים של בחירה וריחוף, גלילה חלקה, מחווני טעינה ומעבר ערכת הנושא"
 
 msgid "Theme transition"
 msgstr "מעבר ערכת נושא"
@@ -1292,10 +1515,6 @@ msgstr "התקנה בטלפון"
 msgid "Open with default app"
 msgstr "פתיחה באפליקציית ברירת המחדל"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "הורדה למחשב (%d)"
@@ -1306,13 +1525,6 @@ msgstr "העלאה לטלפון (%d)"
 
 msgid "Copy path"
 msgstr "העתקת נתיב"
-
-#, c-format
-msgid "Copied %s"
-msgstr "%s הועתק"
-
-msgid "Refresh"
-msgstr "רענון"
 
 msgid "Open in file manager"
 msgstr "פתיחה במנהל הקבצים"
@@ -1325,9 +1537,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "מחיקת הנבחרים"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

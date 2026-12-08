@@ -21,6 +21,8 @@ typedef struct Settings {
     bool  mirrorScreenOff; // turn the phone's display off while mirroring
     int   mirrorPanelWidth;   // docked panel width in unscaled pixels (0 = default)
     char  language[16];    // interface language code ("" = the system language)
+    bool  animations;      // tab / selection / hover animations, smooth scrolling, theme transition
+    bool  appsShowSystem;  // Apps tab: list the phone's system apps too
 } Settings;
 
 extern Settings g_settings;
@@ -35,5 +37,7 @@ const char *settings_path(void);
 void        settings_override_theme(int theme);
 // Never write the file in this process (the separate mirror window shares it).
 void        settings_set_read_only(bool readOnly);
+// True when animations should play: the setting, unless ADBUDDY_ANIMATIONS=0/1 overrides it.
+bool        settings_animations(void);
 
 #endif

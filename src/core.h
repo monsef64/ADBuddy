@@ -114,6 +114,8 @@ bool core_take_quick_result(QuickResult *out);
 // Transfers -----------------------------------------------------------------
 int  core_add_push(const char *serial, const char *const *localPaths, int count, const char *remoteDir);
 int  core_add_pull(const char *serial, const char *const *remotePaths, int count, const char *localDir);
+// Like core_add_pull, saving source i as names[i] in localDir (e.g. base.apk -> com.app.apk).
+int  core_add_pull_as(const char *serial, const char *const *remotePaths, const char *const *names, int count, const char *localDir, const char *title);
 int  core_add_install(const char *serial, const char *packagePath, int flags);
 int  core_add_drag_export(const char *serial, const char *const *remotePaths, int count);
 // Like a drag export, but into `dstDir` (kept after exit): files opened with the default app.

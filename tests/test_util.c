@@ -10,6 +10,7 @@
 #include "platform.h"
 #include "yuv.h"
 #include "iconraster.h"
+#include "applist.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -352,6 +353,97 @@ static void test_iconraster(void) {
     ic_free(&c);
 }
 
+typedef struct { int n; char pkg[8][64]; char label[8][64]; bool sys[8]; } LabelLog;
+static void collect_label(const char *pkg, const char *label, bool system, void *ud) {
+    LabelLog *l = (LabelLog *)ud;
+    if (l->n >= 8) return;
+    snprintf(l->pkg[l->n], sizeof(l->pkg[0]), "%s", pkg);
+    snprintf(l->label[l->n], sizeof(l->label[0]), "%s", label);
+    l->sys[l->n] = system;
+    l->n++;
+}
+
+static void test_applist(void) {
+    // pm list packages -f, then the system and disabled lists
+    const char *pm =
+        "package:/data/app/~~Zk1Qx_w==/com.whatsapp-Ab9Tq==/base.apk=com.whatsapp\r\n"
+        "package:/system/priv-app/Settings/Settings.apk=com.android.settings\n"
+        "package:/system/app/Facebook/Facebook.apk=com.facebook.katana\n"
+        "package:/data/app/bad/base.apk=evil;rm -rf /\n"   // not a package name: dropped
+        "garbage line\n"
+        APPLIST_SYSTEM_MARK "\n"
+        "package:com.android.settings\n"
+        "package:com.facebook.katana\n"
+        APPLIST_DISABLED_MARK "\n"
+        "package:com.facebook.katana\n";
+    AppEntry *apps = NULL;
+    int n = applist_parse_packages(pm, &apps);
+    CHECK(n == 3);
+    if (n == 3) {
+        CHECK(!strcmp(apps[0].pkg, "com.android.settings"));   // sorted by package
+        CHECK(!strcmp(apps[1].pkg, "com.facebook.katana"));
+        CHECK(!strcmp(apps[2].pkg, "com.whatsapp"));
+        CHECK(!strcmp(apps[2].apk, "/data/app/~~Zk1Qx_w==/com.whatsapp-Ab9Tq==/base.apk"));   // '=' inside the path
+        CHECK(apps[0].system && !apps[0].disabled);
+        CHECK(apps[1].system && apps[1].disabled);
+        CHECK(!apps[2].system && !apps[2].disabled);
+        CHECK(applist_find(apps, n, "com.whatsapp") == 2);
+        CHECK(applist_find(apps, n, "com.facebook.katana") == 1);
+        CHECK(applist_find(apps, n, "com.missing") == -1);
+        CHECK(!strcmp(applist_display_name(&apps[2]), "com.whatsapp"));   // no name yet
+    }
+    free(apps);
+    apps = NULL;
+    CHECK(applist_parse_packages("cmd: Can't find service: package\n", &apps) == -1 && apps == NULL);
+    CHECK(applist_parse_packages(APPLIST_SYSTEM_MARK "\n" APPLIST_DISABLED_MARK "\n", &apps) == -1);
+
+    // scrcpy list_apps output (system apps first, long names on their own line)
+    const char *scrcpy =
+        "[server] INFO: Device: [samsung] SM-S911B (Android 15)\n"
+        "[server] INFO: Processing Android apps... (this may take some time)\n"
+        "[server] INFO: List of apps:\n"
+        " * Settings                       com.android.settings\n"
+        " - Lens Distortions: Photo Effects Editor\n"
+        "                                  com.lensdistortions.ld\n"
+        " - My  App                        com.example.my_app\n"
+        " - \xd0\xaf\xd0\xbd\xd0\xb4\xd0\xb5\xd0\xba\xd1\x81 \xd0\x9a\xd0\xb0\xd1\x80\xd1\x82\xd1\x8b                   ru.yandex.yandexmaps\n";
+    LabelLog log = { 0 };
+    int c = applist_parse_labels(scrcpy, collect_label, &log);
+    CHECK(c == 4 && log.n == 4);
+    if (log.n == 4) {
+        CHECK(!strcmp(log.pkg[0], "com.android.settings") && !strcmp(log.label[0], "Settings") && log.sys[0]);
+        CHECK(!strcmp(log.pkg[1], "com.lensdistortions.ld") && !strcmp(log.label[1], "Lens Distortions: Photo Effects Editor") && !log.sys[1]);
+        CHECK(!strcmp(log.pkg[2], "com.example.my_app") && !strcmp(log.label[2], "My  App"));
+        CHECK(!strcmp(log.pkg[3], "ru.yandex.yandexmaps") && !strcmp(log.label[3], "\xd0\xaf\xd0\xbd\xd0\xb4\xd0\xb5\xd0\xba\xd1\x81 \xd0\x9a\xd0\xb0\xd1\x80\xd1\x82\xd1\x8b"));
+    }
+    log.n = 0;
+    CHECK(applist_parse_labels("ERROR: Could not invoke method\n", collect_label, &log) == 0 && log.n == 0);
+
+    // package names go into shell commands
+    CHECK(applist_valid_package("com.whatsapp"));
+    CHECK(applist_valid_package("com.example.my_app2"));
+    CHECK(!applist_valid_package(""));
+    CHECK(!applist_valid_package("com.x;reboot"));
+    CHECK(!applist_valid_package("com.x y"));
+    CHECK(!applist_valid_package("-k"));
+    CHECK(!applist_valid_package("com.x'"));
+    CHECK(!applist_valid_package("$(id)"));
+
+    AppEntry a = { 0 }, b = { 0 };
+    snprintf(a.pkg, sizeof(a.pkg), "com.spotify.music");
+    snprintf(a.label, sizeof(a.label), "Spotify");
+    snprintf(b.pkg, sizeof(b.pkg), "com.android.chrome");
+    snprintf(b.label, sizeof(b.label), "chrome");
+    CHECK(applist_matches(&a, "SPOT"));
+    CHECK(applist_matches(&a, "music"));   // the package name counts too
+    CHECK(applist_matches(&a, ""));
+    CHECK(!applist_matches(&a, "chrome"));
+    CHECK(!strcmp(applist_display_name(&a), "Spotify"));
+    CHECK(applist_cmp(&b, &a) < 0);   // case-insensitive: chrome < Spotify
+    CHECK(applist_cmp(&a, &b) > 0);
+    CHECK(applist_cmp(&a, &a) == 0);
+}
+
 int main(void) {
     test_strings();
     test_remote_paths();
@@ -365,6 +457,7 @@ int main(void) {
     test_name_numbered();
     test_phone_volumes();
     test_iconraster();
+    test_applist();
     printf("%d checks, %d failed\n", g_run, g_failed);
     return g_failed ? 1 : 0;
 }

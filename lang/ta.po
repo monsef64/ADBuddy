@@ -46,6 +46,86 @@ msgstr "%s-ஐ உருவாக்க முடியவில்லை"
 msgid "write error (disk full?)"
 msgstr "எழுதுவதில் பிழை (வட்டு நிரம்பியதா?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "ஃபோன் தன் ஆப்ஸைப் பட்டியலிடவில்லை: %s"
+
+msgid "no answer"
+msgstr "பதில் இல்லை"
+
+msgid "Could not read the app list"
+msgstr "ஆப்ஸ் பட்டியலைப் படிக்க முடியவில்லை"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "%s இன் APK-ஐச் சேமிக்க முடியவில்லை: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "%s இன் APK-ஐச் சேமி"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "%s ஐ %s இல் சேமிக்கிறது"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "%d APK கோப்பை %s இல் சேமிக்கிறது"
+msgstr[1] "%d APK கோப்புகளை %s இல் சேமிக்கிறது"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s ஃபோனில் திறக்கப்பட்டது"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s இல் திறக்க எந்தத் திரையும் இல்லை"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "%s ஐத் திறக்க முடியவில்லை: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s நிறுத்தப்பட்டது"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "%s ஐ நிறுத்த முடியவில்லை: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "%s இன் ஆப்ஸ் தகவல் ஃபோனில் காட்டப்படுகிறது"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "%s இன் ஆப்ஸ் தகவலைத் திறக்க முடியவில்லை: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s நிறுவல் நீக்கப்பட்டது"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "%s ஐ நிறுவல் நீக்க முடியவில்லை: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s முடக்கப்பட்டது"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "%s ஐ முடக்க முடியவில்லை: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s இயக்கப்பட்டது"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "%s ஐ இயக்க முடியவில்லை: %s"
+
 msgid "adb server is not running"
 msgstr "adb சேவையகம் இயங்கவில்லை"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "ஃபோனிலிருந்து %s-ஐ நகலெடுக்க முடியவில்லை: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "%s ஐ முடக்குகிறது..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "%s ஐ நிறுவல் நீக்குகிறது..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "%s கோப்புறையை உருவாக்க முடியவில்லை"
 
@@ -807,15 +895,18 @@ msgstr "கோப்புகள்"
 msgid "Install APK"
 msgstr "APK நிறுவு"
 
+msgid "Apps"
+msgstr "ஆப்ஸ்"
+
 msgid "Settings"
 msgstr "அமைப்புகள்"
+
+msgid "No device"
+msgstr "சாதனம் இல்லை"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "சாதனம் இல்லை"
 
 msgid "Connect a phone via USB"
 msgstr "USB மூலம் ஃபோனை இணைக்கவும்"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "இன்னும் எதுவும் நிறுவப்படவில்லை. நீங்கள் விடும் தொகுப்புகள் இங்கே தோன்றும்."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "ஃபோனின் பயனருக்கு சிஸ்டம் ஆப்ஸ் \"%s\" (%s) ஐ அகற்றவா? இது ஃபோனின் சிஸ்டம் கோப்புகளில் இருக்கும், ஃபேக்டரி ரீசெட்டுக்குப் பிறகு திரும்ப வரும். சிஸ்டம் ஆப்ஸை அகற்றினால் மற்ற ஆப்ஸ் அல்லது அம்சங்கள் பழுதாகலாம்."
+
+msgid "Uninstall system app"
+msgstr "சிஸ்டம் ஆப்ஸை நிறுவல் நீக்கு"
+
+msgid "Uninstall"
+msgstr "நிறுவல் நீக்கு"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "\"%s\" (%s) ஐ ஃபோனிலிருந்து நிறுவல் நீக்கவா? அதன் தரவும் நீக்கப்படும்."
+
+msgid "Uninstall app"
+msgstr "ஆப்ஸை நிறுவல் நீக்கு"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "\"%s\" (%s) ஐ முடக்கவா? இது ஃபோனிலிருந்து மறைந்துவிடும், மீண்டும் இயக்கும் வரை இயங்காது."
+
+msgid "Disable app"
+msgstr "ஆப்ஸை முடக்கு"
+
+msgid "Disable"
+msgstr "முடக்கு"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "%s இன் APK கோப்புகளைத் தேடுகிறது..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "நகலெடுக்கப்பட்டது: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "முடக்கப்பட்டது"
+
+msgctxt "app"
+msgid "System"
+msgstr "சிஸ்டம்"
+
+msgid "Open on the phone (Enter)"
+msgstr "ஃபோனில் திற (Enter)"
+
+msgid "Force stop"
+msgstr "கட்டாயமாக நிறுத்து"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "APK-ஐ கணினிப் பலகத்தின் கோப்புறையில் சேமி"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "ஃபோனின் பயனருக்கு நிறுவல் நீக்கு (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "நிறுவல் நீக்கு (Del)"
+
+msgid "Search apps"
+msgstr "ஆப்ஸைத் தேடு"
+
+msgid "Show system apps"
+msgstr "சிஸ்டம் ஆப்ஸைக் காட்டு"
+
+msgid "Reading app names..."
+msgstr "ஆப்ஸ் பெயர்களைப் படிக்கிறது..."
+
+msgid "Refresh"
+msgstr "புதுப்பி"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "ஆப்ஸைப் பார்க்க USB பிழைத்திருத்தம் இயக்கப்பட்ட ஃபோனை இணைக்கவும்."
+
+msgid "Reading the app list..."
+msgstr "ஆப்ஸ் பட்டியலைப் படிக்கிறது..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "\"%s\" உடன் எந்த ஆப்ஸும் பொருந்தவில்லை"
+
+msgid "No apps to show"
+msgstr "காட்ட ஆப்ஸ் எதுவும் இல்லை"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d / %d ஆப்ஸ்"
+msgstr[1] "%d / %d ஆப்ஸ்"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d ஆப்ஸ்"
+msgstr[1] "%d ஆப்ஸ்"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "இருமுறை கிளிக் செய்தால் ஆப்ஸ் திறக்கும் - மேலும் விருப்பங்களுக்கு வலது கிளிக் செய்யவும்"
+
+msgid "Open on the phone"
+msgstr "ஃபோனில் திற"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "ஃபோனில் ஆப்ஸ் தகவல்"
+
+msgid "Save APK to computer"
+msgstr "APK-ஐ கணினியில் சேமி"
+
+msgid "Copy package name"
+msgstr "தொகுப்புப் பெயரை நகலெடு"
+
+msgid "Enable"
+msgstr "இயக்கு"
+
+msgid "Uninstall for the phone's user"
+msgstr "ஃபோனின் பயனருக்கு நிறுவல் நீக்கு"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "%s மொழிபெயர்ப்பை ஏற்ற முடியவில்லை"
 
@@ -1126,6 +1340,12 @@ msgstr "சிஸ்டம் தற்போது ஒளி தீமைப்
 
 msgid "Theme"
 msgstr "தீம்"
+
+msgid "Animations"
+msgstr "அனிமேஷன்கள்"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "தாவல் மாற்றம், தேர்வு மற்றும் ஹோவர் விளைவுகள், மென்மையான உருட்டல், ஏற்றுதல் குறிகாட்டிகள் மற்றும் தீம் மாற்ற விளைவு"
 
 msgid "Theme transition"
 msgstr "தீம் மாற்றம்"
@@ -1265,10 +1485,6 @@ msgstr "ஃபோனில் நிறுவு"
 msgid "Open with default app"
 msgstr "இயல்புநிலை ஆப்ஸில் திற"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "PC-க்குப் பதிவிறக்கு (%d)"
@@ -1279,13 +1495,6 @@ msgstr "ஃபோனுக்குப் பதிவேற்று (%d)"
 
 msgid "Copy path"
 msgstr "பாதையை நகலெடு"
-
-#, c-format
-msgid "Copied %s"
-msgstr "நகலெடுக்கப்பட்டது: %s"
-
-msgid "Refresh"
-msgstr "புதுப்பி"
 
 msgid "Open in file manager"
 msgstr "கோப்பு மேலாளரில் திற"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "தேர்ந்தெடுத்தவற்றை நீக்கு"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

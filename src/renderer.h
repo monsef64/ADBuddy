@@ -82,6 +82,7 @@ typedef enum IconId {
     ICON_CAMERA,         // screenshot
     ICON_SD_CARD,        // phone memory card
     ICON_GLOBE,          // language
+    ICON_SEARCH,         // magnifier (search box)
     ICON_COUNT
 } IconId;
 

@@ -46,6 +46,85 @@ msgstr "無法建立 %s"
 msgid "write error (disk full?)"
 msgstr "寫入錯誤（磁碟已滿？）"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "手機未列出其應用程式：%s"
+
+msgid "no answer"
+msgstr "沒有回應"
+
+msgid "Could not read the app list"
+msgstr "無法讀取應用程式清單"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "無法儲存 %s 的 APK：%s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "儲存 %s 的 APK"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "正在將 %s 儲存到 %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "正在將 %d 個 APK 檔案儲存到 %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "已在手機上開啟 %s"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s 沒有可開啟的畫面"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "無法開啟 %s：%s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "已停止 %s"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "無法停止 %s：%s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "正在手機上顯示 %s 的應用程式資訊"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "無法開啟 %s 的應用程式資訊：%s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "已解除安裝 %s"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "無法解除安裝 %s：%s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "已停用 %s"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "無法停用 %s：%s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "已啟用 %s"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "無法啟用 %s：%s"
+
 msgid "adb server is not running"
 msgstr "adb 伺服器未執行"
 
@@ -615,6 +694,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "無法從手機複製 %s：%s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "正在停用 %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "正在解除安裝 %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "無法建立資料夾 %s"
 
@@ -782,15 +869,18 @@ msgstr "檔案"
 msgid "Install APK"
 msgstr "安裝 APK"
 
+msgid "Apps"
+msgstr "應用程式"
+
 msgid "Settings"
 msgstr "設定"
+
+msgid "No device"
+msgstr "無裝置"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "無裝置"
 
 msgid "Connect a phone via USB"
 msgstr "透過 USB 連線手機"
@@ -1075,6 +1165,127 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "尚未安裝任何內容。放下的安裝套件將顯示在這裡。"
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "要為手機使用者移除系統應用程式「%s」(%s) 嗎？它仍會保留在手機的系統檔案中，恢復原廠設定後會回來。移除系統應用程式可能導致其他應用程式或功能出錯。"
+
+msgid "Uninstall system app"
+msgstr "解除安裝系統應用程式"
+
+msgid "Uninstall"
+msgstr "解除安裝"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "要從手機解除安裝「%s」(%s) 嗎？其資料也會被刪除。"
+
+msgid "Uninstall app"
+msgstr "解除安裝應用程式"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "要停用「%s」(%s) 嗎？它會從手機上消失，重新啟用之前無法執行。"
+
+msgid "Disable app"
+msgstr "停用應用程式"
+
+msgid "Disable"
+msgstr "停用"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "正在尋找 %s 的 APK 檔案..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "已複製 %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "已停用"
+
+msgctxt "app"
+msgid "System"
+msgstr "系統"
+
+msgid "Open on the phone (Enter)"
+msgstr "在手機上開啟 (Enter)"
+
+msgid "Force stop"
+msgstr "強制停止"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "將 APK 儲存到電腦面板的資料夾"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "為手機使用者解除安裝 (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "解除安裝 (Del)"
+
+msgid "Search apps"
+msgstr "搜尋應用程式"
+
+msgid "Show system apps"
+msgstr "顯示系統應用程式"
+
+msgid "Reading app names..."
+msgstr "正在讀取應用程式名稱..."
+
+msgid "Refresh"
+msgstr "重新整理"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "連接已開啟 USB 偵錯的手機以查看其應用程式。"
+
+msgid "Reading the app list..."
+msgstr "正在讀取應用程式清單..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "沒有符合「%s」的應用程式"
+
+msgid "No apps to show"
+msgstr "沒有可顯示的應用程式"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d / %d 個應用程式"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d 個應用程式"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "按兩下開啟應用程式 - 按右鍵查看更多"
+
+msgid "Open on the phone"
+msgstr "在手機上開啟"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "手機上的應用程式資訊"
+
+msgid "Save APK to computer"
+msgstr "將 APK 儲存到電腦"
+
+msgid "Copy package name"
+msgstr "複製套件名稱"
+
+msgid "Enable"
+msgstr "啟用"
+
+msgid "Uninstall for the phone's user"
+msgstr "為手機使用者解除安裝"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "無法載入%s翻譯"
 
@@ -1099,6 +1310,12 @@ msgstr "系統當前使用淺色主題"
 
 msgid "Theme"
 msgstr "主題"
+
+msgid "Animations"
+msgstr "動畫"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "切換分頁、選取與滑鼠停留效果、平滑捲動、載入指示和主題切換效果"
 
 msgid "Theme transition"
 msgstr "主題切換效果"
@@ -1238,10 +1455,6 @@ msgstr "安裝到手機"
 msgid "Open with default app"
 msgstr "用預設應用程式開啟"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "下載到電腦 (%d)"
@@ -1252,13 +1465,6 @@ msgstr "上傳到手機 (%d)"
 
 msgid "Copy path"
 msgstr "複製路徑"
-
-#, c-format
-msgid "Copied %s"
-msgstr "已複製 %s"
-
-msgid "Refresh"
-msgstr "重新整理"
 
 msgid "Open in file manager"
 msgstr "在檔案管理器中開啟"
@@ -1271,9 +1477,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "刪除所選項"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

@@ -269,6 +269,8 @@ set(ADBUDDY_SOURCES
     src/iconraster.c
     src/core.c
     src/install.c
+    src/apps.c
+    src/applist.c
     src/adb.c
     src/util.c
     src/theme.c
@@ -385,7 +387,7 @@ if(ADBUDDY_BUILD_TESTS AND NOT CMAKE_CROSSCOMPILING)
     else()
         set(ADBUDDY_TEST_PLATFORM src/platform_posix.c)
     endif()
-    add_executable(test_util tests/test_util.c src/util.c src/settings.c src/theme.c src/iconraster.c src/yuv.c ${ADBUDDY_TEST_PLATFORM})
+    add_executable(test_util tests/test_util.c src/util.c src/applist.c src/settings.c src/theme.c src/iconraster.c src/yuv.c ${ADBUDDY_TEST_PLATFORM})
     target_link_libraries(test_util PRIVATE adbuddy_i18n)
     target_include_directories(test_util PRIVATE src vendor/clay ${ADBUDDY_GEN_DIR})
     add_dependencies(test_util adbuddy_assets)

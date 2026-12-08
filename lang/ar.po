@@ -46,6 +46,90 @@ msgstr "تعذّر إنشاء %s"
 msgid "write error (disk full?)"
 msgstr "خطأ في الكتابة (هل القرص ممتلئ؟)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "لم يعرض الهاتف قائمة تطبيقاته: %s"
+
+msgid "no answer"
+msgstr "لا يوجد رد"
+
+msgid "Could not read the app list"
+msgstr "تعذّرت قراءة قائمة التطبيقات"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "تعذّر حفظ ملف APK لـ %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "حفظ ملف APK لـ %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "جارٍ حفظ %s في %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "جارٍ حفظ %d ملف APK في %s"
+msgstr[1] "جارٍ حفظ %d ملف APK في %s"
+msgstr[2] "جارٍ حفظ %d ملفي APK في %s"
+msgstr[3] "جارٍ حفظ %d ملفات APK في %s"
+msgstr[4] "جارٍ حفظ %d ملفًا APK في %s"
+msgstr[5] "جارٍ حفظ %d ملف APK في %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "فُتح %s على الهاتف"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "لا توجد شاشة لفتحها في %s"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "تعذّر فتح %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "أُوقف %s"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "تعذّر إيقاف %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "جارٍ عرض معلومات التطبيق %s على الهاتف"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "تعذّر فتح معلومات التطبيق %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "أُلغي تثبيت %s"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "تعذّر إلغاء تثبيت %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "عُطّل %s"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "تعذّر تعطيل %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "فُعّل %s"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "تعذّر تفعيل %s: %s"
+
 msgid "adb server is not running"
 msgstr "خادم adb لا يعمل"
 
@@ -740,6 +824,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "تعذّر نسخ %s من الهاتف: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "جارٍ تعطيل %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "جارٍ إلغاء تثبيت %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "تعذّر إنشاء المجلد %s"
 
@@ -907,15 +999,18 @@ msgstr "الملفات"
 msgid "Install APK"
 msgstr "تثبيت APK"
 
+msgid "Apps"
+msgstr "التطبيقات"
+
 msgid "Settings"
 msgstr "الإعدادات"
+
+msgid "No device"
+msgstr "لا يوجد جهاز"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "لا يوجد جهاز"
 
 msgid "Connect a phone via USB"
 msgstr "وصّل هاتفًا عبر USB"
@@ -1210,6 +1305,137 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "لم يُثبَّت شيء بعد. ستظهر الحزم التي تفلتها هنا."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "هل تريد إزالة تطبيق النظام \"%s\" (%s) لمستخدم الهاتف؟ يبقى في ملفات نظام الهاتف ويعود بعد إعادة ضبط المصنع. قد تؤدي إزالة تطبيقات النظام إلى تعطّل تطبيقات أو ميزات أخرى."
+
+msgid "Uninstall system app"
+msgstr "إلغاء تثبيت تطبيق نظام"
+
+msgid "Uninstall"
+msgstr "إلغاء التثبيت"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "هل تريد إلغاء تثبيت \"%s\" (%s) من الهاتف؟ تُحذف بياناته أيضًا."
+
+msgid "Uninstall app"
+msgstr "إلغاء تثبيت التطبيق"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "هل تريد تعطيل \"%s\" (%s)؟ يختفي من الهاتف ولا يمكن تشغيله حتى يُفعَّل من جديد."
+
+msgid "Disable app"
+msgstr "تعطيل التطبيق"
+
+msgid "Disable"
+msgstr "تعطيل"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "جارٍ البحث عن ملفات APK لـ %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "نُسخ %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "معطّل"
+
+msgctxt "app"
+msgid "System"
+msgstr "نظام"
+
+msgid "Open on the phone (Enter)"
+msgstr "فتح على الهاتف (Enter)"
+
+msgid "Force stop"
+msgstr "فرض الإيقاف"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "حفظ ملف APK في مجلد لوحة الكمبيوتر"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "إلغاء التثبيت لمستخدم الهاتف (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "إلغاء التثبيت (Del)"
+
+msgid "Search apps"
+msgstr "البحث في التطبيقات"
+
+msgid "Show system apps"
+msgstr "إظهار تطبيقات النظام"
+
+msgid "Reading app names..."
+msgstr "جارٍ قراءة أسماء التطبيقات..."
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "وصّل هاتفًا مفعّلًا فيه تصحيح أخطاء USB لرؤية تطبيقاته."
+
+msgid "Reading the app list..."
+msgstr "جارٍ قراءة قائمة التطبيقات..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "لا يوجد تطبيق يطابق \"%s\""
+
+msgid "No apps to show"
+msgstr "لا توجد تطبيقات لعرضها"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d من %d تطبيق"
+msgstr[1] "%d من %d تطبيق"
+msgstr[2] "%d من %d تطبيقين"
+msgstr[3] "%d من %d تطبيقات"
+msgstr[4] "%d من %d تطبيقًا"
+msgstr[5] "%d من %d تطبيق"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "%d تطبيق"
+msgstr[1] "%d تطبيق"
+msgstr[2] "%d تطبيقان"
+msgstr[3] "%d تطبيقات"
+msgstr[4] "%d تطبيقًا"
+msgstr[5] "%d تطبيق"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "انقر نقرًا مزدوجًا لفتح تطبيق - انقر بزر الماوس الأيمن للمزيد"
+
+msgid "Open on the phone"
+msgstr "فتح على الهاتف"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "معلومات التطبيق على الهاتف"
+
+msgid "Save APK to computer"
+msgstr "حفظ ملف APK على الكمبيوتر"
+
+msgid "Copy package name"
+msgstr "نسخ اسم الحزمة"
+
+msgid "Enable"
+msgstr "تفعيل"
+
+msgid "Uninstall for the phone's user"
+msgstr "إلغاء التثبيت لمستخدم الهاتف"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "تعذّر تحميل الترجمة %s"
 
@@ -1234,6 +1460,12 @@ msgstr "يستخدم النظام حاليًا مظهرًا فاتحًا"
 
 msgid "Theme"
 msgstr "المظهر"
+
+msgid "Animations"
+msgstr "الحركات"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "تبديل التبويبات، وتأثيرات التحديد والتمرير فوق العناصر، والتمرير السلس، ومؤشرات التحميل، وانتقال السمة"
 
 msgid "Theme transition"
 msgstr "انتقال المظهر"
@@ -1373,10 +1605,6 @@ msgstr "تثبيت على الهاتف"
 msgid "Open with default app"
 msgstr "فتح بالتطبيق الافتراضي"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "تنزيل إلى الكمبيوتر (%d)"
@@ -1387,13 +1615,6 @@ msgstr "رفع إلى الهاتف (%d)"
 
 msgid "Copy path"
 msgstr "نسخ المسار"
-
-#, c-format
-msgid "Copied %s"
-msgstr "نُسخ %s"
-
-msgid "Refresh"
-msgstr "تحديث"
 
 msgid "Open in file manager"
 msgstr "فتح في مدير الملفات"
@@ -1406,9 +1627,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "حذف المحدد"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"

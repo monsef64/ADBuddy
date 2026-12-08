@@ -46,6 +46,86 @@ msgstr "haiwezi kuunda %s"
 msgid "write error (disk full?)"
 msgstr "hitilafu ya kuandika (diski imejaa?)"
 
+#, c-format
+msgid "The phone did not list its apps: %s"
+msgstr "Simu haikuorodhesha programu zake: %s"
+
+msgid "no answer"
+msgstr "hakuna jibu"
+
+msgid "Could not read the app list"
+msgstr "Imeshindwa kusoma orodha ya programu"
+
+#, c-format
+msgid "Could not save the APK of %s: %s"
+msgstr "Imeshindwa kuhifadhi APK ya %s: %s"
+
+#, c-format
+msgid "Save APK of %s"
+msgstr "Hifadhi APK ya %s"
+
+#, c-format
+msgid "Saving %s to %s"
+msgstr "Inahifadhi %s kwenye %s"
+
+#, c-format
+msgid "Saving %d APK file to %s"
+msgid_plural "Saving %d APK files to %s"
+msgstr[0] "Inahifadhi faili %d ya APK kwenye %s"
+msgstr[1] "Inahifadhi faili %d za APK kwenye %s"
+
+#, c-format
+msgid "Opened %s on the phone"
+msgstr "%s imefunguliwa kwenye simu"
+
+#, c-format
+msgid "%s has no screen to open"
+msgstr "%s haina skrini ya kufungua"
+
+#, c-format
+msgid "Could not open %s: %s"
+msgstr "Imeshindwa kufungua %s: %s"
+
+#, c-format
+msgid "Stopped %s"
+msgstr "%s imesimamishwa"
+
+#, c-format
+msgid "Could not stop %s: %s"
+msgstr "Imeshindwa kusimamisha %s: %s"
+
+#, c-format
+msgid "Showing the app info of %s on the phone"
+msgstr "Inaonyesha maelezo ya programu %s kwenye simu"
+
+#, c-format
+msgid "Could not open the app info of %s: %s"
+msgstr "Imeshindwa kufungua maelezo ya programu %s: %s"
+
+#, c-format
+msgid "Uninstalled %s"
+msgstr "%s imeondolewa"
+
+#, c-format
+msgid "Could not uninstall %s: %s"
+msgstr "Imeshindwa kuondoa %s: %s"
+
+#, c-format
+msgid "Disabled %s"
+msgstr "%s imezimwa"
+
+#, c-format
+msgid "Could not disable %s: %s"
+msgstr "Imeshindwa kuzima %s: %s"
+
+#, c-format
+msgid "Enabled %s"
+msgstr "%s imewashwa"
+
+#, c-format
+msgid "Could not enable %s: %s"
+msgstr "Imeshindwa kuwasha %s: %s"
+
 msgid "adb server is not running"
 msgstr "Seva ya adb haifanyi kazi"
 
@@ -640,6 +720,14 @@ msgid "Could not copy %s from the phone: %s"
 msgstr "Haikuweza kunakili %s kutoka kwenye simu: %s"
 
 #, c-format
+msgid "Disabling %s..."
+msgstr "Inazima %s..."
+
+#, c-format
+msgid "Uninstalling %s..."
+msgstr "Inaondoa %s..."
+
+#, c-format
 msgid "Could not create folder %s"
 msgstr "Haikuweza kuunda folda %s"
 
@@ -807,15 +895,18 @@ msgstr "Faili"
 msgid "Install APK"
 msgstr "Sakinisha APK"
 
+msgid "Apps"
+msgstr "Programu"
+
 msgid "Settings"
 msgstr "Mipangilio"
+
+msgid "No device"
+msgstr "Hakuna kifaa"
 
 #, c-format
 msgid "Android %s  -  %s"
 msgstr "Android %s  -  %s"
-
-msgid "No device"
-msgstr "Hakuna kifaa"
 
 msgid "Connect a phone via USB"
 msgstr "Unganisha simu kupitia USB"
@@ -1102,6 +1193,129 @@ msgid "Nothing installed yet. Dropped packages will show up here."
 msgstr "Hakuna kilichosakinishwa bado. Vifurushi utakavyodondosha vitaonekana hapa."
 
 #, c-format
+msgid "Remove the system app \"%s\" (%s) for the phone's user? It stays in the phone's system files and comes back after a factory reset. Removing system apps can break other apps or features."
+msgstr "Ungependa kuondoa programu ya mfumo \"%s\" (%s) kwa mtumiaji wa simu? Inabaki kwenye faili za mfumo wa simu na inarudi baada ya kurejesha mipangilio ya kiwandani. Kuondoa programu za mfumo kunaweza kuharibu programu au vipengele vingine."
+
+msgid "Uninstall system app"
+msgstr "Ondoa programu ya mfumo"
+
+msgid "Uninstall"
+msgstr "Ondoa"
+
+#, c-format
+msgid "Uninstall \"%s\" (%s) from the phone? Its data is deleted too."
+msgstr "Ungependa kuondoa \"%s\" (%s) kwenye simu? Data yake pia itafutwa."
+
+msgid "Uninstall app"
+msgstr "Ondoa programu"
+
+#, c-format
+msgid "Disable \"%s\" (%s)? It disappears from the phone and cannot run until it is enabled again."
+msgstr "Ungependa kuzima \"%s\" (%s)? Inatoweka kwenye simu na haiwezi kufanya kazi hadi iwashwe tena."
+
+msgid "Disable app"
+msgstr "Zima programu"
+
+msgid "Disable"
+msgstr "Zima"
+
+#, c-format
+msgid "Looking for the APK files of %s..."
+msgstr "Inatafuta faili za APK za %s..."
+
+#, c-format
+msgid "Copied %s"
+msgstr "Imenakiliwa: %s"
+
+msgctxt "app"
+msgid "Disabled"
+msgstr "Imezimwa"
+
+msgctxt "app"
+msgid "System"
+msgstr "Mfumo"
+
+msgid "Open on the phone (Enter)"
+msgstr "Fungua kwenye simu (Enter)"
+
+msgid "Force stop"
+msgstr "Lazimisha kusimama"
+
+msgid "Save the APK to the computer panel's folder"
+msgstr "Hifadhi APK kwenye folda ya paneli ya kompyuta"
+
+msgid "Uninstall for the phone's user (Del)"
+msgstr "Ondoa kwa mtumiaji wa simu (Del)"
+
+msgid "Uninstall (Del)"
+msgstr "Ondoa (Del)"
+
+msgid "Search apps"
+msgstr "Tafuta programu"
+
+msgid "Show system apps"
+msgstr "Onyesha programu za mfumo"
+
+msgid "Reading app names..."
+msgstr "Inasoma majina ya programu..."
+
+msgid "Refresh"
+msgstr "Onyesha upya"
+
+msgid "Connect a phone with USB debugging enabled to see its apps."
+msgstr "Unganisha simu iliyowasha utatuzi wa USB ili kuona programu zake."
+
+msgid "Reading the app list..."
+msgstr "Inasoma orodha ya programu..."
+
+#, c-format
+msgid "No app matches \"%s\""
+msgstr "Hakuna programu inayolingana na \"%s\""
+
+msgid "No apps to show"
+msgstr "Hakuna programu za kuonyesha"
+
+#, c-format
+msgid "%d of %d app"
+msgid_plural "%d of %d apps"
+msgstr[0] "%d kati ya programu %d"
+msgstr[1] "%d kati ya programu %d"
+
+#, c-format
+msgid "%d app"
+msgid_plural "%d apps"
+msgstr[0] "Programu %d"
+msgstr[1] "Programu %d"
+
+msgid "Double-click opens an app - right-click for more"
+msgstr "Bofya mara mbili kufungua programu - bofya kulia kwa zaidi"
+
+msgid "Open on the phone"
+msgstr "Fungua kwenye simu"
+
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+msgid "App info on the phone"
+msgstr "Maelezo ya programu kwenye simu"
+
+msgid "Save APK to computer"
+msgstr "Hifadhi APK kwenye kompyuta"
+
+msgid "Copy package name"
+msgstr "Nakili jina la kifurushi"
+
+msgid "Enable"
+msgstr "Washa"
+
+msgid "Uninstall for the phone's user"
+msgstr "Ondoa kwa mtumiaji wa simu"
+
+msgid "Del"
+msgstr "Del"
+
+#, c-format
 msgid "The %s translation could not be loaded"
 msgstr "Haikuweza kupakia tafsiri ya %s"
 
@@ -1126,6 +1340,12 @@ msgstr "Mfumo kwa sasa unatumia mandhari angavu"
 
 msgid "Theme"
 msgstr "Mandhari"
+
+msgid "Animations"
+msgstr "Uhuishaji"
+
+msgid "Tab switching, selection and hover effects, smooth scrolling, spinners and the theme transition"
+msgstr "Kubadilisha vichupo, athari za kuchagua na kuelea, kusogeza kwa ulaini, viashiria vya kupakia na mpito wa mandhari"
 
 msgid "Theme transition"
 msgstr "Mpito wa mandhari"
@@ -1265,10 +1485,6 @@ msgstr "Sakinisha kwenye simu"
 msgid "Open with default app"
 msgstr "Fungua katika programu chaguomsingi"
 
-msgctxt "key"
-msgid "Enter"
-msgstr "Enter"
-
 #, c-format
 msgid "Download to computer (%d)"
 msgstr "Pakua kwenye PC (%d)"
@@ -1279,13 +1495,6 @@ msgstr "Pakia kwenye simu (%d)"
 
 msgid "Copy path"
 msgstr "Nakili njia"
-
-#, c-format
-msgid "Copied %s"
-msgstr "Imenakiliwa: %s"
-
-msgid "Refresh"
-msgstr "Onyesha upya"
 
 msgid "Open in file manager"
 msgstr "Fungua katika kidhibiti faili"
@@ -1298,9 +1507,6 @@ msgstr "Ctrl+H"
 
 msgid "Delete selected"
 msgstr "Futa vilivyochaguliwa"
-
-msgid "Del"
-msgstr "Del"
 
 msgid "Shift+Del"
 msgstr "Shift+Del"
